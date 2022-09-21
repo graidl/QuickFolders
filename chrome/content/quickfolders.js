@@ -232,10 +232,63 @@ END LICENSE BLOCK */
     ## [issue 235] quickJump may fail if "Compact mode" in folder tree is enabled.
     ## fixed "change order" dialog
     
-  5.9.1 QuickFolders Pro - WIP
+  5.9.1 QuickFolders Pro - 05/04/2022
     ## [issue 252] tabs with invalid folders can break search results 
     ## [issue 255] CTRL Right-clicking on current folder multiplies folder commands
     ## [issue 254] "=" key of QuickMove/Jump "Enter" won't operate on folders that have subfolders
+    
+  5.10 QuickFolders Pro - 12/06/2022
+    ## Tb 102 Compatibility Fixes
+    ##   - Fixed repair folder code.
+    ##   - Fixed links in Options Dialog
+    ##   - [issue 272] Implemented new folder listener interface.
+    ## Fixed: [issue 262] Recent folders on Navigation Bar (Current folder toolbar) outdated when dragging emails
+    ## [issue 263] If Preferences are open in inactive Tab, clicking the options button did not activate it
+    ## [issue 265] Improved Reading list: Cannot find the mail, it might have been moved elsewhere in the meantime
+    ## Fixed: add title to preferences tab
+    ## Fixed: support mail to... description in options dialog
+    ## Fixed: Context Menus duplicated executing Mail / QF Commands
+    ## [issue 268] "Current Folder Bar" doesn't show current subfolders when left-clicked
+    ## Set minimum version to 91.0
+    ## Removed legacy code (supportsMap, nsIMutableArray,  MailServices.copy.CopyFolders)
+    ## Removed legacy settings menu & dialog
+    
+  5.10.1 QuickFolders Pro - 06/07/2022
+    ## [issue 281] - Updating to Thunderbird 102 can generate invalid tabs
+    ##         Step 1: wrote some mitigating code to determine account for each folder uri and store in TB91
+    ##
+    
+  5.10.2 QuickFolders Pro - 07/07/2022
+    ## [issue 281] - Updating to Thunderbird 102 can generate invalid tabs
+    ##         Step 2: code for auto-fixing URLs using the data generated in Tb91 (step1)
+    ##                 added a diagnostic function (debug menu) to copy account + folder URI of current folder.
+  
+  5.10.3 QuickFolders Pro - 14/07/2022
+    ## [issue 281] - auto-repair invalid folder uris starting with "imap://" 
+  
+  
+  5.11 QuickFolders Pro - 25/07/2022
+    ## [issue 283] Slowdown of Thunderbird 102
+    ## [issue 279] Current category is not remembered / selected on startup. Fixed for most cases.
+    ## [issue 280] Fix folder tree icons in Tb102
+    ## [issue 287] Removal of invalid (orphaned) tabs from menu not successful
+    ## fix icon distances on popup menus (Tb102)
+    ## removed Postbox code (tabOwners)
+    
+  5.12.1 QuickFolders Pro - 20/08/2022
+    ## [issue 291] Update TB's "Move to Again" and "Copy to Again" menu item with move and copy onto a QuickFolders tab
+    ## [issue 292] Close quickJump box after using the "=" shortcut (to display recent folders)
+    ## [issue 296] Allow Exchange account validation (from Thunderbird 98 forward)
+    ## [issue 297] quickMove: Parent folder with space in name not shown
+    ## 5.12.1 - do not open history tab automatically & add an option for this.
+    
+  5.13 QuickFolders Pro - WIP
+    ## [issue 308] When moving mail to IMAP folder, quickFilters assistant fails to create filters
+    ## [issue 309] Create Filters dialog - link to "get quickFilters!" doesn't work
+    ## [issue 306] New option to restore unread or force read status on messages when dragging them to folders
+    ## Fixed color of built in create message filters icon (when filter creation is active)
+    ## toolbar position number control too narrow, various layout fixes in settings dialog
+    ## increased max version to 106.0    
   
     -=-----------------=-    PLANNED
     ## [issue 103] Feature Request: Support copying folders
@@ -430,16 +483,19 @@ var QuickFolders = {
       let folderTree = QuickFolders.mailFolderTree;
       // add an onSelect event!
       folderTree.addEventListener("select", QuickFolders.FolderTreeSelect, false);
-			// [Bug 26566] - Folder Tree doesn't show icons
-      let time = prefs.getIntPref('treeIconsDelay');
-      util.logDebug("Repair Icons for "  + util.Application  + " " + util.ApplicationVersion + " in " + time/1000 + " sec...");
-      win.setTimeout(
-        function () {
-          util.logDebug("Repair Icons:");
-          QI.repairTreeIcons(true); // silently
-        }, time
-      );
-			
+      
+      if (QuickFolders.Util.versionSmaller(QuickFolders.Util.Appversion, "102")) {
+        // [Bug 26566] - Folder Tree doesn't show icons
+        let time = prefs.getIntPref('treeIconsDelay');
+        util.logDebug("Repair Icons for "  + util.Application  + " " + util.ApplicationVersion + " in " + time/1000 + " sec...");
+        win.setTimeout(
+          function () {
+            util.logDebug("Repair Icons:");
+            QI.repairTreeIcons(true); // silently
+          }, time
+        );
+      }
+
       util.logDebug("Adding Search Input event handler...");
       let findFolderBox = QI.FindFolderBox; // #QuickFolders-FindFolder
       if (findFolderBox) {
@@ -559,6 +615,8 @@ var QuickFolders = {
     const util = QuickFolders.Util,
 		      that = this.isQuickFolders ? this : QuickFolders,
 					QI = that.Interface; // main window Interface!
+          
+    let tabMode = null; 
 		
     util.logDebug("initTabsFromEntries()");
 		if (folderEntries.length) try {
@@ -568,8 +626,8 @@ var QuickFolders = {
 
 			let tabmail = document.getElementById("tabmail"),
 					idx = QuickFolders.tabContainer.selectedIndex || 0,
-			    tab = util.getTabInfoByIndex(tabmail, idx),
-          tabMode = null; 
+			    tab = util.getTabInfoByIndex(tabmail, idx);
+          
 			if (tab) {
 				tabMode = util.getTabMode(tab);
 				// is this a new Thunderbird window?
@@ -606,11 +664,13 @@ var QuickFolders = {
       QuickFolders.Util.notifyTools.notifyBackground({ func: "updateMainWindow", minimal: false }); 
       // selectCategory already called updateFolders!  was that.Interface.updateFolders(true,false)
       // make sure tabs not in active category are hidden - this at least doesn't happen if we load the extension from the debugging tab
-      if (QI.currentActiveCategories) {
+      // [issue 283][issue 279] avoid selecting category here - test in 91 too!
+      
+      if (tabMode == "folder" && QI.currentActiveCategories!=QuickFolders.FolderCategory.INIT) {
         util.logDebugOptional('categories', "forcing selectCategory");
         let bkCat = QI.currentActiveCategories; // force redraw by deleting it
         QI._selectedCategories = null;
-        QI.selectCategory(bkCat);
+        QI.selectCategory(bkCat, false);
       }
     }
 	},
@@ -638,6 +698,11 @@ var QuickFolders = {
     
 		if (prefs && prefs.isDebug)
 			that.LocalErrorLogger("QuickFolders.init() - QuickFolders Version " + myver + "\n" + "Running on " + ApName + " Version " + ApVer);
+
+    if (QuickFolders.Util.versionGreaterOrEqual(QuickFolders.Util.Appversion, "102")) {
+      QI.loadTabSession();
+    }    
+
 
 		that.addTabEventListener();
 		QuickFolders.initKeyListeners();
@@ -669,7 +734,10 @@ var QuickFolders = {
 		
 		// move out to allow reload / editing feature
 		let folderEntries = prefs.loadFolderEntries();
+    // issue 189 - prepare conversion for account specific relative path storage
+    QuickFolders.Model.correctFolderEntries(folderEntries);
 		this.initTabsFromEntries(folderEntries);
+    
 		
 		// only load in main window(?)
 		if (QuickFolders.FolderTree) {
@@ -1040,7 +1108,7 @@ var QuickFolders = {
 
 		// drop mails on popup: move mail, like in buttondragobserver
 		// NOT USED DURING MESSAGE DROPS! IT IS USING THE buttonDragObserver.drop INSTEAD!
-		drop: function menuObs_drop(evt, dropData, dragSession) {
+		drop: async function menuObs_drop(evt, dropData, dragSession) {
 			const Ci = Components.interfaces,
             Cc = Components.classes,
 				    util = QuickFolders.Util,
@@ -1059,7 +1127,7 @@ var QuickFolders = {
           contentType = types[0];
           
 					
-			let moveOrCopy = function moveOrCopy(newFolder, sourceURI) {
+			let moveOrCopy = async function moveOrCopy(newFolder, sourceURI) {
 				let sourceFolder,
 				   	step='3. ' + (isCopy ? 'copy' : 'move') + ' messages: ' + newFolder.URI + ' thread:' + isThread;
 				util.logDebugOptional("dragToNew", step);
@@ -1073,7 +1141,7 @@ var QuickFolders = {
 						sourceFolder = msgHdr.folder;
 					}
 				}
-				let msgList = util.moveMessages(newFolder, messageUriList, isCopy)
+				let msgList = await util.moveMessages(newFolder, messageUriList, isCopy);
 
 				// have the filter created with a delay so that filters can adapt to the new folder!!
 				if (QFFW.FilterMode) {
@@ -1426,12 +1494,13 @@ var QuickFolders = {
 						else { // special folderbutton: recent
               if (button.id == 'QuickFolders-Recent-CurrentFolderTool' || button.id == 'QuickFolders-Recent') {
                 popupId = 'moveTo_QuickFolders-folder-popup-Recent';
-                if(QuickFolders_globalHidePopupId !== popupId) {
-                  menupopup.setAttribute('id', popupId);
-                  popupset.appendChild(menupopup);
+                // [issue 262] avoid "stale" drag-to recent menu
+                menupopup.setAttribute('id', popupId);
+                popupset.appendChild(menupopup);
+                if(QuickFolders_globalHidePopupId && QuickFolders_globalHidePopupId !== popupId) {
                   removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
-                  QI.createRecentTab(menupopup, true, button);
                 }
+                QI.createRecentTab(menupopup, true, button);
               }
               else {
                 if (prefs.isShowRecentTab)
@@ -1600,7 +1669,7 @@ var QuickFolders = {
 			}
 		} ,
 
-		drop: function btnObs_drop(evt){
+		drop: async function btnObs_drop(evt){
 			const util = QuickFolders.Util,
           QI = QuickFolders.Interface,
           prefs = QuickFolders.Preferences,
@@ -1793,10 +1862,10 @@ var QuickFolders = {
           
 					try {
 						util.logDebugOptional("dnd", "drop: " + messageUris.length + " messageUris to " + targetFolder.URI);
-						if(messageUris.length > 0) {
+						if (messageUris.length > 0) {
 							
 							lastAction = "moveMessages";
-							let msgList = util.moveMessages(
+							let msgList = await util.moveMessages(
 								targetFolder,
 								messageUris,
 								dragSession.dragAction === Ci.nsIDragService.DRAGDROP_ACTION_COPY
@@ -1941,7 +2010,7 @@ QuickFolders.prepareSessionStore = function () {
       txt = aPersistedState.QuickFoldersCategory || "(no category)";
     } catch(ex) {;}
     // let folder = model.getMsgFolderFromUri(aPersistedState.folderURI); 
-    util.logDebug("restore tab: QuickFoldersCategory = " + txt + " persisted State = ", aPersistedState);
+    util.logDebug("Restore tabs: QuickFoldersCategory = " + txt + " persisted State = ", aPersistedState);
     if (aPersistedState.QuickFoldersCategory) {
       let tabInfo, theUri;
       // Thunderbird only code, so it is fine to use tabInfo here:
@@ -1953,7 +2022,7 @@ QuickFolders.prepareSessionStore = function () {
             // util.logDebug("restore category to tabInfo folder [" + theUri + "] + " +  aPersistedState.QuickFoldersCategory);
             let cat = aPersistedState.QuickFoldersCategory;
             if (cat) {
-              util.logDebug("Restored category " + cat);
+              util.logDebug(`Tab[${i}] Restored category ${cat}`);
               tabInfo.QuickFoldersCategory = aPersistedState.QuickFoldersCategory;
             }
             return;
@@ -2354,48 +2423,41 @@ QuickFolders.FolderListener = {
       try{QuickFolders.Util.logToConsole("Error: " + msg);} catch(e) {;};
     };
 	},
-
-	OnItemAdded: function fldListen_OnItemAdded(parent, item, viewString) {
-		try {
-			if (!QuickFolders) return;
+  
+  // Tb102 - new folder listener interface
+  onFolderAdded: function(parent, item) {
+    try {
+      if (!QuickFolders) return;
       const util = QuickFolders.Util,
-            Ci = Components.interfaces,
-            Model = QuickFolders.Model,
-            ADVANCED_FLAGS = util.ADVANCED_FLAGS;
-            
-      if (item.hasOwnProperty('folderURL')) {
-        let f = item.QueryInterface(Ci.nsIMsgFolder);
-        util.logDebugOptional("listeners.folder", "OnItemAdded\n" + f.prettyName + "\n"  + f.URI);
-        let fld = Model.getMsgFolderFromUri(f.URI, true);
-        if (!parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH) {
-          util.touch(fld || f); // set MRUTime, unless folder was deleted.
-        }
-        QuickFolders.FolderListener.lastAdded = f;
+            Ci = Components.interfaces;
+      let f = item.QueryInterface(Ci.nsIMsgFolder);
+      util.logDebugOptional("listeners.folder", "onFolderAdded\n" + f.prettyName + "\n"  + f.URI);
+      let fld = QuickFolders.Model.getMsgFolderFromUri(f.URI, true);
+      if (!parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH) {
+        util.touch(fld || f); // set MRUTime, unless folder was deleted.
       }
-      
-      // [Bug 26683] flag to set moved mail to unread.
-      if (item.hasOwnProperty('subject')) {
-        let m = item.QueryInterface(Components.interfaces.nsIMsgDBHdr),
-            tabEntry = Model.getFolderEntry(parent.folderURL);
-            
-        if (tabEntry &&  tabEntry.flags & ADVANCED_FLAGS.SETMAIL_UNREAD) {
-          let messageList;
-          if (util.versionGreaterOrEqual(util.ApplicationVersion, "85")) {
-            messageList = [item];
-          }
-          else {
-            messageList = Components.classes["@mozilla.org/array;1"].createInstance(Ci.nsIMutableArray);
-            messageList.appendElement(item , false);
-          }
-          parent.markMessagesRead(messageList, false);
-        }
-        
+      QuickFolders.FolderListener.lastAdded = f;
+    }
+    catch(e) { };     
+  },
+
+  // Tb102 - new folder listener interface
+  onMessageAdded: function(parent, item) {
+    try {
+      if (!QuickFolders) return;
+      let m = item.QueryInterface(Components.interfaces.nsIMsgDBHdr),
+          tabEntry = QuickFolders.Model.getFolderEntry(parent.folderURL);
+          
+      if (tabEntry &&  tabEntry.flags & QuickFolders.Util.ADVANCED_FLAGS.SETMAIL_UNREAD) {
+        let messageList = [item];
+        parent.markMessagesRead(messageList, false);
       }
 		}
-		catch(e) { };
-	},
-
-	OnItemRemoved: function fldListen_OnItemRemoved(parent, item, viewString) {
+		catch(e) { };    
+  },
+  
+  // Tb102 - new folder listener interface
+  onFolderRemoved: function(parent, item) {
 		try {
 			if (!QuickFolders)
 				return;
@@ -2405,15 +2467,15 @@ QuickFolders.FolderListener = {
 						QI = QuickFolders.Interface;
 			let f = item.QueryInterface(Components.interfaces.nsIMsgFolder),
 			    fromURI = f.URI,
-			    toURI = listener.lastAdded ? listener.lastAdded.URI : "",
+			    toURI = QuickFolders.FolderListener.lastAdded ? QuickFolders.FolderListener.lastAdded.URI : "",
           logDebug = util.logDebug.bind(util),
           logDebugOptional = util.logDebugOptional.bind(util),
           logToConsole = util.logToConsole.bind(util);
 			logDebugOptional("listeners.folder", "OnItemRemoved\n" + f.prettyName + "\nFROM " + fromURI);
-			listener.lastRemoved = f;
+			QuickFolders.FolderListener.lastRemoved = f;
 			// check if QuickFolders references this message folder:
 			if (fromURI !== toURI && toURI) {
-				if (listener.lastAdded && (f.name === listener.lastAdded.name)) {
+				if (QuickFolders.FolderListener.lastAdded && (f.name === QuickFolders.FolderListener.lastAdded.name)) {
 					// the folder was moved, we need to make sure to update any corresponding quickfolder:
 					if (toURI)  {
 						// we should not do this when deleting, we need to delete the Tab!
@@ -2441,18 +2503,12 @@ QuickFolders.FolderListener = {
 					}
 				}
 			}
-			listener.lastAdded = null;
-      // listener.lastRemoved = null;
+			QuickFolders.FolderListener.lastAdded = null;      
 		}
-		catch(e) { };
-	},
+		catch(e) { };    
+  },
 
-	// parent, item, viewString
-	OnItemPropertyChanged: function fldListen_OnItemPropertyChanged(item, property, oldValue, newValue) {
-		//var x=property.toString();
-	},
-
-	OnItemIntPropertyChanged: function fldListen_OnItemIntPropertyChanged(item, property, oldValue, newValue) {
+  onFolderIntPropertyChanged: function(item, property, oldValue, newValue) {
 		function add1000Separators( sValue ) {
 			let sRegExp = new RegExp('(-?[0-9]+)([0-9]{3})');
 			while(sRegExp.test(sValue.toString())) { sValue = sValue.replace(sRegExp, '$1,$2'); }
@@ -2465,7 +2521,7 @@ QuickFolders.FolderListener = {
 			let prop = property ? property.toString() : '',
           log = util.logDebugOptional.bind(util),
           isTouch = false;
-			log("listeners.folder", "OnItemIntPropertyChanged - property = " + prop);
+			log("listeners.folder", "onFolderIntPropertyChanged - property = " + prop);
 			if (prop === "TotalUnreadMessages" ||
 				(QuickFolders.Preferences.isShowTotalCount && prop === "TotalMessages")) {
 					QuickFolders.Interface.setFolderUpdateTimer(item);
@@ -2535,13 +2591,14 @@ QuickFolders.FolderListener = {
 				} catch(e) {;};
 			}
 		}
-		catch(e) {this.ELog("Exception in Item OnItemIntPropertyChanged - TotalUnreadMessages: " + e);};
-	},
-	OnItemBoolPropertyChanged: function fldListen_OnItemBoolPropertyChanged(item, property, oldValue, newValue) {},
-	OnItemUnicharPropertyChanged: function fldListen_OnItemUnicharPropertyChanged(item, property, oldValue, newValue) {},
-	OnItemPropertyFlagChanged: function fldListen_OnItemPropertyFlagChanged(item, property, oldFlag, newFlag) {},
-	OnItemEvent: function fldListen_OnItemEvent(item, event) {
-    const listener = QuickFolders.FolderListener;
+		catch(e) {this.ELog("Exception in Item onFolderIntPropertyChanged - TotalUnreadMessages: " + e);};    
+  },
+  
+  onFolderBoolPropertyChanged: function(folder, property, oldValue, newValue) {},
+  onFolderUnicharPropertyChanged: function(folder, property, oldValue, newValue) {},
+  onFolderPropertyFlagChanged: function(msg, property, oldFlag, newFlag) {},
+  
+  onFolderEvent: function(item, event) {
 		let eString = event.toString();
 		try {
 			if (!QuickFolders || !QuickFolders.Util)
@@ -2549,13 +2606,13 @@ QuickFolders.FolderListener = {
       let util = QuickFolders.Util,
           QI = QuickFolders.Interface,
           log = util.logDebugOptional.bind(util);
-			log("listeners.folder", "OnItemEvent - evt = " + eString);
+			log("listeners.folder", "onFolderEvent - evt = " + eString);
 			switch (eString) {
         // a better option might be to hok into 
         // folderTree.onSelect 
         // which in Tb calls FolderPaneSelectionChange()
         // which uses GetSelectedMsgFolders()
-				case "FolderLoaded": // DeleteOrMoveMsgCompleted
+				case "FolderLoaded": 
 					try {
             log("events","event: " + eString + " item:" + item.prettyName);
 						if (QI) {
@@ -2573,32 +2630,34 @@ QuickFolders.FolderListener = {
               // use shim to avoid foreach warning
             }
 					}
-					catch(e) {this.ELog("Exception in FolderListener.OnItemEvent {" + event + "} during calling onTabSelected:\n" + e)};
+					catch(e) {
+            QuickFolders.FolderListener.ELog("Exception in FolderListener.onFolderEvent {" + event + "} during calling onTabSelected:\n" + e)
+          };
 					break;
 				case "RenameCompleted":
 					// item.URI;=> is this the old folder uri ? - what's the new one.
           
-          let newFolderName = listener.newFolderName || '',
-              oldUri = listener.oldFolderUri;
+          let newFolderName = QuickFolders.FolderListener.newFolderName || '',
+              oldUri = QuickFolders.FolderListener.oldFolderUri;
 					if (!item || (item.URI == oldUri && newFolderName)) {
 						log("events,listeners.folder","event: " + eString + 
 								"\nNEW item.URI = " + (item && item.URI ? item.URI : "?") +
 								"\nold URI = " + oldUri +
 								"\nstored newFolderName = " + newFolderName);
 						QuickFolders.Model.moveFolderURI(oldUri, newFolderName);
-            listener.newFolderName = null;
-            listener.oldFolderUri = null;
+            QuickFolders.FolderListener.newFolderName = null;
+            QuickFolders.FolderListener.oldFolderUri = null;
 					}
 					else { // [Bug 26645]  moving folders in IMAP tree - check referential integrity of model
-					  let movedFolder = listener.lastRemoved || item;
+					  let movedFolder = QuickFolders.FolderListener.lastRemoved || item;
 						if (movedFolder) {
 							// if folder was moved, the prettyName is the same:
 							// if (movedFolder.prettyName == item.prettyName ) { // && item.server.type=='imap'
 								QuickFolders.Model.moveFolderURI(movedFolder.URI, item.URI);
 							// }
 						}
-						listener.lastRemoved = null;
-						listener.oldFolderUri = null;
+						QuickFolders.FolderListener.lastRemoved = null;
+						QuickFolders.FolderListener.oldFolderUri = null;
 					}
 					break;
         default:
@@ -2606,15 +2665,51 @@ QuickFolders.FolderListener = {
           break;
 			}
 		}
-		catch(e) {this.ELog("Exception in FolderListener.OnItemEvent {" + eString + "}:\n" + e)};
+		catch(e) {
+      QuickFolders.FolderListener.ELog("Exception in FolderListener.onFolderEvent {" + eString + "}:\n" + e)
+    };
+  },
+  
+  /**********************        legacy parts - Thunderbird 91 specific   *****************************************/
+	OnItemAdded: function fldListen_OnItemAdded(parent, item, viewString) {
+		try {
+			if (!QuickFolders) return;
+
+      if (item.hasOwnProperty('folderURL')) {
+        QuickFolders.FolderListener.onFolderAdded(parent, item);
+      }
+      
+      // [Bug 26683] flag to set moved mail to unread.
+      if (item.hasOwnProperty('subject')) {
+        QuickFolders.FolderListener.onMessageAdded(parent, item);        
+      }
+		}
+		catch(e) { };
 	},
-	OnFolderLoaded: function fldListen_OnFolderLoaded(aFolder) { 
-    let log = QuickFolders.Util.logDebugOptional.bind(QuickFolders.Util);
-		log("listeners.folder", "OnFolderLoaded - folder = " + aFolder.prettyName);
+
+	OnItemRemoved: function fldListen_OnItemRemoved(parent, item, viewString) {
+		try {
+			if (!QuickFolders)
+				return;
+      QuickFolders.FolderListener.onFolderRemoved(parent, item);
+		}
+		catch(e) { };
 	},
-	OnDeleteOrMoveMessagesCompleted: function fldListen_OnDeleteOrMoveMessagesCompleted(aFolder) {
-    let log = QuickFolders.Util.logDebugOptional.bind(QuickFolders.Util);
-		log("listeners.folder", "OnDeleteOrMoveMessagesCompleted - folder = " + aFolder.prettyName);
+
+	// parent, item, viewString
+	OnItemPropertyChanged: function fldListen_OnItemPropertyChanged(item, property, oldValue, newValue) {
+		//var x=property.toString();
+	},
+
+	OnItemIntPropertyChanged: function fldListen_OnItemIntPropertyChanged(item, property, oldValue, newValue) {
+    QuickFolders.FolderListener.onFolderIntPropertyChanged(item, property, oldValue, newValue);
+	},
+  
+	OnItemBoolPropertyChanged: function fldListen_OnItemBoolPropertyChanged(item, property, oldValue, newValue) {},
+	OnItemUnicharPropertyChanged: function fldListen_OnItemUnicharPropertyChanged(item, property, oldValue, newValue) {},
+	OnItemPropertyFlagChanged: function fldListen_OnItemPropertyFlagChanged(item, property, oldFlag, newFlag) {},
+	OnItemEvent: function fldListen_OnItemEvent(item, event) {
+    QuickFolders.FolderListener.onFolderEvent(item, event);
 	}
 }
 
@@ -2626,17 +2721,33 @@ QuickFolders.CopyListener = {
   },
   OnStopCopy: function copyLst_OnStopCopy(status) { // in nsresult aStatus
     if (QuickFolders.bookmarks && Components.isSuccessCode(status)) {
-      let bm = QuickFolders.bookmarks;
-      if (bm.dirty) {
+      if (QuickFolders.bookmarks.dirty) {
         let invalidCount = 0;
-        for (let i=0; i<bm.Entries.length; i++) {
-          let entry = bm.Entries[i];
-          if (entry.invalid) {
-            invalidCount++;
+        for (let i=0; i<QuickFolders.bookmarks.Entries.length; i++) {
+          let entry = QuickFolders.bookmarks.Entries[i];
+          try {
+            if (entry.invalid) {
+              var { MailUtils } = ChromeUtils.import("resource:///modules/MailUtils.jsm");
+              // [issue 265] try to fix the bookmark URI
+              if (entry.messageId) {
+                let msg = MailUtils.getMsgHdrForMsgId(entry.messageId);
+                if (msg) {
+                  let newUri = msg.folder.getUriForMsg(msg);
+                  if (newUri) {
+                    entry.Uri = newUri;
+                    entry.invalid = false;
+                  }
+                }
+              }
+            }
+          }
+          catch(ex) {
+            QuickFolders.Util.logException("Trying to fix a reading list entry - failed", ex);
           }
         }
-        if (invalidCount)
-          bm.persist();  // save & update menu with new Uris (we flagged them as invalid during Util.moveMessages!)
+        if (invalidCount) {
+          QuickFolders.bookmarks.persist();  // save & update menu with new Uris (we flagged them as invalid during Util.moveMessages!)
+        }
       }
     }
   }

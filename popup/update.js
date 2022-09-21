@@ -8,7 +8,8 @@ END LICENSE BLOCK */
 // Script for splash screen displayed when updating this Extension
 
 const REDUCTION_RENEW = "25%",
-      REDUCTION_PRO = "33%";
+      REDUCTION_PRO = "33%",
+      REDUCTION_UPGRADE = "40%";
 
 
 addEventListener("click", async (event) => {
@@ -39,6 +40,12 @@ addEventListener("click", async (event) => {
       messenger.Utilities.showVersionHistory();
       break;
   }
+  if (event.target.classList.contains("issue")) {
+    let issueId = event.target.getAttribute("no");
+    if (issueId) {
+      messenger.windows.openDefaultBrowser(`https://github.com/RealRaven2000/QuickFolders/issues/${issueId}`);
+    }
+  }    
   
   
   if (event.target.id.startsWith("extend") || event.target.id.startsWith("renew")) {
@@ -173,10 +180,9 @@ addEventListener("load", async (event) => {
     
     let specialOfferUpgrade = document.getElementById("specialOfferUpgradeTxt");
     if (specialOfferUpgrade) {
-      let expiry = messenger.i18n.getMessage("special-offer-expiry"),
-          reduction = "50%";
+      let expiry = messenger.i18n.getMessage("special-offer-expiry");
       // note: expiry day is set in popup.js "endSale" variable
-      specialOfferUpgrade.innerHTML = messenger.i18n.getMessage("special-offer-upgrade", [expiry, reduction])
+      specialOfferUpgrade.innerHTML = messenger.i18n.getMessage("special-offer-upgrade", [expiry, REDUCTION_UPGRADE])
           .replace(/\{boldStart\}/g,"<b>")
           .replace(/\{boldEnd\}/g,"</b>")
           .replace(/\{linkStart\}/, "<a id='stdLink'>")
@@ -211,8 +217,16 @@ addEventListener("load", async (event) => {
     let whatsNewLst = document.getElementById('whatsNewList');
     if (whatsNewLst) {
       whatsNewLst.innerHTML =  messenger.i18n.getMessage('whats-new-list')
+        .replace(/\{boldStart\}/g,"<b>")
+        .replace(/\{boldEnd\}/g,"</b>")
+        .replace(/\{hr\}/g,"<hr>")
+        .replace(/\{italicStart\}/g,"<i>")
+        .replace(/\{italicEnd\}/g,"</i>")
         .replace(/\{L1\}/g,"<li>")
         .replace(/\{L2\}/g,"</li>")
+        .replace(/\{P1\}/g,"<p>")
+        .replace(/\{P2\}/g,"</p>")
+        .replace(/\[issue (\d*)\]/g,"<a class=issue no=$1>[issue $1]</a>")
         .replace(/\[(.)\]/g,"<code>$1</code>");
     }
 

@@ -25,11 +25,17 @@ QuickFolders.Preferences = {
 	},
 
 	isDebugOption: function(option) { // granular debugging
-		if(!this.isDebug) return false;
-		try {return this.getBoolPref("debug." + option);}
-		catch(e) { 
-      return true; // more info is probably better in this case - this is an illegal value after all.
+		if (!this.isDebug) return false;
+    let options = option.split(",");
+    for (let o of options) {
+      try {
+        if (this.getBoolPref("debug." + o)) return true;
+      }
+      catch(e) { 
+        
+      }
     }
+    return false;
 	},
 	
 	setDebugOption: function setDebugOption(option, val) {
@@ -64,22 +70,27 @@ QuickFolders.Preferences = {
 
 		try {
 			const PS = this.service;
+      // fill the array of accounts:
+      
 			let folders = PS.getStringPref(setting);
 			if(folders) {
 				folders = folders.replace(/\r?\n|\r/, ''); // remove all line breaks
 				let entries = JSON.parse(folders);
 				for (let i = 0; i < entries.length; i++) {
-					if (typeof entries[i].tabColor ==='undefined' || entries[i].tabColor ==='undefined')
-						entries[i].tabColor = 0;
+          let e = entries[i];
+          
+					if (typeof e.tabColor ==='undefined' || e.tabColor ==='undefined') {
+						e.tabColor = 0;
+          }
 					// default the name!!
-					if (!entries[i].name) {
+					if (!e.name) {
 						// retrieve the name from the folder uri (prettyName)
-						let f = QuickFolders.Model.getMsgFolderFromUri(entries[i].uri, false);
+						let f = QuickFolders.Model.getMsgFolderFromUri(e.uri, false);
 						if (f)
-							entries[i].name = f.prettyName;
+							e.name = f.prettyName;
 					}
           // when loading, reset the disabled Validation!
-          if (entries[i].disableValidation) {
+          if (e.disableValidation) {
             let swap = entries[i];
             delete swap.disableValidation;
             entries[i] = swap;
@@ -121,10 +132,6 @@ QuickFolders.Preferences = {
 		return this.getBoolPref("showSubfolders");
 	} ,
 
-	get isShowCategoryNewCount() {
-		return this.getBoolPref("showCategoryCounts");
-	} ,
-	
 	get isKeyboardListeners() {
 		return this.isUseNavigateShortcuts 
 		    || this.isUseKeyboardShortcuts 

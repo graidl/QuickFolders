@@ -21,8 +21,9 @@ Services.scriptloader.loadSubScript("chrome://quickfolders/content/qf-scrollmenu
 var mylisteners = {};
 
 async function onLoad(activatedWhileWindowOpen) {
+  window.QuickFolders.Util.logDebug(`qf-messenger.js onLoad(${activatedWhileWindowOpen})`);
   let layout = WL.injectCSS("chrome://quickfolders/content/quickfolders-layout.css");
-  layout.setAttribute("title", "QuickFolderStyles");
+  // layout.setAttribute("title", "QuickFolderStyles");
   
   // version specific:
   WL.injectCSS("chrome://quickfolders-skins/content/qf-current.css");  
@@ -34,6 +35,7 @@ async function onLoad(activatedWhileWindowOpen) {
   WL.injectCSS("chrome://quickfolders/content/quickfolders-filters.css");
   WL.injectCSS("chrome://quickfolders/content/quickfolders-68.css");
   WL.injectCSS("chrome://quickfolders/content/quickfolders-mods.css");
+  
 
   WL.injectElements(`
 
@@ -150,34 +152,52 @@ async function onLoad(activatedWhileWindowOpen) {
                   label="Debug">
               <menupopup class="dbgMenu">
               
+                <menuitem id="QuickFolders-ToolbarPopup-dbg0"
+                            label="Copy current folder info!"
+                            oncommand="QuickFolders.Interface.copyCurrentFolderInfo();"
+                            class="menuitem-iconic"
+                            />                                      
                   <menuitem id="QuickFolders-ToolbarPopup-dbg1"
-                                      label="Test Tree only Icons"
-                                      oncommand="QuickFolders.Interface.testTreeIcons();" 
-                                      class="menuitem-iconic"
-                                      />
+                            label="Test Tree only Icons"
+                            oncommand="QuickFolders.Interface.testTreeIcons();" 
+                            class="menuitem-iconic"
+                            />
                                       
                   <menuitem id="QuickFolders-ToolbarPopup-dbg2"
-                                      label="Load FolderTree Dictionary"
-                                      oncommand="QuickFolders.FolderTree.loadDictionary();" 
-                                      class="menuitem-iconic"
-                                      />														
-                <menuitem id="QuickFolders-ToolbarPopup-dbg2"
-                                    label="Force Tree Refresh"
-                                    oncommand="QuickFolders.FolderTree.refreshTree();" 
-                                    class="menuitem-iconic"
-                                    />
+                            label="Load FolderTree Dictionary"
+                            oncommand="QuickFolders.FolderTree.loadDictionary();" 
+                            class="menuitem-iconic"
+                            />														
+                  <menuitem id="QuickFolders-ToolbarPopup-dbg2"
+                            label="Force Tree Refresh"
+                            oncommand="QuickFolders.FolderTree.refreshTree();" 
+                            class="menuitem-iconic"
+                            />
+                            
+                  <menuitem id="QuickFolders-ToolbarPopup-dbg6"
+                            label="Foldertree.init()"
+                            oncommand="QuickFolders.FolderTree.init();" 
+                            class="menuitem-iconic"
+                            />
+                            
                                     
-                <menuitem id="QuickFolders-ToolbarPopup-dbg3"
+                  <menuitem id="QuickFolders-ToolbarPopup-dbg3"
                             label="Platform info - aboutHost()"
-                                      oncommand="QuickFolders.Util.aboutHost();"
-                                      class="menuitem-iconic"
-                                      />
-                <menuitem id="QuickFolders-ToolbarPopup-dbg4"
-                            label="Load Platform CSS"
-                                      oncommand="QuickFolders.Util.loadPlatformStylesheet();"
-                                      class="menuitem-iconic"
-                                      />
+                            oncommand="QuickFolders.Util.aboutHost();"
+                            class="menuitem-iconic"
+                            />
 
+                  <menuitem id="QuickFolders-ToolbarPopup-dbg4"
+                            label="Load Platform CSS"
+                            oncommand="QuickFolders.Util.loadPlatformStylesheet();"
+                            class="menuitem-iconic"
+                            />
+                                      
+                  <menuitem id="QuickFolders-ToolbarPopup-dbg5"
+                            label="Load tab Session (restore Categories)"
+                            oncommand="QuickFolders.Interface.loadTabSession();"
+                            class="menuitem-iconic"
+                            />
 
               </menupopup>
             </menu>
@@ -196,12 +216,6 @@ async function onLoad(activatedWhileWindowOpen) {
                       class="cmd menuitem-iconic"
                       tagName="qfOptions"
                       />
-            <menuitem id="QuickFolders-ToolbarPopup-options"
-                      label="QuickFolders Options (classic)…"
-                      oncommand="QuickFolders.Interface.viewOptionsLegacy(-1, null);" 
-                      class="cmd menuitem-iconic"
-                      tagName="qfOptions"
-                      />                      
             <menuitem id="QuickFolders-ToolbarPopup-splash"
                       label="__MSG_qf.menuitem.quickfolders.splash__"
                       oncommand="QuickFolders.Interface.viewSplash();" 
@@ -522,7 +536,8 @@ async function onLoad(activatedWhileWindowOpen) {
 `);
 
   // remove category to force selection when loading new version
-  window.QuickFolders.Interface.currentActiveCategories = window.QuickFolders.FolderCategory.ALL;
+  // [issue 279]
+  window.QuickFolders.Interface.currentActiveCategories = window.QuickFolders.FolderCategory.INIT;
   window.QuickFolders.prepareSessionStore();
   // window.QuickFolders.initDocAndWindow(window);
   
@@ -534,6 +549,10 @@ async function onLoad(activatedWhileWindowOpen) {
   // Enable the global notify notifications from background.
   window.QuickFolders.Util.notifyTools.enable();
   await window.QuickFolders.Util.init();
+  if (window.QuickFolders.Util.versionGreaterOrEqual(window.QuickFolders.Util.Appversion, "102")) {
+    WL.injectCSS("chrome://quickfolders/content/skin/qf-102.css");
+  }
+  
   window.QuickFolders.quickMove.initLog();
   window.addEventListener("QuickFolders.BackgroundUpdate", window.QuickFolders.initLicensedUI);
   const QI = window.QuickFolders.Interface;
@@ -553,11 +572,6 @@ async function onLoad(activatedWhileWindowOpen) {
   mylisteners["currentDeckUpdate"] = QI.currentDeckUpdate.bind(QI); 
   mylisteners["initKeyListeners"] = window.QuickFolders.initKeyListeners.bind(window.QuickFolders);
   mylisteners["firstRun"] = window.QuickFolders.Util.FirstRun.init.bind(window.QuickFolders.Util.FirstRun);
-  // store and load config
-  const model =  window.QuickFolders.Model;
-  mylisteners["loadConfigLegacy"] = (event) => model.loadConfig.call(model, event);
-  mylisteners["storeConfigLegacy"] = (event) => model.storeConfig.call(model, event);
-  
   
   for (let m in mylisteners) {
     window.addEventListener(`QuickFolders.BackgroundUpdate.${m}`, mylisteners[m]);

@@ -49,7 +49,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
     case "update":
     {
       let currentLicenseInfo = currentLicense.info;
-      if (currentLicenseInfo.status == "Valid") {
+      if (true) {
         // suppress update popup for users with licenses that have been recently renewed
         let gpdays = currentLicenseInfo.licensedDaysLeft,
             isLicensed = (currentLicenseInfo.status == "Valid");
@@ -88,13 +88,13 @@ function showSplash(msg="") {
 
 
 async function main() {
+    
   const legacy_root = "extensions.quickfolders.";
   let key = await messenger.LegacyPrefs.getPref(legacy_root + "LicenseKey", ""),
       forceSecondaryIdentity = await messenger.LegacyPrefs.getPref(legacy_root + "licenser.forceSecondaryIdentity") || false,
       isDebug = await messenger.LegacyPrefs.getPref(legacy_root + "debug")  || false,
       isDebugLicenser = await messenger.LegacyPrefs.getPref(legacy_root + "debug.premium.licenser")  || false;
 
-      
   currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
   await currentLicense.validate();
   
@@ -112,8 +112,6 @@ async function main() {
     "legacyAdvancedSearch", // new global one!
     "showAboutConfig", // new global one!
     "showLicenseDialog", // new global one!
-    "loadConfig",
-    "storeConfig",
     "slideAlert",
     "updateCategoryBox",
     "updateFoldersUI",
@@ -198,16 +196,6 @@ async function main() {
         });
         break;
         
-      case "loadConfig":
-        results = await messenger.NotifyTools.notifyExperiment({ event: "loadConfigLegacy" });
-        debugger;
-        return results;
-        break;
-        
-      case "storeConfig":
-        messenger.NotifyTools.notifyExperiment({ event: "storeConfigLegacy", storedObj: data.storedObj });
-        break;
-      
       case "showLicenseDialog":
         messenger.NotifyTools.notifyExperiment({
           event: "showLicenseDialog", 
@@ -241,9 +229,16 @@ async function main() {
         // query for url 
         let url = browser.runtime.getURL("/html/options.html") + "*";
 
-        let [oldTab] = await browser.tabs.query({url}); // dereference first 
-        if (oldTab) {
-          await browser.windows.update(oldTab.windowId, {focused:true});
+        let oldTabs = await browser.tabs.query({url}); // destructure first 
+        if (oldTabs.length) {
+          // get current windowId
+          let currentWin = await browser.windows.getCurrent();
+          let found = oldTabs.find( w => w.windowId == currentWin.id);
+          if (!found) {
+            [found] = oldTabs; // destructure first element
+            await browser.windows.update(found.windowId, {focused:true});
+          }
+          await browser.tabs.update(found.id, {active:true});
         }
         else {
           let optionWin = await messenger.windows.create(
@@ -251,7 +246,6 @@ async function main() {
               width: 830, 
               type: "panel", 
               url: `/html/options.html?${params.toString()}`,
-              titlePreface: title,
               allowScriptsToClose : true
             }
           );
@@ -326,7 +320,7 @@ async function main() {
   });
   
   
-  let browserInfo = await messenger.runtime.getBrowserInfo()
+  let browserInfo = await messenger.runtime.getBrowserInfo();
   // Init WindowListener.
   function getThunderbirdVersion() {
     let parts = browserInfo.version.split(".");
@@ -350,17 +344,12 @@ async function main() {
   ]);
   
   
-  // messenger.WindowListener.registerOptionsPage("chrome://quickfolders/content/options.xhtml"); 
-  // messenger.WindowListener.registerOptionsPage("html/options.html"); 
-
   messenger.WindowListener.registerWindow("chrome://messenger/content/messenger.xhtml", "chrome/content/scripts/qf-messenger.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/messengercompose/messengercompose.xhtml", "chrome/content/scripts/qf-composer.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/SearchDialog.xhtml", "chrome/content/scripts/qf-searchDialog.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/customizeToolbar.xhtml", "chrome/content/scripts/qf-customizetoolbar.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/messageWindow.xhtml", "chrome/content/scripts/qf-messageWindow.js");  
 
-  // messenger.WindowListener.registerStartupScript("chrome/content/scripts/qf-startup.js");
-  // messenger.WindowListener.registerShutdownScript("chrome/content/scripts/qf-shutdown.js");
 
  /*
   * Start listening for opened windows. Whenever a window is opened, the registered
@@ -369,6 +358,28 @@ async function main() {
   * the parameter of startListening(). This object also contains an extension member.
   */
   messenger.WindowListener.startListening(); 
+  
+  // [issue 296] Exchange account validation
+  if (tbVer.major>=98) {
+    messenger.accounts.onCreated.addListener( async(id, account) => {
+      if (currentLicense.info.status == "MailNotConfigured") {
+        // redo license validation!
+        if (isDebugLicenser) console.log("Account added, redoing license validation", id, account); // test
+        currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
+        await currentLicense.validate();
+        if(currentLicense.info.status != "MailNotConfigured") {
+          if (isDebugLicenser) console.log("notify experiment code of new license status: " + currentLicense.info.status);
+          messenger.NotifyTools.notifyExperiment({licenseInfo: currentLicense.info});
+          messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: false});
+        }
+        if (isDebugLicenser) console.log("QF license info:", currentLicense.info); // test
+      }
+      else {
+        if (isDebugLicenser) console.log("QF license state after adding account:", currentLicense.info)
+      }
+    });
+  }
+
 }
 
 main();

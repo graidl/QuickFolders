@@ -255,10 +255,6 @@
   "mozillas-basic-platform": {
     "message": "Mozilla only provides a basic platform for delivering our software to you, the end users. If we need to ask our users for payment or support we cannot do this from addons.thunderbird.net - it is not an 'app store' with built in paywalls or license management like iTunes or google play."
   },
-  "notificationTitle": {
-    "description": "Title of the click notification.",
-    "message": "Click notification"
-  },
   "ongoing-work": {
     "message": "The alterations to convert $addonName$ to the new programming model took weeks and were costly. There are many more changes for the next 2022 version. With a complex Add-on like this, expensive work becomes inevitable. Please help us with this.",
     "placeholders": {
@@ -958,7 +954,7 @@
     "message": "C"
   },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
-    "message": "Find orphaned Tabs"
+    "message": "Remove invalid Tabs"
   },
   "qf.menuitem.quickfolders.deleteDeadTabsAccess": {
     "message": "T"
@@ -1019,6 +1015,24 @@
   },
   "qf.menuitem.quickfolders.togglePaintModeAccess": {
     "message": "p"
+  },
+  "qf.moveMailStatus.action.none": {
+    "message": "Do nothing"
+  },
+  "qf.moveMailStatus.action.unread": {
+    "message": "Mark mail as unread"
+  },
+  "qf.moveMailStatus.action.read": {
+    "message": "Mark mail as read"
+  },
+  "qf.moveMailStatus.label": {
+    "message": "When moving mail to a QuickFolder:"
+  },
+  "qf.moveMailStatus.quickMove": {
+    "message": "Also apply to mails when using quickMove."
+  },
+  "qf.moveMailStatus.title": {
+    "message": "Moved Mail Status"
   },
   "qf.notification.categoryIsReadOnly": {
     "message": "This item cannot be deleted."
@@ -1355,6 +1369,12 @@
   "qf.tooltip.threadIcon": {
     "message": "Current Thread - drag to a QuickFolders tab to move Conversation"
   },
+  "qf.update.title" : {
+    "message": "Updates"
+  },
+  "qf.update.hideVersionHistory" : {
+    "message": "Do not open tab with version history"
+  },
   "qf.youtube.description": {
     "message": "For detailed videos on Thunderbird Add-ons and how to use QuickFolders visit my YouTube channel Thunderbird Daily."
   },
@@ -1482,7 +1502,7 @@
     "message": "P"
   },
   "qfFolderRepair": {
-    "message": "Repair Folder"
+    "message": "Repair folder"
   },
   "qfFolderRepairAccess": {
     "message": "F"
@@ -1503,7 +1523,7 @@
     "message": "Insert Separator"
   },
   "qfInvalidTabCount": {
-    "message": "Found {0} Tabs that have an invalid folder destination. You can remove these using the 'Find orphaned Tabs' command."
+    "message": "Found {0} Tabs that have an invalid folder destination. You can remove these using the '{1}' command from QuickFolders tools menu."
   },
   "qfMarkAllRead": {
     "message": "Mark folder as Read"
@@ -1545,7 +1565,7 @@
     "message": "Create subfolder {0} » {1}…"
   },
   "qfNoFolderMatch": {
-    "message": "No matching parent folders!"
+    "message": "No subfolders found with matching parent folder."
   },
   "qfPaintToggle": {
     "message": "Finish Paint Mode"
@@ -1617,7 +1637,12 @@
     "message": "Delete this Tab?"
   },
   "qfThisTabIsInvalid": {
-    "message": ": This is a tab that points to an invalid folder."
+    "message": "$tabName$ is a tab with invalid folder destination. This problem can be caused by a removed folder or modified server details.",
+    "placeholders": {
+      "tabName": {
+        "content": "$1"
+      }
+    }    
   },
   "qfTidyDeadFolders": {
     "message": "This will remove the Tabs that have no valid folders assigned.\nThis sometimes happens if a folder is deleted or moved without QuickFolders being notified."
@@ -1722,8 +1747,7 @@
     "message": "Upgrade your features and save {boldStart}$reduction${boldEnd} by buying a {linkStartPro}QuickFolders Pro license{linkEnd}! This special offer will be available until {boldStart}$expirydate${boldEnd}. Or choose the standard functions with the new {linkStart}Standard License{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1748,8 +1772,7 @@
     "message": "Upgrade now from QuickFolders Standard to Pro and save {boldStart}$reduction${boldEnd}! This special offer will be available until {boldStart}$expirydate${boldEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "September 11"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1757,8 +1780,11 @@
       }
     }
   },  
+  "special-offer-upgrade-condition": {
+    "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
+  },
   "special-offer-expiry": {
-    "message": "April 15th"
+    "message": "October 2nd"
   },
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
@@ -1836,6 +1862,15 @@
     "description": "disclaimer.",
     "message": "translations provided by google"
   },
+  "update.tooltip": {
+    "message": "Click here once to read what's new in $addonName$.",
+    "placeholders": {
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
+    }
+  },
   "updates.title": {
     "message": "Updates"
   },
@@ -1855,7 +1890,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{L1}Version 5.9.1: Simplified recent folders menu behavior for keyboard navigation.{L2}{L1}New [=] key for quickMove to list most recent folders that were used by quickMove / quickJump.{L2} {L1}The default value of quickJump now always uses the last folder. There was a possibility of matching other suggestions rather than the last folder location if identical folder names could be found.{L2} {L1}The options dialog was converted to HTML - this is an important step for QuickFolders towards becoming a pure API based mail extension without experimental permissions in the future.{L2} {L1}Removed problems with quickJump in compact mode folder tree.{L2} {L1}Improved category editing dialog.{L2}"
+    "message": "{P1}This version of QuickFolders addresses problems specific to {boldStart}IMAP accounts{boldEnd}.{P2} {L1}New option to automatically mark emails as read or unread when dragging them to a QuickFolder. {L2} {L1}With quickFilters assistant generating new filter rules will not fail anymore when moving mail to IMAP folders.{L2} {L1}Fixed link to get quickFilters in filter creation dialog.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

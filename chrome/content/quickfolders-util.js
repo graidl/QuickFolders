@@ -57,6 +57,8 @@ QuickFolders.Util = {
   mPlatformVer: null,
   mExtensionVer: null,
   lastTime: 0,
+  stopWatchtime: new Map(),
+  stopWatchtime_Summed: new Map(),
   
   // Utils is used to keep contact with the background and will request the current state of
   // some values during init and will update them if the background does a broadcast.
@@ -190,10 +192,6 @@ QuickFolders.Util = {
     Services.prompt.alert(null, caption, msg);
   },
 
-  get supportsMap() {
-    return (typeof Map == "function");
-  } ,
-
   get Version() {
     // this used to call VersionProxy() which opened quickfolders.init
     QuickFolders.Util.logDebug("Version() getter. addonInfo:", QuickFolders.Util.addonInfo);
@@ -272,21 +270,7 @@ QuickFolders.Util = {
 
   slideAlert: function slideAlert(title, text, icon) {
     /*  omit mx method until permissions issue is solved: */
-    // QuickFolders.Util.notifyTools.notifyBackground({ func: "slideAlert", args: [title, text, icon] });
-		const util = QuickFolders.Util;
-		util.logDebug('slideAlert (legacy): ' + text);
-		setTimeout(function() {
-				try {
-					if (!icon)  
-						icon = "chrome://quickfolders/content/skin/ico/QuickFolders_32.svg";
-					Components.classes['@mozilla.org/alerts-service;1'].
-								getService(Components.interfaces.nsIAlertsService).
-								showAlertNotification(icon, title, text, false, '', null, 'quickfolders-alert');
-				} catch(e) {
-				// prevents runtime error on platforms that don't implement nsIAlertsService
-				}
-			} , 0);
-      
+    QuickFolders.Util.notifyTools.notifyBackground({ func: "slideAlert", args: [title, text, icon] });
   } ,
   
 //  disableFeatureNotification: function disableFeatureNotification(featureName) {
@@ -751,7 +735,7 @@ QuickFolders.Util = {
   } ,
 
   // change: let's pass back the messageList that was moved / copied
-  moveMessages: function moveMessages(targetFolder, messageUris, makeCopy) {
+  moveMessages: async function moveMessages(targetFolder, messageUris, makeCopy) {
     const Ci = Components.interfaces,
           util = QuickFolders.Util,
           prefs = QuickFolders.Preferences; 
@@ -769,32 +753,37 @@ QuickFolders.Util = {
         return null;
       }
       step = 1;
-
-      let messageList,
-          isListArray = util.versionGreaterOrEqual(util.ApplicationVersion, "85"); // [issue 96]
-          
-      if (isListArray) 
-        messageList = [];
-      else
-        messageList = Components.classes["@mozilla.org/array;1"].createInstance(Ci.nsIMutableArray);
-        
+      let messageList = [];
       step = 2;
 
       // copy what we need...
       let messageIdList = [],
-          isMarkAsRead = QuickFolders.Preferences.getBoolPref('markAsReadOnMove'),
+          readStatus = QuickFolders.Preferences.getIntPref("moveMailStatus.set"),
+          isStatusQuickMove = QuickFolders.Preferences.getBoolPref("moveMailStatus.quickMove"),
+          isQuickMove = QuickFolders.quickMove.isActive,
+          // isMarkAsRead = QuickFolders.Preferences.getBoolPref('markAsReadOnMove'),
           bookmarks = QuickFolders.bookmarks,
           isTargetDifferent = false,
           sourceFolder;
+      util.logDebug(`moveMessages  with readStatus = ${readStatus}`);
       for (let i = 0; i < messageUris.length; i++) {
         let messageUri = messageUris[i],
             Message = messenger.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri),
             bookmarked = bookmarks.indexOfEntry(messageUri);
-        if(isMarkAsRead) {
-          Message.markRead(true);
+        if (!isQuickMove || isQuickMove && isStatusQuickMove) {
+          switch (readStatus) {
+            case 1:
+              Message.markRead(false);
+              util.logDebug(`setting message '${Message.mime2DecodedSubject}' to Status [unread].`);
+              break;
+            case 2:
+              Message.markRead(true);
+              util.logDebug(`setting message '${Message.mime2DecodedSubject}' to Status [read].`);
+              break;
+          }
         }
         step = 3;
-        // if we move, check our reading list!
+        // if we move emails, check our reading list and invalidate matching items!
         if (!makeCopy && bookmarked>=0) {
           let entry = bookmarks.Entries[bookmarked];
           // overwrite the folder URI: we will hope to find it here after being moved
@@ -804,14 +793,39 @@ QuickFolders.Util = {
               + 'Reading List item marked as invalid.');
             entry.FolderUri = targetFolder.URI; 
             entry.invalid = true;
+            entry.messageId = Message.messageId; // preserve MessagId as entry.Uri will be always WRONG
           }
         }
-
         messageIdList.push(Message.messageId); 
-        if (isListArray) 
-          messageList.push(Message);
-        else
-          messageList.appendElement(Message , false);
+        messageList.push(Message);
+        
+        // https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#1029
+        // add a folderlistener for each message!
+              
+        let folderListener = {
+          onMessageAdded(parentItem, msgHdr) {
+            if (targetFolder.URI != msgHdr.folder.URI) {
+              return;
+            }
+            let idx = messageIdList.indexOf(msgHdr.messageId);
+            if (idx>=0) {
+              finish(msgHdr);
+              // messageIdList[idx] = msgHdr.messageId; // overwrite id to pass back
+            }
+          },
+        };
+        
+        MailServices.mailSession.AddFolderListener(
+          folderListener,
+          Ci.nsIFolderListener.added
+        );
+        
+        let finish = msgHdr => {
+          MailServices.mailSession.RemoveFolderListener(folderListener);
+        };              
+
+        // how to remove listeners for mails that couldn't be moved??
+
         // [issue 23]  quick move from search list fails if first mail is already in target folder
         //  What to do if we have "various" source folders?
         if (Message.folder.QueryInterface(Ci.nsIMsgFolder) != targetFolder) {
@@ -843,29 +857,102 @@ QuickFolders.Util = {
       
       step = 5;
       
-      const cs = MailServices.copy  // Tb91
-        || Cc["@mozilla.org/messenger/messagecopyservice;1"].getService(Ci.nsIMsgCopyService); // older
-        
       step = 6;
       targetFolder = targetFolder.QueryInterface(Ci.nsIMsgFolder);
       step = 7;
-      let isMove = (!makeCopy), // mixed!
+      let isMove = (!makeCopy), 
           mw = msgWindow; // msgWindow  - global
-      util.logDebugOptional('dnd,quickMove,dragToNew', 'calling CopyMessages (\n' +
-        'sourceFolder = ' + sourceFolder.prettyName + '\n'+
-        'messages = ' + messageList + '\n' +
-        'destinationFolder = ' + targetFolder.prettyName + '\n' + 
-        'isMove = (various)\n' + 
-        'listener = QuickFolders.CopyListener\n' +
-        'window = ' + mw + '\n' +
-        'allowUndo = true)'); 
+      // util.logDebugOptional('dnd,quickMove,dragToNew', ...)
+      if (QuickFolders.Preferences.isDebugOption("dnd,quickMove,dragToNew")) {
+        console.log(
+        `QuickFolders.Util.moveMessages()
+  calling CopyMessages (
+sourceFolder = ${sourceFolder.prettyName} ,
+messages = ${messageList} ,
+destinationFolder = ${targetFolder.prettyName} ,
+isMove = ${isMove} 
+listener = ${QuickFolders.CopyListener} ,
+window = ${mw} ,
+allowUndo = true)`
+        ); 
+      }
       let currentTab = tabmail.selectedTab;
       
-
-      if (cs.copyMessages)
-        cs.copyMessages(sourceFolder, messageList, targetFolder, isMove, QuickFolders.CopyListener, mw, true);
-      else
-        cs.CopyMessages(sourceFolder, messageList, targetFolder, isMove, QuickFolders.CopyListener, mw, true);
+      // workaround to sync imap server: 
+      // if (targetFolder.server.type == "imap") {..}
+      if (!isQuickMove || isQuickMove && isStatusQuickMove) try {
+        if (readStatus) {
+          let isRead;
+          switch (readStatus) {
+            case 1:
+              isRead = false;
+              util.logDebug(`Setting ${messageList.length} messages to Status [unread].`);
+              break;
+            case 2:
+              isRead = true;
+              util.logDebug(`Setting ${messageList.length} messages to Status [read].`);
+              break;
+          }
+          // Problem: in quickMove, array may contain mails from multiple source folders!
+          sourceFolder.markMessagesRead(messageList, isRead);
+        }
+      }
+      catch(ex) {
+        util.logException("sync Read status", ex);
+      }
+      
+      // original code (not async):
+      // MailServices.copy.copyMessages(sourceFolder, messageList, targetFolder, isMove, QuickFolders.CopyListener, mw, true);
+      
+      
+      // from https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#195
+      try {
+        let promises = [];
+        let msgHeaders = messageList;
+        promises.push(
+            new Promise((resolve, reject) => {
+              MailServices.copy.copyMessages(
+                sourceFolder,
+                msgHeaders,
+                targetFolder,
+                isMove && sourceFolder.canDeleteMessages,
+                {
+                  OnStartCopy() {},
+                  OnProgress(progress, progressMax) {},
+                  SetMessageKey(key) {},
+                  GetMessageId(messageId) {},
+                  OnStopCopy(status) {
+                    if (status == Cr.NS_OK) {
+                      resolve();
+                      // fix bookmarks
+                      QuickFolders.CopyListener.OnStopCopy(status); 
+                    } else {
+                      reject(status);
+                    }
+                  },
+                },
+                mw,  // msgWindow
+                true   // allowUndo
+              );
+            })
+          );
+        await Promise.allSettled(promises);
+      } catch (ex) {
+        Cu.reportError(ex);
+        throw new ExtensionError(
+          `Error ${isMove ? "moving" : "copying"} message: ${ex.message}`
+        );
+      }
+      
+      
+      // support move / copy to XXX again
+      try {
+        Services.prefs.setCharPref("mail.last_msg_movecopy_target_uri", targetFolder.URI);
+        Services.prefs.setBoolPref("mail.last_msg_movecopy_was_move", isMove);
+      }
+      catch(ex) {
+        util.logException("Setting 'move to folder X again' failed", ex);
+      }
       
       step = 8;
       util.touch(targetFolder); // set MRUTime
@@ -1111,6 +1198,46 @@ QuickFolders.Util = {
     }
     this.logDebug(str);
   },
+  
+  
+  /**
+  * stopWatch() 
+	*  function for profiling performance of certain functions 
+	* @cmd sets a stopwatch status
+	*      "start" : start a timer 
+  *      "stop"  : measure time since last start or stop event
+  *      "all"   : measure time since start altogether
+  *      "reset" : reset timer
+  * @map unique id for a stopwatch
+  */
+  stopWatch: function(cmd, map="default") {
+    if (!this.stopWatchtime.has(map)) {
+      this.stopWatchtime.set(map, 0);
+      this.stopWatchtime_Summed.set(map,0);
+    }
+      
+    let timePassed = '',
+        endTime = new Date().getTime();
+    try { // AG added time logging for test
+      if (this.stopWatchtime.get(map)==0 || cmd=="reset" || cmd=="start") {
+        this.stopWatchtime.set(map, endTime);
+        this.stopWatchtime_Summed.set(map,0);
+        return "[init stopWatch]"
+      }
+      let elapsed = endTime - this.stopWatchtime.get(map); //  time in milliseconds
+      if (cmd=="stop" || cmd=="all") {
+        this.stopWatchtime_Summed.set(map, this.stopWatchtime_Summed.get(map) + elapsed);
+      }
+      timePassed = '[' + elapsed + ' ms]   ';
+      this.stopWatchtime.set(map,endTime); // remember last time
+    }
+    catch(e) {;}
+    if (cmd=="reset" || cmd=="all") {
+      timePassed = "[" + this.stopWatchtime_Summed.get(map) + " ms]";
+      this.stopWatchtime_Summed.set(map,0);
+    }
+    return timePassed;
+  },
 
   logTime: function logTime() {
     let timePassed = '',
@@ -1299,8 +1426,14 @@ QuickFolders.Util = {
   
   // appends user=pro OR user=proRenew if user has a valid / expired license
   makeUriPremium: function makeUriPremium(URL) {
-    const util = QuickFolders.Util,
-          isPremiumLicense = util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
+    const util = QuickFolders.Util;
+    let isPremiumLicense;
+    try {
+      isPremiumLicense = util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
+    }
+    catch (ex) {
+      return URL;
+    }
     try {
       let uType = "";
       if (QuickFolders.Util.licenseInfo.isExpired) 
@@ -1585,9 +1718,25 @@ QuickFolders.Util = {
   } ,
   
   alertButtonNoFolder: function alertButtonNoFolder(button) {
-    let txt = button ? button.getAttribute('folderURI') : "";
-    alert("This folder doesn't exist! Function not available.." 
-      + txt ? "\nFolder URI = " + txt : "");
+    let detail = "";
+    if (button) {
+      let el = QuickFolders.Model.selectedFolders.find(e => (e.uri == button.getAttribute("folderURI")));
+      if (el) {
+        detail = `QuickFolders Tab: [${el.name}]\n`
+            + `account: ${el.account}\n`
+            + `URI: ${el.uri}`;
+        let clipboardhelper = Components.classes["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper);
+        clipboardhelper.copyString("Invalid Tab:\n" + detail);
+        detail += "\nDebug information was copied to clipboard. If you have many invalid tabs, this information will be helpful to support.";
+      }
+      else {
+        detail = "button.folderURI = " + button.getAttribute("folderURI");
+      }
+    }
+    else {
+      detail = button.toString();
+    }
+    alert("This tab points to an invalid folder.\n" + detail);
   } ,
   
   getAnonymousNodes(doc,el) {
@@ -1892,81 +2041,62 @@ QuickFolders.Util = {
     return folder;
   },
   
-  generateMRUlist: function qfu_generateMRUlist(ftv) { 
-    // generateMap: function ftv_recent_generateMap(ftv)
+  generateMRUlist: function(ftv) { 
     const util = QuickFolders.Util,
-          prefs = QuickFolders.Preferences;
+          prefs = QuickFolders.Preferences,
+          isDebugDetail = prefs.isDebugOption("recentFolders.detail"),
+          isDebugPerformance = prefs.isDebugOption("performance"),
+          isTb102 = QuickFolders.Util.versionGreaterOrEqual(QuickFolders.Util.Appversion, "102");
+          
     let oldestTime = 0,
         recent = [],
         items = [],
         MAXRECENT = QuickFolders.Preferences.getIntPref("recentfolders.itemCount");
-    function sorter(a, b) {
-      return Number(a.getStringProperty("MRUTime")) < Number(b.getStringProperty("MRUTime"));
-    }
-    
-    function addIfRecent(aFolder) {
-      let time = 0;
-      if (typeof aFolder.getStringProperty != 'undefined') {
-        try {
-          time = Number(aFolder.getStringProperty("MRUTime")) || 0;
-        } catch (ex) {return;}
-        if (time <= oldestTime)
-          return -time;
-        if (recent.length == MAXRECENT) {
-          recent.sort(sorter);
-          recent.pop();
-          let oldestFolder = recent[recent.length - 1];
-          oldestTime = Number(oldestFolder.getStringProperty("MRUTime"));
-        }
-        recent.push(aFolder);
-      }
-      return time;
-    }
 
     util.logDebugOptional("interface,recentFolders", "generateMRUlist()");
     try {
-      /**
-       * Sorts our folders by their recent-times.
-       */
-
-      /**
-       * This function will add a folder to the recentFolders array if it
-       * is among the 15 most recent.  If we exceed 15 folders, it will pop
-       * the oldest folder, ensuring that we end up with the right number
-       *
-       * @param aFolder the folder to check
-       */
-
-      let debugTxt = prefs.isDebugOption('recentFolders.detail') ? 'Recent Folders List\n' : '';
-      for (let folder of ftv._enumerateFolders) {
-        let t = addIfRecent(folder);
-        if (debugTxt) {
-          if (t>0)
-            debugTxt += '--- ADDED: ' + folder.prettyName.padEnd(23, " ") + ' - : time = ' + t + ' = ' + util.getMruTime(folder) + '\n';
-          else
-            debugTxt += 'NOT ADDED: '  + folder.prettyName.padEnd(25, " ") + ' : time = ' + (-t) + ' = ' + util.getMruTime(folder) + '\n';;
-        }
+      // tb102 do the work
+      let recentFolders;
+      if (isDebugPerformance) {
+        util.stopWatch("start","getMostRecentFolders");
       }
-      if (debugTxt)
-        util.logDebug(debugTxt);
-        
-
-      recent.sort(sorter);
-
+      // see  _populateSpecialSubmenu() at
+      // https://searchfox.org/comm-esr102/source/mailnews/base/content/folder-menupopup.js#560
+      // this isn't called every time, so Tb does use a cached menu
+      if (isTb102) {
+        var { FolderUtils } = ChromeUtils.import("resource:///modules/FolderUtils.jsm");
+        recentFolders = FolderUtils.getMostRecentFolders(
+          ftv._enumerateFolders,
+          MAXRECENT,
+          "MRUTime",
+          null
+        );
+      }
+      else {
+        var { getMostRecentFolders }  = ChromeUtils.import("resource:///modules/folderUtils.jsm");
+        recentFolders = getMostRecentFolders(
+          ftv._enumerateFolders,
+          MAXRECENT,
+          "MRUTime",
+          null
+        );
+      }
+      if (isDebugPerformance) {
+        let time = util.stopWatch("all","getMostRecentFolders");
+        console.log(`%cRunning getMostRecentFolders() took: ${time}`, "background-color: rgb(0,140,180); color:white;");
+      }
+      
       // remove legacy syntax:
       // https://bugzilla.mozilla.org/show_bug.cgi?id=1220564
       //items = [new ftvItem(f) for each (f in recent)];
-      for (let f of recent) { 
-        if (typeof ftvItem == "function") 
-          items.push(new ftvItem(f)); // Tb78 and older
-        else
-          items.push(new FtvItem(f));
+      for (let f of recentFolders) { 
+        items.push(new FtvItem(f));
       };
       
       // There are no children in this view! flatten via empty array
-      for (let folder of items)
+      for (let folder of items) {
         folder.__defineGetter__("children", function() { return [];});
-
+      }
     }
     catch(ex) {
       util.logException('Exception during generateMRUlist: ', ex);

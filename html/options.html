@@ -20,25 +20,20 @@
   <!-- this is OS specific and needs to be modified! -->
   <link rel="stylesheet" href="../chrome/content/skin/tb91/qf-options.css">
   
-  
+  <title>__MSG_qf.prefwindow.quickfolders.options__</title>
 </head>
 
 <body>
   <div id="qf-options-prefpane" orient="vertical">
     <div class="hbox" id="qf-header-container">
       <div class="vbox centered">
-        <img id="qf-options-icon" src="../chrome/content/skin/ico/quickfolders-Icon.png"
-          onclick="options.collapseHead();">
+        <img id="qf-options-icon" src="../chrome/content/skin/ico/quickfolders-Icon.png">
       </div>
       <div class="hbox align_center paneSelector" id="qf-options-header" flex="1">
         <label id="dialogProductTitle" class="dialogheader-title">__MSG_qf.label.quickfolders__</label>
-        <img id="qf-youtube" src="../chrome/content/skin/ico/youtube.png"
-          tooltiptext="__MSG_qf.youtube.tbdaily__"
-          onclick="util.openLinkInBrowser(event,'https://www.youtube.com/channel/UCCiqw9IULdRxig5e-fcPo6A')">
+        <img id="qf-youtube" src="../chrome/content/skin/ico/youtube.png" tooltiptext="__MSG_qf.youtube.tbdaily__">
         <div class="spacer" flex="1"></div>
-        <input type="button" id="qf-options-header-description"
-          onclick="if (options.showVersionHistory(true)) setTimeout(function() { window.close(); });return false;"
-          tooltiptext="__MSG_qf.options.versionnumber.tooltip__">
+        <input type="button" id="qf-options-header-description" tooltiptext="__MSG_qf.options.versionnumber.tooltip__">
       </div>
     </div>
 
@@ -67,7 +62,7 @@
       -->
 
 
-        <fieldset class="hbox">
+        <fieldset class="hbox multiCol">
           <legend>__MSG_qf.label.keyboard__</legend>
           <div class="vbox">
             <label><input type="checkbox" 
@@ -97,7 +92,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="hbox">
+        <fieldset class="hbox multiCol">
           <legend>__MSG_qf.label.tabContent__</legend>
           <div class="vbox">
             <label><input type="checkbox" preference="qfpg-ShowUnreadFoldersBold"
@@ -171,6 +166,29 @@
                 instantApply="true">__MSG_qf.checkbox.showRecentTab__</label>
             </div>
           </fieldset>
+            
+          <fieldset orient="vertical" flex="2">
+            <legend>__MSG_qf.moveMailStatus.title__</legend>
+            
+            <label>__MSG_qf.moveMailStatus.label__</label>
+            
+            <select sizetopopup="none" id="moveMailOptions" preference="qfpg-moveMailStatus" disabled="true"
+              data-pref-name="extensions.quickfolders.moveMailStatus.set"
+              instantApply="true">
+                <option value="0">__MSG_qf.moveMailStatus.action.none__</option>
+                <option value="1">__MSG_qf.moveMailStatus.action.unread__</option>
+                <option value="2">__MSG_qf.moveMailStatus.action.read__</option>
+            </select>
+
+            <label><input type="checkbox" 
+                id="moveMailOptions-quickMove"
+                preference="qfpg-moveMailStatus-quickMove"
+                disabled="true"
+                instantApply="true"
+                data-pref-name="extensions.quickfolders.moveMailStatus.quickMove">__MSG_qf.moveMailStatus.quickMove__</label>
+              
+          </fieldset>
+          
         </div>
         <div class="hbox">
           <fieldset flex="2">
@@ -280,16 +298,29 @@
           </fieldset>
         </div>
 
-        <fieldset class="hbox" >
-          <legend>__MSG_qf.label.toolbarPosition__</legend>
-          <div class="hbox" id="grpToolbarPosition">
-            <input type="number" id="toolbarPosition" flex="1" preference="qfpa-ToolbarPosition"
-              data-pref-name="extensions.quickfolders.toolbar.ordinalPosition" 
-              title="__MSG_qf.toolbarPosition.tooltip__" />
-            <button id="applyPosition">__MSG_qf.btn.applyPosition__</button>
-          </div>
-        </fieldset>
-
+        <table style="width:100%"> <tr>
+          <td>
+            <fieldset class="hbox" >
+              <legend>__MSG_qf.label.toolbarPosition__</legend>
+              <div class="hbox" id="grpToolbarPosition">
+                <input type="number" id="toolbarPosition" flex="1" preference="qfpa-ToolbarPosition"
+                  data-pref-name="extensions.quickfolders.toolbar.ordinalPosition" 
+                  title="__MSG_qf.toolbarPosition.tooltip__"
+                  style="max-width: 6.5em"                  />
+                <button id="applyPosition">__MSG_qf.btn.applyPosition__</button>
+              </div>
+            </fieldset>
+          </td>
+          <td style="display:flex;">
+            <fieldset class="hbox" style="flex: 1 1 max-content;">
+              <legend>__MSG_qf.update.title__</legend>
+              <label><input type="checkbox" 
+                preference="qfpa-hideVersionHistory"
+                data-pref-name="extensions.quickfolders.hideVersionOnUpdate">__MSG_qf.update.hideVersionHistory__</label>              
+            </fieldset>
+          </td>
+        </tr></table>
+          
         <fieldset class="hbox" id="grpCurrentFolderBackground">
           <legend>__MSG_qf.caption.currentFolderBackground__</legend>
           <div class="vbox" id="currentFolderBackgroundContainer">
@@ -305,8 +336,7 @@
                   <option value="custom">__MSG_qf.currentFolderBackground.custom__</option>
                   <option value="lightweight">__MSG_qf.currentFolderBackground.lightweight__</option>
               </select>
-              <button class="narrow"
-                onclick="options.setCurrentToolbarBackgroundCustom();">__MSG_qf.button.currentFolderBackground.set__</button>
+              <button class="narrow" id="applyCurrentBackground">__MSG_qf.button.currentFolderBackground.set__</button>
             </div>
             <div class="hbox align_center" flex="1">
               <label><input type="checkbox"
@@ -458,9 +488,7 @@
             </div>
             <div class="hbox align_center">
               <label tooltiptext="__MSG_qf.toolbarMinimumHeight.tooltip__"
-                href="https://www.mozdev.org/bugs/show_bug.cgi?id=25021"
-                onclick="util.openURL(event,'https://www.mozdev.org/bugs/show_bug.cgi?id=25021')"
-                style="text-decoration:underline;cursor:pointer;">__MSG_qf.toolbarMinimumHeight__
+                id="minHeightFix" class="url">__MSG_qf.toolbarMinimumHeight__
                 <input type="number" id="toolbarMinHeight" class="num2digits"
                   preference="qfpl-ToolbarMinimalHeight" data-pref-name="extensions.quickfolders.toolbar.minHeight">
               </label>
@@ -610,8 +638,7 @@
                 </div>
                 <span class="separator thin"> </span>
                 <div class="hbox" id="qf-stateColors-defaultButton" pack="end">
-                  <button oncommand="options.setDefaultColors();"
-                    id="defaultColors">__MSG_qf.button.defaultcolors__</button>
+                  <button id="defaultColors">__MSG_qf.button.defaultcolors__</button>
                 </div>
               </div>
             </div>
@@ -627,8 +654,7 @@
             __MSG_qf.description.linkNote__
           </description>
           <div class="vbox" height="70">
-            <div id="L0" class="button" href="https://quickfolders.org/" tooltiptext="quickfolders.org"
-              onclick="util.openURL(event,'https://quickfolders.org/'); setTimeout(function() { window.close(); });">
+            <div id="L0" class="button" tooltiptext="quickfolders.org">
               <label width="270">__MSG_qf.label.homePage__</label>
             </div>
           </div>

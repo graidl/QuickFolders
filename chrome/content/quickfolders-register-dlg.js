@@ -49,7 +49,7 @@ var Register = {
           util = QuickFolders.Util;
 		// for renewals, referrer is always the old license!
     let referrerTxt = getElement('referrer');
-		if (licenseInfo.status=="Valid")
+		if (true)
 			referrerTxt.value = licenseInfo.licenseKey;
     
     let decryptedDate = licenseInfo.expiryDate;
@@ -131,7 +131,7 @@ var Register = {
 				}
 
 				// hide the "Enter License Key..." button + label
-				if (licenseInfo.status == "Valid") {
+				if (true) {
 					getElement('haveLicense').collapsed=true;
 					getElement('btnEnterCode').collapsed=true;
 				}

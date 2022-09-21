@@ -18,12 +18,15 @@ QuickFolders.FolderTree = {
   dictionary: null,
   init: function() {
     const util = QuickFolders.Util;
+    let testDebug = true;
+    let testSelector = QuickFolders.Preferences.isDebugOption("folderTree.selector");
+    // you need to restart QuickFolders to bypass
+    let isEnabled = QuickFolders.Preferences.getBoolPref('folderTree.icons')
     try {
       // override getCellProperties()
-      util.logDebugOptional('folderTree', 'QuickFolders.FolderTree.init()');
+      util.logDebugOptional('folderTree', `QuickFolders.FolderTree.init() Icons enabled = ${isEnabled}`);
       let treeView;
       if (typeof gFolderTreeView=='undefined') { 
-        treeView = GetFolderTree().view; 
         return; // for now, disable it
       }
       else { treeView = gFolderTreeView; }
@@ -34,39 +37,34 @@ QuickFolders.FolderTree = {
       //gFolderTreeView.getCellPropsWithoutIcons = gFolderTreeView.getCellProperties;  
       gFolderTreeView.qfIconsEnabled = QuickFolders.Preferences.getBoolPref('folderTree.icons');
       gFolderTreeView.getCellProperties = function QuickFolders_getCellProperties(row, col) {
+        /** WARNING: DO NOT SET BREAKPOINTS IN THIS FUNCTION - IT CRASHES THUNDERBIRD!! **/
         if (QuickFolders.FolderTree.GetCellProperties == gFolderTreeView.getCellProperties) {
-          debugger;
           return null; // avoid "impossible" recursion?
         }
         let props = QuickFolders.FolderTree.GetCellProperties(row, col);
+        if (!isEnabled) {
+          return props;
+        }
+        
         if (col && col.id && col.id == "folderNameCol") {
           let folder = gFolderTreeView.getFolderForIndex(row);
-          if (!gFolderTreeView.qfIconsEnabled) {
+          if (!gFolderTreeView.qfIconsEnabled || !folder) {
             return props;
           }
           try {
             // Tb 99 - exclude servers, they will throw when asked for this property!
-						if (gFolderTreeView.supportsIcons && folder && !folder.isServer) {
-							let folderIcon = (typeof folder.getStringProperty != 'undefined') ? folder.getStringProperty("folderIcon") : null;
+						if (gFolderTreeView.supportsIcons && folder) {
+              // suggestion by TbSync to avoid getStringProperty - use heuristics to always generate a URI
+              let folderIcon = QuickFolders.FolderTree.makeSelectorGUID(folder, "folderIcon_");
 							if (folderIcon) {
-                util.logDebugOptional("folderTree",folderIcon);
+                if (testSelector) { util.logDebugOptional("folderTree.selector", folderIcon); }
 								// save folder icon selector
-								props += " " + folderIcon;
+                return props + " " + folderIcon;
 							}
 						}
           }
           catch(ex) {
-            if (QuickFolders) {
-							let txt;
-							try {
-								txt = "returning unchanged props for folder [" + folder.prettyName + "] : ";
-                if (props) console.log(props);
-							}
-							catch(x) { 
-                txt = "problem with reading props for folder " + folder.prettyName; 
-              }
-              util.logException(`QuickFolders.FolderTree.getCellProperties(${row},${col})\n  ${txt}`, ex);
-						}
+            if (testDebug) console.log("folderTree - getCellProperties throws:", ex);
           }
         }
         return props;
@@ -84,10 +82,14 @@ QuickFolders.FolderTree = {
 	restoreStyles: function() {
     const util = QuickFolders.Util,
 		      prefs = QuickFolders.Preferences,
-          makeSelector = this.makeSelector;
+          makeSelector = this.makeSelector,
+          isIcons = prefs.getBoolPref('folderTree.icons'),
+          isInjectCSS = prefs.getBoolPref('folderTree.icons.injectCSS'),
+          debugIcons = prefs.isDebugOption('folderTree.icons');
+          
     function iterate (key,value) {
 			let selector = makeSelector(key);
-      util.logDebugOptional('folderTree.icons', 'made selector: ' + selector + '\nvalue: ' + value);
+      if (debugIcons) { util.logDebugOptional('folderTree.icons', 'made selector: ' + selector + '\nvalue: ' + value); }
 			// the folder properties are (or should be) restored by the msf file automatically.
 			styleEngine.setElementStyle(ss, selector, 'list-style-image', value); 
 			styleEngine.setElementStyle(ss, selector, '-moz-image-region',  'rect(0px, 16px, 16px, 0px)'); 
@@ -96,30 +98,22 @@ QuickFolders.FolderTree = {
     }
     // if (prefs.isDebugOption('folderTree.icons')) debugger;
     if (!this.dictionary) return;
-    let len = util.supportsMap ?
-      this.dictionary.size :
-      this.dictionary.listitems().length;
+    let len = this.dictionary.size;
 	  if (!len)  {
-      util.logDebugOptional('folderTree.icons', 'dictionary empty?');
+      if (debugIcons) { util.logDebugOptional('folderTree.icons', 'dictionary empty?'); }
       return;
     }
-    if (!prefs.getBoolPref('folderTree.icons')) return;
-    if (!prefs.getBoolPref('folderTree.icons.injectCSS')) return;
+    if (!isIcons) return;
+    if (!isInjectCSS) return;
 		let styleEngine = QuickFolders.Styles,
 		    ss = QuickFolders.Interface.getStyleSheet(styleEngine, 'qf-foldertree.css', 'QuickFolderFolderTreeStyles');
     util.logDebugOptional('folderTree.icons', 'iterate Dictionary: ' + len + ' items…');
-    if (util.supportsMap) { 
-		  // should be for..of
-      this.dictionary.forEach(
-        function(value, key, map) {
-          iterate(key,value);
-        }
-      );
-    }
-    else {
-			util.iterateDictionary(this.dictionary, iterate);
-    }
-		this.forceRedraw();
+    // should be for..of
+    this.dictionary.forEach(
+      function(value, key, map) {
+        iterate(key,value);
+      }
+    );
 	} ,
 	
   hasTreeItemFolderIcon: function(folder) {
@@ -166,48 +160,76 @@ QuickFolders.FolderTree = {
 	  // https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Dict.jsm
     const util = QuickFolders.Util,
 					prefs = QuickFolders.Preferences,
-          debug = prefs.isDebugOption('folderTree');
-		util.logDebugOptional('folderTree,folderTree.icons', 'QuickFolders.FolderTree.loadDictionary()');
+          debug = prefs.isDebugOption("folderTree");
+		util.logDebugOptional("folderTree,folderTree.icons", "QuickFolders.FolderTree.loadDictionary()");
+    let isProfiling = QuickFolders.Preferences.isDebugOption("performance");
+    if (isProfiling ) {
+      util.stopWatch("start","loadDictionary");
+    }
     
-    this.dictionary = util.supportsMap ? new Map() : new Dict(); // Tb / ES6 = Map; Postbox ES5 = dictionary		
-		let txtList = 'Folders without Icon\n',
-		    txtWithIcon = 'Folders with Icon\n',
+    this.dictionary = new Map(); 
+		let txtList = "",
+		    txtWithIcon = "",
 		    iCount = 0,
-		    iIcons = 0;
-		for (let folder of util.allFoldersIterator()) {  // [Bug 26612] - we may need to abandon early Postbox versions for this.
+		    iIcons = 0,
+        iNoIcon = 0,
+        iErrors = 0;
+		for (let folder of util.allFoldersIterator()) { 
 		  iCount++;
 			if (typeof folder.getStringProperty == 'undefined') continue;
-			let key = folder.getStringProperty("folderIcon"),
-			    url = folder.getStringProperty("iconURL");
-		
-			if (key && key!='noIcon' && url) {
-				this.addItem(key, url);
-				if (debug) {
-					txtWithIcon += iCount.toString() + ' - ' + folder.server.hostName + ' - ' + folder.prettyName;
-					txtWithIcon += '   ' + key + ': ' + url + '\n';
-				}
-				iIcons++;
-			}
-			else { // folder w/o icon
-				if (debug) txtList += iCount.toString() + ' - ' + folder.server.hostName + ' - ' + folder.prettyName + '\n';
-			}
+      try {
+        let key = folder.getStringProperty("folderIcon"),
+            url = (key  && key!="noIcon") ? folder.getStringProperty("iconURL") : "";
+      
+        if (key && key!="noIcon" && url) {
+          this.addItem(key, url);
+          if (debug) {
+            txtWithIcon += iCount.toString() + " - " + folder.server.hostName + " - " + folder.prettyName;
+            txtWithIcon += "   " + key + ": " + url + "\n";
+          }
+          iIcons++;
+        }
+        else { // folder w/o icon
+          if (debug) txtList += iCount.toString() + " - " + folder.server.hostName + " - " + folder.prettyName + "\n";
+          iNoIcon++;
+        }
+      }
+      catch (ex) {
+        if (ex.result != 0x80550007) {
+          util.logException(`QuickFolders.FolderTree.loadDictionary() - ${folder.prettyName}`, ex);
+        }
+        else {
+          // likely thrown by nsIMsgFolder.getStringProperty
+          iErrors++;
+        }
+        iNoIcon++;
+      }
 		}
-		util.logDebugOptional('folderTree', txtList);
-		util.logDebugOptional('folderTree', txtWithIcon);
-		util.logDebugOptional('folderTree', 'Total Number of Folders:' + iCount + '\nFolders with Icon:' + iIcons);
+		util.logDebugOptional("folderTree", "Total Number of Folders:" + iCount + "\nFolders with Icon:" + iIcons + `\nErrors thrown by Tb: ${iErrors}`);
+		util.logDebugOptional("folderTree", `${iNoIcon} Folders without Icon\n`, txtList);
+		util.logDebugOptional("folderTree", `${iIcons} Folders WITH Icon\n`, txtWithIcon);
 		
-	  let service = prefs.service;
+    if (isProfiling) {
+      let time = util.stopWatch("stop","loadDictionary");
+      console.log(`%cFolderTree.loadDictionary() - after creating dictionary ${time} `, "background-color: rgb(0,80,140); color:white;");
+    }
+    
 
 		if (debug) {
 			this.debugDictionary();
     }
 		this.restoreStyles();
-    util.logDebugOptional('folderTree.icons','loadDictionary() finished.');
+    if (isProfiling) {
+      let time = util.stopWatch("all","loadDictionary");
+      console.log(`%cFolderTree.loadDictionary() - Ends, altogether took: ${time}`, "background-color: rgb(0,80,140); color:white;");
+    }
+    
+    util.logDebugOptional("folderTree.icons","loadDictionary() finished.");
 	} ,
 	
 	storeDictionary: function() {
 	  if (!this.dictionary) return;
-		QuickFolders.Util.logDebugOptional('folderTree', 'QuickFolders.FolderTree.storeDictionary()');
+		QuickFolders.Util.logDebugOptional("folderTree", "QuickFolders.FolderTree.storeDictionary()");
 	  // let myJson = 
     //    this.ES6 ?
     //    JSON.stringify(Array.from(this.dictionary.entries()))
@@ -227,16 +249,9 @@ QuickFolders.FolderTree = {
 			return;
 		}
 	  let txt = "QuickFolders.FolderTree - Dictionary Contents";
-    if (util.supportsMap) 
-      this.dictionary.forEach( function(value, key, map) {
-        txt += '\n' + key + ': ' + value;
-      });
-    else {
-			var t;
-			t.txt = "";
-			util.iterateDictionaryObject(this.dictionary, appendKeyValue, t);
-			txt += t.txt;
-		}
+    this.dictionary.forEach( function(value, key, map) {
+      txt += '\n' + key + ': ' + value;
+    });
 		
 	  util.logDebugOptional('folderTree', txt);
 		if (withAlert) util.alert(txt);
@@ -247,34 +262,24 @@ QuickFolders.FolderTree = {
 	} ,
 	
 	removeItem: function(key) {
-    if (QuickFolders.Util.supportsMap)
-      this.dictionary.delete(key);
-    else
-      this.dictionary.del(key);
+    this.dictionary.delete(key);
 	} ,
 
 	makeSelector: function(propName) {
-	  return  'treechildren::-moz-tree-image(folderNameCol,'+ propName + ')';
+    // cssRules inserts a space so we need to do it too - otherwise we will end up with duplicates
+	  return  "treechildren::-moz-tree-image(folderNameCol, "+ propName + ")";
 	} ,
 	
-	forceRedraw: function() {
-		// force redrawing the folder pane
-		const util = QuickFolders.Util;
-		// nsITreeBoxObject will be deprecated from Tb69
-		try {
-      const box = document.getElementById("folderTree").boxObject; // not working in Thunderbird 78
-      if(!box) return;
-			if (Components.interfaces.nsITreeBoxObject) {
-				box.QueryInterface(Components.interfaces.nsITreeBoxObject);
-				box.invalidate();
-			}
-			else 
-				box.element.invalidate();
-		}
-		catch (ex) {
-			util.logException('forceRedraw', ex);
-		}
-	} ,
+  // [issue 283] optimisation: method to always generate a CSS selectable attribute (based on folder uri), 
+  //             to avoid folder.getStringProperty()
+  makeSelectorGUID: function(folder, prefix) {
+    let names = folder.URI.split("/"),
+		    serverKey = folder.server.key,
+		    GUID = serverKey + "_" + names[names.length-2] + "_" + names[names.length-1];
+    let rv = 
+      prefix + GUID.replace(/[\s\,\?\!\:\.\@\%\[\]\{\}\(\)\|\/\+\&\^]/g,'_');
+    return rv;
+  },
 	/*									 
 	Adds following styles to a folder tree item:
 	treechildren::-moz-tree-image(folderIconCol, folderIcon_mail_inbox) {
@@ -282,29 +287,29 @@ QuickFolders.FolderTree = {
 		list-style-image: url("...");
 	}	
 	*/								 
-	setFolderTreeIcon: function(folder, iconURI) {
+	setFolderTreeIcon: function(folder, iconURI, silent=false) {
 	  // https://developer.mozilla.org/en-US/docs/XUL/Tutorial/Styling_a_Tree
     const util = QuickFolders.Util,
           QI = QuickFolders.Interface,
 					prefs = QuickFolders.Preferences,
-          styleEngine = QuickFolders.Styles;
-    if (!prefs.getBoolPref('folderTree.icons')) {
+          styleEngine = QuickFolders.Styles,
+          debugIcons = prefs.isDebugOption('folderTree.icons'),
+          isIcons = prefs.getBoolPref('folderTree.icons'),
+          isInjectCSS = prefs.getBoolPref('folderTree.icons.injectCSS');
+          
+    if (!isInjectCSS) {
 			util.logDebug("Folder Tree Icons are disabled! \n" +
-			  "extensions.quickfolders.folderTree.icons=" + prefs.getBoolPref('folderTree.icons') + '\n' +
-				"extensions.quickfolders.folderTree.icons.injectCSS=" + prefs.getBoolPref('folderTree.icons.injectCSS'));
+			  "extensions.quickfolders.folderTree.icons=" + isIcons + '\n' +
+				"extensions.quickfolders.folderTree.icons.injectCSS=" + isInjectCSS);
 			return;
 		}
 		let fileURL, fileSpec,
-		    ss = QI.getStyleSheet(styleEngine, 'qf-foldertree.css', 'QuickFolderFolderTreeStyles'),
-		    names = folder.URI.split("/"),
-		    serverKey = folder.server.key,
-		    GUID = serverKey + '_' + names[names.length-2] + '_' + names[names.length-1],
+		    ss = QI.getStyleSheet(styleEngine, "qf-foldertree.css", "QuickFolderFolderTreeStyles"),
         // always update current folder toolbar icon?
         currentFolderTab = QI.CurrentFolderTab;
-		GUID = GUID.replace(/[\s\,\?\!\:\.\@\%\[\]\{\}\(\)\|\/\+\&\^]/g,'_');
-		// GUID = GUID.replace(/\_/g,'');// removed replacement with _; instead replace with ''
-		let prefix = "folderIcon_",
-		    propName = prefix + GUID, 
+    
+    // [issue 283] - avoid folder.getStringProperty and create hardcoded selector
+		let propName = this.makeSelectorGUID(folder, "folderIcon_"), 
 		    selector = this.makeSelector(propName);
 		try {
 		  if (iconURI) {
@@ -317,47 +322,50 @@ QuickFolders.FolderTree = {
 					      tri = " \u25B9 ";
 					parts.shift(); // remove 1st (empty?) item
 					while (parts.length>3) parts.shift(); // remove first element.
-					shortenedPath = start + tri + " \u2026 " + tri + parts.join(tri);
+					shortenedPath = start + "/" + " \u2026 " + "/" + parts.join("/");
 				}
-				util.logDebug("FolderTree.setFolderTreeIcon(" + folder.prettyName + "," + shortenedPath + ")");
+				util.logDebugOptional("folderTree.icons", "FolderTree.setFolderTreeIcon(" + folder.prettyName + "," + shortenedPath + ")");
 				fileSpec = fileURL.asciiSpec;
 				folder.setStringProperty("folderIcon", propName);
-				let cssUri = 'url(' + fileSpec + ')';
-				util.logDebugOptional('folderTree.icons', 'setFolderTreeIcon()\n'
-					+ 'folder.URI: ' + folder.URI + '\n'
-					+ 'fileURL:    ' + fPath + '\n'
-					+ 'propName:   ' + propName + '\n'
-					+ 'cssUri:     ' + cssUri + '\n'
-					+ 'GUID:       ' + GUID);
-				util.logDebugOptional('folderTree.icons', 'ADDING:\n' + selector + ' {\n' + 'list-style-image:' + cssUri + '\n}');
+				let cssUri = "url(" + fileSpec + ")";
+				util.logDebugOptional("folderTree.icons", "setFolderTreeIcon()\n"
+					+ "folder.URI: " + folder.URI + "\n"
+					+ "fileURL:    " + fPath + "\n"
+					+ "propName:   " + propName + "\n"
+					+ "cssUri:     " + cssUri + "\n"
+					+ "GUID:       " + propName);
+				util.logDebugOptional("folderTree.icons", "ADDING:\n" + selector + " {\n" + "list-style-image:" + cssUri + "\n}");
 				folder.setStringProperty("iconURL", cssUri);
 				
 				// overwrite messenger/skin/folderPane.css
 				styleEngine.setElementStyle(ss, selector, 'list-style-image', cssUri, true);  // add !important
 				styleEngine.setElementStyle(ss, selector, '-moz-image-region',  'rect(0px, 16px, 16px, 0px)'); 
-        if (QuickFolders.FolderTree.dictionary)
+        if (QuickFolders.FolderTree.dictionary) {
           this.addItem(propName, cssUri);
+        }
 				if (prefs.isDebugOption('folderTree.icons')) {
 					util.logDebug("DOUBLE CHECK FOLDER STRING PROPS HAVE BEEN SET:\n" +
 					  "iconURL = " + folder.getStringProperty("iconURL") + "\n" +
-					  "folderIcon = " + folder.getStringProperty("folderIcon")
+					  "folderIcon = [" + folder.getStringProperty("folderIcon") + "]"
 					);
 				}
 			}
 			else {
+        // when do we force this to be executed?
 			  util.logDebug("FolderTree.setFolderTreeIcon(" + folder.prettyName + ", empty)");
 				util.logDebugOptional('folderTree.icons', 'REMOVING:\n' + selector + ' {\n' + 'list-style-image\n}');
-				styleEngine.removeElementStyle(ss, 'treechildren::-moz-tree-image(folderNameCol,' + propName + ')','list-style-image');
+				styleEngine.removeElementStyle(ss, "treechildren::-moz-tree-image(folderNameCol, " + propName + ")","list-style-image");
 			  folder.setStringProperty("folderIcon", "noIcon");
 				folder.setStringProperty("iconURL", "");
 			  folder.setForcePropertyEmpty("folderIcon", false); // remove property
         if (QuickFolders.FolderTree.dictionary)
           this.removeItem(propName);
 			}
-	    this.storeDictionary();
-			this.debugDictionary(); // test dictionary, just for now
-			this.forceRedraw();
-			QI.updateFolders(false, true);  // forces rebuilding subfolder menus
+      if (!silent) {
+        this.debugDictionary(); // test dictionary, just for now
+      }
+      // [issue 283] - do not force update during setFolderTreeIcon
+			// QI.updateFolders(false, true);  forces rebuilding subfolder menus
 		}
 		catch (ex) {
 		  util.logException('setFolderTreeIcon',ex);
@@ -377,6 +385,11 @@ QuickFolders.FolderTree = {
           ImapNoselect    = 0x01000000; // thrown by performExpand if offline!
     let prompts = Components.classes["@mozilla.org/embedcomp/prompt-service;1"].getService(Components.interfaces.nsIPromptService),
         iCount = 0;
+        
+    let isProfiling = QuickFolders.Preferences.isDebugOption("folderTree,performance");
+    if (isProfiling) {
+      util.stopWatch("start","refreshTree");
+    }
     
     function countSubfolders(parentFolder) {
       let childFolders;
@@ -454,6 +467,12 @@ QuickFolders.FolderTree = {
       }, 10000);
       util.logDebug("refreshTree() iterated all accessible (" + iCount + ") folders.");
     }
+    
+    if (isProfiling) {
+      let time = util.stopWatch("all","refreshTree");
+      console.log(`%cRunning refreshTree() took: ${time}`, "background-color: rgb(0,160,40); color:white;");
+    }
+    
   }
 } ;
 

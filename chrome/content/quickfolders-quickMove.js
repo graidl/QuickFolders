@@ -92,7 +92,7 @@ QuickFolders.quickMove = {
   // move or copy mails (or both at the same time!)
 	// parentName = optional parameter for remembering for autofill - 
 	// only pass this when search was done in the format parent/folder
-  execute: function execute(targetFolderUri, parentName) {
+  execute: async function execute(targetFolderUri, parentName) {
     function showFeedback(actionCount, messageIdList, isCopy) {
       // show notification
       if (!actionCount) 
@@ -126,11 +126,14 @@ QuickFolders.quickMove = {
 			if (!QuickFolders.quickMove.Settings.isSilent)
 				util.slideAlert("QuickFolders",notify);
     }
-    function copyList(uris, origins, isCopy) {
+    async function copyList(uris, origins, isCopy) {
       if (!uris.length) return;
       actionCount = 0;
+      
       // Move / Copy Messages
-      let messageIdList = util.moveMessages(fld, uris, isCopy);
+      let messageIdList = await util.moveMessages(fld, uris, isCopy);
+
+
       // should return an array of message ids...
       if (messageIdList) { 
         // ...which we should match before deleting our URIs?
@@ -174,7 +177,9 @@ QuickFolders.quickMove = {
     }
         
     util.logDebugOptional('quickMove', 'quickMove.execute() , tabMode = ' + tabMode);
-
+    
+    // ========================================
+    // folder moving - separate
 		try {
       if (this.folders.length) { // [issue 75] move folders instead
         QI.moveFolders(this.folders, this.IsCopy, fld);
@@ -193,14 +198,14 @@ QuickFolders.quickMove = {
             originMove.push(this.Origins[j]);
           }
         }
-        copyList(uriCopy, originCopy, true);
-        copyList(uriMove, originMove, false);
+        await copyList(uriCopy, originCopy, true);
+        await copyList(uriMove, originMove, false);
       }
 			this.resetList();
 			this.update();
 			QI.hideFindPopup();
 		}
-		catch(ex) { logException('quickMove.execute()', ex); }
+		catch(ex) { util.logException('quickMove.execute()', ex); }
 		finally {
       setTimeout(function(){
         util.touch(fld); // update MRUTime
@@ -280,7 +285,7 @@ QuickFolders.quickMove = {
     // add folder items to menu
     let menu = QuickFolders.Util.$('QuickFolders-quickMoveMenu');
     if (!initialCount)
-      menu.appendChild(document.createXULElement ? document.createXULElement('menuseparator') : document.createElement('menuseparator'));
+      menu.appendChild(document.createXULElement('menuseparator'));
     for (let f of foldersArray) {
       if (this.folders.includes(f)) {
         util.logDebug("Omitting folder " + f.prettyname + " as it is already on the list!")
@@ -289,7 +294,7 @@ QuickFolders.quickMove = {
       this.folders.push(f);
       this.IsCopy.push(isCopy);
       let label = f.prettyName,
-          menuitem = document.createXULElement ? document.createXULElement("menuitem") : document.createElement("menuitem");
+          menuitem = document.createXULElement("menuitem");
       menuitem.setAttribute("label", label);
       menuitem.classList.add(isCopy ? 'folderCopy' : 'folderUri');
       menuitem.classList.add('menuitem-iconic');
@@ -318,13 +323,14 @@ QuickFolders.quickMove = {
       this.Origins.push(sourceFolder);
       // now add to menu!
       let menu = QuickFolders.Util.$('QuickFolders-quickMoveMenu');
-      if (this.Uris.length==1)
-        menu.appendChild(document.createXULElement ? document.createXULElement('menuseparator') : document.createElement('menuseparator'));
+      if (this.Uris.length==1) {
+        menu.appendChild(document.createXULElement('menuseparator'));
+      }
       let hdr = messenger.messageServiceFromURI(newUri).messageURIToMsgHdr(newUri);
       if (hdr) {
         try {
           let label = QuickFolders.Util.getFriendlyMessageLabel(hdr),
-              menuitem = document.createXULElement ? document.createXULElement("menuitem") : document.createElement("menuitem");
+              menuitem = document.createXULElement("menuitem");
           if (showFolder && sourceFolder)
             label = sourceFolder.prettyName + chevron + label;
           menuitem.setAttribute("label", label);
