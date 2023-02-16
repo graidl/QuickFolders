@@ -1,5 +1,5 @@
-<b>Release 5.12.1</b>
-Please note that <b>QuickFolders is compatible with the latest version of Thunderbird (102)</b> - if you get a message that says otherwise after updating from earlier versions (e.g. Tb91) or <b>if QuickFolders cannot be enabled</b> with the blue slider, simply remove it and reinstall it via "Find more Add-ons" search box on the Extensions tab of Add-ons Manager.
+<b>Release 5.15.2</b>
+Please note that <b>QuickFolders is compatible with the latest version of Thunderbird (102.6.1)</b> - if you get a message that says otherwise after updating from earlier versions (e.g. Tb91) or <b>if QuickFolders cannot be enabled</b> with the blue slider, simply remove it and reinstall it via "Find more Add-ons" search box on the Extensions tab of Add-ons Manager.
             
 
 To support QuickFolders, please <a href="http://sites.fastspring.com/quickfolders/product/quickfolders?referrer=atn-version-page">buy a QuickFolders Pro license</a> here.
@@ -9,22 +9,31 @@ Read the new <a href="premium.html#featureComparison">comparison chart</a> to se
 
 You can also <a href="https://quickfolders.org/donate.html#donate">donate from here</a>.
 
-<b>Maintenance Version 5.12.1</b>
+
+<b> Maintenance Fixes </b>
+<li> Version 5.15.2:
+
+will not trigger quickFilters assistant multiple times anymore when dropping multiple mails to a tab.</li>
+<li> Version 5.15.1:
+
+A regression in v5.15 caused all text in popup menus (subfolders / commands) to appear missing for most users. This was because of the default size of 0 being falsely applied as a literal value. <a href="https://github.com/RealRaven2000/QuickFolders/issues/333">[issue 333]</a></li>
+<li> Version 5.15.2 (WIP):
+
+The quickFilters assistant was triggered multiple times when dropping multiple mails to tab or multiple mails are moved using quickMove. This new version will move emails together, as long as they come from an identical source folder. This should prevent multiple assistant windows in the majority of use cases. <a href="https://github.com/RealRaven2000/QuickFolders/issues/335">[issue 335]</a>
+</li>
+        
+<b>Enhancements</b>
 <ul>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/299">[issue 299]</a> Going forward, QuickFolders does not open a version history tab by default. You can restore the old behavior in advanced settings.</li>
+<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/315">[issue 315]</a> Remove the term 'Orphaned Tabs' in all User Interface texts</li>
+<li> Modifications to internal code for triggering the quickFilters filter assistant to avoid "monkey patching" (overwriting) Thunderbird internal functions. These changes are needed from the next version of quickFilters (5.7 and higher) onwards to avoid duplicate prompts for filter creation. </li>
+<li> Set max version to Thunderbird 108 for users of beta version. </b>
 </ul>
 
-
-<b>Improvements</b>
-<ul>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/292">[issue 292]</a> Close quickJump box after using the <code>=</code> shortcut key (to display recent folders).</li>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/291">[issue 291]</a> Update Thunderbird's "Move to Again" and "Copy to Again" menu items when moving or copying mail through a QuickFolders method.</li>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/296">[issue 296]</a> Exchange account validation - you can now validate a license key even if the licensed email is configured for an Exchange account via 3rd party Add-ons such as Owl or Exquilla. This works from Thunderbird 98 forward. </li>
-</ul>
-      
 <b>Bugs Fixed</b>
 <ul>
-<li>
-<a href="https://github.com/RealRaven2000/QuickFolders/issues/297">[issue 297]</a> When using the search box during quickMove / quickJump and looking for parent folders you can now enter composite names by tying the start of each word delimited by a space. For Example you can now enter "mu fl/" to list all subfolders of a folder "Munson-Fletcher". Valid delimiters of existing folder names are <code>-</code> <code>_</code> <code>@</code> <code>+</code> <code>&amp;</code> <code>.</code> and <code>space</code>.
-</li>
+<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/328">[issue 328]</a> Fixed: Using quickMove to move emails from different source folders didn't remove them from the menu </li>
+<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/329">[issue 329]</a> Fixed inconsistent menu font size when dragging mail to a subfolders of a QuickFolder</li>
+<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/333">[issue 333]</a> 5.15.1 A regression caused all text in popup menus (subfolders / commands) to appear missing for most users. This was because of the default size of 0 being falsely applied as a literal value. </li>
 </ul>
+
+

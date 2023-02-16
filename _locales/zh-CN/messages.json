@@ -1369,10 +1369,10 @@
     "message": "显示 QuickFolders 版本历史"
   },
   "qfDeadTabsCount": {
-    "message": "# 找到孤立导航卡:"
+    "message": "发现 # 个无效标签。"
   },
   "qfDeadTabsDeleted": {
-    "message": "# 移除孤立导航卡:"
+    "message": "删除了 # 个无效标签。"
   },
   "qfDeleteFolder": {
     "message": "删除文件夹"
@@ -1436,6 +1436,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "标记文件夹+子文件夹为已读"
+  },
+  "qfMarkAllRead.next": {
+    "message": "将文件夹标记为已读并跳转到下一个未读文件夹"
   },
   "qfMenuColor": {
     "message": "颜色"
@@ -1671,7 +1674,7 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "10月2日"
+    "message": "1月8日"
   },
   "special-offer-head": {
     "message": "帮助保持 $addon$ 兼容",
@@ -1777,7 +1780,7 @@
     "message": "在此处阅读详细的更改日志（仅英语）："
   },
   "whats-new-list": {
-    "message": "{L1}5.12.1 - 默认情况下不打开版本历史选项卡。 您可以在高级设置中恢复旧行为。{L2} {P1}此版本的 QuickFolders 修复了特定于 {P1}此版本的 QuickFolders 解决了特定于 {boldStart}IMAP 帐户{boldEnd} 的问题。{P2} {L1}新选项可在将电子邮件拖到 QuickFolder 时自动将其标记为已读或未读。 {L2} {L1}使用 quickFilters 助手将邮件移动到 IMAP 文件夹时不会再失败。{L2} {L1}修复了在过滤器创建对话框中获取 quickFilters 的链接。{L2}"
+    "message": "{L1}5.15.2 将多个邮件拖放到一个选项卡时，不会再多次触发 quickFilters 助手。{L2}{L1}已修复：通过快速移动从不同文件夹移动邮件不会从菜单中删除这些邮件。 [issue 328]{L2} {L1}在按钮上自定义字体大小，子菜单在拖动邮件时也具有一致的字体大小 [issue 329]{L2} {L1}修改内部代码以触发 quickFilters 过滤器助手。 5.7 及更高版本的 quickFilters 插件需要进行这些更改。{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

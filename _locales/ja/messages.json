@@ -1314,10 +1314,10 @@
     "message": "QuickFolders のバージョン履歴を表示"
   },
   "qfDeadTabsCount": {
-    "message": "# 孤立したタブが見つかりました:"
+    "message": "# 個の無効なタブが見つかりました。"
   },
   "qfDeadTabsDeleted": {
-    "message": "# 孤立したタブを削除しました:"
+    "message": "# 個の無効なタブを削除しました。"
   },
   "qfDeleteFolder": {
     "message": "フォルダを削除"
@@ -1375,6 +1375,9 @@
   },
   "qfMarkAllRead": {
     "message": "フォルダを既読にする"
+  },
+  "qfMarkAllRead.next": {
+    "message": "フォルダを既読としてマークし、次の未読フォルダにジャンプ"
   },
   "qfMenuColor": {
     "message": "色番号"
@@ -1610,7 +1613,7 @@
     "message": "Standardからアップグレードすると、以前のライセンスの有効期限に関係なく、購入日から1年間のライセンス期間が与えられます。"
   },
   "special-offer-expiry": {
-    "message": "10月2日"
+    "message": "1月8日"
   },
   "special-offer-head": {
     "message": "$addon$の互換性を維持するのに役立ちます",
@@ -1716,7 +1719,7 @@
     "message": "ここで詳細な変更ログを読んでください（英語のみ）："
   },
   "whats-new-list": {
-    "message": "{P1}このバージョンの QuickFolders は、{boldStart}IMAP アカウント{boldEnd} に固有の問題に対処しています。{P2} {L1}電子メールを QuickFolder にドラッグすると、電子メールを自動的に既読または未読としてマークする新しいオプション。 {L2} {L1}quickFilters アシスタントを使用すると、メールを IMAP フォルダに移動するときに、新しいフィルタ ルールの生成が失敗しなくなりました。{L2} {L1}フィルタ作成ダイアログで quickFilters を取得するためのリンクを修正しました。{L2}"
+    "message": "{L1}5.15.2 では、複数のメールをタブにドロップしても、quickFilters アシスタントが複数回トリガーされなくなりました。{L2}{L1}修正: QuickMove を使用して別のフォルダからメールを移動しても、これらがメニューから削除されませんでした。 [issue 328]{L2} {L1}ボタンのカスタム フォント サイズを使用すると、メールをドラッグするときにサブメニューのフォント サイズも一定になる [issue 329]{L2} {L1}quickFilters フィルター アシスタントをトリガーするための内部コードの変更。 これらの変更は、バージョン 5.7 以降の quickFilters アドオンで必要になります。{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

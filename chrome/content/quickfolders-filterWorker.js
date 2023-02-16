@@ -7,12 +7,14 @@
 	For details, please refer to license.txt in the root folder of this extension
 
   END LICENSE BLOCK */
-
+  
+var {Services} = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 QuickFolders.FilterWorker = {
 
   bundle: null,
 	FilterMode: false,
+  FilterModeLegacy: false,
 	reRunCount: 0,  // avoid endless loop
 	TemplateSelected: null,
 	SelectedValue: '',
@@ -46,6 +48,7 @@ QuickFolders.FilterWorker = {
 		util.logDebugOptional ("filters", "toggle_FilterMode(" + active + ")");
 		
 		if (!isQuickFilters) { // if quickFilters is installed, we omit all notifications and leave it to that Add-on to handle
+      QuickFolders.FilterWorker.FilterModeLegacy = true;
       if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) { // Tb 68
         notifyBox = specialTabs.msgNotificationBar;
       }
@@ -107,17 +110,24 @@ QuickFolders.FilterWorker = {
 				}
 				else {
 					// fallback for systems that do not support notification (currently: SeaMonkey)
-					let prompts = Components.classes["@mozilla.org/embedcomp/prompt-service;1"]  
-																	.getService(Components.interfaces.nsIPromptService);  
-						
 					let check = {value: false};   // default the checkbox to true  
 						
-					let result = prompts.alertCheck(null, title, theText, dontShow, check);
+					let result = Services.prompt.alertCheck(null, title, theText, dontShow, check);
 					if (check.value==true)
 						QuickFolders.FilterWorker.showMessage(false);
 				}
 			}
 		}
+    else {
+      if (typeof window.quickFilters.isNewAssistantMode == 'undefined') {
+        QuickFolders.FilterWorker.FilterModeLegacy = true;
+      }
+      else {
+        // setting this flag to false - avoids calling createFilter explicitely and leaves it to the 
+        // new MsgFolderListener.msgsMoveCopyCompleted handler...
+        QuickFolders.FilterWorker.FilterModeLegacy = !(window.quickFilters.isNewAssistantMode);
+      }      
+    }
 
 		QuickFolders.FilterWorker.FilterMode = active;
 		
@@ -159,8 +169,7 @@ QuickFolders.FilterWorker = {
 	
   openFilterList: function openFilterList(isRefresh, sourceFolder) {
     try {
-			let mediator = Components.classes["@mozilla.org/appshell/window-mediator;1"].getService(Components.interfaces.nsIWindowMediator);
-			let w = mediator.getMostRecentWindow('mailnews:filterlist');
+			let w = Services.wm.getMostRecentWindow('mailnews:filterlist');
 	    
 	    // [Bug 25203] "Error when adding a filter if Message Filters window is already open"
 	    // Thunderbird bug - if the filter list is already open and refresh is true
@@ -229,10 +238,11 @@ QuickFolders.FilterWorker = {
   } ,
 	
   // folder is the target folder - we might also need the source folder
-	createFilter: function createFilter(sourceFolder, targetFolder, messageList, isCopy) {
+	createFilterQF: async function(sourceFolder, targetFolder, messageList, isCopy) {
 		let Ci = Components.interfaces,
         msg,
         util = QuickFolders.Util;
+    var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
 		function getMailKeyword(subject) {
 			let topicFilter = subject,
 			    left,right;
@@ -268,9 +278,9 @@ QuickFolders.FilterWorker = {
 				QuickFolders.FilterWorker.reRunCount=0;
 				return 0;
 			}
-			window.setTimeout(function() {
-						let filtered = QuickFolders.FilterWorker.createFilter(sourceFolder, targetFolder, messageList, isCopy);
-            util.logDebug('createFilter returned: ' + filtered);
+			window.setTimeout(async function() {
+						let filtered = await QuickFolders.FilterWorker.createFilterQF(sourceFolder, targetFolder, messageList, isCopy);
+            util.logDebug('createFilterQF returned: ' + filtered);
 					}, 400);
 			return 0;
 		}
@@ -288,9 +298,8 @@ QuickFolders.FilterWorker = {
       messageHeader = messageDb.getMsgHdrForMessageID(messageId);
     }
     else { // Postbox ??
-      // let globalIndex = Cc['@mozilla.org/msg-global-index;1'].getService(Components.interfaces.nsIMsgGlobalIndex);
       try {
-        // see nsMsgFilleTextIndexer
+        // see nsMsgFileTextIndexer
         messageDb = targetFolder.getMsgDatabase(null); //GetMsgFolderFromUri(currentFolderURI, false)
         messageHeader = messageDb.getMsgHdrForMessageID(messageId);
       }
@@ -347,7 +356,7 @@ QuickFolders.FilterWorker = {
 				
 				util.logDebugOptional ("filters","got msg; key=" + key);
 
-				let headerParser = Components.classes["@mozilla.org/messenger/headerparser;1"].getService(Components.interfaces.nsIMsgHeaderParser);
+				let headerParser = MailServices.headerParser;  // nsIMsgHeaderParser
 				if (headerParser) {
 					util.logDebugOptional ("filters","parsing msg header...");
 					if (headerParser.extractHeaderAddressMailboxes) {
@@ -373,7 +382,7 @@ QuickFolders.FilterWorker = {
 
 				try {
 				util.logDebugOptional ("filters",
-						"createFilter(target folder="+ targetFolder.prettyName
+						"createFilterQF(target folder="+ targetFolder.prettyName
 							+ ", messageId=" + msg.messageId
 							+ ", author=" + msg.mime2DecodedAuthor + "\n"
 							+ ", subject=" + msg.mime2DecodedSubject + "\n"
@@ -471,9 +480,7 @@ QuickFolders.FilterWorker = {
 						// 4th Filter Template: Based on a Tag
 						case 'tag':
 							// get the list of known tags
-							let tagService = Components.classes["@mozilla.org/messenger/tagservice;1"]
-							        .getService(Components.interfaces.nsIMsgTagService),
-							    tagArray = tagService.getAllTags({}),
+							let tagArray = MailServices.tags.getAllTags({}), // nsIMsgTagService
 							    tagKeys = {};
 							// remove for..each
               for (let ti=0; ti<tagArray.length; ti++) {
@@ -568,20 +575,23 @@ QuickFolders.FilterWorker = {
 			return 1;
 		}
 		catch(e) {
-			util.alert("Exception in QuickFolders.FilterWorker.createFilter: " + e.message);
+			util.alert("Exception in QuickFolders.FilterWorker.createFilterQF: " + e.message);
 			return -1;
 		}
 		return null;
 
 	} ,
 
-	createFilterAsync: function createFilterAsync(sourceFolder, targetFolder, messageList, isCopy, isSlow) {
+  // [legacy] direct call of filter creation - but only applies with quickFilters 5.6 and older
+  // where isNewAssistantMode is not defined (or false)
+  // going forward this will be handled by quickFilters.MsgFolderListener.msgsMoveCopyCompleted instead.
+	createFilterAsync: async function createFilterAsync(sourceFolder, targetFolder, messageList, isCopy, isSlow) {
     let util = QuickFolders.Util;
     util.logDebugOptional ("filters", "createFilterAsync()");
 		if (QuickFolders.win.quickFilters && QuickFolders.win.quickFilters.Worker) {
       try {
         util.logDebugOptional ("filters", "redirecting to quickFilters createFilterAsync()...");
-        QuickFolders.win.quickFilters.Worker.createFilterAsync(sourceFolder, targetFolder, messageList, isCopy, isSlow);
+        await QuickFolders.win.quickFilters.Worker.createFilterAsync(sourceFolder, targetFolder, messageList, isCopy, isSlow);
       }
       catch(ex) {
         util.logException("Error: QuickFolders.FilterWorker.createFilterAsync called quickFilters createFilterAsync(), which failed.", ex);
@@ -591,8 +601,8 @@ QuickFolders.FilterWorker = {
 		
 		let delay = isSlow ? 1200 : 300; // wait for the filter dialog to be updated with the new folder if drag to new
     util.logDebugOptional ("filters", "Preparing filter creation with delay: " + delay + "ms...");
-		window.setTimeout(function() {
-			let filtered = QuickFolders.FilterWorker.createFilter(sourceFolder, targetFolder, messageList, isCopy);
+		window.setTimeout(async function() {
+			let filtered = await QuickFolders.FilterWorker.createFilterQF(sourceFolder, targetFolder, messageList, isCopy);
 		}, delay);
 		
 	},

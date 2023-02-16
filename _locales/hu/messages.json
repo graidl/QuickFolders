@@ -1240,10 +1240,10 @@
     "message": "Programváltozatok előzményeinek megtekintése"
   },
   "qfDeadTabsCount": {
-    "message": "# elárvult fül található:"
+    "message": "# érvénytelen lapot találtunk."
   },
   "qfDeadTabsDeleted": {
-    "message": "# elárvult fülek eltávolítva:"
+    "message": "# érvénytelen lap törölve."
   },
   "qfDeleteFolder": {
     "message": "Mappa törlése"
@@ -1325,6 +1325,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Mappa + almappák megjelölése olvasottként"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Jelölje meg a mappát Olvasottként, és ugorjon a következő olvasatlan mappára"
   },
   "qfMenuColor": {
     "message": "Szín"
@@ -1500,7 +1503,7 @@
     "message": "A Standard verzióra való frissítéskor a vásárlás dátumától számítva egy teljes év licencidőt kap, függetlenül az előző licenc lejárati dátumától."
   },
   "special-offer-expiry": {
-    "message": "október 2"
+    "message": "január 8"
   },
   "special-offer-head": {
     "message": "Segítsen a $addon$ kompatibilitásának megőrzésében",
@@ -1600,7 +1603,7 @@
     "message": "Olvassa el a részletes változásnaplót itt (csak angolul):"
   },
   "whats-new-list": {
-    "message": "{P1}A QuickFolders ezen verziója az {boldStart}IMAP-fiókok{boldEnd} sajátos problémáit oldja meg.{P2} {L1}Új lehetőség az e-mailek automatikus olvasottként vagy olvasatlanként való megjelölésére, amikor egy QuickFolderbe húzza őket. {L2} {L1}A quickFilters segítségével az új szűrőszabályok létrehozása többé nem sikerül, amikor a leveleket IMAP-mappákba helyezi át.{L2} {L1}Javítva a hivatkozás a QuickFilters megjelenítéséhez a szűrőlétrehozási párbeszédpanelen.{L2}"
+    "message": "{L1}5.15.2 többé nem aktiválja többször a QuickFilters segédprogramot, ha több levelet dob egy lapra.{L2}{L1}Javítva: A különböző mappákból származó levelek QuickMove segítségével történő áthelyezése nem távolította el ezeket a menüből. [issue 328]{L2} {L1}A gombok egyéni betűméretével az almenük is konzisztens betűmérettel rendelkeznek az e-mailek áthúzásakor [issue 329]{L2} {L1}A belső kód módosításai a quickFilters szűrősegéd aktiválásához. Ezeket a változtatásokat az 5.7-es és újabb verziójú quickFilters-bővítmény teszi szükségessé.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -133,8 +133,7 @@ QuickFolders.Util = {
   } ,
 
   get ApplicationVersion() {
-    let appInfo = Components.classes["@mozilla.org/xre/app-info;1"]
-            .getService(Components.interfaces.nsIXULAppInfo);
+    let appInfo = Services.appinfo;
     return appInfo.version;
   },
 
@@ -148,8 +147,7 @@ QuickFolders.Util = {
 
   get Application() {
     if (null==this.mAppName) {
-      let appInfo = Components.classes["@mozilla.org/xre/app-info;1"]
-            .getService(Components.interfaces.nsIXULAppInfo);
+      let appInfo = Services.appinfo;
       const THUNDERBIRD_ID = "{3550f703-e582-4d05-9a08-453d09bdfdc6}";
       const SEAMONKEY_ID = "{92650c4d-4b8e-4d2a-b7eb-24ecf4f6b63a}";
       const POSTBOX_ID = "postbox@postbox-inc.com";
@@ -214,28 +212,23 @@ QuickFolders.Util = {
   },
   
   versionGreaterOrEqual: function(a, b) {
-    let versionComparator = Components.classes["@mozilla.org/xpcom/version-comparator;1"]
-                            .getService(Components.interfaces.nsIVersionComparator);
+    let versionComparator = Services.vc;
     return (versionComparator.compare(a, b) >= 0);
   } ,
 
   versionSmaller: function(a, b) {
-    let versionComparator = Components.classes["@mozilla.org/xpcom/version-comparator;1"]
-                            .getService(Components.interfaces.nsIVersionComparator);
-     return (versionComparator.compare(a, b) < 0);
+    let versionComparator = Services.vc;
+    return (versionComparator.compare(a, b) < 0);
   } , 
     
   
   getMail3PaneWindow: function getMail3PaneWindow() {
-    let windowManager = Components.classes['@mozilla.org/appshell/window-mediator;1']
-        .getService(Components.interfaces.nsIWindowMediator),
-        win3pane = windowManager.getMostRecentWindow("mail:3pane");
+    let win3pane = Services.wm.getMostRecentWindow("mail:3pane");
     return win3pane;
   } ,
   
   getSingleMessageWindow: function getSingleMessageWindow() {
-    let winMediator = Components.classes["@mozilla.org/appshell/window-mediator;1"].getService(Components.interfaces.nsIWindowMediator),
-        singleMessageWindow = winMediator.getMostRecentWindow("mail:messageWindow");
+    let singleMessageWindow = Services.wm.getMostRecentWindow("mail:messageWindow");
     return singleMessageWindow;
   } ,
   
@@ -258,8 +251,7 @@ QuickFolders.Util = {
   get PlatformVersion() {
     if (null==this.mPlatformVer)
       try {
-        let appInfo = Components.classes["@mozilla.org/xre/app-info;1"]
-                                .getService(Components.interfaces.nsIXULAppInfo);
+        let appInfo = Services.appinfo;
         this.mPlatformVer = parseFloat(appInfo.platformVersion);
       }
       catch(ex) {
@@ -432,12 +424,11 @@ QuickFolders.Util = {
       // code should not be called, on SM we would have a sliding notification for now
       // fallback for systems that do not support notification (currently: SeaMonkey)
       util.logDebugOptional("premium", "fallback for systems without notification-box…");
-      let prompts = Components.classes["@mozilla.org/embedcomp/prompt-service;1"]  
-                              .getService(Components.interfaces.nsIPromptService),
+      let result = Services.prompt.alert(null, title, theText);
           // check = {value: false},   // default the checkbox to true  
           // dontShow = util.getBundleString("qf.notification.dontShowAgain",
           //            "Do not show this message again.") + ' [' + featureName + ']',
-          result = prompts.alert(null, title, theText);
+          
       //if (check.value==true)
       //  util.disableFeatureNotification(featureName);
     }
@@ -739,20 +730,22 @@ QuickFolders.Util = {
     const Ci = Components.interfaces,
           util = QuickFolders.Util,
           prefs = QuickFolders.Preferences; 
+          
+    let mw = msgWindow; // global
+    let isMove = (!makeCopy);
     let step = 0;
     if (!messageUris) 
       return null;
     try {
       try {
-        util.logDebugOptional('dnd,quickMove', 'QuickFolders.Util.moveMessages: target = ' + targetFolder.prettyName + ', makeCopy=' + makeCopy);
+        util.logDebugOptional('dnd,quickMove,moveCopy', 'QuickFolders.Util.moveMessages: target = ' + targetFolder.prettyName + ', makeCopy=' + makeCopy);
       }
       catch(e) { util.alert('QuickFolders.Util.moveMessages:' + e); }
 
       if (targetFolder.flags & this.FolderFlags.MSG_FOLDER_FLAG_VIRTUAL) {
-        util.slideAlert (util.getBundleString ("qfAlertDropFolderVirtual", "you can not drop messages to a search folder"));
+        util.slideAlert ("QuickFolders moveMessages()", util.getBundleString ("qfAlertDropFolderVirtual", "you can not drop messages to a search folder"));
         return null;
       }
-      step = 1;
       let messageList = [];
       step = 2;
 
@@ -766,10 +759,32 @@ QuickFolders.Util = {
           isTargetDifferent = false,
           sourceFolder;
       util.logDebug(`moveMessages  with readStatus = ${readStatus}`);
+      let segmentedMsgArray = [], // group messages by source folder...
+          segmentIndex = -1;
+          
+          
+          
       for (let i = 0; i < messageUris.length; i++) {
         let messageUri = messageUris[i],
             Message = messenger.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri),
             bookmarked = bookmarks.indexOfEntry(messageUri);
+        
+        let segment = segmentedMsgArray.find(e => e.folder == Message.folder);
+        if (segment) {
+          // if a source folder is already found, add info to messages array.
+          let newMsgs = segment.messages;
+          newMsgs.push({msg: Message, uri: messageUri});
+          segment.messages = newMsgs;
+        }
+        else {
+          // create new segment
+          let newMsgs = [{msg: Message, uri: messageUri}];
+          segmentedMsgArray.push({
+            folder: Message.folder,
+            messages: newMsgs
+          });
+        }
+        
         if (!isQuickMove || isQuickMove && isStatusQuickMove) {
           switch (readStatus) {
             case 1:
@@ -796,41 +811,68 @@ QuickFolders.Util = {
             entry.messageId = Message.messageId; // preserve MessagId as entry.Uri will be always WRONG
           }
         }
-        messageIdList.push(Message.messageId); 
         messageList.push(Message);
+      }
         
-        // https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#1029
-        // add a folderlistener for each message!
-              
-        let folderListener = {
-          onMessageAdded(parentItem, msgHdr) {
-            if (targetFolder.URI != msgHdr.folder.URI) {
-              return;
-            }
-            let idx = messageIdList.indexOf(msgHdr.messageId);
-            if (idx>=0) {
-              finish(msgHdr);
-              // messageIdList[idx] = msgHdr.messageId; // overwrite id to pass back
-            }
-          },
-        };
+      for (let j = 0; j < segmentedMsgArray.length; j++) {
+        let segment = segmentedMsgArray[j]; // [issue 335] - avoid triggering multiple times from same folder.
         
-        MailServices.mailSession.AddFolderListener(
-          folderListener,
-          Ci.nsIFolderListener.added
+        // [TbSync adds a folderlistener for each message] see:
+        // https://searchfox.org/comm-central/rev/fcc92f7c9ace528bfeeacc9b07518e54d52b111e/mail/components/extensions/parent/ext-messages.js#1311
+        // [issue 23]  quick move from search list fails if first mail is already in target folder
+        
+        sourceFolder = segment.folder.QueryInterface(Ci.nsIMsgFolder); 
+        if (sourceFolder != targetFolder) {
+          isTargetDifferent = true;
+        }
+        util.logDebugOptional("moveCopy", 
+          `Copying/Moving ${segment.messages.length} messages from ${sourceFolder.prettyName} to ${targetFolder.prettyName} `
         );
         
-        let finish = msgHdr => {
-          MailServices.mailSession.RemoveFolderListener(folderListener);
-        };              
-
-        // how to remove listeners for mails that couldn't be moved??
-
-        // [issue 23]  quick move from search list fails if first mail is already in target folder
-        //  What to do if we have "various" source folders?
-        if (Message.folder.QueryInterface(Ci.nsIMsgFolder) != targetFolder) {
-          sourceFolder = Message.folder.QueryInterface(Ci.nsIMsgFolder); // force nsIMsgFolder interface for postbox 2.1
-          isTargetDifferent = true;
+        // from https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#195
+        try {
+          // [issue 328] function only supports moving mail from a single source folder! => hence moved into for..loop
+          let msgHeaders = []; // = segment.messages.map(({ msg }) => msg);
+          let origIds = []; // segment.messages.map(({ msg }) => msg.messageId);
+          for (let m = 0; m<segment.messages.length; m++) {
+            msgHeaders.push(segment.messages[m].msg);
+            origIds.push(segment.messages[m].msg.messageId);
+          }          
+          
+          let p = await new Promise((resolve, reject) => {
+              MailServices.copy.copyMessages(
+                sourceFolder,
+                msgHeaders,
+                targetFolder,
+                isMove && sourceFolder.canDeleteMessages,
+                {
+                  OnStartCopy() {},
+                  OnProgress(progress, progressMax) {},
+                  SetMessageKey(key) {},
+                  GetMessageId(messageId) {},
+                  OnStopCopy(status) {
+                    if (status == Cr.NS_OK) {
+                      resolve(); // returns to await
+                    } else {
+                      reject(status); // this throws !
+                    }
+                  },
+                },
+                mw,  // msgWindow
+                true   // allowUndo
+              );
+            });
+          // we get here only after success!
+          // fix bookmarks
+          
+          messageIdList.push(origIds);  // <= successfully moved / copied
+          QuickFolders.CopyListener.OnStopCopy(status); 
+          
+        } catch (ex) {
+          Cu.reportError(ex);
+          throw new ExtensionError(
+            `Error ${isMove ? "moving" : "copying"} message: ${ex.message}`
+          );
         }
       }
 
@@ -855,13 +897,9 @@ QuickFolders.Util = {
         document.getElementById('messagepane').focus();
       }
       
-      step = 5;
-      
       step = 6;
       targetFolder = targetFolder.QueryInterface(Ci.nsIMsgFolder);
       step = 7;
-      let isMove = (!makeCopy), 
-          mw = msgWindow; // msgWindow  - global
       // util.logDebugOptional('dnd,quickMove,dragToNew', ...)
       if (QuickFolders.Preferences.isDebugOption("dnd,quickMove,dragToNew")) {
         console.log(
@@ -901,50 +939,6 @@ allowUndo = true)`
         util.logException("sync Read status", ex);
       }
       
-      // original code (not async):
-      // MailServices.copy.copyMessages(sourceFolder, messageList, targetFolder, isMove, QuickFolders.CopyListener, mw, true);
-      
-      
-      // from https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#195
-      try {
-        let promises = [];
-        let msgHeaders = messageList;
-        promises.push(
-            new Promise((resolve, reject) => {
-              MailServices.copy.copyMessages(
-                sourceFolder,
-                msgHeaders,
-                targetFolder,
-                isMove && sourceFolder.canDeleteMessages,
-                {
-                  OnStartCopy() {},
-                  OnProgress(progress, progressMax) {},
-                  SetMessageKey(key) {},
-                  GetMessageId(messageId) {},
-                  OnStopCopy(status) {
-                    if (status == Cr.NS_OK) {
-                      resolve();
-                      // fix bookmarks
-                      QuickFolders.CopyListener.OnStopCopy(status); 
-                    } else {
-                      reject(status);
-                    }
-                  },
-                },
-                mw,  // msgWindow
-                true   // allowUndo
-              );
-            })
-          );
-        await Promise.allSettled(promises);
-      } catch (ex) {
-        Cu.reportError(ex);
-        throw new ExtensionError(
-          `Error ${isMove ? "moving" : "copying"} message: ${ex.message}`
-        );
-      }
-      
-      
       // support move / copy to XXX again
       try {
         Services.prefs.setCharPref("mail.last_msg_movecopy_target_uri", targetFolder.URI);
@@ -982,9 +976,9 @@ allowUndo = true)`
       if (folder.flags & 
             (FLAGS.MSG_FOLDER_FLAG_TRASH | FLAGS.MSG_FOLDER_FLAG_SENTMAIL | FLAGS.MSG_FOLDER_FLAG_QUEUE | 
              FLAGS.MSG_FOLDER_FLAG_JUNK  | FLAGS.MSG_FOLDER_FLAG_ARCHIVES | FLAGS.MSG_FOLDER_FLAG_DRAFTS)) return;
-      if (folder.SetMRUTime)
+      if (folder.SetMRUTime) {
         folder.SetMRUTime();
-      else {
+      } else {
         let ct = parseInt(new Date().getTime() / 1000); // current time in secs
         folder.setStringProperty("MRUTime", ct);
       }
@@ -1275,13 +1269,11 @@ allowUndo = true)`
   // exceptionFlag  0x2   An exception was thrown for this case - exception-aware hosts can ignore this.
   // strictFlag     0x4
   logError: function logError(aMessage, aSourceName, aSourceLine, aLineNumber, aColumnNumber, aFlags) {
-    let consoleService = Components.classes["@mozilla.org/consoleservice;1"]
-                                   .getService(Components.interfaces.nsIConsoleService),
-        aCategory = '',
+    let aCategory = '',
         scriptError = Components.classes["@mozilla.org/scripterror;1"].createInstance(Components.interfaces.nsIScriptError);
     try {
       scriptError.init(aMessage, aSourceName, aSourceLine, aLineNumber, aColumnNumber, aFlags, aCategory);
-      consoleService.logMessage(scriptError);
+      Services.console.logMessage(scriptError);
     }
     catch(ex) {
       alert('logError failed: ' + aMessage);
@@ -1455,10 +1447,8 @@ allowUndo = true)`
           anchor = URL.substr(x);
           URL = URL.substr(0, x)
         }
-        if (URL.indexOf("?")==-1)
-          URL = URL + "?user=" + uType + anchor;
-        else
-          URL = URL + "&user=" + uType + anchor;
+        if (URL.indexOf("?")==-1) { URL = URL + "?user=" + uType + anchor; }
+        else { URL = URL + "&user=" + uType + anchor; }
       }
     }
     catch(ex) {
@@ -1541,9 +1531,10 @@ allowUndo = true)`
         folderName = '',
         flags = '';
     if (!folder) {
-      if (btnLabel)
-        return "No Folder for [" + btnLabel + "] - try the 'Find Orphaned Tabs' command.";
-      return "Missing Folder - try the 'Find Orphaned Tabs' command.";
+      if (btnLabel) {
+        return "No Folder for [" + btnLabel + "] - try the 'Remove Invalid Tabs' command.";
+      }
+      return "Missing Folder - try the 'Remove Invalid Tabs' command.";
     }
     
     try {
@@ -1646,8 +1637,9 @@ allowUndo = true)`
       QuickFolders.Util.logDebug('doesMailFolderExist() msgFolder.filePath missing! - returning false');
       return false;
     }
-    if (msgFolder.flags & FLAGS.MSG_FOLDER_FLAG_NEWSGROUP)
+    if (msgFolder.flags & FLAGS.MSG_FOLDER_FLAG_NEWSGROUP) {
       return true; // we do not validate nntp folders
+    }
     if (msgFolder.filePath.exists()) {
       return true;
     }
@@ -1655,11 +1647,17 @@ allowUndo = true)`
       // jcranmer's method. Just check for the parent, and we are done.
       // empty folder:
       let p = msgFolder.parent;
-      if(!p) return false;
-      if (p.flags & FLAGS.MSG_FOLDER_FLAG_TRASH)
+      if(!p) {
+        console.log("Invalid folder? No parent folder found:", msgFolder);
+        return false;
+      }
+      if (p.flags & FLAGS.MSG_FOLDER_FLAG_TRASH) {
+        console.log(`Invalid tab: the folder ${msgFolder.prettyName} has been deleted and is currently in the Trash folder.`, msgFolder);
         return false; // empty folder, in trash
+      }
       return true; // msgFolder.parent != null;
     }
+    console.log("Invalid folder? doesMailFolderExist() fall through to end.", msgFolder);
     return false;
   },
   
@@ -1801,8 +1799,7 @@ allowUndo = true)`
       let prev = -1, firstrun = true,
           showFirsts = true, debugFirstRun = false,
           prefBranchString = "extensions.quickfolders.",
-          svc = Components.classes["@mozilla.org/preferences-service;1"].getService(Components.interfaces.nsIPrefService),
-          ssPrefs = svc.getBranch(prefBranchString);
+          ssPrefs = Services.prefs.getBranch(prefBranchString); // nsIPrefService
 
       try { debugFirstRun = Boolean(ssPrefs.getBoolPref("debug.firstrun")); } 
       catch (e) { debugFirstRun = false; }
@@ -2140,16 +2137,13 @@ allowUndo = true)`
       if (isDebug) 
         util.logDebugOptional('getOrCreateFolder', text);
     }     
-    // Thunderbird 68
-    var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
     
     logDebug('getOrCreateFolder (' + aUrl + ', ' + aFlags + ')');
-    
-    let fls = Cc["@mozilla.org/mail/folder-lookup;1"].getService(
-      Ci.nsIFolderLookupService
-    );
-    if (fls)
+    var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
+    let fls = MailServices.folderLookup; // nsIFolderLookupService
+    if (fls) {
       folder = fls.getOrCreateFolderForURL(aUrl); 
+    }
 
 
     logDebug('folder = ' + folder);   
@@ -2198,8 +2192,7 @@ allowUndo = true)`
               else
                 reject(aExitCode);
             },
-            QueryInterface:  // Tb 68 XPCOMUtils.generateQI doesn't exist anymore
-            ChromeUtils.generateQI([Ci.nsIUrlListener])
+            QueryInterface: ChromeUtils.generateQI([Ci.nsIUrlListener])
           };
    
           // If any error happens, it will throw--causing the outer promise to

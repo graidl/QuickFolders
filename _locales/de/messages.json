@@ -1387,10 +1387,10 @@
     "message": "Versionsgeschichte für QuickFolders anzeigen, Version"
   },
   "qfDeadTabsCount": {
-    "message": "# ungültige Tabs gefunden:"
+    "message": "# ungültige Tabs gefunden."
   },
   "qfDeadTabsDeleted": {
-    "message": "# ungültige Tabs gelöscht:"
+    "message": "# ungültige Tabs gelöscht."
   },
   "qfDeleteFolder": {
     "message": "Verzeichnis löschen"
@@ -1478,6 +1478,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Verzeichnis + Unterverzeichnisse als gelesen markieren"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Ordner als gelesen markieren und zum nächsten ungelesenen Ordner springen"
   },
   "qfMenuColor": {
     "message": "Farbe"
@@ -1728,7 +1731,7 @@
     "message": "Wenn Sie von Standard upgraden, erhalten Sie eine einjährige Lizenzlaufzeit ab Kaufdatum, unabhängig vom Ablaufdatum Ihrer vorherigen Lizenz."
   },
   "special-offer-expiry": {
-    "message": "2. Oktober"
+    "message": "8. Januar"
   },
   "special-offer-head": {
     "message": "Helfen Sie mit, $addon$ kompatibel zu halten",
@@ -1830,7 +1833,7 @@
     "message": "Lesen Sie hier das detaillierte Änderungsprotokoll (nur Englisch):"
   },
   "whats-new-list": {
-    "message": "{P1}Diese Version von QuickFolders behebt spezifische Probleme mit {boldStart}IMAP-Konten{boldEnd}.{P2} {L1}Neue Option zum automatischen Markieren von E-Mails als gelesen oder ungelesen, wenn sie in einen QuickFolder gezogen werden. {L2} {L1}Mit dem QuickFilters-Assistenten schlägt das Generieren neuer Filterregeln nicht mehr fehl, wenn E-Mails in IMAP-Ordner verschoben werden.{L2} {L1}Link zum Abrufen von QuickFilters im Filtererstellungsdialogfeld korrigiert.{L2}"
+    "message": "{L1}5.15.2 löst den quickFilters-Assistenten nicht mehr mehrmals aus, wenn mehrere E-Mails auf einem Tab abgelegt werden.{L2}{L1}Behoben: Das Verschieben von Mails aus verschiedenen Ordnern per quickMove hat sie nicht aus dem Menü entfernt. [issue 328]{L2} {L1}Mit benutzerdefinierter Schriftgröße auf Schaltflächen haben Untermenüs auch eine einheitliche Schriftgröße beim Ziehen von E-Mails [issue 329]{L2} {L1}Änderungen am internen Code zum Auslösen des QuickFilters-Filterassistenten. Diese Änderungen werden von der quickFilters-Add-on-Version 5.7 und höher benötigt.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

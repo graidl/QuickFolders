@@ -1392,10 +1392,10 @@
     "message": "Versiegeschiedenis voor QuickFolders weergeven"
   },
   "qfDeadTabsCount": {
-    "message": "aantal gevonden zwevende tabbladen:"
+    "message": "# ongeldige tabbladen gevonden."
   },
   "qfDeadTabsDeleted": {
-    "message": "aantal verwijderde zwevende tabbladen:"
+    "message": "# ongeldige tabbladen verwijderd."
   },
   "qfDeleteFolder": {
     "message": "Map verwijderen"
@@ -1486,6 +1486,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Map + submappen als gelezen markeren"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Markeer de map als gelezen en spring naar de volgende ongelezen map"
   },
   "qfMenuColor": {
     "message": "Kleur"
@@ -1736,7 +1739,7 @@
     "message": "Wanneer u upgradet van Standard, krijgt u een licentietermijn van één jaar vanaf de aankoopdatum, ongeacht de vervaldatum van uw vorige licentie."
   },
   "special-offer-expiry": {
-    "message": "2 oktober"
+    "message": "8 januari"
   },
   "special-offer-head": {
     "message": "Help $addon$ compatibel te houden",
@@ -1842,7 +1845,7 @@
     "message": "Lees hier het gedetailleerde wijzigingslogboek (alleen in het Engels):"
   },
   "whats-new-list": {
-    "message": "{L1}5.12.1 - Opent standaard geen tabblad met versiegeschiedenis. U kunt het oude gedrag herstellen in de geavanceerde{P1}Deze versie van QuickFolders lost problemen op die specifiek zijn voor {boldStart}IMAP-accounts{boldEnd}.{P2} {L1}Nieuwe optie om e-mails automatisch als gelezen of ongelezen te markeren wanneer ze naar een QuickFolder worden gesleept. {L2} {L1}Met de quickFilters-assistent zal het genereren van nieuwe filterregels niet meer mislukken bij het verplaatsen van e-mail naar IMAP-mappen.{L2} {L1}Vaste link om quickFilters te krijgen in het dialoogvenster voor het maken van filters.{L2}"
+    "message": "{L1}5.15.2 activeert de quickFilters-assistent niet meerdere keren meer wanneer meerdere e-mails naar een tabblad worden gedropt.{L2}{L1}Opgelost: het verplaatsen van e-mails uit verschillende mappen via QuickMove heeft deze niet uit het menu verwijderd. [issue 328]{L2} {L1}Met aangepaste lettergrootte op knoppen hebben submenu's ook een consistente lettergrootte bij het verslepen van e-mail [issue 329]{L2} {L1}Aanpassingen aan interne code voor het activeren van de quickFilters-filterassistent. Deze wijzigingen zijn vereist door de add-on quickFilters vanaf versie 5.7 en hoger.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -1439,10 +1439,10 @@
     "message": "Display version history for QuickFolders"
   },
   "qfDeadTabsCount": {
-    "message": "# orphaned tabs found:"
+    "message": "Found # invalid tabs."
   },
   "qfDeadTabsDeleted": {
-    "message": "# orphaned tabs removed:"
+    "message": "Deleted # invalid tabs."
   },
   "qfDeleteFolder": {
     "message": "Delete Folder"
@@ -1533,6 +1533,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Mark folder + subfolders Read"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Mark folder as Read and jump to next unread folder"
   },
   "qfMenuColor": {
     "message": "Color"
@@ -1784,7 +1787,7 @@
     "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
   },
   "special-offer-expiry": {
-    "message": "October 2nd"
+    "message": "January 8th"
   },
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
@@ -1890,7 +1893,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{P1}This version of QuickFolders addresses problems specific to {boldStart}IMAP accounts{boldEnd}.{P2} {L1}New option to automatically mark emails as read or unread when dragging them to a QuickFolder. {L2} {L1}With quickFilters assistant generating new filter rules will not fail anymore when moving mail to IMAP folders.{L2} {L1}Fixed link to get quickFilters in filter creation dialog.{L2}"
+    "message": "{L1}5.15.2 will not trigger quickFilters assistant multiple times anymore when dropping multiple mails to a tab.{L2}{L1}Fixed: Moving mails from different folders via quickMove did not remove these from the menu. [issue 328]{L2} {L1}With custom font size on buttons, submenus also have consistent font size when dragging mail [issue 329]{L2} {L1}Modifications to internal code for triggering the quickFilters filter assistant. These changes will be required by the quickFilters Add-on from version 5.7 and higher.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

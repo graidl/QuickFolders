@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "UI"
+  },
   "account.label": {
     "message": "Seleccionar cuenta:"
   },
@@ -1401,10 +1404,10 @@
     "message": "Mostrar historial de la version para QuickFolders"
   },
   "qfDeadTabsCount": {
-    "message": "# pestañas huérfanas encontradas:"
+    "message": "Se encontraron # pestañas no válidas."
   },
   "qfDeadTabsDeleted": {
-    "message": "# pestañas huérfanas eliminadas:"
+    "message": "# pestañas no válidas eliminadas."
   },
   "qfDeleteFolder": {
     "message": "Borrar carpeta"
@@ -1486,6 +1489,12 @@
   },
   "qfMarkAllRead": {
     "message": "Marcar carpeta como leída"
+  },
+  "qfMarkAllReadRecursive": {
+    "message": "Marcar esta carpeta y sus subcarpetas como leídas"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Marque la carpeta como Leída y salte a la siguiente carpeta no leída"
   },
   "qfMenuTabColorDisabledInTheme": {
     "message": "Seleccione un tema diferente para apoyar la coloración"
@@ -1730,7 +1739,7 @@
     "message": "Cuando actualiza desde Estándar, obtiene un período de licencia de un año completo a partir de la fecha de compra, independientemente de la fecha de vencimiento de su licencia anterior."
   },
   "special-offer-expiry": {
-    "message": "2 de octubre"
+    "message": "8 de enero"
   },
   "special-offer-head": {
     "message": "Ayuda a mantener $addon$ compatible",
@@ -1836,7 +1845,7 @@
     "message": "Lea el registro de cambios detallado aquí (solo en inglés):"
   },
   "whats-new-list": {
-    "message": "{P1}Esta versión de QuickFolders soluciona problemas específicos de las {boldStart}cuentas IMAP{boldEnd}.{P2} {L1}Nueva opción para marcar automáticamente los correos electrónicos como leídos o no leídos al arrastrarlos a una QuickFolder. {L2} {L1}Con el asistente de QuickFilters, la generación de nuevas reglas de filtro ya no fallará al mover el correo a las carpetas IMAP.{L2} {L1}Se corrigió el enlace para obtener QuickFilters en el cuadro de diálogo de creación de filtros.{L2}"
+    "message": "{L1}5.15.2 ya no activará el asistente QuickFilters varias veces al colocar varios correos en una pestaña.{L2}{L1}Corregido: Mover correos de diferentes carpetas a través de QuickMove no los eliminaba del menú. [issue 328]{L2} {L1}Con un tamaño de fuente personalizado en los botones, los submenús también tienen un tamaño de fuente uniforme al arrastrar el correo [issue 329]{L2} {L1}Modificaciones en el código interno para activar el asistente de filtros QuickFilters. Estos cambios serán requeridos por el complemento QuickFilters de la versión 5.7 y superior.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

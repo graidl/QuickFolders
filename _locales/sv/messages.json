@@ -1407,10 +1407,10 @@
     "message": "Visa versionshistoriken för QuickFolders"
   },
   "qfDeadTabsCount": {
-    "message": "# kvarlämnade flikar hittade:"
+    "message": "Hittade # ogiltiga flikar."
   },
   "qfDeadTabsDeleted": {
-    "message": "# kvarlämnade flikar borttagna:"
+    "message": "Raderade # ogiltiga flikar."
   },
   "qfDeleteFolder": {
     "message": "Ta bort mapp"
@@ -1495,6 +1495,9 @@
   },
   "qfMarkAllReadAccess": {
     "message": "l"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Markera mapp som läst och hoppa till nästa olästa mapp"
   },
   "qfMenuColor": {
     "message": "Färg"
@@ -1745,7 +1748,7 @@
     "message": "När du uppgraderar från Standard får du ett helt års licensperiod från inköpsdatumet oavsett utgångsdatum för din tidigare licens."
   },
   "special-offer-expiry": {
-    "message": "2 oktober"
+    "message": "8 januari"
   },
   "special-offer-head": {
     "message": "Hjälp till att hålla $addon$ kompatibel",
@@ -1851,7 +1854,7 @@
     "message": "Läs den detaljerade ändringsloggen här (endast engelska):"
   },
   "whats-new-list": {
-    "message": "{P1}Den här versionen av QuickFolders löser problem som är specifika för {boldStart}IMAP-konton{boldEnd}.{P2} {L1}Nytt alternativ för att automatiskt markera e-postmeddelanden som lästa eller olästa när du drar dem till en QuickFolder. {L2} {L1}Med quickFilters-assistenten kommer det inte att misslyckas längre att generera nya filterregler när e-post flyttas till IMAP-mappar.{L2} {L1}Fixad länk för att få quickFilters i dialogrutan för att skapa filter.{L2}"
+    "message": "{L1}5.15.2 kommer inte att utlösa quickFilters-assistenten flera gånger längre när flera e-postmeddelanden släpps till en flik.{L2}{L1}Fast: Flytta e-post från olika mappar via quickMove tog inte bort dessa från menyn. [issue 328]{L2} {L1}Med anpassad teckenstorlek på knappar har undermenyer också konsekvent teckenstorlek när du drar e-post [issue 329]{L2} {L1}Ändringar av intern kod för att trigga filterassistenten quickFilters. Dessa ändringar kommer att krävas av quickFilters-tillägget från version 5.7 och senare.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

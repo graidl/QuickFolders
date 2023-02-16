@@ -1376,10 +1376,10 @@
     "message": "Mostra l'històric de versions de QuickFolders"
   },
   "qfDeadTabsCount": {
-    "message": "S'han trobat # pestanyes òrfenes:"
+    "message": "S'han trobat # pestanyes no vàlides."
   },
   "qfDeadTabsDeleted": {
-    "message": "S'han eliminat # pestanyes òrfenes:"
+    "message": "S'han suprimit # pestanyes no vàlides."
   },
   "qfDeleteFolder": {
     "message": "Esborrar Carpeta"
@@ -1443,6 +1443,9 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Marca carpeta + subcarpetes com a llegit"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Marqueu la carpeta com a llegida i aneu a la següent carpeta no llegida"
   },
   "qfMenuTabColorDisabledInTheme": {
     "message": "Seleccioneu un tema diferent per activar el color…"
@@ -1678,7 +1681,7 @@
     "message": "Quan actualitzeu des de Standard, obteniu un període de llicència d'un any complet a partir de la data de compra, independentment de la data de caducitat de la vostra llicència anterior."
   },
   "special-offer-expiry": {
-    "message": "2 d'octubre"
+    "message": "8 de gener"
   },
   "special-offer-head": {
     "message": "Ajudeu a mantenir $addon$ compatible",
@@ -1784,7 +1787,7 @@
     "message": "Llegiu el registre de canvis detallat aquí (només en anglès):"
   },
   "whats-new-list": {
-    "message": "{P1}Aquesta versió de QuickFolders soluciona problemes específics dels comptes {boldStart}IMAP{boldEnd}.{P2} {L1}Nova opció per marcar automàticament els correus electrònics com a llegits o no llegits quan els arrossegueu a una carpeta ràpida. {L2} {L1}Amb l'assistent de quickFilters que genera noves regles de filtre ja no fallarà quan es mou el correu a carpetes IMAP.{L2} {L1}S'ha corregit l'enllaç per obtenir quickFilters al diàleg de creació de filtres.{L2}"
+    "message": "{L1}5.15.2 ja no activarà l'assistent de quickFilters diverses vegades en deixar anar diversos correus a una pestanya.{L2}{L1}Corregit: moure correus de diferents carpetes mitjançant quickMove no els eliminava del menú. [issue 328]{L2} {L1}Amb la mida de lletra personalitzada als botons, els submenús també tenen una mida de lletra coherent en arrossegar el correu [issue 329]{L2} {L1}Modificacions al codi intern per activar l'assistent de filtres quickFilters. Aquests canvis els requerirà el complement quickFilters a partir de la versió 5.7.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

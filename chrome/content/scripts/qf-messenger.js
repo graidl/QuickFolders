@@ -1,4 +1,5 @@
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders.js", window, "UTF-8");
 window.QuickFolders.WL = WL; // this will be used wherever Add-on version is needed.
@@ -14,7 +15,6 @@ Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-folderTree.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-folder-category.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/qf-styles.js", window, "UTF-8");
-Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-listener.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-tablistener.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/qf-scrollmenus.js", window, "UTF-8");
 
@@ -36,7 +36,7 @@ async function onLoad(activatedWhileWindowOpen) {
   WL.injectCSS("chrome://quickfolders/content/quickfolders-68.css");
   WL.injectCSS("chrome://quickfolders/content/quickfolders-mods.css");
   
-
+  // -- main toolbar+palette
   WL.injectElements(`
 
     <keyset>
@@ -74,7 +74,6 @@ async function onLoad(activatedWhileWindowOpen) {
             class="toolbar-primary contentTabToolbar"
             ondragover="(QuickFolders.toolbarDragObserver).dragOver(event);"
             ondrop="(QuickFolders.toolbarDragObserver).drop(event);"
-            ondragenter="QuickFolders.toolbarDragObserver.debug_log(event);"
             dragdroparea="QuickFolders-FoldersBox"
             customizable="false"
             context="QuickFolders-ToolbarPopup"
@@ -87,21 +86,7 @@ async function onLoad(activatedWhileWindowOpen) {
           </vbox>
         </hbox>
         
-        <popupset id="QuickFolders-Palette" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
-          <menupopup id="QuickFolders-PalettePopup" 
-                     class="QuickFolders-folder-popup" 
-                               xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
-                               onclick="QuickFolders.Interface.clickHandler(event,this);">
-          </menupopup>
-          <menupopup id="QuickFolders-FindPopup" 
-                     class="menu-iconic widerMenu" 
-                     position="after_start"
-                     oncommand="QuickFolders.Interface.selectFound(this, event);"
-                     onkeypress="QuickFolders.Interface.foundInput(this, event);"
-                     onblur="QuickFolders.Interface.findPopupBlur(this, event);"
-                     ignorekeys="false">
-          </menupopup>
-        </popupset>
+
 
         <popupset id="QuickFolders-QuickMovePopupSet">
           <menupopup id="QuickFolders-quickMoveMenu">
@@ -461,8 +446,11 @@ async function onLoad(activatedWhileWindowOpen) {
 `);
 
 
+
+
+
   //-----------------------------
-  // qf-tools69.xul
+  // search panel & mini toolbar in QF toolbar
   WL.injectElements(`
     
 <hbox id="QuickFolders-left">
@@ -522,13 +510,29 @@ async function onLoad(activatedWhileWindowOpen) {
                  collapsed="true"
                  placeholder="__MSG_quickfolders.findFolder.placeHolder__"/>
         <toolbarbutton id="QuickFolders-FindFolder-Help"
-                       class = "popupButton"
-                       label = ""
+                       class="popupButton"
+                       label=""
                        tooltiptext="help with search"
                        collapsed="true"
                        onclick="QuickFolders.Interface.quickMoveHelp(this);"
                        />
        </hbox>
+       
+      <popupset id="QuickFolders-Palette" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+        <menupopup id="QuickFolders-PalettePopup" 
+                   class="QuickFolders-folder-popup" 
+                             xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+                             onclick="QuickFolders.Interface.clickHandler(event,this);">
+        </menupopup>
+        <menupopup id="QuickFolders-FindPopup" 
+                   class="menu-iconic widerMenu" 
+                   position="after_start"
+                   oncommand="QuickFolders.Interface.selectFound(this, event);"
+                   onkeypress="QuickFolders.Interface.foundInput(this, event);"
+                   onblur="QuickFolders.Interface.findPopupBlur(this, event);"
+                   ignorekeys="false">
+        </menupopup>
+      </popupset>       
     </hbox>
   </vbox>
 </hbox>
@@ -544,7 +548,7 @@ async function onLoad(activatedWhileWindowOpen) {
   
   // add listeners
   window.QuickFolders.Util.logDebug('Adding Folder Listener...');
-  window.QuickFolders_mailSession.AddFolderListener(window.QuickFolders.FolderListener, Components.interfaces.nsIFolderListener.all);
+  MailServices.mailSession.AddFolderListener(window.QuickFolders.FolderListener, Components.interfaces.nsIFolderListener.all);
   
   // Enable the global notify notifications from background.
   window.QuickFolders.Util.notifyTools.enable();
@@ -552,6 +556,10 @@ async function onLoad(activatedWhileWindowOpen) {
   if (window.QuickFolders.Util.versionGreaterOrEqual(window.QuickFolders.Util.Appversion, "102")) {
     WL.injectCSS("chrome://quickfolders/content/skin/qf-102.css");
   }
+  
+  // -- now we have the current folder toolbar, tell quickFilters to inject its buttons:
+  window.QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFilters" });
+  
   
   window.QuickFolders.quickMove.initLog();
   window.addEventListener("QuickFolders.BackgroundUpdate", window.QuickFolders.initLicensedUI);
@@ -589,6 +597,21 @@ function onUnload(isAddOnShutDown) {
     window.removeEventListener(`QuickFolders.BackgroundUpdate.${m}` , mylisteners[m]);
   }
   
+  // if quickFilters buttons are in the UI, move them back to the hidden panel in the toolbar!
+  function stashQuickFiltersButton(id, toParent) {
+    let el=document.getElementById(id);
+    if (el) {
+      toParent.appendChild(el);
+    }
+  }
+  let stashBox = document.getElementById("quickFilters-injected");
+  if (stashBox) {
+    stashQuickFiltersButton("quickfilters-current-listbutton", stashBox);
+    stashQuickFiltersButton("quickfilters-current-searchfilterbutton", stashBox);
+    stashQuickFiltersButton("quickfilters-current-runbutton", stashBox);
+    stashQuickFiltersButton("quickfilters-current-msg-runbutton", stashBox);
+  }
+  
   // restore global overwritten functions 
   try {
     // window.QuickFolders.restoreSessionStore();
@@ -600,7 +623,7 @@ function onUnload(isAddOnShutDown) {
   // remove all listeners
   try {
     window.QuickFolders.Interface.removeToolbarHiding.call(window.QuickFolders.Interface);
-    window.QuickFolders_mailSession.RemoveFolderListener(window.QuickFolders.FolderListener);
+    MailServices.mailSession.RemoveFolderListener(window.QuickFolders.FolderListener);
     window.QuickFolders.removeTabEventListener.call(window.QuickFolders);
     window.QuickFolders.removeFolderPaneListener.call(window.QuickFolders);
   }

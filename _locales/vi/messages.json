@@ -1005,7 +1005,7 @@
     "message": "Hiển thị các phiên bản trước của QuickFolders"
   },
   "qfDeadTabsCount": {
-    "message": "# các thẻ mồ côi được tìm thấy:"
+    "message": "Đã xóa # tab không hợp lệ."
   },
   "qfDeadTabsDeleted": {
     "message": "# các thẻ mồ côi đã bị xóa:"
@@ -1075,6 +1075,9 @@
   },
   "qfMarkAllReadAccess": {
     "message": "u"
+  },
+  "qfMarkAllRead.next": {
+    "message": "Đánh dấu thư mục là Đã đọc và chuyển đến thư mục chưa đọc tiếp theo"
   },
   "qfMenuColor": {
     "message": "Màu sắc"
@@ -1253,7 +1256,7 @@
     "message": "Khi bạn nâng cấp từ Standard, bạn sẽ nhận được thời hạn giấy phép cả năm kể từ ngày mua bất kể ngày hết hạn của giấy phép trước đó của bạn."
   },
   "special-offer-expiry": {
-    "message": "Ngày 2 tháng 10"
+    "message": "ngày 8 tháng 1"
   },
   "special-offer-head": {
     "message": "Giúp giữ cho $addon$ tương thích",
@@ -1350,7 +1353,7 @@
     "message": "Đọc nhật ký thay đổi chi tiết tại đây (chỉ bằng tiếng Anh):"
   },
   "whats-new-list": {
-    "message": "{P1} Phiên bản QuickFolders này giải quyết các vấn đề cụ thể đối với {boldStart} tài khoản IMAP {boldEnd}. {P2} {L1} Tùy chọn mới để tự động đánh dấu email là đã đọc hoặc chưa đọc khi kéo chúng vào QuickFolder. {L2} {L1} Với trợ lý quickFilters, việc tạo các quy tắc lọc mới sẽ không bị lỗi nữa khi chuyển thư đến các thư mục IMAP. {L2} {L1} Đã sửa liên kết để tải quickFilters trong hộp thoại tạo bộ lọc. {L2}"
+    "message": "{L1}5.15.2 sẽ không kích hoạt trợ lý quickFilters nhiều lần nữa khi thả nhiều thư vào một tab.{L2}{L1}Đã sửa lỗi: Di chuyển thư từ các thư mục khác nhau qua quickMove không xóa những thư này khỏi trình đơn. [issue 328]{L2} {L1}Với kích thước phông chữ tùy chỉnh trên các nút, menu con cũng có kích thước phông chữ nhất quán khi kéo thư [issue 329]{L2} {L1}Sửa đổi đối với mã nội bộ để kích hoạt hỗ trợ bộ lọc quickFilters. Những thay đổi này sẽ được yêu cầu bởi Tiện ích bổ sung quickFilters từ phiên bản 5.7 trở lên.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
