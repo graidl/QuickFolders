@@ -1,14 +1,24 @@
-/*
- * Documentation:
- * https://github.com/thundernest/addon-developer-support/wiki/Using-the-WindowListener-API-to-convert-a-Legacy-Overlay-WebExtension-into-a-MailExtension-for-Thunderbird-78
- */
-
 import * as util from "./scripts/qf-util.mjs.js";
 import {Licenser} from "./scripts/Licenser.mjs.js";
+
+const QUICKFILTERS_APPNAME = "quickFilters@axelg.com";
 
 var currentLicense;
 var startupFinished = false;
 var callbacks = [];
+
+
+
+// [issue 371] Remove console error “receiving end does not exist”
+function logReceptionError(x) {
+  if (x.message.includes("Receiving end does not exist.")) {
+    // no need to log - quickFilters is not installed or disabled.
+  } else { 
+    console.log(x); 
+  }  
+}
+
+
   /* startupFinished: There is a general race condition between onInstall and our main() startup:
    * - onInstall needs to be registered upfront (otherwise we might miss it)
    * - but onInstall needs to wait with its execution until our main function has
@@ -60,8 +70,14 @@ messenger.runtime.onInstalled.addListener(async (data) => {
 
       // set a flag which will be cleared by clicking the [QuickFolders] button once
       setTimeout(
-        function() {
-          messenger.LegacyPrefs.setPref("extensions.quickfolders.hasNews", true);
+        async function() {
+          let origVer = await messenger.LegacyPrefs.getPref("extensions.quickfolders.version","0");
+          const manifest = await messenger.runtime.getManifest();
+          // get pure version number / remove pre123 indicator
+          let installedVersion = manifest.version.replace(/pre.*/,""); 
+          if (installedVersion > origVer) {
+            messenger.LegacyPrefs.setPref("extensions.quickfolders.hasNews", true);
+          }
           messenger.NotifyTools.notifyExperiment({event: "updateQuickFoldersLabel"});
           // replacement for showing history!!
           //   window.addEventListener("load",function(){ QuickFolders.Util.FirstRun.init(); },true);
@@ -73,6 +89,11 @@ messenger.runtime.onInstalled.addListener(async (data) => {
     break;
   // see below
   }    
+
+
+  if (isDebug) {
+    console.log ("QuickFolders: messenger.runtime.onInstalled finished!")
+  }
 });
 
 // display splash screen
@@ -86,6 +107,11 @@ function showSplash(msg="") {
   browser.windows.create({ url, type: "popup", width: 1000, height: windowHeight, allowScriptsToClose: true,});
 }
 
+function showInstalled() {
+  let url = browser.runtime.getURL("popup/installed.html");
+  browser.windows.create({ url, type: "popup", width: 910, height: 800, allowScriptsToClose: true });
+}
+
 
 async function main() {
     
@@ -97,7 +123,7 @@ async function main() {
 
   currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
   await currentLicense.validate();
-  
+
   // All important stuff has been done.
   // resolve all promises on the stack
   if (isDebug) console.log("Finished setting up license startup code");
@@ -120,7 +146,11 @@ async function main() {
     "updateNavigationBar",
     "updateQuickFoldersLabel",
     "updateUserStyles",
-    "toggleNavigationBar"
+    "readCategories",
+    "storeCategories",
+    "readToolbarStatus",
+    "storeToolbarStatus",
+    "toggleNavigationBars"
   ];
 
   
@@ -134,6 +164,10 @@ async function main() {
       case "splashScreen":
         let splashMessage = data.msg || "";
         showSplash(splashMessage);
+        break;
+
+      case "splashInstalled":
+        showInstalled();
         break;
         
       case "getLicenseInfo": 
@@ -173,8 +207,8 @@ async function main() {
         await messenger.NotifyTools.notifyExperiment({event: "updateNavigationBar"});
         break;
 
-      case "toggleNavigationBar":
-        messenger.NotifyTools.notifyExperiment({event: "toggleNavigationBar"});
+      case "toggleNavigationBars": // toggles _all_ navigation bars (from options window)
+        messenger.NotifyTools.notifyExperiment({event: "toggleNavigationBars"});
         break;
         
       case "updateCategoryBox":
@@ -280,9 +314,20 @@ async function main() {
         messenger.runtime.sendMessage(message);
         
         messenger.NotifyTools.notifyExperiment({event: "updateAllTabs"});
-        
+        // if ( (await messenger.management.getAll()).find(({ id }) => id === QUICKFILTERS_APPNAME) ) {
+        messenger.runtime.sendMessage(QUICKFILTERS_APPNAME, 
+          { command: "updateQuickFoldersLicense", 
+            license: { status: currentLicense.info.status, keyType: currentLicense.info.keyType } }).catch(logReceptionError);
+        // }
         return true;
         
+      case "updateLicenseTimer":
+        await currentLicense.updateLicenseDates();
+
+        messenger.NotifyTools.notifyExperiment({licenseInfo: currentLicense.info});
+        messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: false});          
+        break;
+
       case "createSubfolder":  // [issue 234]
         // if folderName is not given - create a popup window
         
@@ -296,8 +341,47 @@ async function main() {
         break;
         
       case "updateQuickFilters":
-        messenger.runtime.sendMessage("quickFilters@axelg.com", { command: "injectButtonsQFNavigationBar" });
+        {
+          let licenseStatus = currentLicense.info.status,
+          licenseType = currentLicense.info.keyType;
+          // require management permission to check if qF is installed
+          // if ( (await messenger.management.getAll()).find(({ id }) => id === QUICKFILTERS_APPNAME) ) {
+          messenger.runtime.sendMessage(QUICKFILTERS_APPNAME, 
+            { command: "injectButtonsQFNavigationBar", 
+              license: { status: licenseStatus, keyType: licenseType } }).catch(logReceptionError);
+          // }
+        }
         break;
+                
+      case "searchMessages": // test
+        messenger.messages.list(data.folder);
+        break;
+
+      case "initActionButton": // initialize toggle toolbar button
+        messenger.Utilities.toggleToolbarAction(true); // patch action button (toolbar toggle)
+        break;
+
+      case "storeCategories": // store category in session
+        await messenger.sessions.setTabValue(data.tabId, "QuickFolders_Categories", data.categories);
+        break;
+
+      case "readCategories": // read category from tabsession
+      {
+        let cats = await messenger.sessions.getTabValue(data.tabId, "QuickFolders_Categories");
+        return cats;
+      }
+        
+      case "storeToolbarStatus": // store toolbar visibilities in tabsession
+        await messenger.sessions.setTabValue(data.tabId, "QuickFolders_ToolbarStatus", data.status);
+        break;
+
+      case "readToolbarStatus": // store toolbar visibilities in tabsession
+      {
+        let status = await messenger.sessions.getTabValue(data.tabId, "QuickFolders_ToolbarStatus");
+        return status
+      }
+
+
     }
   }
   
@@ -334,21 +418,30 @@ async function main() {
       revision: parts.length > 2 ? parseInt(parts[2]) : 0,
     }
   }  
-  
-  let ver = "78",
-      tbVer = getThunderbirdVersion();
-  if (tbVer.major>=91)
-    ver = "91";
-  // console.log("Detected Thunderbird version:", tbVer);
-  
+
+  messenger.runtime.onMessageExternal.addListener( async  (message, sender) =>  
+  {
+    switch(message.command) {
+      case "queryQuickFoldersLicense": 
+        return { 
+          status: currentLicense.info.status,
+          keyType: currentLicense.info.keyType
+        }
+        break;
+    }
+  });  
   
   messenger.WindowListener.registerChromeUrl([ 
       ["content", "quickfolders", "chrome/content/"],
-      ["content", "quickfolders-skins", "chrome/content/skin/tb" + ver + "/"]
+      ["content", "quickfolders-skins", "chrome/content/skin/tb91/"]
   ]);
   
   
   messenger.WindowListener.registerWindow("chrome://messenger/content/messenger.xhtml", "chrome/content/scripts/qf-messenger.js");
+  // inject a separate script for current folder toolbar!
+  messenger.WindowListener.registerWindow("about:3pane", "chrome/content/scripts/qf-3pane.js");
+  messenger.WindowListener.registerWindow("about:message", "chrome/content/scripts/qf-3pane.js");
+
   messenger.WindowListener.registerWindow("chrome://messenger/content/messengercompose/messengercompose.xhtml", "chrome/content/scripts/qf-composer.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/SearchDialog.xhtml", "chrome/content/scripts/qf-searchDialog.js");
   messenger.WindowListener.registerWindow("chrome://messenger/content/customizeToolbar.xhtml", "chrome/content/scripts/qf-customizetoolbar.js");
@@ -361,30 +454,54 @@ async function main() {
   * an object inside the global window. The name of that object can be specified via
   * the parameter of startListening(). This object also contains an extension member.
   */
+  // make sure session has loaded all tabs.
+  let [ mailTab ] = await browser.mailTabs.query({});
+  await browser.mailTabs.get(mailTab.id)
   messenger.WindowListener.startListening(); 
   
-  // [issue 296] Exchange account validation
-  if (tbVer.major>=98) {
-    messenger.accounts.onCreated.addListener( async(id, account) => {
-      if (currentLicense.info.status == "MailNotConfigured") {
-        // redo license validation!
-        if (isDebugLicenser) console.log("Account added, redoing license validation", id, account); // test
-        currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
-        await currentLicense.validate();
-        if(currentLicense.info.status != "MailNotConfigured") {
-          if (isDebugLicenser) console.log("notify experiment code of new license status: " + currentLicense.info.status);
-          messenger.NotifyTools.notifyExperiment({licenseInfo: currentLicense.info});
-          messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: false});
-        }
-        if (isDebugLicenser) console.log("QF license info:", currentLicense.info); // test
+  // [issue 296] Exchange account validation (supported since TB98)
+  messenger.accounts.onCreated.addListener( async(id, account) => {
+    if (currentLicense.info.status == "MailNotConfigured") {
+      // redo license validation!
+      if (isDebugLicenser) console.log("Account added, redoing license validation", id, account); // test
+      currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
+      await currentLicense.validate();
+      if(currentLicense.info.status != "MailNotConfigured") {
+        if (isDebugLicenser) console.log("notify experiment code of new license status: " + currentLicense.info.status);
+        messenger.NotifyTools.notifyExperiment({licenseInfo: currentLicense.info});
+        messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: false});
       }
-      else {
-        if (isDebugLicenser) console.log("QF license state after adding account:", currentLicense.info)
-      }
-    });
+      if (isDebugLicenser) console.log("QF license info:", currentLicense.info); // test
+    }
+    else {
+      if (isDebugLicenser) console.log("QF license state after adding account:", currentLicense.info)
+    }
+  });
+
+  if (isDebug) {
+    console.log ("QuickFolders: add toggle-foldertree command... ")
   }
 
-}
+  let toggleFolderLabel = messenger.i18n.getMessage("commands.toggleFolderTree");
+  await messenger.commands.update({name:"toggle-foldertree", description: toggleFolderLabel });   
+
+  messenger.commands.onCommand.addListener((command) => {
+    if (isDebug) { console.log("command listener received", command); }
+    switch (command) {
+      case "toggle-foldertree":
+        messenger.NotifyTools.notifyExperiment({event: "toggleFolderTree"});
+        break;
+      }
+  });
+
+  messenger.browserAction.onClicked.addListener((tab, info) => {
+    console.log("browserAction.click!");
+    messenger.Utilities.toggleToolbarAction(false);
+  });
+
+    
+
+} // main
 
 main();
 

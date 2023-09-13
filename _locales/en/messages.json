@@ -91,6 +91,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "If you move mail into this folder it is set to unread."
   },
+  "commands.toggleFolderTree": {
+    "message": "Toggle folder tree visibility"
+  },
   "cost-of-independence": {
     "message": "Software development costs time and money - unlike many platform apps, Add-ons are not written by large corporations, nor are they sponsored in any way by Mozilla."
   },
@@ -206,6 +209,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Currently Thunderbird doesn't allow Add-ons to overwrite these shortcuts, we are trying to implement a workaround soon."
+  },
   "lastName.label": {
     "message": "Last Name:"
   },
@@ -219,9 +225,6 @@
   "licenseComparison" : {
     "message": "To compare the features of the different versions, {linkStart}read this list{linkEnd}."
   },
-  "licenseHead": {
-    "message": "New Licensing System"
-  },  
   "licenseTypes": {
     "message": "QuickFolders offers two licenses, Standard and Pro; these are necessary to keep up with the changes in the Thunderbird platform and to finance Innovations and repairs of the Add-on. Because changes that potentially break extension functionality are rolled out annually, the license will also be valid for 1 year."
   },  
@@ -255,6 +258,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla only provides a basic platform for delivering our software to you, the end users. If we need to ask our users for payment or support we cannot do this from addons.thunderbird.net - it is not an 'app store' with built in paywalls or license management like iTunes or google play."
   },
+  "newsHead": {
+    "message": "Latest News"
+  },  
+  "newsSection": {
+    "message": "{P1}QuickFolders is now compatible with the latest version of Thunderbird. This required considerable work of {boldStart}rewriting and testing{boldEnd} all elements interacting with the main page (3pane) of Thunderbird (toolbar buttons, menus, folder tree, drag and drop).{P2}{P1}Thunderbird 115 has been released on July 11th and has a completely new user interface called 'SuperNova'. {P2} {P1}You can still follow the ongoing progress of this work here: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "As this work is exclusively funded by the sale of licenses, please consider buying a license or renewing your previous one if you are interested in using QuickFolders in the future."
+  },  
   "ongoing-work": {
     "message": "The alterations to convert $addonName$ to the new programming model took weeks and were costly. There are many more changes for the next 2022 version. With a complex Add-on like this, expensive work becomes inevitable. Please help us with this.",
     "placeholders": {
@@ -263,6 +275,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "To find out your price, please select one of the following options first. This opens a separate browser window where you may complete the purchase in the web shop."
+  },
+  "pricing.section.hint": {
+    "message": "Note: The price varies depending on the license model, country, VAT rate, current discounts or licenses already purchased."
+  },  
+  "pricing.title": {
+    "message": "Pricing"
   },
   "purchase-a-license": {
     "message": "Purchase a license."
@@ -278,9 +299,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Backup / Restore"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Apply position value!"
   },
   "qf.button.add": {
     "message": "Add!"
@@ -845,6 +863,9 @@
   "qf.label.mainToolbar": {
     "message": "Main Toolbar Elements"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Menu font size (0 for default):"
+  },  
   "qf.label.menus": {
     "message": "Menu Configuration"
   },
@@ -908,9 +929,6 @@
   "qf.label.themes": {
     "message": "Themes:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "QuickFolders Bar Position"
-  },
   "qf.label.versionhistory": {
     "message": "Read Version History…"
   },
@@ -952,6 +970,9 @@
   },
   "qf.menuitem.quickfolders.changeOrderAccess": {
     "message": "C"
+  },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Check license status…"
   },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Remove invalid Tabs"
@@ -1180,6 +1201,15 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "QuickFolders Options"
   },
+  "qf.premium.renew": {
+    "message": "License expires in $daysLeft$ days",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1",
+        "example": "9"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "Your license expired {1} days ago"
   },
@@ -1317,9 +1347,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "For Mac systems who encounter [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = on top of other toolbars; 100 = bottom. High value depends on other Add-ons."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Recent Folders"
@@ -1787,7 +1814,7 @@
     "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
   },
   "special-offer-expiry": {
-    "message": "January 8th"
+    "message": "September 12th"
   },
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
@@ -1893,7 +1920,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 will not trigger quickFilters assistant multiple times anymore when dropping multiple mails to a tab.{L2}{L1}Fixed: Moving mails from different folders via quickMove did not remove these from the menu. [issue 328]{L2} {L1}With custom font size on buttons, submenus also have consistent font size when dragging mail [issue 329]{L2} {L1}Modifications to internal code for triggering the quickFilters filter assistant. These changes will be required by the quickFilters Add-on from version 5.7 and higher.{L2}"
+    "message": "{L1} The menu font size can now be changed for all popup menus, independently of the button font. [issue 394] {L2} {L1} You can now also change the font size of the folder tabs in 'Apple Pills' theme.{L2} {L1} Improved coloring and layout for Apple theme. {L2} {L1} Display localized license expiry date in registration dialog (not as YYYY-MM-DD).{L2}{L1} Resolved keyboard collision with quick filter toolbar; typing [Shift]+[F] and [Shift]+[M] in the search bar triggered the quickJump search. {L2}{L1} In some cases, quickJump erratically activated single message tabs. {L2}{L1} The navigation bar will now always be moved to the top when switching between classic and vertical layout. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

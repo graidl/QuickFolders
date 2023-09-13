@@ -6,6 +6,7 @@
 	For details, please refer to license.txt in the root folder of this extension
 
   END LICENSE BLOCK */
+  var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
 
 // drop target which defers a move to a quickJump operation
 QuickFolders.quickMove = {
@@ -170,11 +171,15 @@ QuickFolders.quickMove = {
 				
 		this.rememberLastFolder(fld, parentName);
     
-    let hasMove = (this.IsCopy.indexOf(false)>=0); // are any message moved, close in case this is a single message tab
-    if (tabMode == 'message' && !hasMove) {
-      // close currentTab!
-      if (currentTab.canClose)
-        tabmail.closeTab(currentTab);
+    let hasMove = (this.IsCopy.includes(false)); // are any message moved, close in case this is a single message tab
+    if (tabMode == "mailMessageTab" && hasMove) {
+      
+      if (QuickFolders.quickMove.Settings.isSingleTabAutoClose) {
+        // close currentTab!
+        if (currentTab.canClose) {
+          tabmail.closeTab(currentTab);
+        }
+      }
     }
         
     util.logDebugOptional('quickMove', 'quickMove.execute() , tabMode = ' + tabMode);
@@ -327,7 +332,7 @@ QuickFolders.quickMove = {
       if (this.Uris.length==1) {
         menu.appendChild(document.createXULElement('menuseparator'));
       }
-      let hdr = messenger.messageServiceFromURI(newUri).messageURIToMsgHdr(newUri);
+      let hdr = MailServices.messageServiceFromURI(newUri).messageURIToMsgHdr(newUri);
       if (hdr) {
         try {
           let label = QuickFolders.Util.getFriendlyMessageLabel(hdr),

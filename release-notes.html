@@ -1,7 +1,7 @@
-<b>Release 5.15.2</b>
-Please note that <b>QuickFolders is compatible with the latest version of Thunderbird (102.6.1)</b> - if you get a message that says otherwise after updating from earlier versions (e.g. Tb91) or <b>if QuickFolders cannot be enabled</b> with the blue slider, simply remove it and reinstall it via "Find more Add-ons" search box on the Extensions tab of Add-ons Manager.
-            
+<b>Release 6.2</b>
 
+Please note that <b>QuickFolders is compatible with the latest version of Thunderbird (115.1)</b> - if you get a message that says otherwise after updating from earlier versions (e.g. Tb91) or <b>if QuickFolders cannot be enabled</b> with the blue slider, simply remove it and reinstall it via "Find more Add-ons" search box on the Extensions tab of Add-ons Manager.
+            
 To support QuickFolders, please <a href="http://sites.fastspring.com/quickfolders/product/quickfolders?referrer=atn-version-page">buy a QuickFolders Pro license</a> here.
 Or get the new cheaper <a href="http://sites.fastspring.com/quickfolders/product/quickfoldersstandard?referrer=qf-version-page" target="_blank">QuickFolders Standard License</a>. This is the preferred way of funding all the ongoing work and improvements.
 
@@ -10,30 +10,40 @@ Read the new <a href="premium.html#featureComparison">comparison chart</a> to se
 You can also <a href="https://quickfolders.org/donate.html#donate">donate from here</a>.
 
 
-<b> Maintenance Fixes </b>
-<li> Version 5.15.2:
 
-will not trigger quickFilters assistant multiple times anymore when dropping multiple mails to a tab.</li>
-<li> Version 5.15.1:
-
-A regression in v5.15 caused all text in popup menus (subfolders / commands) to appear missing for most users. This was because of the default size of 0 being falsely applied as a literal value. <a href="https://github.com/RealRaven2000/QuickFolders/issues/333">[issue 333]</a></li>
-<li> Version 5.15.2 (WIP):
-
-The quickFilters assistant was triggered multiple times when dropping multiple mails to tab or multiple mails are moved using quickMove. This new version will move emails together, as long as they come from an identical source folder. This should prevent multiple assistant windows in the majority of use cases. <a href="https://github.com/RealRaven2000/QuickFolders/issues/335">[issue 335]</a>
-</li>
-        
 <b>Enhancements</b>
 <ul>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/315">[issue 315]</a> Remove the term 'Orphaned Tabs' in all User Interface texts</li>
-<li> Modifications to internal code for triggering the quickFilters filter assistant to avoid "monkey patching" (overwriting) Thunderbird internal functions. These changes are needed from the next version of quickFilters (5.7 and higher) onwards to avoid duplicate prompts for filter creation. </li>
-<li> Set max version to Thunderbird 108 for users of beta version. </b>
+  <li> The menu font size can now be changed for all popup menus, independently of the button font. <a href="https://github.com/RealRaven2000/QuickFolders/issues/394">[issue 394]</a> </li>
+  <li> Folder menus now support Thunderbird compact mode - this will be helpful for tabs with many subfolders. <a href="https://github.com/RealRaven2000/QuickFolders/issues/396">[issue 396]</a></li>
+  <li> You can now also change the font size of the folder tabs in 'Apple Pills' theme.</li>
+  <li> Improved coloring and layout for Apple theme. </li>
+  <li> Display localized license expiry date in registration dialog (not as YYYY-MM-DD).</li>
 </ul>
 
-<b>Bugs Fixed</b>
+<b>Bugfixes</b>
 <ul>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/328">[issue 328]</a> Fixed: Using quickMove to move emails from different source folders didn't remove them from the menu </li>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/329">[issue 329]</a> Fixed inconsistent menu font size when dragging mail to a subfolders of a QuickFolder</li>
-<li> <a href="https://github.com/RealRaven2000/QuickFolders/issues/333">[issue 333]</a> 5.15.1 A regression caused all text in popup menus (subfolders / commands) to appear missing for most users. This was because of the default size of 0 being falsely applied as a literal value. </li>
+<li> Fixed: quickJump switched to matching single mail tab instead of jumping to Folder in current tab. 
+  <a href="https://github.com/RealRaven2000/QuickFolders/issues/389">[issue 389]</a></li>
+<li> Fixed navigation bar (current folder bar) positioning when switching between classic and vertical layout. 
+  <a href="https://github.com/RealRaven2000/QuickFolders/issues/395">[issue 395]</a> </li>
+<li> Also made sure that current folder tab layout is changed when a different theme is selected.</li>
+<li> Resolved keyboard collision with quick filter toolbar; typing [Shift]+[F] and [Shift]+[M] in the search bar triggered the quickJump search.
+  <a href="https://github.com/RealRaven2000/QuickFolders/issues/392">[issue 392]</a></li>
+
+<li> Repaired: set keyboard focus back to thread pane after quickmove</li>
+<li> QuickFolders did not detect if quickFilters assistant started automatically. This is now working even if quickFilters gets restarted from extension manager. <a href="https://github.com/RealRaven2000/QuickFolders/issues/397">[issue 397]</a></li>
 </ul>
 
+<b>Miscellaneous</b>
+<ul>
+  <li> Retired option to set QuickFolders toolbar position. <a href="https://github.com/RealRaven2000/QuickFolders/issues/380">[issue 380]</a></li>
+  <li> After the license was viewed via the menu "check license status", now reset the "renew license" button for the day and return to normal toolbar icon (remove special coloring / message)</li>
+</ul>
+
+
+<b>Known Issues</b>
+<ul>
+<li>Number shortcuts not working - move mail with Option+Shift+Number (Note that [ALT] shortcuts are already taken by Thunderbird, so we need to use CTRL (Windows, Linux) or OPTION (Apple) as modifier to activate tabs.
+  <a href="https://github.com/RealRaven2000/QuickFolders/issues/387">[issue 387]</a></li>
+</ul>
 

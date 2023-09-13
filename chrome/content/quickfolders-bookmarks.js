@@ -7,8 +7,8 @@ For details, please refer to license.txt in the root folder of this extension
 
 END LICENSE BLOCK */
 //QuickFolders.Util.logDebug('Defining QuickFolders.bookmarks...');
-var {Services} = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var { MailUtils } = ChromeUtils.import("resource:///modules/MailUtils.jsm");
+var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
 
 
 // drop target - persistable "reading list"
@@ -113,7 +113,7 @@ QuickFolders.bookmarks = {
         method = forceMethod || prefs.getStringPref('bookmarks.openMethod'),
         msgHdr;
     try {
-      msgHdr = messenger.messageServiceFromURI(entry.Uri).messageURIToMsgHdr(entry.Uri);
+      msgHdr = MailServices.messageServiceFromURI(entry.Uri).messageURIToMsgHdr(entry.Uri);
       if (!msgHdr) return false;
       if ((msgHdr.messageId.toString() + msgHdr.author + msgHdr.subject) == '' 
           && msgHdr.messageSize==0) // invalid message
@@ -127,7 +127,7 @@ QuickFolders.bookmarks = {
       switch (method) {
         case 'currentTab':
           let mode = QuickFolders.Interface.CurrentTabMode,
-              isInTab = (mode == "3pane" || mode == "folder");
+              isInTab = (mode == "mail3PaneTab" || mode == "folder");
 					
           // [Bug 26481] make sure to switch to another tab if that folder is open:
           if (util.CurrentFolder!=msgHdr.folder)
@@ -283,12 +283,13 @@ QuickFolders.bookmarks = {
     if (this.indexOfEntry(newUri) == -1) { // avoid duplicates!
       let chevron = ' ' + "\u00BB".toString() + ' ',
           showFolder = prefs.getBoolPref('bookmarks.folderLabel'),
-          hdr = messenger.messageServiceFromURI(newUri).messageURIToMsgHdr(newUri);
+          hdr = MailServices.messageServiceFromURI(newUri).messageURIToMsgHdr(newUri);
       if (hdr) {
         try {
           let label = util.getFriendlyMessageLabel(hdr);
-          if (showFolder && sourceFolder)
+          if (showFolder && sourceFolder) {
             label = sourceFolder.prettyName + chevron + label;
+          }
           let entry = 
             { 
               Uri:newUri, 
@@ -467,7 +468,7 @@ QuickFolders.bookmarks = {
 		}
 	},  
   
-  getActiveUri: function getActiveUri() {
+  getActiveUri: function() {
     let util = QuickFolders.Util,
         browser = this.getBrowser(),
         tabmail = document.getElementById("tabmail"),
@@ -486,17 +487,17 @@ QuickFolders.bookmarks = {
               theMode = tab.mode ? tab.mode.name : tab.getAttribute("type");
           if (!browser)
             browser = tab.browser;
-          if (theMode == 'folder') {
+          if (theMode == "mail3PaneTab") {
             // if we are in folder mode we might have a message selected
-            if (tab.folderDisplay && tab.folderDisplay.focusedPane && tab.folderDisplay.focusedPane.id =='threadTree') {
-              theMode = 'message';
-            }
+            // if (tab.folderDisplay && tab.folderDisplay.focusedPane && tab.folderDisplay.focusedPane.id =='threadTree') {
+              theMode = "message"; // mailMessageTab - single tab
+            // }
           }
           
           currentType = theMode;
           util.logDebugOptional("bookmarks", "bookmarks.getActiveUri() - Selected Tab Type: " + theMode);
           switch (theMode) {
-            case 'folder':
+            case "mail3PaneTab":
               try {
                 let currentFolder = util.CurrentFolder;
                 currentURI = currentFolder.server.hostName; // password manager shows the host name
@@ -524,51 +525,33 @@ QuickFolders.bookmarks = {
             case 'glodaFacet':         // fall through
             case 'glodaSearch-result': // fall through
             case 'glodaList':          // fall through
-            case 'message':            // fall through => type = msgUri
+            case 'message':            // fall through => type = msgUri (special mode by me)
+            case 'mailMessageTab':
               // find out about currently viewed message
               try {
                 // are multiple mails selected?
-                let selectionCount =
-                  (tab.messageDisplay && gFolderDisplay) ? gFolderDisplay.selectedIndices.length : 0;
+                let selectedMessageUris = [] ; 
+                let selectedMessages = quickFilters.Util.getSelectedMessages(selectedMessageUris);
+                let selectionCount = selectedMessages.length;
+
                 util.logDebugOptional("bookmarks", "selectionCount: " + selectionCount);
                 if (selectionCount>=1) { 
-                  let selectedMessages = gFolderDisplay.selectedMessages; 
                   let uriObjects = [];
                   for (let j=0; j<selectedMessages.length; j++) {
                     let msg = selectedMessages[j];
-                    let uriObject = 
+                    uriObjects.push(
                       {
-                        url: msg.folder.generateMessageURI(msg.messageKey),
+                        url: selectedMessageUris[j] , // msg.folder.generateMessageURI(msg.messageKey)
                         label: msg.mime2DecodedSubject.substring(0, 70), 
                         bookmarkType: 'msgUri', 
                         folder:msg.folder,
                         threadId: msg.threadId,
                         threadParent: msg.threadParent
                       }
-                    uriObjects.push(uriObject);
+                    );
                   }
                   return uriObjects;
                 }
-                // let msg = null;
-                // if (tab.folderDisplay) {
-                  // msg = tab.folderDisplay.selectedMessage;
-                // }
-                // else {
-                  // if (tab.messageDisplay && tab.messageDisplay.selectedCount==1) {
-                    // msg = tab.messageDisplay.displayedMessage;
-                  // }
-                  // else {
-                    // let msgUri = this.alternativeGetSelectedMessageURI (browser);
-                    // if (msgUri) {
-                      // msg = browser.messenger.messageServiceFromURI(msgUri).messageURIToMsgHdr(msgUri);
-                    // }
-                  // }
-                // }
-                // if (!msg) return '';
-                // currentURI = msg.folder.generateMessageURI(msg.messageKey) 
-                // currentLabel = msg.mime2DecodedSubject.substring(0, 70);
-                // currentType = 'msgUri';
-                // currentFolder = msg.folder;
               }
               catch(ex) { 
                 util.logException("Could not retrieve message from context menu", ex);
@@ -625,23 +608,18 @@ QuickFolders.bookmarks = {
     if (btn) btn.collapsed = !isActive;
   } ,
 
-  readStringFile: function readStringFile() {
-    // To read content from file
-		const {OS} = ChromeUtils.import("resource://gre/modules/osfile.jsm");		
-    // To read & write content to file
-    // const {TextDecoder, TextEncoder, OS} = Cu.import("resource://gre/modules/osfile.jsm", {});  
-    
-    let profileDir = OS.Constants.Path.profileDir,
-        path = OS.Path.join(profileDir, "extensions", "quickFoldersBookmarks.json"),
-        // decoder = new TextDecoder(),        // This decoder can be reused for several reads
-        promise = OS.File.read(path, { encoding: "utf-8" }); // Read the complete file as an array - returns Uint8Array 
-    return promise;
+  readStringFile: async function readStringFile() {
+    let profileDir = PathUtils.profileDir,
+        path = PathUtils.join(profileDir, "extensions", "quickFoldersBookmarks.json");
+    if (!(await IOUtils.exists(path))) return null;
+    let data = await IOUtils.readJSON(path, { encoding: "utf-8" }); // Read the complete file as an array - returns Uint8Array 
+    return data;
   } ,
   
   readBookmarksFromJson: function readJson(data) {
     let util = QuickFolders.Util,
         bookmarks = QuickFolders.bookmarks,
-        entries = JSON.parse(data);
+        entries = data;
     util.logDebug ('parsed ' + entries.length + ' entries'); 
     // empty list.
     bookmarks.resetList(false);
@@ -676,74 +654,52 @@ QuickFolders.bookmarks = {
     bookmarks.update();
   } ,
     
-  load: function load() {
+  load: async function load() {
     let util = QuickFolders.Util,
-        bookmarks = QuickFolders.bookmarks; // "this" didn't work
+        bookmarks = QuickFolders.bookmarks; 
     util.logDebug ('bookmarks.load…'); 
-    
-    let promise3;
     try {
-      let promise2 = bookmarks.readStringFile().then (
-        function onSuccess(data) {
-          // populate the bookmarks
-          util.logDebug ('readStringFile() - Success'); 
-          // bookmarks.clearList(); -- clear menu would be better here.
-          bookmarks.readBookmarksFromJson(data);
-        },
-        function onFailure(ex) {
-          util.logDebug ('readStringFile() - Failure: ' + ex); 
-          if (ex.becauseNoSuchFile) {
-            // File does not exist);
-          }
-          else {
-            // Some other error
-            Services.prompt.alert(null, 'QuickFolders - loadCustomMenu', 'Reading the bookmarks file failed\n' + ex);
-          }     
-          // no changes to Entries array
-        }
-      );
-      
-      promise3 = promise2.then(
-        function populateMenu() {
-          util.logDebug ('populateMenu() …'); 
-          let win = QuickFolders.Util.getMail3PaneWindow(),
-              doc = win.document;
-          // QuickFolders.populateMenu(doc);
-          return promise2; // make loadCustomMenu chainable
-        },
-        function onFail(ex) {
-          util.logDebug ('promise2 onFail():\n' + ex); 
-          let win = QuickFolders.Util.getMail3PaneWindow();
-          Services.prompt.alert(null, 'QuickFolders - promise2.then', 'Did not load main menu\n' + ex);
-          return promise2; // make loadCustomMenu chainable
-        }
-      );
+      let data = await bookmarks.readStringFile();
+      if (data) {
+        // populate the bookmarks
+        util.logDebug ("readStringFile() - Success"); 
+        bookmarks.readBookmarksFromJson(data);
+      } else {
+        util.logDebug ("readStringFile() - no data - file doesn't exist"); 
+      }
+      return true;
+    } catch(ex) {
+      if (ex.becauseNoSuchFile) {
+        // File does not exist);
+        util.logDebug ("readStringFile() - exception.becauseNoSuchFile"); 
+      }
+      else {
+        // Some other error
+        Services.prompt.alert(null, 'QuickFolders - loadCustomMenu', 'Reading the bookmarks file failed\n' + ex);
+        // no changes to Entries array
+        util.logException('bookmarks.load()', ex);
+      }     
     }
-    catch(ex) {
-      util.logException('QuickFolders.bookmarks.load()', ex);
-    }
-    return promise3;
+    return false;
   } ,
 
   save: function save()  {
     let util = QuickFolders.Util;
     util.logDebug("bookmarks.save()…");
     try {
-			const {OS} = ChromeUtils.import("resource://gre/modules/osfile.jsm");		
-
       let bookmarks = this, // closure this
-          profileDir = OS.Constants.Path.profileDir,
-          path = OS.Path.join(profileDir, "extensions", "quickFoldersBookmarks.json"),
-          backPath = OS.Path.join(profileDir, "extensions", "quickFoldersBookmarks.json.bak"),
-          promiseDelete = OS.File.remove(backPath),  // only if it exists
+          profileDir = PathUtils.profileDir,
+          path = PathUtils.join(profileDir, "extensions", "quickFoldersBookmarks.json"),
+          backPath = PathUtils.join(profileDir, "extensions", "quickFoldersBookmarks.json.bak"),
+          promiseDelete = IOUtils.remove(backPath),  // only if it exists
           promiseBackup = promiseDelete.then(
         function () { 
-          util.logDebug ('OS.File.move is next…'); 
-          OS.File.move(path, backPath); 
+          util.logDebug ('Backup - IOUtils.move is next…'); 
+          IOUtils.move(path, backPath); 
         },
         function failedDelete(fileError) { 
-          util.logDebug ('OS.File.remove failed for reason:' + fileError); 
-          OS.File.move(path, backPath); 
+          util.logDebug ('IOUtils.remove failed for reason: ' + fileError); 
+          IOUtils.move(path, backPath); 
         }
       );
 
@@ -753,7 +709,7 @@ QuickFolders.bookmarks = {
           let outString = JSON.stringify(entity, null, '  '); // prettify
           try {
             // let theArray = new Uint8Array(outString);
-            let promise = OS.File.writeAtomic(path, outString, { encoding: "utf-8"});
+            let promise = IOUtils.writeUTF8(path, outString);
             promise.then(
               function saveSuccess(byteCount) {
                 util.logDebug ('successfully saved ' + bookmarks.Entries.length + ' bookmarks [' + byteCount + ' bytes] to file');

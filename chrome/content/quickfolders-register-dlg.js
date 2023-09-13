@@ -59,6 +59,12 @@ var Register = {
 			}
 				
       getElement('licenseDate').value = decryptedDate; // invalid ??
+      if (decryptedDate) { // [issue 391]
+        let d = new Date(decryptedDate);
+        let ds = d.toLocaleDateString();
+        if (ds) { getElement('licenseDate').value = ds; }
+      }
+      
 			if (licenseInfo.status == "Expired" || licenseInfo.status == "Valid") {
 				let btnDomainLicense = getElement('btnDomainLicense'),
 				    btnStdLicense = getElement('btnStdLicense');
@@ -145,20 +151,20 @@ var Register = {
     getElement('qfLicenseTerm').classList.remove('expired');
 		switch(licenseInfo.status) {
 			case "Expired":
-			  getElement("licenseDateLabel").value = util.getBundleString("qf.register.licenseValid.expired")
+			  getElement("licenseDateLabel").textContent = util.getBundleString("qf.register.licenseValid.expired")
 				getElement("qfLicenseTerm").classList.add("expired");
 			  break;
 			case "Valid":
 			  btnProLicense.classList.remove("register"); // remove the "pulsing effect" if license is valid.
-        getElement("licenseDateLabel").value = util.getBundleString("qf.label.licenseValid");
+        getElement("licenseDateLabel").textContent = util.getBundleString("qf.label.licenseValid");
 			  break;
 			case "Empty":
 			case "NotValidated":
-				getElement("licenseDateLabel").value = " ";
+				getElement("licenseDateLabel").textContent = " ";
 			  break;
 			default: // default class=register will animate the button
         let txt = "License Status: " + licenseInfo.description;
-			  getElement("licenseDateLabel").value = txt;
+			  getElement("licenseDateLabel").textContent = txt;
         util.logToConsole("Registration Problem\n" + txt + "\nDecrypted part: " + licenseInfo.decryptedPart);
         
 		}

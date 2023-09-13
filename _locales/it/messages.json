@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "Se si spostano messaggi in questa cartella vengono segnati come 'Non letti'."
   },
+  "commands.toggleFolderTree": {
+    "message": "Attiva/disattiva la visibilità dell'albero delle cartelle"
+  },
   "cost-of-independence": {
     "message": "Lo sviluppo del software costa tempo e denaro: a differenza di molte app della piattaforma, i componenti aggiuntivi non sono scritti da grandi aziende, né sono sponsorizzati in alcun modo da Mozilla."
   },
@@ -192,6 +195,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Attualmente Thunderbird non consente ai componenti aggiuntivi di sovrascrivere queste scorciatoie, stiamo cercando di implementare una soluzione alternativa al più presto."
+  },
   "lastName.label": {
     "message": "Cognome:"
   },
@@ -204,9 +210,6 @@
   },
   "licenseComparison": {
     "message": "Per confrontare le caratteristiche delle diverse versioni, {linkStart}leggi questo elenco{linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Nuovo sistema di licenze"
   },
   "licenseTypes": {
     "message": "QuickFolders offre due licenze, Standard e Pro; questi sono necessari per stare al passo con i cambiamenti nella piattaforma Thunderbird e per finanziare Innovazioni e riparazioni dell'Add-on. Poiché le modifiche che potenzialmente interrompono la funzionalità dell'estensione vengono implementate ogni anno, la licenza sarà valida anche per 1 anno."
@@ -241,6 +244,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla fornisce solo una piattaforma di base per fornire il nostro software a voi, utenti finali. Se abbiamo bisogno di chiedere ai nostri utenti il pagamento o il supporto non possiamo farlo da addons.thunderbird.net - non è un 'app store' con paywall integrati o gestione delle licenze come iTunes o Google Play."
   },
+  "newsHead": {
+    "message": "Ultime notizie"
+  },
+  "newsSection": {
+    "message": "{P1}È disponibile una versione completamente riscritta di QuickFolders per la nuova interfaccia utente di Thunderbird SuperNova. Thunderbird 115 verrà distribuito a tutti gli utenti che hanno gli aggiornamenti abilitati nelle prossime settimane e QuickFolders verrà quindi aggiornato automaticamente.{P2} {P1}Puoi leggere l'avanzamento e la quantità di modifiche per questo lavoro qui: [issue 351]{P2} "
+  },
+  "newsSection.license": {
+    "message": "Questo lavoro è finanziato esclusivamente dalla vendita di licenze, prendi in considerazione l'acquisto di una licenza o il rinnovo di quella precedente se sei interessato a utilizzare QuickFolders in futuro."
+  },
   "ongoing-work": {
     "message": "Le modifiche per convertire $addonName$ nel nuovo modello di programmazione hanno richiesto settimane ed erano costose. Ci sono molte altre modifiche per la prossima versione del 2022. Con un add-on complesso come questo, il lavoro costoso diventa inevitabile. Per favore aiutaci con questo.",
     "placeholders": {
@@ -249,6 +261,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "Per scoprire il tuo prezzo, seleziona prima una delle seguenti opzioni. Si apre una finestra separata del browser in cui è possibile completare l'acquisto nel negozio online."
+  },
+  "pricing.section.hint": {
+    "message": "Nota: il prezzo varia a seconda del modello di licenza, del paese, dell'aliquota IVA, degli sconti in corso o delle licenze già acquistate."
+  },  
+  "pricing.title": {
+    "message": "Prezzi"
   },
   "purchase-a-license": {
     "message": "Acquista una licenza."
@@ -264,9 +285,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Backup/Ripristi"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Inserire un valore relativo alla posizione!"
   },
   "qf.button.add": {
     "message": "Aggiungi!"
@@ -828,6 +846,9 @@
   "qf.label.mainToolbar": {
     "message": "Elementi della barra degli strumenti principale"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Dimensione del carattere del menu (0 per impostazione predefinita):"
+  },
   "qf.label.menus": {
     "message": "Configurazione menu"
   },
@@ -888,9 +909,6 @@
   "qf.label.themes": {
     "message": "Temi:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "Posizione della barra di QuickFolders"
-  },
   "qf.label.versionhistory": {
     "message": "Leggi la cronologia delle versioni…"
   },
@@ -933,6 +951,9 @@
   "qf.menuitem.quickfolders.changeOrderAccess": {
     "message": "M"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Controlla lo stato della licenza…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Rimuovi le schede non valide"
   },
@@ -1139,6 +1160,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "Opzioni di QuickFolders"
   },
+  "qf.premium.renew": {
+    "message": "La licenza scade tra $daysLeft$ giorni",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "La licenza è scaduta {1} giorni fa"
   },
@@ -1276,9 +1305,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Per i MacOS soggetti al [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = sopra tutte le altre barre degli strumenti; 100 = sotto a tutte. L'attribuzione di un valore elevato è funzione della presenza di altre estensioni."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Cartelle recenti"
@@ -1727,7 +1753,7 @@
     "message": "Quando esegui l'upgrade da Standard, ricevi un anno intero di licenza dalla data di acquisto, indipendentemente dalla data di scadenza della tua licenza precedente."
   },
   "special-offer-expiry": {
-    "message": "8 gennaio"
+    "message": "12 settembre"
   },
   "special-offer-head": {
     "message": "Aiutaci a mantenere la compatibilità con $addon$",
@@ -1833,7 +1859,7 @@
     "message": "Leggi il registro delle modifiche dettagliato qui (solo in inglese):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 non attiverà più l'assistente quickFilters più volte quando si rilasciano più messaggi in una scheda.{L2}{L1}Risolto: lo spostamento di messaggi da cartelle diverse tramite quickMove non li rimuoveva dal menu. [issue 328]{L2} {L1}Con la dimensione del carattere personalizzata sui pulsanti, anche i sottomenu hanno dimensioni del carattere coerenti durante il trascinamento della posta [issue 329]{L2} {L1}Modifiche al codice interno per l'attivazione dell'assistente filtro quickFilters. Queste modifiche saranno richieste dal componente aggiuntivo quickFilters dalla versione 5.7 e successive.{L2}"
+    "message": "{L1} Ora è possibile cambiare la dimensione del carattere del menu per tutti i menu a comparsa, indipendentemente dalla dimensione del carattere del pulsante. [issue 394] {L2} {L1} Ora è possibile anche cambiare la dimensione del carattere delle schede delle cartelle nel tema 'Apple Pills'.{L2} {L1} Migliorato il colore e il layout per il tema Apple. {L2} {L1} Mostra la data di scadenza della licenza localizzata nella finestra di dialogo di registrazione (non come AAAA-MM-GG).{L2}{L1} Risolto il conflitto della tastiera con la barra degli strumenti del filtro rapido; digitare [Shift]+[F] e [Shift]+[M] nella barra di ricerca attivava la ricerca quickJump. {L2}{L1} In alcuni casi, quickJump attivava in modo erratico le schede dei messaggi singoli. {L2}{L1} La barra di navigazione verrà ora sempre spostata in alto durante il passaggio tra il layout classico e quello verticale. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

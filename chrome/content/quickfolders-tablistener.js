@@ -9,44 +9,34 @@
 
 ///// tab listener watches tabmail (mail tabs)
 QuickFolders.TabListener = {
-  select: function(evt){
+  selectTab: function(evt){
     try {
       if (QuickFolders) {
         let util = QuickFolders.Util,
             QI = QuickFolders.Interface,
-            tabmail = document.getElementById("tabmail"),
-            idx = QuickFolders.tabContainer.selectedIndex;
-        idx = idx || 0;
-        util.logDebugOptional("listeners.tabmail,categories", "TabListener.select() - tab index = " + idx);
-				let info = util.getTabInfoByIndex(tabmail, idx);  // tabmail.tabInfo[idx]
+            tabmail = document.getElementById("tabmail");
+        util.logDebugOptional("listeners.tabmail,categories", "TabListener.select() - ");
+				let info = tabmail.currentTabInfo;
 				if (!info) { return; }
 					
-        let tabMode = util.getTabMode(info);
+        let tabMode = QI.CurrentTabMode; // util.getTabMode(info);
 				
-				let isToggleToolbar = false,
-				    toolbarElement = isToggleToolbar ? QuickFolders.Toolbar : null;
-        util.logDebugOptional("listeners.tabmail", "tabMode = " + tabMode + "\nisToggleToolbar = " + isToggleToolbar);
-				
-				if (isToggleToolbar) {
-					let isCollapsed = 
-						!(tabMode == 'message' || tabMode == 'folder' || tabMode == '3pane' || tabMode == 'glodaList');
-					util.logDebugOptional("listeners.tabmail", "Setting Toolbar collapsed to " + isCollapsed);
-					toolbarElement.collapsed = isCollapsed;
-				}
+        util.logDebugOptional("listeners.tabmail", "tabMode = " + tabMode, info );
 				
         let wasRestored = false;
-        if (tabMode == "folder" && QuickFolders.Preferences.isDebugOption("listeners.tabmail") && typeof info.QuickFoldersCategory == "undefined") {
+        if ((tabMode == "mail3PaneTab" || tabMode == "mailMessageTab")
+             && typeof info.QuickFoldersCategory == "undefined") {
           // need to retrieve the info from the session store!
-          console.log("{LISTENERS.TABMAIL}\nMissing QuickFoldersCategory in tabInfo:", info);
+          if (QuickFolders.Preferences.isDebugOption("listeners.tabmail")) {
+            console.log("{LISTENERS.TABMAIL}\nMissing QuickFoldersCategory in tabInfo:", info);
+          }
+
           let lastCats = QuickFolders.Preferences.getStringPref("lastActiveCategories"); // last one looked at
           if (lastCats) {
             console.log(`{LISTENERS.TABMAIL} select category ${lastCats}`);
             QI.selectCategory(lastCats, false);
             wasRestored = true;
           }
-          // tabmail.restoreTab(tabmail.tabs[idx]);
-          // Tb102 needs a new method for persisting categories.
-          console.log("{LISTENERS.TABMAIL}\nRESTORE FROM SESSION OR LOCAL STORAGE??", info);
         }        
         
          // restore the category
@@ -58,15 +48,15 @@ QuickFolders.TabListener = {
             util.logDebugOptional("listeners.tabmail", `After selectCategory(${info.QuickFoldersCategory}) - isFolderUpdated =${isFolderUpdated}`);
           }
           // do not select folder if selectCategory had to be done
-          if (!isFolderUpdated)
-            QI.setFolderSelectTimer();	
+          if (!isFolderUpdated) {
+            QI.setFolderSelectTimer();
+          }
         }
 
         
-        if (tabMode == 'message') {
+        if (tabMode == "message" || tabMode == "mailMessageTab") { // "mailMessageTab"
           let msg = null, fld = null;
-          if (info.messageDisplay)
-            msg = info.messageDisplay.displayedMessage;
+          msg = info.message || (info.messageDisplay ? info.messageDisplay.displayedMessage : null);
           if (msg) fld = msg.folder;
           if (fld) {
             // reflect in current folder toolbar!
@@ -75,64 +65,49 @@ QuickFolders.TabListener = {
             QI.lastTabSelected = null;
             QI.setTabSelectTimer();
           }
-          else 
+          else {
             util.logDebug("TabListener single message - could not determine currently displayed Message.");
-        }
-        else
-        {
+          }
+        } else {
           // Do not switch to current folder's category, if current tab has another selected!
-          if (!info.QuickFoldersCategory) {
-            if (tabMode == "folder") {
-              // there is no need for this if it is not a mail tab.
-              QI.setTabSelectTimer();
-            }
-            else {
-              // should we initialize the (navigation) buttons on CurrentFolderTab in case this is a search folder?
-              if (!QI.CurrentFolderTab.collapsed && tabMode !="contentTab") {
-                QI.initCurrentFolderTab(QI.CurrentFolderTab, null, null, info);
-              }
-            }
+          if (tabMode=="mail3PaneTab" && !info.QuickFoldersCategory) {
+            QI.setTabSelectTimer(); // there is no need for this if it is not a mail tab.
           }
         }
         
         // for non-folder tabs: reset lastTabSelected to force refresh of current folder 
         // when we go back to a folder tab
-        if (tabMode != "folder")
+        if (tabMode != "mail3PaneTab") {
           QI.lastTabSelected = null;
+        }
       }
     }
-    catch(e) {QuickFolders.LocalErrorLogger("Exception in Item event - calling mailTabSelected:\n" + e)};
+    catch(e) {
+      QuickFolders.LocalErrorLogger("Exception in Item event - calling mailTabSelected:\n" + e)
+    };
   },
   
   closeTab: function(evt) {
     let tabmail = document.getElementById("tabmail");
-    if (["folder","message"].includes(evt.detail.tabInfo.mode.type)) {
+    if (["folder","message","mail3PaneTab"].includes(evt.detail.tabInfo.mode.type)) {
       let info = evt.detail.tabInfo;
       QuickFolders.Util.logDebugOptional("listeners.tabmail", "TabListener.closeTab() - " + info.title);
-      QuickFolders.Interface.storeTabSession("remove", info);
     }
   } ,
   
   newTab: function(evt) {
-    let tabmail = document.getElementById("tabmail");
-    // evt.detail.tabInfo.tabId 
-    if (["folder","message"].includes(evt.detail.tabInfo.mode.type)) {
-      let newIndex = evt.detail.tabInfo.tabId;
-      QuickFolders.Util.logDebugOptional("listeners.tabmail", "TabListener.newTab()  - newIndex = " + newIndex);
-      let newTabInfo = tabmail.tabInfo.find(e => e == evt.detail.tabInfo);
+    if (["folder","message","mail3PaneTab"].includes(evt.detail.tabInfo.mode.name)) { // ,"mailMessageTab"
+      let newTabInfo = evt.detail.tabInfo;
       if (newTabInfo) {
         newTabInfo.QuickFoldersCategory = QuickFolders.Interface.currentActiveCategories;
-        QuickFolders.Interface.storeTabSession();
       }
     }
   } ,
   
   moveTab: function(evt) {
-    let tabmail = document.getElementById("tabmail");
-    let idx = QuickFolders.tabContainer.selectedIndex;
+    let idx = QuickFolders.tabContainer.tabbox.selectedIndex;
     idx = idx || 0;
     QuickFolders.Util.logDebugOptional("listeners.tabmail", "TabListener.moveTab()  - idx = " + idx);
-    QuickFolders.Interface.storeTabSession();
   } 
 }
 

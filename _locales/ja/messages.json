@@ -76,6 +76,9 @@
   "chkIgnoreUnread.tooltip": {
     "message": "フォルダに未読のメールが含まれていても、太字または未読のカウントを表示しないようにします"
   },
+  "commands.toggleFolderTree": {
+    "message": "フォルダーツリーの表示/非表示を切り替えます"
+  },
   "cost-of-independence": {
     "message": "ソフトウェア開発には時間とお金がかかります - 多くのプラットフォームアプリとは異なり、アドオンは大企業によって作成されているわけではなく、Mozilla による支援もありません。"
   },
@@ -183,6 +186,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "現在、Thunderbird はこれらのショートカットをアドオンが上書きすることを許可していません。近々回避策を実装しようとしています。"
+  },
   "lastName.label": {
     "message": "姓:"
   },
@@ -195,9 +201,6 @@
   },
   "licenseComparison": {
     "message": "異なるバージョンの機能を比較するには、{linkStart}このリストを読んでください{linkEnd}。"
-  },
-  "licenseHead": {
-    "message": "新しいライセンスシステム"
   },
   "licenseTypes": {
     "message": "QuickFoldersは、StandardとProの2つのライセンスを提供します。 これらは、Thunderbirdプラットフォームの変更に対応し、アドオンのイノベーションと修理に資金を提供するために必要です。 拡張機能を壊す可能性のある変更は毎年展開されるため、ライセンスも1年間有効です。"
@@ -232,6 +235,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla は、エンドユーザーであるあなたにソフトウェアを提供するための基本的なプラットフォームのみを提供します。ユーザーに支払いやサポートを依頼する必要がある場合、addons.thunderbird.net からこれを行うことはできません。これは、アプリ内決済機能や、iTunes や Google Play のようなライセンス管理が組み込まれた「アプリストア」ではありません。"
   },
+  "newsHead": {
+    "message": "最新ニュース"
+  },
+  "newsSection": {
+    "message": "{P1}完全に書き直されたバージョンの QuickFolders が、新しい Thunderbird SuperNova UI で利用可能です。 Thunderbird 115 は、今後数週間にわたってアップデートが有効になっているすべてのユーザーに展開され、QuickFolders は自動的にアップデートされます。{P2} {P1}この作業の進捗状況と変更量については、こちらで確認できます: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "この作業は独占的に資金提供されています。 ライセンスの販売により、将来的に QuickFolders を使用することに関心がある場合は、ライセンスを購入するか、以前のライセンスを更新することを検討してください。"
+  },
   "ongoing-work": {
     "message": "$addonName$を新しいプログラミングモデルに変換するための変更には数週間かかり、費用がかかりました。 次の2022バージョンにはさらに多くの変更があります。 このような複雑なアドオンを使用すると、コストのかかる作業が避けられなくなります。 これで私たちを助けてください。",
     "placeholders": {
@@ -240,6 +252,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "価格を確認するには、まず次のオプションのいずれかを選択してください。 これにより、別のブラウザ ウィンドウが開き、ウェブ ショップでの購入を完了することができます。"
+  },
+  "pricing.section.hint": {
+    "message": "注: 価格は、ライセンス モデル、国、VAT 率、現在の割引、または購入済みのライセンスによって異なります。"
+  },  
+  "pricing.title": {
+    "message": "価格"
   },
   "purchase-a-license": {
     "message": "ライセンスを購入する。"
@@ -786,6 +807,9 @@
   "qf.label.mainToolbar": {
     "message": "メインツールバーの要素"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "メニューフォントサイズ（0 はデフォルト）："
+  },  
   "qf.label.menus": {
     "message": "メニュー設定"
   },
@@ -882,6 +906,9 @@
   "qf.menuitem.quickfolders.changeOrder": {
     "message": "ブックマークを並び替える"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "ライセンスのステータスを確認…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "無効なタブを削除する"
   },
@@ -1075,6 +1102,14 @@
   },
   "qf.prefwindow.quickfolders.options": {
     "message": "QuickFolders オプション"
+  },
+  "qf.premium.renew": {
+    "message": "ライセンスは $daysLeft$ 日後に期限切れになります",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
   },
   "qf.premium.renewLicense.tooltip": {
     "message": "ライセンスの有効期限が {1} 日前に切れています"
@@ -1613,7 +1648,7 @@
     "message": "Standardからアップグレードすると、以前のライセンスの有効期限に関係なく、購入日から1年間のライセンス期間が与えられます。"
   },
   "special-offer-expiry": {
-    "message": "1月8日"
+    "message": "9月12日"
   },
   "special-offer-head": {
     "message": "$addon$の互換性を維持するのに役立ちます",
@@ -1719,7 +1754,7 @@
     "message": "ここで詳細な変更ログを読んでください（英語のみ）："
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 では、複数のメールをタブにドロップしても、quickFilters アシスタントが複数回トリガーされなくなりました。{L2}{L1}修正: QuickMove を使用して別のフォルダからメールを移動しても、これらがメニューから削除されませんでした。 [issue 328]{L2} {L1}ボタンのカスタム フォント サイズを使用すると、メールをドラッグするときにサブメニューのフォント サイズも一定になる [issue 329]{L2} {L1}quickFilters フィルター アシスタントをトリガーするための内部コードの変更。 これらの変更は、バージョン 5.7 以降の quickFilters アドオンで必要になります。{L2}"
+    "message": "{L1} すべてのポップアップメニューのメニューフォントサイズをボタンフォントサイズとは独立して変更できるようになりました。[issue 394] {L2} {L1} 'Apple Pills' テーマのフォルダータブのフォントサイズも変更できるようになりました。{L2} {L1} Appleテーマの色彩とレイアウトが改善されました。 {L2} {L1} 登録ダイアログにローカライズされたライセンス有効期限の表示（YYYY-MM-DDではありません）。{L2}{L1} クイックフィルターツールバーとのキーボード衝突が解消されました。検索バーで[Shift]+[F]および[Shift]+[M]を入力すると、quickJump検索がトリガされます。 {L2}{L1} 一部の場合、quickJumpが不安定に単一メッセージタブをアクティブ化していました。 {L2}{L1} クラシックレイアウトと垂直レイアウトを切り替える際に、ナビゲーションバーは常に上部に移動します。[issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

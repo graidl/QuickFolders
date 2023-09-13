@@ -1,6 +1,9 @@
 {
   "_l10nstatus": {
-    "message": "SPLASH"
+    "message": "SPLASH+LICENSE"
+  },
+  "account.label": {
+    "message": "Vyberte účet:"
   },
   "active-version-info": {
     "description": "The boldStart and boldEnd parts will be replaced with html tags",
@@ -31,6 +34,27 @@
   "btn-want-to-donate": {
     "message": "Chci pomoci s jednorázovým darem."
   },
+  "buyDomainLicense.button": {
+    "message": "Koupit licenci na domény"
+  },
+  "buyDomainLicense.instruct": {
+    "message": "Potřebujete Pro Licence pro společnost s více než pěti uživateli? Získání licence na domény bude fungovat levněji:"
+  },
+  "buyLicense.instruct": {
+    "message": "Chcete používat všechny prémiové funkce bez omezení? Získejte licenci quickFilters Pro. Je vázán na vaši osobní e-mailovou adresu a lze jej použít ve více instalacích."
+  },
+  "buyProLicense.button": {
+    "message": "Koupit licenci Pro!"
+  },
+  "buyStandardLicense.button": {
+    "message": "Koupit standardní licenci!"
+  },
+  "buyStandardLicense.instruct": {
+    "message": "Nemůžete si dovolit prémiové funkce? Získejte vysoce dostupnou standardní licenci a pokračujte v testování prémiových funkcí."
+  },
+  "commands.toggleFolderTree": {
+    "message": "Přepnout viditelnost stromu složek"
+  },
   "cost-of-independence": {
     "message": "Vývoj softwaru stojí čas a peníze - na rozdíl od mnoha aplikací na platformě nejsou doplňky napsány velkými korporacemi, ani nejsou žádným způsobem sponzorovány společností Mozilla."
   },
@@ -40,9 +64,24 @@
   "donate-heading": {
     "message": "Pomozte darováním!"
   },
+  "email.label": {
+    "message": "e-mailem:"
+  },
+  "enterLicenseKey.button": {
+    "message": "Zadejte licenční klíč…"
+  },
+  "enterLicenseKey.tooltip": {
+    "message": "Zadejte kód licenčního klíče, který vám byl zaslán prostřednictvím e-mailu."
+  },  
   "extend-your-license": {
     "message": "Zvažte prodloužení licence o rok."
   },
+  "firstName.label": {
+    "message": "Jméno:"
+  },
+  "getQuickFolders": {
+    "message": "Licence QuickFolders"
+  },  
   "heading-installed": {
     "description": "page heading. first placeholder will be replaced with Add-on name",
     "message": "Úspěšně nainstalován $addonName$",
@@ -63,6 +102,15 @@
       }
     }
   },
+  "intro": {
+    "message": "Roční licence pro QuickFolders Pro vám poskytuje všechny prémiové funkce za rok. To nám také umožňuje další podporu a růst produktu a proměnit ho v něco, co je ještě úžasnější."
+  },
+  "keyshortcuts.news": {
+    "message": "V současné době Thunderbird nedovoluje doplňkům přepsat tyto zkratky, brzy se pokusíme implementovat provizorní řešení."
+  },
+  "lastName.label": {
+    "message": "Příjmení:"
+  },  
   "label-remind-me": {
     "message": "Připomenout znovu za $countDays$ dní.",
     "placeholders": {
@@ -78,9 +126,6 @@
   },
   "licenseComparison": {
     "message": "Chcete -li porovnat funkce různých verzí, {linkStart}přečtěte si tento seznam{linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Nový licenční systém"
   },
   "licenseTypes": {
     "message": "QuickFolders nabízí dvě licence, Standard a Pro; jsou nezbytné k udržení kroku se změnami na platformě Thunderbird a k financování inovací a oprav doplňku. Protože změny, které potenciálně narušují funkce rozšíření, jsou vydávány každoročně, licence bude také platná po dobu 1 roku."
@@ -115,6 +160,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla poskytuje pouze základní platformu pro doručování našeho softwaru vám, koncovým uživatelům. Pokud potřebujeme požádat naše uživatele o platbu nebo podporu, nemůžeme to udělat z addons.thunderbird.net - nejedná se o „obchod s aplikacemi“ s vestavěnými paywally nebo správou licencí, jako je iTunes nebo Google Play."
   },
+  "newsHead": {
+    "message": "Poslední zprávy"
+  },
+  "newsSection": {
+    "message": "{P1}QuickFolders je nyní kompatibilní s nejnovější verzí Thunderbirdu. To vyžadovalo značnou práci {boldStart}přepsání a testování{boldEnd} všech prvků interagujících s hlavní stránkou (3panel) Thunderbirdu (tlačítka na panelu nástrojů, nabídky, strom složek, přetažení).{P2} {P1}Thunderbird 115 byl poprvé vydán 11. července a má zcela nové uživatelské rozhraní nazvané 'SuperNova'. {P2} {P1}Probíhající postup těchto prací můžete stále sledovat zde: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "Vzhledem k tomu, že tato práce je financována výhradně z prodeje licencí, zvažte prosím zakoupení licence nebo obnovení předchozí licence, pokud máte zájem používat QuickFolders v budoucnu."
+  },
   "ongoing-work": {
     "message": "Změny převodu $addonName$ na nový programovací model trvaly týdny a byly nákladné. Pro příští verzi 2022 existuje mnoho dalších změn. S komplexním doplňkem, jako je tento, se drahá práce stává nevyhnutelnou. Pomozte nám s tím.",
     "placeholders": {
@@ -124,11 +178,29 @@
       }
     }
   },
+  "pricing.section": {
+    "message": "Chcete-li zjistit svou cenu, vyberte nejprve jednu z následujících možností. Otevře se samostatné okno prohlížeče, kde můžete dokončit nákup v internetovém obchodě."
+  },
+  "pricing.section.hint": {
+    "message": "Poznámka: Cena se liší v závislosti na modelu licence, zemi, sazbě DPH, aktuálních slevách nebo již zakoupených licencích."
+  },
+  "pricing.title": {
+    "message": "Ceny"
+  },  
   "purchase-a-license": {
     "message": "Kupte si licenci."
   },
   "purchase-heading": {
     "message": "Nákup licence!"
+  },
+  "qf.label.haveLicense": {
+    "message": "Už máte licenci?"
+  },
+  "qf.label.licenseValid": {
+    "message": "Vaše licence je platná do:"
+  },  
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Zkontrolujte stav licence…"
   },
   "qf.menuitem.quickfolders.splash": {
     "message": "Nejnovější aktualizace Novinky…"
@@ -139,6 +211,29 @@
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
+      }
+    }
+  },
+  "qf.notification.premium.btn.extendLicense": {
+    "message": "Rozšířit licenci"
+  },
+  "qf.notification.premium.btn.extendLicense.tooltip": {
+    "message": "Tím se prodlouží aktuální licenční datum o 1 rok. Je to obvykle levnější než nová licence."
+  },
+  "qf.notification.premium.btn.getLicense": {
+    "message": "Koupit licenci"
+  },
+  "qf.notification.premium.btn.renewLicense": {
+    "message": "Obnovit licenci"
+  },
+  "qf.notification.premium.btn.upgrade": {
+    "message": "Upgradujte na Pro"
+  },
+  "qf.premium.renew": {
+    "message": "Platnost licence vyprší za $daysLeft$ dní",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
       }
     }
   },
@@ -188,7 +283,7 @@
     "message": "Když upgradujete ze Standardu, získáte licenční období na jeden celý rok od data nákupu bez ohledu na datum vypršení platnosti vaší předchozí licence."
   },
   "special-offer-expiry": {
-    "message": "8. ledna"
+    "message": "12. září"
   },
   "special-offer-head": {
     "message": "Pomozte zachovat kompatibilitu $addon$",
@@ -226,6 +321,9 @@
       }
     }
   },
+  "testDrive": {
+    "message": "Standardní licence vám poskytuje některé funkce, které byly dříve označeny jako prémiové, a odstraňuje omezení nefinancované verze. Financuje údržbu s další verzí Thunderbirdu a převod na moderní architekturu rozšíření pošty založenou na API."
+  },  
   "thanks-for-installing-intro": {
     "message": "Děkujeme, že jste nainstalovali $addonName$.",
     "placeholders": {
@@ -257,6 +355,12 @@
     "description": "disclaimer.",
     "message": "překlady poskytované google"
   },
+  "updates.title": {
+    "message": "Aktualizace"
+  },
+  "updatesExpiry": {
+    "message": "QuickFolders Pro bude automaticky aktualizován jako obvykle pomocí addons.thunderbird.net. Po uplynutí roku můžete obnovit licenci nebo zachovat používání prémiových funkcí za stejných podmínek jako uživatelé, kteří jsou zdarma. Funkce „Premium Exclusive“ budou vyžadovat platný registrační klíč."
+  },  
   "whats-new-btn": {
     "message": "Co je nového?"
   },
@@ -267,7 +371,7 @@
     "message": "Přečtěte si podrobný protokol změn zde (pouze v angličtině):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 již při přesouvání více e-mailů na kartu vícekrát nespustí asistenta quickFilters.{L2}{L1}Opraveno: Přesouvání e-mailů z různých složek pomocí quickMove je neodstranilo z nabídky. [issue 328]{L2} {L1}S vlastní velikostí písma na tlačítkách mají podnabídky také konzistentní velikost písma při přetahování pošty [issue 329]{L2} {L1}Úpravy interního kódu pro spouštění asistenta filtrování quickFilters. Tyto změny bude vyžadovat doplněk quickFilters od verze 5.7 a vyšší.{L2}"
+    "message": "{L1} Nyní lze změnit velikost písma nabídek všech vyskakovacích menu, nezávisle na písmu tlačítek. [problém 394] {L2} {L1} Nyní lze také změnit velikost písma záložek složek v tématu 'Jablečné pilulky'.{L2} {L1} Vylepšené zbarvení a rozvržení pro téma Apple. {L2} {L1} Zobrazit lokalizované datum vypršení platnosti licence v dialogovém okně registrace (nikoli ve formátu RRRR-MM-DD).{L2}{L1} Vyřešen konflikt klávesnice s panelovým nástrojem rychlého filtru; psaní [Shift]+[F] a [Shift]+[M] do vyhledávacího pole spouštělo rychlé vyhledávání. {L2}{L1} V některých případech quickJump nepravidelně aktivovával karty jednotlivých zpráv. {L2}{L1} Navigační panel bude nyní vždy přesunut nahoru při přepínání mezi klasickým a vertikálním uspořádáním. [problém 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
@@ -278,5 +382,20 @@
         "example": "QuickFolders"
       }
     }
-  }
+  },
+  "yearlyLicense.premiumFeatures": {
+    "message": "QuickFolders Pro vám poskytuje neomezený přístup k prémiovým funkcím."
+  },
+  "yearlyLicense.premiumFeatures.moreInfoLink": {
+    "message": "Další informace o prémiových funkcích."
+  },
+  "yearlyLicense.title": {
+    "message": "Roční licence"
+  },
+  "yearlyLicense.usageTerm": {
+    "message": "Licence je určena pro vaše osobní použití a je vázána na vaši e-mailovou adresu. Můžete ji nainstalovat na více e-mailových klientů, pokud jsou nakonfigurováni pro použití této adresy."
+  },
+  "yearlyLicense.usageTerm1": {
+    "message": "Jakékoliv další e-mailové adresy nejsou problém - nevyžadují samostatnou licenci. V případě dotazů mě můžete kontaktovat na záložce Podpora."
+  }  
 }

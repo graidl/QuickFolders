@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "Als u berichten naar deze map verplaatst, worden ze als ongelezen gemarkeerd."
   },
+  "commands.toggleFolderTree": {
+    "message": "Schakel de zichtbaarheid van de mappenboom in"
+  },
   "cost-of-independence": {
     "message": "Softwareontwikkeling kost tijd en geld - in tegenstelling tot veel platform-apps worden add-ons niet geschreven door grote bedrijven en worden ze op geen enkele manier gesponsord door Mozilla."
   },
@@ -195,6 +198,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Op dit moment staat Thunderbird niet toe dat add-ons deze snelkoppelingen overschrijven. We proberen binnenkort een oplossing te implementeren."
+  },
   "lastName.label": {
     "message": "Achternaam:"
   },
@@ -207,9 +213,6 @@
   },
   "licenseComparison": {
     "message": "Om de kenmerken van de verschillende versies te vergelijken, {linkStart}lees deze lijst{linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Nieuw licentiesysteem"
   },
   "licenseTypes": {
     "message": "QuickFolders biedt twee licenties, Standard en Pro; deze zijn nodig om de veranderingen in het Thunderbird-platform bij te houden en om Innovaties en reparaties van de Add-on te financieren. Omdat wijzigingen die mogelijk de extensiefunctionaliteit verbreken jaarlijks worden uitgerold, is de licentie ook 1 jaar geldig."
@@ -244,6 +247,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla biedt alleen een basisplatform om onze software aan u, de eindgebruikers, te leveren. Als we onze gebruikers om betaling of ondersteuning moeten vragen, kunnen we dit niet doen vanaf addons.thunderbird.net - het is geen 'app store' met ingebouwde paywalls of licentiebeheer zoals iTunes of Google Play."
   },
+  "newsHead": {
+    "message": "Laatste nieuws"
+  },
+  "newsSection": {
+    "message": "{P1}Er is een volledig herschreven versie van QuickFolders beschikbaar voor de nieuwe gebruikersinterface van Thunderbird SuperNova. Thunderbird 115 zal in de komende weken worden uitgerold naar alle gebruikers die updates hebben ingeschakeld, en QuickFolders zal dan automatisch worden bijgewerkt.{P2} {P1}U kunt hier meer lezen over de voortgang en het aantal wijzigingen voor dit werk: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "Dit werk wordt exclusief gefinancierd door de verkoop van licenties, overweeg een licentie te kopen of uw vorige licentie te verlengen als u geïnteresseerd bent in het gebruik van QuickFolders in de toekomst"
+  },
   "ongoing-work": {
     "message": "De aanpassingen om $addonName$ om te zetten naar het nieuwe programmeermodel duurden weken en waren kostbaar. Er zijn veel meer wijzigingen voor de volgende 2022-versie. Met een complexe add-on als deze wordt duur werk onvermijdelijk. Help ons hier alstublieft mee.",
     "placeholders": {
@@ -252,6 +264,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "Selecteer eerst een van de volgende opties om uw prijs te weten te komen. Hierdoor wordt een apart browservenster geopend waar u de aankoop in de webshop kunt afronden."
+  },
+  "pricing.section.hint": {
+    "message": "Opmerking: de prijs varieert afhankelijk van het licentiemodel, het land, het btw-tarief, huidige kortingen of reeds gekochte licenties."
+  },  
+  "pricing.title": {
+    "message": "Prijzen"
   },
   "purchase-a-license": {
     "message": "Koop een licentie."
@@ -264,9 +285,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Back-up / Herstel"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Positiewaarde toepassen!"
   },
   "qf.button.add": {
     "message": "Toevoegen!"
@@ -816,6 +834,9 @@
   "qf.label.mainToolbar": {
     "message": "Hoofdwerkbalkelementen"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Menugrootte (0 voor standaard):"
+  },  
   "qf.label.menus": {
     "message": "Menu-instellingen"
   },
@@ -873,9 +894,6 @@
   "qf.label.themes": {
     "message": "Thema’s:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "Positie van QuickFolders-balk"
-  },
   "qf.label.versionhistory": {
     "message": "Versiegeschiedenis lezen…"
   },
@@ -918,6 +936,9 @@
   "qf.menuitem.quickfolders.changeOrderAccess": {
     "message": "w"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Licentiestatus controleren…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Ongeldige tabbladen verwijderen"
   },
@@ -1139,6 +1160,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "QuickFolders-opties"
   },
+  "qf.premium.renew": {
+    "message": "Licentie verloopt over $daysLeft$ dagen",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "Uw licentie is {1} dagen geleden verlopen"
   },
@@ -1273,9 +1302,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Voor Mac-systemen die te maken hebben met [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = boven andere werkbalken; 100 = onder. Hoge waarde hangt af van andere add-ons."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Recente mappen"
@@ -1739,7 +1765,7 @@
     "message": "Wanneer u upgradet van Standard, krijgt u een licentietermijn van één jaar vanaf de aankoopdatum, ongeacht de vervaldatum van uw vorige licentie."
   },
   "special-offer-expiry": {
-    "message": "8 januari"
+    "message": "12 september"
   },
   "special-offer-head": {
     "message": "Help $addon$ compatibel te houden",
@@ -1845,7 +1871,7 @@
     "message": "Lees hier het gedetailleerde wijzigingslogboek (alleen in het Engels):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 activeert de quickFilters-assistent niet meerdere keren meer wanneer meerdere e-mails naar een tabblad worden gedropt.{L2}{L1}Opgelost: het verplaatsen van e-mails uit verschillende mappen via QuickMove heeft deze niet uit het menu verwijderd. [issue 328]{L2} {L1}Met aangepaste lettergrootte op knoppen hebben submenu's ook een consistente lettergrootte bij het verslepen van e-mail [issue 329]{L2} {L1}Aanpassingen aan interne code voor het activeren van de quickFilters-filterassistent. Deze wijzigingen zijn vereist door de add-on quickFilters vanaf versie 5.7 en hoger.{L2}"
+    "message": "{L1} De lettergrootte van het menu kan nu worden gewijzigd voor alle pop-upmenu's, onafhankelijk van de knoplettergrootte. [issue 394] {L2} {L1} U kunt nu ook de lettergrootte van de maptabbladen wijzigen in het 'Apple Pills'-thema.{L2} {L1} Verbeterde kleur en lay-out voor het Apple-thema. {L2} {L1} Toon de gelokaliseerde vervaldatum van de licentie in het registratievenster (niet als JJJJ-MM-DD).{L2}{L1} Opgelost toetsenbordconflict met de snelfilterwerkbalk; typen van [Shift]+[F] en [Shift]+[M] in de zoekbalk activeerde de quickJump-zoekopdracht. {L2}{L1} In sommige gevallen activeerde quickJump willekeurig enkele berichttabbladen. {L2}{L1} De navigatiebalk wordt nu altijd naar boven verplaatst bij het overschakelen tussen de klassieke en verticale lay-out. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

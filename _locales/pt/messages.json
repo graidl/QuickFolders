@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "Se você mover o email para esta pasta, ele será definido como não lido."
   },
+  "commands.toggleFolderTree": {
+    "message": "Alternar a visibilidade da árvore de pastas"
+  },
   "cost-of-independence": {
     "message": "O desenvolvimento de software custa tempo e dinheiro - ao contrário de muitos aplicativos de plataforma, add-ons não são escritos por grandes corporações, nem são patrocinados de forma alguma pela Mozilla."
   },
@@ -192,6 +195,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Atualmente, o Thunderbird não permite que os complementos substituam esses atalhos. Estamos tentando implementar uma solução alternativa em breve."
+  },
   "lastName.label": {
     "message": "Último nome:"
   },
@@ -204,9 +210,6 @@
   },
   "licenseComparison": {
     "message": "Para comparar os recursos das diferentes versões, {linkStart}leia esta lista{linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Novo Sistema de Licenciamento"
   },
   "licenseTypes": {
     "message": "QuickFolders oferece duas licenças, Standard e Pro; eles são necessários para acompanhar as mudanças na plataforma Thunderbird e para financiar inovações e reparos do add-on. Como as alterações que potencialmente interrompem a funcionalidade de extensão são lançadas anualmente, a licença também será válida por 1 ano."
@@ -241,6 +244,15 @@
   "mozillas-basic-platform": {
     "message": "A Mozilla fornece apenas uma plataforma básica para entregar nosso software a vocês, usuários finais. Se precisarmos pedir aos nossos usuários pagamento ou suporte, não podemos fazer isso em addons.thunderbird.net - não é uma 'loja de aplicativos' com paywalls integrados ou gerenciamento de licenças como iTunes ou Google Play."
   },
+  "newsHead": {
+    "message": "Últimas notícias"
+  },
+  "newsSection": {
+    "message": "{P1}Uma versão totalmente reescrita do QuickFolders está disponível para a nova interface do usuário do Thunderbird SuperNova. O Thunderbird 115 será lançado para todos os usuários que tiverem atualizações habilitadas nas próximas semanas, e os QuickFolders serão atualizados automaticamente.{P2} {P1}Você pode ler sobre o progresso e a quantidade de alterações para este trabalho aqui: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "Este trabalho é financiado exclusivamente pela venda de licenças, considere comprar uma licença ou renovar a anterior se estiver interessado em usar QuickFolders no futuro."
+  },
   "ongoing-work": {
     "message": "As alterações para converter $addonName$ para o novo modelo de programação demoraram semanas e custaram caro. Existem muitas outras mudanças para a próxima versão de 2022. Com um complemento complexo como esse, o trabalho caro se torna inevitável. Por favor nos ajude com isso.",
     "placeholders": {
@@ -249,6 +261,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "Para saber o seu preço, selecione primeiro uma das seguintes opções. Isso abre uma janela separada do navegador onde você pode concluir a compra na loja virtual."
+  },
+  "pricing.section.hint": {
+    "message": "Nota: O preço varia consoante o modelo de licença, país, taxa de IVA, descontos em vigor ou licenças já adquiridas."
+  },  
+  "pricing.title": {
+    "message": "Preços"
   },
   "purchase-a-license": {
     "message": "Compre uma licença."
@@ -264,9 +285,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Restauração de backup"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Aplique o valor da posição!"
   },
   "qf.button.add": {
     "message": "Adicionar!"
@@ -822,6 +840,9 @@
   "qf.label.mainToolbar": {
     "message": "Elementos da barra de ferramentas principal"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Tamanho da fonte do menu (0 para padrão):"
+  },  
   "qf.label.menus": {
     "message": "Configuração de menu"
   },
@@ -879,9 +900,6 @@
   "qf.label.themes": {
     "message": "Temas:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "Posição da barra de ferramentas do QuickFolders"
-  },
   "qf.label.versionhistory": {
     "message": "Leia o histórico de versões…"
   },
@@ -924,6 +942,9 @@
   "qf.menuitem.quickfolders.changeOrderAccess": {
     "message": "M"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Verifique o status da licença…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Remover guias inválidas"
   },
@@ -1133,6 +1154,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "Opções do QuickFolders"
   },
+  "qf.premium.renew": {
+    "message": "A licença expira em $daysLeft$ dias",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "Sua licença expirou há {1} dias"
   },
@@ -1267,9 +1296,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Para sistemas Mac que encontrarem o [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = em cima de outras barras de ferramentas; 100 = fundo. O valor alto depende de outros complementos."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Pastas recentes"
@@ -1712,7 +1738,7 @@
     "message": "Ao atualizar do Standard, você obtém um período de licença de um ano inteiro a partir da data de compra, independentemente da data de expiração de sua licença anterior."
   },
   "special-offer-expiry": {
-    "message": "8 de janeiro"
+    "message": "12 de setembro"
   },
   "special-offer-head": {
     "message": "Ajude a manter $addon$ compatível",
@@ -1818,7 +1844,7 @@
     "message": "Leia o registro de alterações detalhado aqui (somente em inglês):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 não acionará mais o assistente do quickFilters várias vezes ao soltar vários e-mails em uma guia.{L2}{L1}Corrigido: Mover e-mails de pastas diferentes via quickMove não os removia do menu. [issue 328]{L2} {L1}Com tamanho de fonte personalizado nos botões, os submenus também têm tamanho de fonte consistente ao arrastar e-mail [issue 329]{L2} {L1}Modificações no código interno para acionar o assistente de filtro quickFilters. Essas alterações serão exigidas pelo complemento quickFilters da versão 5.7 e superior.{L2}"
+    "message": "{L1} Agora é possível alterar o tamanho da letra do menu para todos os menus de pop-up, independentemente do tamanho da letra dos botões. [issue 394] {L2} {L1} Agora também é possível alterar o tamanho da letra das abas das pastas no tema 'Apple Pills'.{L2} {L1} Melhoria na coloração e no layout para o tema Apple. {L2} {L1} Mostra a data de expiração da licença localizada na caixa de diálogo de registo (não como AAAA-MM-DD).{L2}{L1} Resolvido o conflito do teclado com a barra de ferramentas de filtro rápido; escrever [Shift]+[F] e [Shift]+[M] na barra de pesquisa ativava a pesquisa quickJump. {L2}{L1} Em alguns casos, o quickJump ativava de forma errática as abas das mensagens individuais. {L2}{L1} A barra de navegação será agora sempre posicionada no topo ao alternar entre o layout clássico e o vertical. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

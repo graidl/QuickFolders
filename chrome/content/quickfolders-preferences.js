@@ -10,7 +10,6 @@
 */
 
 //export  {QuickFolders.Preferences};
-var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 QuickFolders.Preferences = {
 	get isDebug() {
@@ -281,14 +280,19 @@ QuickFolders.Preferences = {
 		return this.getIntPref("buttonFontSizeN");
 	} ,
 
+	get MenuFontSize() {
+		return this.getIntPref("menuFontSize");
+	} ,
+
 	get TextQuickfoldersLabel() {
-		const util = QuickFolders.Util;
     let overrideLabel = "";
     // extend this for delivering the news splash when updated!
-    if (QuickFolders.Preferences.getBoolPref("hasNews"))
-      overrideLabel = util.getBundleString("qf.notification.newsFlash", "QuickFolders");
-    else if (QuickFolders.Util.licenseInfo.isExpired)
-      overrideLabel = util.getBundleString("qf.notification.premium.btn.renewLicense");
+    if (QuickFolders.Preferences.getBoolPref("hasNews")) {
+      overrideLabel = QuickFolders.Util.getBundleString("qf.notification.newsFlash", "QuickFolders");
+		}
+    else if (QuickFolders.Util.licenseInfo.isExpired) {
+      overrideLabel = QuickFolders.Util.getBundleString("qf.notification.premium.btn.renewLicense");
+		}
     
 		try { // to support UNICODE: https://developer.mozilla.org/pl/Fragmenty_kodu/Preferencje
 		  const url = "extensions.quickfolders.textQuickfoldersLabel";
@@ -417,7 +421,7 @@ QuickFolders.Preferences = {
 	
   // reading prefs across extensions will be forbidden, check:
   // https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime/onMessageExternal
-	getFiltersBoolPref: function getFiltersBoolPref(p, defaultV) {
+	getFiltersBoolPref: function (p, defaultV) {
 	  let ans;
 	  try {
 	    ans = Services.prefs.getBoolPref("extensions.quickfilters." + p);
@@ -475,8 +479,9 @@ QuickFolders.Preferences = {
 
 	isShowCurrentFolderToolbar: function isShowCurrentFolderToolbar(selector) {
 		let tag = "showCurrentFolderToolbar";
-		if (selector)
+		if (selector) {
 			tag = tag + "." + selector;
+		}
 		return QuickFolders.Preferences.getBoolPref(tag, false);
 	},
 

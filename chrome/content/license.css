@@ -46,10 +46,11 @@
   font-size: 10.2pt;
 	font-style: normal;
 	margin: 2px 2px 2px 2px !important;
+	padding: 0.7em 1.2em;
 }
 
 #btnStdLicense, #btnLicense, #btnDomainLicense {
-	-moz-appearance: none;
+	appearance: none;
 	background-color: rgb(7, 97, 48) !important;
 	background: linear-gradient(to bottom, rgba(184,211,27,1) 0%,rgba(122,166,18,1) 50%,rgba(92,138,0,1) 51%,rgba(135,181,19,1) 100%) !important;
 	border: 1px solid #fff;

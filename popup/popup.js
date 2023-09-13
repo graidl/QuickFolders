@@ -8,8 +8,8 @@ END LICENSE BLOCK */
 
 /* shared module for installation popups */
 
-async function updateActions(addonName) { 
-  let endSale = new Date("2023-01-08"), // Next Sale End Date
+async function updateActions() { 
+  let endSale = new Date("2023-08-13"), // Next Sale End Date
       currentTime = new Date();
       
   // Currently we do not notify this page if the license information is updated in the background.
@@ -42,12 +42,7 @@ async function updateActions(addonName) {
     }
     return null;
   }
-  function showSelectorItems(cId) {
-    let elements = document.querySelectorAll(cId);
-		for (let el of elements) {
-      el.setAttribute('collapsed',false);
-    }
-  }
+
   // renew-your-license - already collapsed
   // renewLicenseListItem - already collapsed
   // purchaseLicenseListItem - not collapsed
@@ -55,16 +50,25 @@ async function updateActions(addonName) {
   
   let isActionList = true;
   let overrideSale = await messenger.LegacyPrefs.getPref("extensions.quickfolders.debug.saleDate");
-  if (overrideSale) endSale = overrideSale;
+  if (overrideSale) { 
+    endSale = new Date (overrideSale); 
+    console.log("Debugging sales date - overwriting with test value from debug.saleDate:" + endSale);
+  }
   
   let isSale = (currentTime < endSale);
 
+  if (overrideSale) {
+    console.log("isSale = " + isSale);
+  }
+
   hideSelectorItems('.donations');
-  
+  if (isProUser) {
+    hideSelectorItems(".noPro");
+  }
+
   if (isValid || isExpired) {
     hide('purchaseLicenseListItem');
     hide('register');
-    hide('new-licensing'); // hide box that explains new licensing system..
     
     if (isExpired) { // License Renewal
       hide('purchaseHeader');
@@ -82,6 +86,7 @@ async function updateActions(addonName) {
         show('extend');
       }
       else {
+        hide('news-license');
         show('licenseExtended');
         hide('time-and-effort');
         hide('purchaseHeader');
@@ -94,12 +99,13 @@ async function updateActions(addonName) {
 
         isActionList = false;
       }
-      if(isStandard) {
-        hide('licenseExtended');
-        let regBtn = show('register');
-        regBtn.innerText = messenger.i18n.getMessage("qf.notification.premium.btn.upgrade");
-      }
     }
+    if(isStandard) {
+      hide('licenseExtended');
+      let regBtn = show('register');
+      regBtn.innerText = messenger.i18n.getMessage("qf.notification.premium.btn.upgrade");
+    }
+
   }
   else { // no license at all
     
@@ -109,13 +115,18 @@ async function updateActions(addonName) {
   if (isSale) {
     if (!isValid) { // not shown with Standard license either.
       if (isExpired) { 
-        if (isStandard)
+        if (isStandard) {
           show('specialOfferUpgrade');
-        else
+        }
+        else {
           show('specialOfferRenew');
+        }
+        document.getElementById("purchaseHeader").setAttribute("collapsed",true);
+        hide('whyPurchase');
       }
-      else
+      else {
         show('specialOffer');
+      }
       hideSelectorItems('.donations');
       hide('whyPurchase');
       isActionList = false;
@@ -125,11 +136,17 @@ async function updateActions(addonName) {
       hideSelectorItems('.donations');
       hide('whyPurchase');
       isActionList = false;
-    }
+    } else if (licenseInfo.licensedDaysLeft<=10) {
+      show('specialOfferRenew');
+      hide('purchaseSection');
+      document.getElementById("purchaseHeader").setAttribute("collapsed",true);
+      hide('whyPurchase');
+  }
   }
 
   if (!isActionList) {
     hide('actionBox');
+    hide('purchaseHeader');
   }
 
   // resize to contents if necessary...

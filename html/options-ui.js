@@ -375,9 +375,14 @@ QuickFolders.Options = {
         setting.value = await prefs.getStringPref('currentFolderBar.background.custom');  
         break;
     }
-    document.getElementById("customCurrentIconColor").disabled = !isCustomStyle;
-    document.getElementById("currentfolder-icons-colorpicker").disabled = !isCustomStyle;
-    
+    if (isCustomStyle) {
+      document.getElementById("customCurrentIconColor").firstChild.removeAttribute("disabled");
+      document.getElementById("currentfolder-icons-colorpicker").removeAttribute("disabled");
+    } else {
+      document.getElementById("customCurrentIconColor").firstChild.setAttribute("disabled", true);
+      document.getElementById("currentfolder-icons-colorpicker").setAttribute("disabled", true);
+    }
+
     let styleValue = setting.value;
     await prefs.setStringPref('currentFolderBar.background', styleValue);
     await prefs.setStringPref('currentFolderBar.background.selection', choice);
@@ -530,7 +535,7 @@ QuickFolders.Options = {
     }
   },  
   
-  changeTextPreference: function changeTextPreference(txtBox) {
+  changeTextPreference: function(txtBox) {
     let prefString = txtBox.getAttribute("data-pref-name");
     QuickFolders.Preferences.setIntPreference(prefString, txtBox.value);
     
@@ -541,7 +546,6 @@ QuickFolders.Options = {
   
   // doing what instantApply really should provide...
   toggleBoolPreference: async function(cb, noUpdate = false) {
-    const util = QuickFolders.Util;
     let prefString = cb.getAttribute("data-pref-name");
     //  using the new preference system, this attribute should be the actual full string of the pref.
     //  pref = document.getElementById(prefString);
@@ -578,11 +582,12 @@ QuickFolders.Options = {
   },  
   
   // 3pane window only?
-  toggleNavigationBar: async function(chk, selector) {
+  toggleNavigationBars: async function(chk, selector) {
     let checked = chk.checked ? chk.checked : false;
+    QuickFolders.Util.logDebugOptional("interface.currentFolderBar", `toggleNavigationBars(${chk}, ${selector})`);
     await QuickFolders.Preferences.setShowCurrentFolderToolbar(checked, selector);
     // we should not call displayNavigationToolbar directly but use the event broadcaster to notify all windows.
-    messenger.runtime.sendMessage({ command:"toggleNavigationBar" });
+    messenger.runtime.sendMessage({ command:"toggleNavigationBars" });
   },
 
   stripedSupport : function(paletteType) {
@@ -642,6 +647,7 @@ QuickFolders.Options = {
     
       if (isUpdateUI) {
         messenger.runtime.sendMessage({ command:"updateFoldersUI" });
+        messenger.runtime.sendMessage({ command:"updateNavigationBar" }); /* update style of current folder tab! */
       }
     }
     return myTheme;
@@ -802,7 +808,7 @@ QuickFolders.Options = {
         // QuickFolders.Util.slideAlert (util.ADDON_NAME, el.textContent);
         await messenger.runtime.sendMessage( {
           command:"slideAlert", 
-          args: ["QuickFolders", el.textContent] 
+          args: ["QuickFolders", el.textContent.trim()] 
         } );
       }
     }

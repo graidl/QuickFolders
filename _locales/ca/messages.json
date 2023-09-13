@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "Si moveu el correu a aquesta carpeta, estarà configurat com a no llegit."
   },
+  "commands.toggleFolderTree": {
+    "message": "Commuta la visibilitat de l'arbre de carpetes"
+  },
   "cost-of-independence": {
     "message": "El desenvolupament de programari costa temps i diners: a diferència de moltes aplicacions de plataformes, els complements no són escrits per grans empreses, ni Mozilla els patrocina de cap manera."
   },
@@ -199,6 +202,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Actualment, Thunderbird no permet que les complements sobreescriuen aquests dreceres, estem intentant implementar una solució temporal aviat."
+  },
   "lastName.label": {
     "message": "Cognoms:"
   },
@@ -211,9 +217,6 @@
   },
   "licenseComparison": {
     "message": "Per comparar les funcions de les diferents versions, {linkStart} llegiu aquesta llista {linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Nou sistema de llicències"
   },
   "licenseTypes": {
     "message": "QuickFolders ofereix dues llicències, Standard i Pro; són necessaris per estar al dia dels canvis a la plataforma Thunderbird i per finançar innovacions i reparacions del complement. Com que els canvis que poden trencar la funcionalitat de l'extensió es presenten anualment, la llicència també serà vàlida durant un any."
@@ -252,6 +255,15 @@
     "description": "Title of the click notification.",
     "message": "Feu clic a notificació"
   },
+  "newsHead": {
+    "message": "Últimes notícies"
+  },
+  "newsSection": {
+    "message": "{P1}QuickFolders ara és compatible amb l'última versió de Thunderbird. Això va requerir un treball considerable de {boldStart}reescriure i provar{boldEnd} tots els elements que interactuen amb la pàgina principal (3 panells) de Thunderbird (botons de la barra d'eines, menús, arbre de carpetes, arrossegar i deixar anar).{P2} {P1}Thunderbird 115 es va llançar per primera vegada l'11 de juliol i té una interfície d'usuari completament nova anomenada 'SuperNova'.{P2} {P1}Encara podeu seguir el progrés d'aquest treball aquí: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "Com que aquest treball es finança exclusivament amb la venda de llicències, considereu comprar una llicència o renovar-ne l'anterior si esteu interessats a utilitzar QuickFolders en el futur."
+  },
   "ongoing-work": {
     "message": "Les modificacions per convertir $addonName$ al nou model de programació van trigar setmanes i van ser costoses. Hi ha molts més canvis per a la propera versió del 2022. Amb un complement complex com aquest, es fa inevitable un treball car. Ajudeu-nos amb això.",
     "placeholders": {
@@ -260,6 +272,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": ""
+  },
+  "pricing.section.hint": {
+    "message": ""
+  },  
+  "pricing.title": {
+    "message": ""
   },
   "purchase-a-license": {
     "message": "Compreu una llicència."
@@ -275,9 +296,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Còpia de seguretat / restauració"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Apliqueu el valor de la posició"
   },
   "qf.button.add": {
     "message": "Afegir!"
@@ -827,6 +845,9 @@
   "qf.label.mainToolbar": {
     "message": "Elements de la barra d'Eines Principal"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Mida de la font del menú (0 per defecte):"
+  },
   "qf.label.menus": {
     "message": "Configuració del Menú"
   },
@@ -887,9 +908,6 @@
   "qf.label.themes": {
     "message": "Temes:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "Posició de la barra d'eines QuickFolders"
-  },
   "qf.label.versionhistory": {
     "message": "Historial de Versions…"
   },
@@ -926,6 +944,9 @@
   "qf.menuitem.quickfolders.changeOrder": {
     "message": "Canvia l'ordre dels preferits"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Comprova l'estat de la llicència…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Elimina les pestanyes no vàlides"
   },
@@ -1123,6 +1144,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "Opcions de QuickFolders"
   },
+  "qf.premium.renew": {
+    "message": "La llicència caduca en $daysLeft$ dies",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "La vostra llicència va caducar fa {1} dies"
   },
@@ -1257,9 +1286,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Per a sistemes Mac que es troben amb [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = a sobre d'altres barres d'eines; 100 = fons. El valor alt depèn d'altres complements."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Carpetes Recents"
@@ -1681,7 +1707,7 @@
     "message": "Quan actualitzeu des de Standard, obteniu un període de llicència d'un any complet a partir de la data de compra, independentment de la data de caducitat de la vostra llicència anterior."
   },
   "special-offer-expiry": {
-    "message": "8 de gener"
+    "message": "12 de setembre"
   },
   "special-offer-head": {
     "message": "Ajudeu a mantenir $addon$ compatible",
@@ -1787,7 +1813,7 @@
     "message": "Llegiu el registre de canvis detallat aquí (només en anglès):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 ja no activarà l'assistent de quickFilters diverses vegades en deixar anar diversos correus a una pestanya.{L2}{L1}Corregit: moure correus de diferents carpetes mitjançant quickMove no els eliminava del menú. [issue 328]{L2} {L1}Amb la mida de lletra personalitzada als botons, els submenús també tenen una mida de lletra coherent en arrossegar el correu [issue 329]{L2} {L1}Modificacions al codi intern per activar l'assistent de filtres quickFilters. Aquests canvis els requerirà el complement quickFilters a partir de la versió 5.7.{L2}"
+    "message": "{L1} La mida de la font del menú ara es pot canviar per a tots els menús emergents, independentment de la font del botó. [issue 394] {L2} {L1} Ara també podeu canviar la mida de la font de les pestanyes de carpeta al tema 'Píndoles d'Apple'.{L2} {L1} Millora de la coloració i el disseny per al tema d'Apple. {L2} {L1} Mostra la data d'expiració de la llicència localitzada al quadre de diàleg de registre (no com a AAAA-MM-DD).{L2}{L1} Resolt el conflicte del teclat amb la barra d'eines de filtre ràpid; escriure [Shift]+[F] i [Shift]+[M] a la barra de cerca activava la cerca de quickJump. {L2}{L1} En alguns casos, quickJump activava de manera erràtica les pestanyes de missatges únics. {L2}{L1} La barra de navegació ara sempre es mourà a la part superior en canviar entre el disseny clàssic i vertical. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

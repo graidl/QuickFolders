@@ -40,8 +40,8 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 }
 
 #QuickFolders-quickMoveMenu .folderCopy {
-  list-style-image: url('chrome://quickfolders/content/skin/ico/folder-add.svg') !important;
   -moz-context-properties: fill, fill-opacity, stroke;
+  list-style-image: url('chrome://quickfolders/content/skin/ico/folder-add.svg') !important;
   fill: currentColor;
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
   stroke: var(--green-highlight);
@@ -52,32 +52,66 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 	list-style-image: url("chrome://quickfolders/content/skin/ico/message-invalid.png");
 }
 
+#QuickFolders-ToolbarPopup menu,
 #QuickFolders-ToolbarPopup menuitem {
-  fill: currentColor;
   -moz-context-properties: fill;
+  fill: currentColor;
 }
 
-#QuickFolders-FoldersBox .QuickFolders-folder-popup * > label {
+
+.quickFoldersToolbar menuitem label {
+	font-size: 12px;
+}
+
+.quickFoldersToolbar menu label {
   font-size: 12px;
 }
 
-#QuickFolders-Category-Box popupset * > label {
-  font-size: 12px;
+/* avoid arrow panels inheriting space of toolbar button font: */
+.quickFoldersToolbar  menupopup > menu::after {
+	font-size: initial !important;
 }
 
+/* [issue 396]  Add 'compact density' support */
+:root[uidensity="compact"] .QuickFolders-folder-popup menuitem,
+:root[uidensity="compact"] .QuickFolders-folder-popup menu {
+  min-height: 1.1rem;
+  padding-block: 0.112rem;
+}
 
 
 #QuickFolders-ToolbarPopup menuitem image {
   fill: var(--toolbarbutton-icon-fill, currentColor);
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
+  transition: transform .3s;
 }
 
+#QuickFolders-ToolbarPopup menuitem:hover image {
+  transform: scale(1.5);
+}
+
+/* tools menu button */
 #QuickFolders-Toolbar toolbarbutton#QuickFolders-mainPopup {
 	list-style-image: url("chrome://quickfolders/content/skin/ico/settings.svg");
   -moz-context-properties: fill, fill-opacity, stroke;
   fill: var(--toolbarbutton-icon-fill, currentColor);
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
+	stroke: var(--new-highlight); /* the tab in front of the wheel */
 }
+#QuickFolders-mainPopup image, #QuickFolders-quickMove image, #filterActive image { 
+	height:16px !important; 
+}
+#QuickFolders-ToolbarPopup-options:not(:hover) image {
+  stroke: green !important;
+  -moz-context-properties: stroke, fill;
+}
+
+#QuickFolders-Toolbar toolbarbutton#QuickFolders-mainPopup:hover {
+  fill: var(--new-highlight);
+	stroke: currentColor;
+}
+
+
 
 #QuickFolders-Toolbar toolbarbutton#QuickFolders-quickMove {
 	list-style-image: url("chrome://quickfolders/content/skin/ico/move.svg");
@@ -165,28 +199,24 @@ menupopup.widerMenu menucaption {
 }
 
 
-#QuickFolders-FoldersBox-PushDown {
-  max-height: 12px !important;
-	min-height: 1px;
-}
-
-
 #QuickFolders-oneButtonPanel {
 	height: 24px !important;  /* attempted linux squashed height fixes */
-	vertical-align: middle;
+	display: flex;
+	align-items: center;
 }
 #QuickFolders-FindFolder {
 	margin-bottom: 0px;
 	margin-top: 0px;
 	min-height: 20px !important;
 	width: -moz-min-content;
-  /* Tb 70+ */
   min-width: 50px;
+	background-color: var(--lwt-toolbar-field-background-color, hsla(0,0%,100%,.8)) !important;
+  color: var(--lwt-toolbar-field-color, black) !important;
 }
 
 #QuickFolders-FindFolder.quickMove,
 #QuickFolders-FindFolder.quickMove[type="search"] {
-  -moz-appearance:none; /* overwrite the hardcoded backgrounds of moz-binding textbox.xml#search-textbox */
+  appearance:none; /* overwrite the hardcoded backgrounds of moz-binding textbox.xml#search-textbox */
   background: linear-gradient(to bottom, rgba(242,94,94,1) 0%,rgba(206,9,6,1) 43%,rgba(150,30,30,1) 100%) !important;
 	background-color: rgba(229,132,117,1) !important;
 	color: rgb(255,255,255) !important;
@@ -204,10 +234,6 @@ menupopup.widerMenu menucaption {
 #QuickFolders-FindFolder-Help > image.toolbarbutton-icon {
   height:21px;
   transition: height 0.2s;
-}
-
-#QuickFolders-FindFolder-Help:hover {
-  /* margin-right: -4px; */
 }
 
 #QuickFolders-FindFolder-Help:hover > image.toolbarbutton-icon {
@@ -306,22 +332,15 @@ menupopup.widerMenu menucaption {
   margin: 0 3px;
 }
 
-#QuickFolders-mainPopup image, #QuickFolders-quickMove image, #filterActive image { height:16px !important; }
-
-#QuickFolders-Toolbar toolbarbutton#QuickFolders-mainPopup:hover {
-  fill: var(--new-highlight);
-	stroke: currentColor;
-}
-
 #QuickFolders-Toolbar {
 	min-height: 24px ;
-/* line-height: 24px; */
 	margin: 0;
 	padding: 0;
 }
 
 #QuickFolders-Tools-Pane {
-	vertical-align:top;
+	display: flex;
+	align-items: flex-start; /* = top as this is a vbox */
 }
 
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewItalics].has-unread > label,
@@ -359,27 +378,38 @@ menupopup.widerMenu menucaption {
 	border-radius: 2px;
 }
 
-/* fix wrong padding in Noia & other themes */
 #QuickFolders-FoldersBox toolbarbutton {
-	background-repeat: repeat-x;
-  display: inline-block;
+/*	background-repeat: repeat-x; */
+	display: inline-flex;
+	align-items: center;
 	height: auto; /* was 19px */
 	padding-top: 0px;
 	padding-bottom: 0px;
-	vertical-align:top;
+	text-shadow: none;
 }
 
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton,
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton[checked="true"]:not(.toolbarbutton-1) {
-	padding-right: 4px !important; /* was 0.4em = 4.4px */
-	padding-left:  4px !important;
-	/* padding-top: 0px !important; Noia Extreme Fix */
+	padding-block: 0.2rem;   /* vertical */
+	padding-inline: 0.5rem;  /* horizontal */
 }
+
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton:not([checked="true"]) {
 	margin-bottom: 0px !important;
 }
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton[checked="true"]:not(.toolbarbutton-1) {
 	box-shadow: 2px 2px 1px 0px rgba(50, 50, 50, 0.4) inset;
+}
+
+.quickfolders-pills #QuickFolders-FoldersBox toolbarbutton, .quickfolders-pills toolbarbutton#QuickFoldersCurrentFolder {
+	padding-block: 0.12rem 0.10rem;  /* vertical */
+	padding-inline: 0.75rem; 				 /* horizontal */	
+	min-height: 1.9rem;
+}
+
+/* make sure button covers splitter bar */
+toolbarbutton#QuickFoldersCurrentFolder {
+	z-index: calc(var(--splitter-z-index,1)+1);
 }
 
 #QuickFolders-Toolbar toolbarbutton[collapsed="true"],
@@ -450,6 +480,7 @@ menupopup.widerMenu menucaption {
 
 .quickfolders-flat #QuickFolders-Category-Selection {
   margin-bottom: 0; /* avoid extra space under toolbarbuttons */
+	margin-top: 0 !important;
 }
 
 #QuickFolders-Category-Selection {
@@ -490,10 +521,10 @@ menupopup.widerMenu menucaption {
 	min-width: 0px !important;
 }
 
-#QuickFolders-Toolbar #QuickFolders-title-label {
-	-moz-appearance: none !important;
+#QuickFolders-Toolbar toolbarbutton#QuickFolders-title-label {
   appearance: none !important;
-	background: transparent !important;
+  background-color: transparent;
+	background-image: none;
 	border-radius: 0.4em !important;
 	font-weight: bold;
 	line-height: 24px;
@@ -508,83 +539,16 @@ menupopup.widerMenu menucaption {
 	to {box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.25);}
 }
 
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.newsflash {
-	background-color: #006EB7 !important; /* blue */
-	background-image: linear-gradient(to bottom, #0380bf 0%,#006eb7 100%) !important;
-  border-radius: 2px !important;
-}
-
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.expired {
-  background-color: #b80015 !important; /* red */
-  background: linear-gradient(to bottom, #890219 0%,#b80015 100%) !important; 
-  color: white !important;
-}
-
-
-
-#QuickFolders-LabelBox #QuickFolders-title-label.newsflash {
-  padding-left: 1em;
-  padding-right: 1em;
-}
-#QuickFolders-LabelBox #QuickFolders-title-label.expired {
-  padding-left: 2em;
-  padding-right: 2em;
-}
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.newsflash label, 
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.expired label {
-	color: rgb(255,255,255) !important;
-  font-size: 1.1em;
-}
-
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.newsflash:hover {
-	background-color: #ffd65e !important; /* yellow */
-	background-image: linear-gradient(to bottom, #fff65e 0%,#febf04 100%) !important;
-}
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.newsflash:hover label {
-	color: rgb(60,0,0) !important;
-}
-
-/* increase delay for pulsing shadow to 60mins */
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.expired {
-	animation: quickfoldersRenew 2s 3600s infinite cubic-bezier(0.66, 0, 0, 1);
-	box-shadow: 0 0 0 0 rgba(40, 40, 40, 0.0);
-	margin: 0 4px 1px 7px;
-}
-
-#QuickFolders-Toolbar[brighttext="true"] #QuickFolders-title-label.expired  {
-	animation: quickfoldersRenewBright 2s 60s infinite cubic-bezier(0.66, 0, 0, 1);
-}
-
-#QuickFolders-Toolbar #QuickFolders-title-label.expired:hover {
-	animation-play-state: paused;
-	opacity: 1;
-}
-
-#QuickFolders-Toolbar #QuickFolders-title-label.expired:hover > label {
-	color: rgb(255,250,205) !important; /* lemon chiffon */
-}
-
-
-
-#QuickFolders-Toolbar #QuickFolders-title-label:hover,
-#QuickFolders-Toolbar #QuickFolders-LabelBox #QuickFolders-title-label.expired:hover:not(.newsflash) {
-  /* bright green */
-	border-color: rgb(255, 255, 255);
-	background-image: linear-gradient(to bottom, rgb(184, 211, 27) 0%, rgb(122, 166, 18) 50%, rgb(92, 138, 0) 51%, rgb(135, 181, 19) 100%) !important;
-	color: rgb(255, 255, 255);
-}
-
-#QuickFolders-title-label:hover .toolbarbutton-text {
-	color: rgb(255, 255, 255) !important;
-}
-
-
 #QuickFolders-FoldersBox {
-	/* display: inline-box;  - Tb68 only */
-  display: block; /* was inline-box, wrong! */
-	float:right;
+	display: flex;
+  flex-flow: row wrap;
+	flex-wrap: wrap;
 	max-height:25em;
-	margin-bottom: 0px;
+}
+
+#QuickFolders-FoldersBox div.break {
+  flex-basis: 100% !important;
+  height: 0;
 }
 
 .QuickFolders-Empty-Toolbar-Label {
@@ -592,112 +556,19 @@ menupopup.widerMenu menucaption {
 	min-width: 85%;
 }
 
-.quickfolders-toolbarbuttons toolbarbutton
-{
-	-moz-appearance: toolbarbutton !important;
+.quickfolders-toolbarbuttons toolbarbutton {
+	appearance: toolbarbutton !important;
 }
 
 .quickfolders-pills toolbarbutton {
-	-moz-appearance: none !important;
+	appearance: none !important;
 }
 
-/* CURRENT FOLDER TOOLBAR */
-/* Styles for Message Preview Navigation */
-/*
-#QuickFolders-PreviewToolbarPanel,
-#QuickFolders-PreviewToolbarPanel-ConversationView
-*/
-.QuickFolders-NavigationPanel {
-	/* background-color: transparent; */
-	background-color: var(--toolbar-bgcolor);
-  color: var(--lwt-text-color, --lwt-toolbar-field-color); /* fallbck was black */
-	margin-bottom: -3px;
-	overflow-y: visible !important;
-	padding-top: 0 !important;
-	padding-bottom: 1px;
-	vertical-align: top;
-	width: 100%;
-}
-
-#QuickFoldersCurrentFolder {
-	background-repeat: repeat-x;
-	border-color: rgba(120, 120, 120, 0.5);
-	border-width: 1px !important;
-	border-style: solid !important;
-  box-shadow: 1px -1px 1px threedshadow inset;
-/*	background-color: #fff;
-  color: black; */
-	padding: 0 0.5em;
-	vertical-align: top;
-	-moz-appearance: none !important;
-	border-radius: 0px 0px 4px 4px !important;
-	min-width: 16em;
-}
-
-#QuickFoldersCurrentFolder label.toolbarbutton-text {
-	text-align: center;
-}
-
-toolbar#QuickFolders-CurrentFolderTools {
-	-moz-appearance: none;
-  background-color: transparent;
-  background-image: linear-gradient(hsla(0, 0%, 50%, 0.1), hsla(0, 0%, 50%, 0.1));
-	box-shadow: 1px 2px 4px -1px hsla(0, 0%, 50%, 0.7);
-	border-style: solid  !important;
-	border-width: 0px 1px 1px 1px !important;
-	border-color: #666;
-  position: relative; /* compact headers */
-	height: 1.8em; /* large font support, test on Mac / Linux! */
-	min-height: 22px;
-	overflow: visible;
-	padding: 0 2px 1px 2px;
-  z-index: 10; /* compact headers */
-}
-
-:root[lwt-tree-brighttext] toolbar#QuickFolders-CurrentFolderTools {
-  background-image: linear-gradient(hsla(0, 0%, 50%, 0.3), hsla(0, 0%, 50%, 0.3));
-}
-
-#QuickFolders-CurrentFolderTools toolbarbutton {
-	-moz-box-align: center;
-	-moz-box-pack: center;
-	padding: 0px 2px 0 2px;/* avoid stretching/compressing of some themes */
-/*	min-height: 22px; */
-}
-
-
-#QuickFolders-CurrentFolderTools toolbarbutton.icon {
-	-moz-appearance: none !important;
-  -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
-  fill: currentColor;
-  fill-opacity: 0.7;
-	margin: 0 1px !important;
-  stroke: transparent;
-}
-
-#QuickFolders-CurrentFolderTools[theme="custom"] toolbarbutton.icon {
-  fill-opacity: 0.9;
-}
-
-
-#QuickFolders-CurrentFolderTools toolbarbutton.icon:hover {
-  fill-opacity: 1;
-}
-
-#QuickFolders-CurrentFolderTools toolbarbutton.icon > image {
-  height: 16px !important;
-	margin-right: 0;
-	margin-bottom: 0;
-}
 
 /* [issue 191] - large icon support */
 #QuickFolders-Tools-Pane[iconsize="large"] toolbarbutton image,
 #QuickFolders-CurrentFolderTools[iconsize="large"] toolbarbutton.icon > image {
   height: 24px !important;
-}
-
-toolbar#QuickFolders-CurrentFolderTools[iconsize="large"] {
-  height: unset !important;
 }
 
 
@@ -708,13 +579,13 @@ toolbar#QuickFolders-CurrentFolderTools[iconsize="large"] {
 /* NATIVE TABS */
 .quickfolders-realTabs toolbarbutton
 {
-	-moz-appearance: tab;
+	appearance: tab;
 }
 
 /* NATIVE BUTTONS */
 .quickfolders-realbuttons toolbarbutton
 {
-	-moz-appearance: button !important;
+	appearance: button !important;
 	height: auto !important;
 }
 
@@ -731,7 +602,6 @@ toolbar.quickfolders-flat {
 	display: -moz-inline-box;
 	margin: 0;
 	padding: 0;
-	border: 1px solid transparent;
 }
 
 
@@ -741,33 +611,23 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
 }
 
 .folderBarContainer toolbarbutton .toolbarbutton-text {
-  display: -moz-inline-box; /* Tb110 beta */
+	display: inline-flex;  /* Tb113 beta */
 }
 
 .folderBarContainer toolbarbutton .toolbarbutton-icon {
-  display: -moz-inline-box;
+  display: inline-flex; /* Tb113 beta */
 }
 
 .quickfolders-flat .folderBarContainer toolbarbutton {
-	-moz-appearance: none !important;
-	border-top-left-radius: 4px;
-	border-top-right-radius: 4px;
-	border-bottom-left-radius: 0px;
-	border-bottom-right-radius: 0px;
+	appearance: none !important;
+	border-radius: 4px 4px 0px 0px;
 	border-color: rgba(120,120,120,0.5);
 	border-width: 1px !important;
 	border-style: solid;
-	background-repeat: repeat-x;
 	height: auto;
 	margin-right: 2px; /* 0.15em  */
 	margin-left: 2px;  /* 0.15em; */
 	margin-top : 1px;
-
-
-
-	/* height: 1.5em !important; */ /*large font support */
-	vertical-align: top;
-	/* disable text shadow in tt deepdark QF */
 	text-shadow: none;
 }
 
@@ -830,25 +690,6 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
   margin-left: 0px;
 }
 
-/** SPECIAL FOLDER ICONS **/
-#QuickFolders-CurrentFolderTools toolbarbutton:hover {
-  background-color: hsla(0, 0%, 50%, 0.2);
-  border-radius: 2px;
-  box-shadow: inset 0 0 2px rgba(50,50,50,0.5);
-}
-
-#QuickFolders-CurrentFolderTools toolbarbutton#QuickFolders-Close:hover {
-  box-shadow: none;
-  background-color: unset;
-}
-
-#QuickFolders-CurrentFolderTools[theme="default"] > toolbarbutton.icon {
-  fill: rgb(30,30,30); 
-}
-
-#QuickFolders-CurrentFolderTools[theme="dark"] > toolbarbutton.icon {
-  fill: #ffffff; 
-}
 
 #QuickFolders-Toolbar toolbarbutton.icon,
 #QuickFolders-paintBucketActive .toolbarbutton-icon,
@@ -862,11 +703,6 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
 #QuickFolders-Toolbar toolbarbutton.recent.icon {
 	list-style-image: url("chrome://quickfolders/content/skin/ico/history.svg");
     stroke: currentColor;
-}
-
-#QuickFolders-CurrentFolderTools toolbarbutton.recent.icon {
-	list-style-image: url("chrome://quickfolders/content/skin/ico/history.svg");
-    stroke: #e9a400;
 }
 
 #QuickFolders-Toolbar toolbarbutton.inbox.icon, #QuickFolders-CurrentFolderTools toolbarbutton.inbox.icon {list-style-image: url("chrome://messenger/skin/icons/inbox.svg");}
@@ -899,8 +735,6 @@ toolbarbutton.junk .toolbarbutton-icon:hover,
 toolbarbutton.trash .toolbarbutton-icon:hover,
 toolbarbutton.news .toolbarbutton-icon:hover {
 	cursor:pointer;
-	width: 20px !important;
-	height: 20px !important;
 	box-shadow: 0 0 1px 2px rgba(200,200,200,0.4);
 }
 
@@ -954,7 +788,7 @@ menupopup.QuickFolders-folder-popup menuitem.color:focus
 
 #QuickFolders-Tools-Pane toolbarbutton {
   /* eliminate padding in Linux as it leads to squashed icons*/
-  -moz-appearance: none;
+  appearance: none;
 }
 
 #QuickFolders-oneButtonPanel toolbarbutton:not(#QuickFolders-paintBucketActive) {
@@ -994,12 +828,11 @@ menuitem.cmd[tag="qfCategory"], menuitem.mailCmd[tag="qfCategory"] {
   -moz-context-properties: fill, stroke;
   stroke: var(--new-highlight);
 }
-menuitem.cmd[tag="qfRemoveCategory"], menuitem.mailCmd[tag="qfRemoveCategory"] {
-    list-style-image: url('chrome://messenger/skin/icons/delete.svg') !important;
-}
+menuitem.cmd[tag="qfRemoveCategory"], menuitem.mailCmd[tag="qfRemoveCategory"],
 menuitem.cmd[tag="qfRemove"], menuitem.mailCmd[tag="qfRemove"] {
-    list-style-image: url('chrome://messenger/skin/icons/delete.svg') !important;
+  list-style-image: url('chrome://messenger/skin/icons/delete.svg') !important;
 }
+
 menuitem.cmd[tag="qfBreak"],
 menuitem.cmd[tag="qfBreakDel"] {
     list-style-image: url('chrome://quickfolders/content/skin/ico/line-break.svg') !important;
@@ -1062,7 +895,7 @@ menuitem.mailCmd[tag="qfFolderRepair"],
 #QuickFolders-paintBucketActive menu,
 menuitem.color
 {
-	-moz-appearance: none !important;
+	appearance: none !important;
 }
 
 menupopup.QuickFolders-folder-popup menuitem:-moz-drag-over,
@@ -1070,7 +903,7 @@ menupopup.QuickFolders-folder-popup menu:-moz-drag-over,
 menupopup.QuickFolders-folder-popup menuitem.dragover,
 menupopup.QuickFolders-folder-popup menu.dragover
 {
-/*	-moz-appearance: none !important; */
+/*	appearance: none !important; */
 	background-repeat: repeat-x;
 }
 
@@ -1135,7 +968,7 @@ menupopup.QuickFolders-folder-popup menuitem#quickFolders-openFolderLocation {
 
 .draggable {
 	cursor: -moz-grab;
-	height: 18px !important;
+/*	height: 18px !important; */
 }
 
 #QuickFolders-Close {
@@ -1227,3 +1060,8 @@ menupopup.QuickFolders-folder-popup .menu-iconic-left {
 	 -moz-image-region: auto; /* trash inheritance */
 }
 
+/* hide dropdown until Tb supports checkbuttons */
+li[item-id="ext-quickfolders@curious.be"] button.unified-toolbar-button[popup] {
+  padding-inline-end: 0;
+  background-image: none !important; 
+}

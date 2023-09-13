@@ -3,7 +3,6 @@
 // Model
 pref("extensions.quickfolders.lastSelectedOptionsTab",0);
 pref("extensions.quickfolders.lastActiveCategories","");
-pref("extensions.quickfolders.sessionCategories","[]");
 // General Prefs
 pref("extensions.quickfolders.showShortcutNumber", false);
 pref("extensions.quickfolders.showUnreadOnButtons", true);
@@ -58,7 +57,6 @@ pref("extensions.quickfolders.bookmarks.searchUri", "");
 pref("extensions.quickfolders.bookmarks.openMethod", "currentTab");
 pref("extensions.quickfolders.toolbar.minHeight", "24");
 pref("extensions.quickfolders.toolbar.hideInSingleMessage", false);
-pref("extensions.quickfolders.toolbar.ordinalPosition", 100);
 pref("extensions.quickfolders.toolbar.largeIcons", false); // [issue 191]
 pref("extensions.quickfolders.behavior.nonFolderView.openNewTab", true);
 pref("extensions.quickfolders.style.transitions", true); // changing to true because of wobbly bug
@@ -100,6 +98,7 @@ pref("extensions.quickfolders.restoreConfig.layout", true);
 // Layout
 pref("extensions.quickfolders.style.theme", "flatTabs");
 pref("extensions.quickfolders.buttonFontSizeN", 0);
+pref("extensions.quickfolders.menuFontSize", 0); // [issue 394]
 pref("extensions.quickfolders.showIcons", true);
 pref("extensions.quickfolders.debug", false);
 pref("extensions.quickfolders.initDelay", 250);
@@ -169,13 +168,13 @@ pref("extensions.quickfolders.debug.folders.select", false);
 pref("extensions.quickfolders.debug.getOrCreateFolder", false);
 pref("extensions.quickfolders.debug.identities", false);
 pref("extensions.quickfolders.debug.interface", false);
-pref("extensions.quickfolders.debug.interface.tabs", false);
 pref("extensions.quickfolders.debug.interface.buttonStyles", false);
-pref("extensions.quickfolders.debug.interface.findFolder", false);
 pref("extensions.quickfolders.debug.interface.currentFolderBar", false);
-pref("extensions.quickfolders.debug.interface.update",false);
-pref("extensions.quickfolders.debug.listeners.tabmail", false);
+pref("extensions.quickfolders.debug.interface.findFolder", false);
 pref("extensions.quickfolders.debug.listeners.folder", false);
+pref("extensions.quickfolders.debug.listeners.tabmail", false);
+pref("extensions.quickfolders.debug.interface.tabs", false);
+pref("extensions.quickfolders.debug.interface.update",false);
 pref("extensions.quickfolders.debug.mailTabs", false);
 pref("extensions.quickfolders.debug.mouseclicks", false);
 pref("extensions.quickfolders.debug.moveCopy", false);
@@ -266,6 +265,7 @@ pref("extensions.quickfolders.quickMove.premium.escapeClearsList", false); // [i
 pref("extensions.quickfolders.quickMove.premium.excludedAccounts", "");
 pref("extensions.quickfolders.quickMove.premium.lockInAccount", false);
 pref("extensions.quickfolders.quickMove.maxResults", 25);
+pref("extensions.quickfolders.quickMove.singleTab.autoClose",false); // [issue 375] close single msg tab after moving mails
 
 /* popupRestrictedFeature( ) counts how often these features are used */
 pref("extensions.quickfolders.premium.advancedTabProperties.usage", 0);

@@ -132,6 +132,7 @@ for (let el of document.querySelectorAll("input[type=number]")) {
   let id = el.id;
   switch (id) {
     case "button-font-size":
+    case "menu-font-size":
     case "buttonMinHeight":
     case "buttonPaddingTop":
     case "QuickFolders-Options-CustomTopRadius":
@@ -141,9 +142,12 @@ for (let el of document.querySelectorAll("input[type=number]")) {
     case "leftSpacer":
     case "rightSpacer":
       el.addEventListener("change", async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
         QuickFolders.Options.changeTextPreference(el);
-        if (id == "leftSpacer" || id == "rightSpacer")
+        if (id == "leftSpacer" || id == "rightSpacer") {
           QuickFolders.Options.updateNavigationBar();
+        }
       });
       break;
   }
@@ -199,11 +203,6 @@ rb2.addEventListener("change", async (event) => {
 document.getElementById("quickMoveAdvanced").addEventListener("click", async (event) => {
   QuickFolders.Options.quickMoveAdvancedSettings();
 });
-
-document.getElementById("applyPosition").addEventListener("click", async (event) => {
-  QuickFolders.Options.updateMainWindow(true); // was applyOrdinalPosition()
-});
-
 
 
 // add bool preference reactions
@@ -261,17 +260,17 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
       break;
     case "showCurrentFolderToolbar":
       chk.addEventListener("change", (event) => {
-        QuickFolders.Options.toggleNavigationBar(chk,"");
+        QuickFolders.Options.toggleNavigationBars(chk,"");
       });
       break;
     case "showCurrentFolderToolbar.singleMailTab":
       chk.addEventListener("change", (event) => {
-        QuickFolders.Options.toggleNavigationBar(chk,"singleMailTab");
+        QuickFolders.Options.toggleNavigationBars(chk,"singleMailTab");
       });
       break;
     case "showCurrentFolderToolbar.messageWindow":
       chk.addEventListener("change", (event) => {
-        QuickFolders.Options.toggleNavigationBar(chk,"messageWindow");
+        QuickFolders.Options.toggleNavigationBars(chk,"messageWindow");
       });
       break;
     case "transparentToolbar":
@@ -733,6 +732,9 @@ function initButtons() {
     QuickFolders.Options.setCurrentToolbarBackgroundCustom(); 
   });
   document.getElementById("minHeightFix").addEventListener("click", (event) => { 
+    // [issue 372] numeral textbox event bubbled up?
+    if (event.target.tagName=="INPUT" || event.target.id=="toolbarMinHeight") return;
+    QuickFolders.Util.logHighlight("minHeightFix event","white","rgb(120,0,0)", event);
     QuickFolders.Util.openLinkInTab("https://quickfolders.org/bugzilla/bugs/show_bug.cgi@id=25021"); 
   });
   document.getElementById("L0").addEventListener("click", (event) => { 
@@ -791,8 +793,7 @@ async function initBling() {
   getElement("dragovertabs-label").style.backgroundColor = bcol;
   getElement("toolbar-colorpicker").value = util.getSystemColor(await getUserStyle("Toolbar","background-color", "White"));
   
-  getElement("chkShowIconButtons").collapsed = !QuickFolders.Preferences.supportsCustomIcon; 
-  
+  document.querySelector(".showIconButton").collapsed = !QuickFolders.Preferences.supportsCustomIcon; 
   
   let currentTheme = await QuickFolders.Options.selectTheme(wd, await QuickFolders.Preferences.getCurrentThemeId());
 

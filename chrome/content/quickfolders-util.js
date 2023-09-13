@@ -8,7 +8,6 @@
   END LICENSE BLOCK */
 
  
-var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm"); 
 
 var QuickFolders_ConsoleService = null;
@@ -221,6 +220,36 @@ QuickFolders.Util = {
     return (versionComparator.compare(a, b) < 0);
   } , 
     
+  get folderPane() {
+		try {
+      const tabMail = tabmail || document.getElementById("tabmail"),
+      about3Pane = tabMail.currentAbout3Pane;
+      return about3Pane.folderPane; 
+    }
+    catch (ex) {
+      return null;
+    }
+  },
+
+  get document3pane() {
+    try {
+      return window.gTabmail.currentTabInfo.chromeBrowser.contentDocument;
+    }
+    catch (ex) {
+      QuickFolders.Util.logException("get document3pane()", ex);
+      return null;
+    }
+
+  } ,
+
+  get threadPane() {
+    let doc = this.document3pane;
+    if (!doc) {
+      QuickFolders.Util.logHighlight("No threadPane() in this context.")
+      return null;
+    }
+    return doc.querySelector("#threadPane");
+  } ,
   
   getMail3PaneWindow: function getMail3PaneWindow() {
     let win3pane = Services.wm.getMostRecentWindow("mail:3pane");
@@ -542,10 +571,11 @@ QuickFolders.Util = {
     else {
       let nCount=0; // skip removal of category selection box
       while(element.children.length > nCount) {
-        if (element.children[nCount].id=='QuickFolders-Category-Box')
+        if (element.children[nCount].id=='QuickFolders-Category-Box') {
           nCount++;
-        else
+        } else {
           element.removeChild(element.children[nCount]);
+        }
       }
     }
   } ,
@@ -555,15 +585,13 @@ QuickFolders.Util = {
   ensureNormalFolderView: function ensureNormalFolderView() {
     try {
       //default folder view to "All folders", so we can select it
-      if (typeof gFolderTreeView != 'undefined') {
-        let theTreeView;
-        theTreeView = gFolderTreeView;
-        theTreeView.mode="all";
-        this.logDebug("switched TreeView mode= " + theTreeView.mode);
+      var tabmail = document.getElementById("tabmail");
+      const folderPane = tabmail.currentAbout3Pane.folderPane;
+      if (!folderPane.activeModes.includes("all")) { // Force showing all!
+        let modes = folderPane.activeModes;
+        modes.push("all");
+        folderPane.activeModes = modes;
       }
-      else
-        if (typeof loadFolderView !='undefined')
-          loadFolderView(0);
     }
     catch(ex) {
       //loadFolderView() might be undefined at certain times, ignore this problem
@@ -584,7 +612,7 @@ QuickFolders.Util = {
       if (tab) {
         let tabMode = this.getTabMode(tab);
         util.logDebugOptional ("mailTabs", "ensureFolderViewTab - current tab mode: " + tabMode);
-        if (tabMode != "folder") { 
+        if (tabMode != "folder" && tabMode != "mail3PaneTab") { 
           // move focus to a messageFolder view instead!! otherwise TB3 would close the current message tab
           // switchToTab
           // iterate tabs
@@ -766,7 +794,7 @@ QuickFolders.Util = {
           
       for (let i = 0; i < messageUris.length; i++) {
         let messageUri = messageUris[i],
-            Message = messenger.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri),
+            Message = MailServices.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri),
             bookmarked = bookmarks.indexOfEntry(messageUri);
         
         let segment = segmentedMsgArray.find(e => e.folder == Message.folder);
@@ -865,7 +893,7 @@ QuickFolders.Util = {
           // we get here only after success!
           // fix bookmarks
           
-          messageIdList.push(origIds);  // <= successfully moved / copied
+          messageIdList.push(...origIds);  // [issue 385] do not wrap array in array!
           QuickFolders.CopyListener.OnStopCopy(status); 
           
         } catch (ex) {
@@ -885,7 +913,7 @@ QuickFolders.Util = {
       // [issue 132] Shift-M opens a new tab after moving the message...
       // if we move the email and are in a single message window, we need to jump to the next unread mail first!
       let tabmail = document.getElementById("tabmail"),
-          currentTabId = tabmail.currentTabInfo.tabId,  //  currentTabInfo = tabmail.tabInfo[QuickFolders.tabContainer.selectedIndex]
+          currentTabId = tabmail.currentTabInfo.tabId,  //  currentTabInfo = tabmail.tabInfo[QuickFolders.tabContainer.tabbox.selectedIndex]
           moveFromSingleMailTab = false;
       if (!makeCopy && QuickFolders.Interface.CurrentTabMode == "message") { 
         moveFromSingleMailTab = true;
@@ -1008,7 +1036,7 @@ allowUndo = true)`
   getTabInfoLength: function getTabInfoLength(tabmail) {
     if (tabmail.tabInfo)
       return tabmail.tabInfo.length;
-    return null;
+    return 0;
   } ,
   
   getTabInfoByIndex: function getTabInfoByIndex(tabmail, idx) {
@@ -1026,22 +1054,31 @@ allowUndo = true)`
     return "";
   },
   
-  // of folder is deleted we should not throw an error!
+  // if folder is deleted we should not throw an error!
   get CurrentFolder() {
     const util = QuickFolders.Util;
     let aFolder,
         currentURI = null;
-    if (gFolderDisplay && gFolderDisplay.displayedFolder)
+    if (typeof gTabmail !="undefined" && gTabmail.currentTabInfo) {
+      aFolder = gTabmail.currentTabInfo.folder || null;
+      return aFolder;
+    }        
+    if (typeof gFolderDisplay != "undefined" && gFolderDisplay.displayedFolder) {
       currentURI = gFolderDisplay.displayedFolder.URI;
-    // in search result folders, there is no current URI!
-    if (!currentURI)
-      return null;
-    try {
-      aFolder = QuickFolders.Model.getMsgFolderFromUri(currentURI, true).QueryInterface(Components.interfaces.nsIMsgFolder); // inPB case this is just the URI, not the folder itself??
+      // in search result folders, there is no current URI!
+      if (!currentURI) { return null; }
+      try {
+        aFolder = QuickFolders.Model.getMsgFolderFromUri(currentURI, true).QueryInterface(Components.interfaces.nsIMsgFolder); // inPB case this is just the URI, not the folder itself??
+      }
+      catch(ex) {
+        util.logException(ex, "QuickFolders.Util.CurrentFolder (getter) failed.");
+        return null;
+      }
     }
-    catch(ex) {
-      util.logException(ex, "QuickFolders.Util.CurrentFolder (getter) failed.");
-      return null;
+    else {
+      if (window.messageBrowser) { // single message window
+        aFolder = window.messageBrowser.contentDocument.defaultView.gMessage.folder; 
+      }
     }
     return aFolder;
   } ,
@@ -1095,15 +1132,29 @@ allowUndo = true)`
     return suggestion;
   } ,
 
-  getSelectedMsgUris: function getSelectedMsgUris() {
-    let messages;
-    if (typeof gFolderDisplay !='undefined') {
-      messages = gFolderDisplay.selectedMessageUris;
-      gFolderDisplay.hintAboutToDeleteMessages();
+  // Fills the passed in array with the uris of all currently selected messages.
+  getSelectedMessages: function(selectedMessageUris) {
+    if (!selectedMessageUris) selectedMessageUris = [];
+    let selectedMessages = [];
+    let contentWin = gTabmail.currentTabInfo.chromeBrowser.contentWindow;
+    if (contentWin.gMessage) {
+      selectedMessages = [contentWin.gMessage];
     }
-    if (!messages)
-      return null;
-    return messages;
+    else if (contentWin.gDBView) {
+      selectedMessages = contentWin.gDBView.getSelectedMsgHdrs()
+    }    
+    // we can also read message.properties (list of property ids)
+    // read with message.getStringProperty("subject")
+    selectedMessages.forEach(hdr => {
+      selectedMessageUris.push(hdr.folder.getUriForMsg(hdr));
+    });
+    return selectedMessages;
+  },
+
+  getSelectedMsgUris: function() {
+    let messageUris = [];
+    this.getSelectedMessages(messageUris);
+    return messageUris;
   },
   
   getFriendlyMessageLabel: function getFriendlyMessageLabel(hdr) {
@@ -1122,7 +1173,7 @@ allowUndo = true)`
     return fromName + ': ' + (subject ? (subject + ' - ') : '') + date;    
   } ,
   
-  threadPaneOnDragStart: function threadPaneOnDragStart(aEvent) {
+  threadPaneOnDragStart: function(aEvent) {
     QuickFolders.Util.logDebugOptional ("dnd","threadPaneOnDragStart(" + aEvent.originalTarget.localName
       + (aEvent.isThread ? ",thread=true" : "")
       + ")");
@@ -1144,21 +1195,12 @@ allowUndo = true)`
     let summary = '';
     for (let i in messageUris) {
       let message = messageUris[i];
-      let msgUrl;
       // copy message URLs:
-      let msgService = messenger.messageServiceFromURI(message),
-          spec;
-      if (msgService.getUrlForUri) { // Tb91
-        msgUrl = msgService.getUrlForUri(message);
-        spec = msgUrl.spec;
-      }
-      else { // Tb78
-        msgUrl = {};
-        msgService.GetUrlForUri(message, msgUrl, null);
-        spec = msgUrl.value.spec;
-      }
+      let msgService = MailServices.messageServiceFromURI(message),
+          msgUrl = msgService.getUrlForUri(message),
+          spec = msgUrl.spec;
       aEvent.dataTransfer.mozSetDataAt("text/x-moz-message", message, i);
-      let header = messenger.messageServiceFromURI(message).messageURIToMsgHdr(message),
+      let header = MailServices.messageServiceFromURI(message).messageURIToMsgHdr(message),
           subject = header.mime2DecodedSubject;
       uniqueFileName = newUF ?
         this.suggestUniqueFileName(subject.substr(0,124), ".eml", fileNames) :
@@ -1263,6 +1305,18 @@ allowUndo = true)`
     console.log(msg, ...arguments);
   },
 
+  // log a To Do item for issure 351 - Thunderbird 115 compatibility gap.
+  logTb115: function(txt) {
+    console.log(`%c[issue 351] TB115 - to do: %c${txt}`, "color:blue;", "background: blue; color:yellow;");
+  },
+
+	// optional logging for important points in flow.
+	logHighlight: function(txt, color="white", background="rgb(80,0,0)", ...args) {
+		if (QuickFolders.Preferences.isDebug) {
+			console.log(`QuickFolders %c${txt}`, `color: ${color}; background: ${background}`, ...args);
+		}
+	},  
+
   // flags
   // errorFlag    0x0   Error messages. A pseudo-flag for the default, error case.
   // warningFlag    0x1   Warning messages.
@@ -1273,7 +1327,8 @@ allowUndo = true)`
         scriptError = Components.classes["@mozilla.org/scripterror;1"].createInstance(Components.interfaces.nsIScriptError);
     try {
       scriptError.init(aMessage, aSourceName, aSourceLine, aLineNumber, aColumnNumber, aFlags, aCategory);
-      Services.console.logMessage(scriptError);
+      // Services.console.logMessage(scriptError);  => no output!!
+      console.warn(scriptError) 
     }
     catch(ex) {
       alert('logError failed: ' + aMessage);
@@ -1371,7 +1426,6 @@ allowUndo = true)`
   
   findMailTab: function findMailTab(tabmail, URL) {
     const util = QuickFolders.Util;
-    var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
     // mail: tabmail.tabInfo[n].browser   
     let baseURL = util.getBaseURI(URL),
         numTabs = util.getTabInfoLength(tabmail);
@@ -1458,7 +1512,6 @@ allowUndo = true)`
     }
   } ,
 
-  // moved from options.js
   // use this to follow a href that did not trigger the browser to open (from a XUL file)
   openLinkInBrowser: function openLinkInBrowser(evt, linkURI) {
     const Cc = Components.classes,
@@ -1478,7 +1531,6 @@ allowUndo = true)`
     }
   },
 
-  // moved from options.js (then called
   openURL: function openURL(evt,URL) { // workaround for a bug in TB3 that causes href's not be followed anymore.
     if (QuickFolders_TabURIopener.openURLInTab(URL) && null!=evt) {
       if (evt.preventDefault)  evt.preventDefault();
@@ -1677,7 +1729,7 @@ allowUndo = true)`
   // open an email in a new tab
   openMessageTabFromUri: function openMessageTabFromUri(messageUri) {
     try {
-      let hdr = messenger.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri);
+      let hdr = MailServices.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri);
       if (!hdr || hdr.messageId==0) {
         return false;
       }
@@ -2038,62 +2090,31 @@ allowUndo = true)`
     return folder;
   },
   
-  generateMRUlist: function(ftv) { 
+  generateMRUlist: function() { 
     const util = QuickFolders.Util,
           prefs = QuickFolders.Preferences,
-          isDebugDetail = prefs.isDebugOption("recentFolders.detail"),
           isDebugPerformance = prefs.isDebugOption("performance"),
-          isTb102 = QuickFolders.Util.versionGreaterOrEqual(QuickFolders.Util.Appversion, "102");
+          MAXRECENT = QuickFolders.Preferences.getIntPref("recentfolders.itemCount");
           
-    let oldestTime = 0,
-        recent = [],
-        items = [],
-        MAXRECENT = QuickFolders.Preferences.getIntPref("recentfolders.itemCount");
+    let items = []
 
     util.logDebugOptional("interface,recentFolders", "generateMRUlist()");
     try {
       // tb102 do the work
-      let recentFolders;
       if (isDebugPerformance) {
         util.stopWatch("start","getMostRecentFolders");
       }
       // see  _populateSpecialSubmenu() at
       // https://searchfox.org/comm-esr102/source/mailnews/base/content/folder-menupopup.js#560
       // this isn't called every time, so Tb does use a cached menu
-      if (isTb102) {
-        var { FolderUtils } = ChromeUtils.import("resource:///modules/FolderUtils.jsm");
-        recentFolders = FolderUtils.getMostRecentFolders(
-          ftv._enumerateFolders,
-          MAXRECENT,
-          "MRUTime",
-          null
-        );
-      }
-      else {
-        var { getMostRecentFolders }  = ChromeUtils.import("resource:///modules/folderUtils.jsm");
-        recentFolders = getMostRecentFolders(
-          ftv._enumerateFolders,
-          MAXRECENT,
-          "MRUTime",
-          null
-        );
-      }
-      if (isDebugPerformance) {
-        let time = util.stopWatch("all","getMostRecentFolders");
-        console.log(`%cRunning getMostRecentFolders() took: ${time}`, "background-color: rgb(0,140,180); color:white;");
-      }
-      
-      // remove legacy syntax:
-      // https://bugzilla.mozilla.org/show_bug.cgi?id=1220564
-      //items = [new ftvItem(f) for each (f in recent)];
-      for (let f of recentFolders) { 
-        items.push(new FtvItem(f));
-      };
-      
-      // There are no children in this view! flatten via empty array
-      for (let folder of items) {
-        folder.__defineGetter__("children", function() { return [];});
-      }
+
+      let recentFolders = FolderUtils.getMostRecentFolders(
+        MailServices.accounts.allFolders,
+        MAXRECENT,
+        "MRUTime"
+      );
+
+      items = recentFolders;
     }
     catch(ex) {
       util.logException('Exception during generateMRUlist: ', ex);
@@ -2167,8 +2188,9 @@ allowUndo = true)`
     }
 
     // Now set the folder flags if we need to.
-    if (aFlags)
+    if (aFlags) {
       folder.setFlag(aFlags);
+    }
 
     // If we are not a valid folder, we need to create the storage to validate
     // the existence of the folder. Unfortunately, the creation code is
@@ -2232,6 +2254,42 @@ allowUndo = true)`
         }
     }
     return segmentsA.length - segmentsB.length;
+  },
+
+  setMidnightTimer: function() {
+		let today = new Date(),
+		    tomorrow = new Date(today.getFullYear(),today.getMonth(),today.getDate()+1),
+		    timeToMidnight = (tomorrow-today);
+		setTimeout(
+			() => {
+        QuickFolders.Util.licenseInfo.isLicenseViewed = false;
+				QuickFolders.Util.notifyTools.notifyBackground({ func: "updateLicenseTimer" }); 
+				QuickFolders.Util.setMidnightTimer();
+			},
+			timeToMidnight);
+	},
+
+  folderFlagFromName: function(folderName) {
+    const Ci = Components.interfaces,
+          folderTypes = [
+      { flag: Ci.nsMsgFolderFlags.Inbox, name: "Inbox" },
+      { flag: Ci.nsMsgFolderFlags.Drafts, name: "Drafts" },
+      { flag: Ci.nsMsgFolderFlags.Templates, name: "Templates" },
+      { flag: Ci.nsMsgFolderFlags.SentMail, name: "Sent" },
+      { flag: Ci.nsMsgFolderFlags.Archive, name: "Archives" },
+      { flag: Ci.nsMsgFolderFlags.Junk, name: "Junk" },
+      { flag: Ci.nsMsgFolderFlags.Trash, name: "Trash" }
+    ]
+    if (!folderName) return null;
+    let folderType = folderTypes.find(el=>(el.name==folderName));
+    return folderType ? folderType.flag : null;
+  },
+
+  isFolderUnified: function(f) {
+    if (!f || !f.URI) {
+      return false;
+    } 
+    return (f.URI.startsWith("mailbox://nobody@smart%20mailboxes/"));
   }
 
   
@@ -2254,9 +2312,6 @@ Object.defineProperty(QuickFolders.Util, "Accounts",
   }
 });
 
-/*****************************************************
-// code moved from options.js
-/****************************************************/
 var QuickFolders_TabURIregexp = {
   get _thunderbirdRegExp() {
     delete this._thunderbirdRegExp;
@@ -2307,12 +2362,10 @@ var QuickFolders_TabURIopener = {
     return true;
   }
 };
-/**************** - from options.js ]]] *************/
 
 
 // the following adds the notifyTools API as a util method to communicate with the background page
 // this mechanism will be used to replace legacy code with API calls.
-var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
 QuickFolders.Util.extension = ExtensionParent.GlobalManager.getExtension("quickfolders@curious.be");
 Services.scriptloader.loadSubScript(

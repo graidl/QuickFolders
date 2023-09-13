@@ -8,11 +8,11 @@ END LICENSE BLOCK */
 
 
 QuickFolders.Styles = {
-	getMyStyleSheet: function(Name, Title) {
+	getMyStyleSheet: function(doc, Name, Title) {
     function checkMatch(sheet, href) {
       return (Title && sheet.title == Title)
                 ||
-              (href && href.indexOf(Name)>=0);
+              (href && href.includes(Name));
     }
     function makeDebugEntry(cnt, ss, href) {
       return  cnt + '. ' + href
@@ -40,7 +40,7 @@ QuickFolders.Styles = {
     let href, // closured
 		    ssFirstMatch = null, // closured
 		    sList = '',
-		    styleSheetList = document.styleSheets;
+		    styleSheetList = doc.styleSheets;
 		for (let i = 0; i < styleSheetList.length; i++) {
 			let ss = styleSheetList[i];
 			href = ss.href || "";
@@ -60,19 +60,19 @@ QuickFolders.Styles = {
         }
       }
 		}
-    if (ssFirstMatch)
+    if (ssFirstMatch) {
       QuickFolders.Util.logDebugOptional("css.styleSheets",
           "============================================\n"
         + "getMyStyleSheet (" + Name + "," + Title + ") [" + ssFirstMatch.title + "] =" + href
-        + "\nwin.doc.title   =" + window.document.title
-        + "\ndoc.title       =" + document.title
-        + "\nwindow.location =" + window.location
+        + "\ndoc.title       =" + doc.title
+        + "\ndoc.documentURI=" + document.documentURI
         + "\n============================================");
-    else
-			QuickFolders.Util.logDebug("Can not find style sheet: " + Name + " - " + Title + " in "
-			  + (window.closed ? "closed window" : window.location)
-				+ "\nwin.doc.title=" + window.document.title
-				+ "\ndoc.documentURI=" + document.documentURI);
+		} else {
+			QuickFolders.Util.logDebugOptional("css",`Can not find style sheet: ${Name} - ${Title} in 
+ (${window.closed ? "closed window" : window.location})
+ doc.title       = ${doc.title}
+ doc.documentURI= ${document.documentURI}`);
+		}
         
 		QuickFolders.Util.logDebugOptional("css.styleSheets", styleSheetList.length + " StyleSheets found:\n" + sList);
 

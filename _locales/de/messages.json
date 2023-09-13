@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "Wenn Sie Mails in dieses Verzeichnis verschieben, wird sie als ungelesen markiert."
   },
+  "commands.toggleFolderTree": {
+    "message": "Verzeichnisbaum ein / ausblenden"
+  },
   "cost-of-independence": {
     "message": "Softwareentwicklung kostet Zeit und Geld - im Gegensatz zu vielen Plattform-Apps werden Add-Ons weder von großen Unternehmen geschrieben noch in irgendeiner Weise von Mozilla gesponsert."
   },
@@ -196,6 +199,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "Derzeit erlaubt Thunderbird Add-ons nicht, diese Tastenkürzel zu überschreiben. Wir versuchen bald eine Lösung dafür zu implementieren."
+  },
   "lastName.label": {
     "message": "Nachname:"
   },
@@ -208,9 +214,6 @@
   },
   "licenseComparison": {
     "message": "Um die Funktionen der verschiedenen Versionen zu vergleichen, {linkStart}lesen Sie diese Liste{linkEnd}."
-  },
-  "licenseHead": {
-    "message": "Neues Lizenzsystem"
   },
   "licenseTypes": {
     "message": "QuickFolders  bietet zwei Lizenztypen an, Standard und Pro; diese sind notwendig um mit den Änderungen in der Thunderbird Plattform Schritt zu halten und nötige Reparaturen und Innovationen zu finanzieren. Da Änderungen, die möglicherweise die Erweiterungsfunktionalität beeinträchtigen, jährlich eingeführt werden, ist die Lizenz auch 1 Jahr gültig."
@@ -245,6 +248,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla bietet nur eine Basis-Plattform, um unsere Software für Sie als Endbenutzer weiterzuleiten. Wenn wir unsere Benutzer um Zahlung oder Support bitten müssen, können wir dies nicht über addons.thunderbird.net tun - es handelt sich nicht um einen App Store mit integrierten Paywalls oder Lizenzverwaltung wie iTunes oder Google Play."
   },
+  "newsHead": {
+    "message": "Neuigkeiten"
+  },
+  "newsSection": {
+    "message": "{P1}QuickFolders ist jetzt mit der neuesten Version von Thunderbird kompatibel. Dies erforderte erhebliche Arbeit beim {boldStart}Neuschreiben und Testen{boldEnd} aller Elemente, die mit der Hauptseite (3pane) von Thunderbird interagieren (Symbolleistenschaltflächen, Menüs, Ordnerbaum, Drag & Drop).{P2} {P1}Thunderbird 115 wurde erstmals am 11. Juli veröffentlicht und verfügt über eine völlig neue Benutzeroberfläche namens „SuperNova“.{P2} {P1}Sie können den laufenden Fortschritt dieser Arbeit weiterhin auf [issue 351] verfolgen. {P2}"
+  },
+  "newsSection.license": {
+    "message": "Da diese Arbeit ausschließlich durch den Verkauf von Lizenzen finanziert wird, erwägen Sie bitte den Kauf einer Lizenz oder die Erneuerung Ihrer alten Lizenz, wenn Sie daran interessiert sind, QuickFolders in Zukunft zu verwenden."
+  },
   "ongoing-work": {
     "message": "Die Änderungen zur Konvertierung von $addonName$ auf das neue Programmiermodell dauerten Wochen und waren kostspielig. Es gibt viele weitere Änderungen für die nächste Version 2022. Bitte helfen Sie uns dabei.",
     "placeholders": {
@@ -254,6 +266,15 @@
       }
     }
   },
+  "pricing.section": {
+    "message": "Um Ihren Preis zu erfahren, wählen Sie bitte zuerst eine der folgenden Optionen. Dies öffnet ein separates Browserfenster, wo Sie dann im Webshop den Kauf abschließen können."
+  },
+  "pricing.section.hint": {
+    "message": "Hinweis: Der Preis variiert je nach Lizenzmodell, Land, Mehrwertsteuersatz, aktuellen Rabatten oder bereits gekauften Lizenzen."
+  },  
+  "pricing.title": {
+    "message": "Preise"
+  },  
   "purchase-a-license": {
     "message": "Kaufen Sie eine Lizenz."
   },
@@ -268,9 +289,6 @@
   },
   "qf.backupAndRestore": {
     "message": "Datensicherung / Wiederherstellen"
-  },
-  "qf.btn.applyPosition": {
-    "message": "Positionswert anwenden!"
   },
   "qf.button.add": {
     "message": "Hinzufügen!"
@@ -832,6 +850,9 @@
   "qf.label.mainToolbar": {
     "message": "Elemente der Tableiste"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "Menü Schriftgröße (0 für Standard):"
+  },
   "qf.label.menus": {
     "message": "Menü-Konfiguration"
   },
@@ -886,9 +907,6 @@
   "qf.label.testfolder2": {
     "message": "Test Verzeichnis"
   },
-  "qf.label.toolbarPosition": {
-    "message": "Position der QuickFolders Leiste"
-  },
   "qf.label.versionhistory": {
     "message": "Versionsgeschichte lesen…"
   },
@@ -931,6 +949,9 @@
   "qf.menuitem.quickfolders.changeOrderAccess": {
     "message": "R"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "Lizenzstatus prüfen…"
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Ungültige Tabs entfernen"
   },
@@ -1143,6 +1164,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "QuickFolders Einstellungen"
   },
+  "qf.premium.renew": {
+    "message": "Lizenz läuft ab in $daysLeft$ Tagen",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "Ihre Lizenz lief ab vor {1} Tagen"
   },
@@ -1268,9 +1297,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Für Mac System die von [Bug 25021] betroffen sind"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = oberhalb anderer Werkzeugleisten; 100 = unterhalb. Der höhere Wert hängt von anderen Add-ons ab."
   },
   "qf.tooltip.RecentFolders": {
     "message": "Kürzlich benutzte Verzeichnisse"
@@ -1731,7 +1757,7 @@
     "message": "Wenn Sie von Standard upgraden, erhalten Sie eine einjährige Lizenzlaufzeit ab Kaufdatum, unabhängig vom Ablaufdatum Ihrer vorherigen Lizenz."
   },
   "special-offer-expiry": {
-    "message": "8. Januar"
+    "message": "12. September"
   },
   "special-offer-head": {
     "message": "Helfen Sie mit, $addon$ kompatibel zu halten",
@@ -1833,7 +1859,7 @@
     "message": "Lesen Sie hier das detaillierte Änderungsprotokoll (nur Englisch):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 löst den quickFilters-Assistenten nicht mehr mehrmals aus, wenn mehrere E-Mails auf einem Tab abgelegt werden.{L2}{L1}Behoben: Das Verschieben von Mails aus verschiedenen Ordnern per quickMove hat sie nicht aus dem Menü entfernt. [issue 328]{L2} {L1}Mit benutzerdefinierter Schriftgröße auf Schaltflächen haben Untermenüs auch eine einheitliche Schriftgröße beim Ziehen von E-Mails [issue 329]{L2} {L1}Änderungen am internen Code zum Auslösen des QuickFilters-Filterassistenten. Diese Änderungen werden von der quickFilters-Add-on-Version 5.7 und höher benötigt.{L2}"
+    "message": "{L1} Die Schriftgröße des Menüs kann nun für alle Popup-Menüs unabhängig von der Schriftgröße der Schaltflächen geändert werden. [issue 394] {L2} {L1} Sie können jetzt auch die Schriftgröße der Ordnerregisterkarten im 'Apple Pills'-Design ändern.{L2} {L1} Verbesserte Farbgebung und Layout für das Apple-Design. {L2} {L1} Anzeige des lokalisierten Ablaufdatums der Lizenz im Registrierungsdialog (nicht als JJJJ-MM-TT).{L2}{L1} Gelöst: Tastaturkonflikt mit der Schnellfilter-Symbolleiste; Das Tippen von [Shift]+[F] und [Shift]+[M] in der Suchleiste löste die quickJump-Suche aus. {L2}{L1} In einigen Fällen wurde quickJump erratisch in Einzel-Nachrichten-Registerkarten aktiviert. {L2}{L1} Die Navigationsleiste wird nun beim Wechsel zwischen klassischem und vertikalem Layout immer nach oben verschoben. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

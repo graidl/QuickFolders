@@ -31,6 +31,9 @@
   "btn-want-to-donate": {
     "message": "Haluan auttaa kertalahjoituksella."
   },
+  "commands.toggleFolderTree": {
+    "message": "Vaihda kansiopuun näkyvyyttä"
+  },
   "cost-of-independence": {
     "message": "Ohjelmistokehitys maksaa aikaa ja rahaa - toisin kuin monet alustasovellukset, suuret yritykset eivät ole kirjoittaneet lisäosia, eikä Mozilla tue niitä millään tavalla."
   },
@@ -82,9 +85,6 @@
   "licenseComparison": {
     "message": "Voit verrata eri versioiden ominaisuuksia {linkStart} lukemalla tämän luettelon {linkEnd}."
   },
-  "licenseHead": {
-    "message": "Uusi lisenssijärjestelmä"
-  },
   "licenseTypes": {
     "message": "QuickFolders tarjoaa kaksi lisenssiä, Standard ja Pro; nämä ovat välttämättömiä Thunderbird-alustan muutosten seuraamiseksi ja lisäosan innovaatioiden ja korjausten rahoittamiseksi. Koska muutokset, jotka mahdollisesti rikkovat laajennustoiminnon, otetaan käyttöön vuosittain, lisenssi on myös voimassa yhden vuoden."
   },
@@ -118,6 +118,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla tarjoaa vain perusalustan ohjelmistojemme toimittamiseksi sinulle, loppukäyttäjille. Jos meidän on pyydettävä käyttäjiltämme maksua tai tukea, emme voi tehdä tätä osoitteesta addons.thunderbird.net - se ei ole '' sovelluskauppa '', jossa on sisäänrakennetut paywallit tai lisenssien hallinta, kuten iTunes tai Google Play."
   },
+  "newsHead": {
+    "message": "Uusimmat uutiset"
+  },
+  "newsSection": {
+    "message": "{P1}Täysin uudelleen kirjoitettu versio QuickFoldersista on saatavilla uudelle Thunderbird SuperNova -käyttöliittymälle. Thunderbird 115 julkaistaan kaikille käyttäjille, joilla on päivitykset käytössä seuraavien viikkojen aikana, ja QuickFolders päivitetään sitten automaattisesti.{P2} {P1}Voit lukea tämän työn edistymisestä ja muutosten määrästä täältä: [issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "Tämä työ on yksinomaan rahoitettu lisenssien myynnin vuoksi, harkitse lisenssin ostamista tai edellisen uusimista, jos olet kiinnostunut käyttämään QuickFolderia tulevaisuudessa"
+  },
   "ongoing-work": {
     "message": "Muutokset $addonName$ muuntamiseksi uudeksi ohjelmointimalliksi kesti viikkoja ja olivat kalliita. Seuraavaa versiota 2022 on paljon enemmän. Tällaisen monimutkaisen lisäosan avulla kalliista työstä tulee väistämätöntä. Auta meitä tässä.",
     "placeholders": {
@@ -126,6 +135,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "Saadaksesi selville hintasi, valitse ensin jokin seuraavista vaihtoehdoista. Tämä avaa erillisen selainikkunan, jossa voit suorittaa ostoksen verkkokaupassa."
+  },
+  "pricing.section.hint": {
+    "message": "Huomautus: Hinta vaihtelee lisenssimallin, maan, ALV-prosentin, nykyisten alennusten tai jo ostettujen lisenssien mukaan."
+  },  
+  "pricing.title": {
+    "message": "Hinnoittelu"
   },
   "purchase-a-license": {
     "message": "Osta lisenssi."
@@ -194,7 +212,7 @@
     "message": "Kun päivität Standard-versiosta, saat yhden täyden vuoden lisenssikauden ostopäivästä lukien edellisen lisenssisi päättymispäivästä riippumatta."
   },
   "special-offer-expiry": {
-    "message": "tammikuuta 8"
+    "message": "12. syyskuuta"
   },
   "special-offer-head": {
     "message": "Auta pitämään $addon$ yhteensopivana",
@@ -282,7 +300,7 @@
     "message": "Lue yksityiskohtainen muutosloki täältä (vain englanniksi):"
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 ei enää käynnistä QuickFilters-avustajaa useita kertoja, kun useita viestejä pudotetaan välilehdelle.{L2}{L1}Korjattu: Sähköpostien siirtäminen eri kansioista QuickMoven avulla ei poistanut niitä valikosta. [issue 328]{L2} {L1}Kun painikkeissa on mukautettu kirjasinkoko, alivalikoissa on myös yhtenäinen kirjasinkoko, kun postia vedetään [issue 329]{L2} {L1}Sisäisen koodin muutokset QuickFilters-suodatinapurin käynnistämiseksi. QuickFilters-lisäosa versiosta 5.7 ja uudemmista edellyttää näitä muutoksia.{L2}"
+    "message": "{L1} Nyt valikon fonttikokoisuus voidaan muuttaa kaikille ponnahdusvalikoille erikseen napin fonttikoosta riippumatta. [issue 394] {L2} {L1} Nyt voit myös muuttaa kansioiden välilehtien fonttikokoa 'Apple Pills' -teemassa.{L2} {L1} Parannettu väritys ja asettelu Apple-teemalle. {L2} {L1} Näytä paikallistettu lisenssin vanhentumispäivämäärä rekisteröinti-ikkunassa (ei muodossa VVVV-KK-PP).{L2}{L1} Ratkaistu näppäimistökonflikti pikasuodatus-työkalurivin kanssa; kirjoittaminen [Shift]+[F] ja [Shift]+[M] hakukenttään laukaisi quickJump-haun. {L2}{L1} Joissain tapauksissa quickJump aktivoi yksittäisten viestien välilehdet virheellisesti. {L2}{L1} Navigointipalkki siirretään nyt aina ylös vaihdettaessa klassisen ja pystysuuntaisen asettelun välillä. [issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

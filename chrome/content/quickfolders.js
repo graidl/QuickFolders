@@ -314,19 +314,81 @@ END LICENSE BLOCK */
   5.15.2 QuickFolders Pro - 24/12/2022
     ## [issue 335] quickFilters assistant triggered multiple times when dropping mails to tab
     
-  5.16 QuickFolders Pro - WIP
+  5.16 - Merged changes (no need to include in version history)
     ## [issue 341] Removed Service wrappers:
     ##   Services: nsIWindowMediator, nsIWindowWatcher, nsIPromptService, nsIPrefBranch, nsIFocusManager,
     ##             nsIStringBundleService, nsIXULAppInfo, nsIConsoleService, nsIVersionComparator,
     ##   MailServices: nsIMsgHeaderParser, nsIMsgTagService, nsIMsgFolderNotificationService,
     ##                 nsIMsgMailSession, nsIFolderLookupService
-    ## 
-    ## 
-    ## 
+    ## Added Czech translation to licensing dialog
+    ## Added pricing section to licensing dialog
+    ## [issue 350] Add visible warning about license 10 days before expiry
+    ## [issue 352] Correct the Number of days left in license by rounding up
+    ## do not trigger "news" unless min ver changes at least.
+    ## Clicking Compact Folder on current folder submenu only throws "Uncaught TypeError: folder is undefined"
+    ##  (triggered in makePopupId)
+    
+=== 6.0 - FORKED CODE BASE FOR THUNDERBIRD 115 and later ===  
+    
+  6.0 QuickFolders Pro - 30/07/2023
+    ## [issue 351] Compatibity with Thunderbird 115 (ESR 2023/24)
+    ## Update "# licensed days left" at midnight. 
+    ## - TO DO: new browser action button
+    ## - messageServiceFromURI moved to MailServices
+    ## - rewrote QI.rebuildSummary() function
+    ## replaced deprecated {OS}
+    ## TO DO: find replacement for OS.Path.fromFileURI() - see repairTreeIcons()
+    ## replace IOUtils.read with IOUtils.readJSON where appropriate
+    ## moved navigation bar into 3pane document. (Util.document3pane)
+
+    
+  6.1  QuickFolders Pro - 08/08/2023
+    ## [issue 371] Deal with Console error “receiving end does not exist”
+    ## [issue 372] Changing 'minimum height'  opens help topic (bug 25021)
+    ## [issue 374] Fixed integration of main toolbar with single message tab 
+    ##             select current folder in toolbar when switching to single mail tab
+    ## [issue 376] Bookmarks: in Thunderbird 115 "Add current item" not working
+    ## [issue 381] New subfolder while dragging to tab throws error
+    ## [issue 382] quickJump shortcut '=' to show most recent used folders broken
+    ## [issue 370] support showing contained folders of a Tab representing unified folders.
+    ## Various improvements of navigation behavior in single message tab and single mail window
+    ## [issue 375] Added configuration Option to close tab after mail is moved from single message view
+    ## eliminated <description> tags from options.html
+    ## [issue 383] Custom navigation bar icon color picker doesn't work and may lead to unreadable current folder button
+    ## Numerous layout improvements in settings screen including dark theme support
+    ## Moved [F9] command to toggle folder pane to [F10]
+    ## [issue 385] Moving multiple messages via quickMove - fails the filter assistant 
+    ## [issue 354] Display correct number of moved mails (after quickMove)
+
+  6.1.1 QuickFolders Pro - 08/08/2023
+    ## [issue 386] Toggle toolbar button and toggle folder pane only work after install, 
+    ##                                                           not next session issue 
+
+
+  6.2 QuickFolders Pro - WIP
+    ## [issue 395] Fix navigation bar (current folder bar) positioning when switching between classic and vertical layout
+    ## [issue 396] Add 'compact density' support
+    ## improved "Apple Pills" theme
+    ## Make sure current folder tab is changed when different theme is selected.
+    ## [issue 397] Fixed:  Filter Assistant Auto-start not working with quickMove function 
+    ## [issue 389] quickJump switches to matching single mail tab instead of jumping to Folder in current tab
+    ## [issue 392] Keyboard collision with quick filter toolbar
+    ## [issue 387] Number shortcuts not working - move mail with Option+Shift+Number
+    ## [issue 391] Display license expiry date in registration dialog as local date (not as YYYY-MM-DD)
+    ## [issue 380] Retired option to set QuickFolders toolbar position
+    ## Repaired: set keyboard focus back to thread pane after quickmove
+    ## [issue 394] Make menu font size configurable - setting separate font size for all popup menus
+    ## Allow setting tab font size in "Apple Pills" theme
+    ## Improved coloring & Layout for Apple theme
+    ## After the license was viewed via the menu "check license status", now reset 
+          the "renew license" button for the day and return to normal toolbar icon 
+          (remove special coloring / message)
+
 
 
 	Future Work
 	===========
+    ## [issue 354] Add permanent notifications for messages moved.
     ## [issue 103] Feature Request: Support copying folders
 	  ## [Bug 26400] Option to show QuickFolders toolbar at bottom of mail window
     ## [issue 56] Folders intermittently displayed as invalid / non existent (on startup)
@@ -381,8 +443,6 @@ END LICENSE BLOCK */
 
 */
 
-var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	
 /* GLOBAL VARIABLES */
 var QuickFolders_globalHidePopupId = "",
     QuickFolders_globalLastChildPopup = null,
@@ -403,12 +463,8 @@ var QuickFolders = {
 	WL: {},
   RenameFolders_Tb: null,
 	isQuickFolders: true, // to verify this
-	_folderTree: null,
 	get mailFolderTree() {
-	  // replaces TB2 only helper method GetFolderTree()
-		if (!this._folderTree)
-		  this._folderTree = QuickFolders.Util.$("folderTree");
-		return this._folderTree;
+    return document.getElementById('folderTree');
 	},
 	// keyListen: EventListener,
   folderPaneListen: false,
@@ -424,7 +480,6 @@ var QuickFolders = {
 		return this._tabContainer;
 	},
 	currentURI: '',
-	lastTreeViewMode: null,
 	initDone: false,
 	compactReportFolderCompacted: false,
 	compactReportCommandType: '',
@@ -460,9 +515,7 @@ var QuickFolders = {
 	},
 
 	initDelayed: async function initDelayed(WLorig) {
-    const Cc = Components.classes,
-					Ci = Components.interfaces,
-					prefs = QuickFolders.Preferences,
+    const prefs = QuickFolders.Preferences,
 					util = QuickFolders.Util,
 					QI = QuickFolders.Interface;
 	  if (this.initDone) return;
@@ -470,8 +523,39 @@ var QuickFolders = {
     // from the time we passed in the window as win
     let win = window;
     
-    if (WLorig)
+    if (WLorig) {
       QuickFolders.WL = WLorig;
+    }
+
+    // iterate all tabs, Tb115
+    QuickFolders.Util.logDebug("restore categories from tab session")
+    let tabmail = document.getElementById("tabmail");
+    if (tabmail) {
+      let tabInfoCount = util.getTabInfoLength(tabmail);
+      for (let i = 0; i < tabInfoCount; i++) {
+        let info = util.getTabInfoByIndex(tabmail, i);
+        if (info && (util.getTabMode(info) == "mail3PaneTab" || util.getTabMode(info) =="mailMessageTab") ) {
+          /******* RESTORE CATEGORIES PER TAB   **********/
+          // read from tab session (wx API 115)
+          let cats = await QuickFolders.Interface.readTabCategorySession(info);
+          // the session is currently deleted 
+          if (typeof cats == "undefined") {
+            QuickFolders.Util.logDebug("no session info for tab category...");
+            if (info.QuickFoldersCategory) {
+              // re-store for next Tb restart
+              await QuickFolders.Interface.storeTabCategorySession(info.QuickFoldersCategory, info);
+            }
+          }
+          else {
+            info.QuickFoldersCategory = cats; // restore from session
+          }
+          let status = await QuickFolders.Interface.readTabToolbarSession(info);
+          if (status && typeof status != "undefined") {
+            info.QuickFolders_ToolbarStatus = status;
+          }
+        }
+      }
+    }
       
     let sWinLocation,
 	      nDelay = prefs.getIntPref('initDelay');
@@ -487,22 +571,6 @@ var QuickFolders = {
         QuickFolders.init(); 
       }, nDelay);
       
-      let folderTree = QuickFolders.mailFolderTree;
-      // add an onSelect event!
-      folderTree.addEventListener("select", QuickFolders.FolderTreeSelect, false);
-      
-      if (QuickFolders.Util.versionSmaller(QuickFolders.Util.Appversion, "102")) {
-        // [Bug 26566] - Folder Tree doesn't show icons
-        let time = prefs.getIntPref('treeIconsDelay');
-        util.logDebug("Repair Icons for "  + util.Application  + " " + util.ApplicationVersion + " in " + time/1000 + " sec...");
-        win.setTimeout(
-          function () {
-            util.logDebug("Repair Icons:");
-            QI.repairTreeIcons(true); // silently
-          }, time
-        );
-      }
-
       util.logDebug("Adding Search Input event handler...");
       let findFolderBox = QI.FindFolderBox; // #QuickFolders-FindFolder
       if (findFolderBox) {
@@ -515,9 +583,30 @@ var QuickFolders = {
         util.logDebug("element not found: QuickFolders-FindFolder");
       }
 			
+      // [issue 397] Filter Assistant Auto-start not working with quickMove function 
+      if (prefs.getFiltersBoolPref("autoStart") && typeof window.quickFilters == "object") {
+        // quickFilters started before QF and automatically started assistant mode
+        // but didn't toggle the QuickFolders assistant mode!
+        if (!QuickFolders.FilterWorker.FilterMode) {
+          if (window.quickFilters.Util.AssistantActive) {
+            QuickFolders.FilterWorker.toggle_FilterMode(true);
+          }
+        }
+      }
+
 			this.initDone=true;
 		}
+
+    
 	} ,
+
+  patchFolderTree: function (tabInfo) {
+    let fTree = tabInfo.chromeBrowser.contentWindow.folderTree;
+    // add an onSelect event!
+    if (fTree) {
+      fTree.addEventListener("select", QuickFolders.FolderTreeSelect, false);
+    }
+  },
 
 
   initSingleMsg: async function(WLorig) {
@@ -539,7 +628,13 @@ var QuickFolders = {
 
       if (wt === 'mail:messageWindow') {
         util.logDebug("QuickFolders.initSingleMsg() - Calling displayNavigationToolbar()");
-        QuickFolders.Interface.displayNavigationToolbar(prefs.isShowCurrentFolderToolbar('messageWindow'));
+        QuickFolders.Interface.displayNavigationToolbar(
+          {
+            display: prefs.isShowCurrentFolderToolbar("messageWindow"),
+            doc : win.gTabmail.currentTabInfo.chromeBrowser.contentWindow,
+            selector : "messageWindow"
+          }          
+        );
         // set current folder tab label
         if (win.arguments) {
           let args = win.arguments,
@@ -577,7 +672,7 @@ var QuickFolders = {
   
   // rename folder - Thunderbird
   renameFolder: function qf_rename(aFolder) {
-    let folder = aFolder || gFolderTreeView.getSelectedFolders()[0];
+    let folder = aFolder || null; // gFolderTreeView.getSelectedFolders()[0];
 
     //xxx no need for uri now
     let controller = gFolderTreeController; // this
@@ -632,7 +727,7 @@ var QuickFolders = {
 			QI.updateUserStyles();
 
 			let tabmail = document.getElementById("tabmail"),
-					idx = QuickFolders.tabContainer.selectedIndex || 0,
+					idx = QuickFolders.tabContainer.tabbox.selectedIndex || 0,
 			    tab = util.getTabInfoByIndex(tabmail, idx);
           
 			if (tab) {
@@ -649,12 +744,12 @@ var QuickFolders = {
 						else
 							cats = QuickFolders.FolderCategory.ALL; // retrieve list!
 					// }
-				}
-				else
+				} else {
 				  cats = tab.QuickFoldersCategory;
+        }
 				
 				util.logDebug("init: setting categories to " + cats);
-				if (tabMode == "folder" || tabMode == "message") {
+				if (["folder","message","mail3PaneTab"].includes(tabMode)) {
 					// restore categories of first tab; set to "all" if not set
 					QI.currentActiveCategories = cats;
 				}
@@ -673,7 +768,7 @@ var QuickFolders = {
       // make sure tabs not in active category are hidden - this at least doesn't happen if we load the extension from the debugging tab
       // [issue 283][issue 279] avoid selecting category here - test in 91 too!
       
-      if (tabMode == "folder" && QI.currentActiveCategories!=QuickFolders.FolderCategory.INIT) {
+      if ((tabMode == "folder" || tabMode == "mail3PaneTab") && QI.currentActiveCategories!=QuickFolders.FolderCategory.INIT) {
         util.logDebugOptional('categories', "forcing selectCategory");
         let bkCat = QI.currentActiveCategories; // force redraw by deleting it
         QI._selectedCategories = null;
@@ -706,37 +801,30 @@ var QuickFolders = {
 		if (prefs && prefs.isDebug)
 			that.LocalErrorLogger("QuickFolders.init() - QuickFolders Version " + myver + "\n" + "Running on " + ApName + " Version " + ApVer);
 
-    if (QuickFolders.Util.versionGreaterOrEqual(QuickFolders.Util.Appversion, "102")) {
-      QI.loadTabSession();
-    }    
-
-
 		that.addTabEventListener();
 		QuickFolders.initKeyListeners();
     
     // [issue 208] - wait for folders to be ready to avoid "invalid" tabs - WIP
-    if (util.versionGreaterOrEqual(util.Appversion, "91")) {    
-      await new Promise(resolve => {
-        let { gMailInit } = window;
-        if (!gMailInit || !gMailInit.delayedStartupFinished) {
-          util.logDebug("delayedStartupFinished is not set yet - waiting for event to initialize folders...")
-          let obs = (finishedWindow, topic, data) => {
-            if (finishedWindow != window) {
-              return;
-            }
-            Services.obs.removeObserver(
-              obs,
-              "mail-delayed-startup-finished"
-            );
-            util.logDebug("mail-delayed-startup-finished fired!");
-            resolve();
-          };
-          Services.obs.addObserver(obs, "mail-delayed-startup-finished");
-        } else {
+    await new Promise(resolve => {
+      let { gMailInit } = window;
+      if (!gMailInit || !gMailInit.delayedStartupFinished) {
+        util.logDebug("delayedStartupFinished is not set yet - waiting for event to initialize folders...")
+        let obs = (finishedWindow, topic, data) => {
+          if (finishedWindow != window) {
+            return;
+          }
+          Services.obs.removeObserver(
+            obs,
+            "mail-delayed-startup-finished"
+          );
+          util.logDebug("mail-delayed-startup-finished fired!");
           resolve();
-        }
-      });
-    }
+        };
+        Services.obs.addObserver(obs, "mail-delayed-startup-finished");
+      } else {
+        resolve();
+      }
+    });
 
 		
 		// move out to allow reload / editing feature
@@ -744,23 +832,15 @@ var QuickFolders = {
     // issue 189 - prepare conversion for account specific relative path storage
     QuickFolders.Model.correctFolderEntries(folderEntries);
 		this.initTabsFromEntries(folderEntries);
-    
 		
 		// only load in main window(?)
 		if (QuickFolders.FolderTree) {
 			QuickFolders.FolderTree.init();
     }
 
-		that.Util.logDebug("QuickFolders.Init() - call displayNavigationToolbar.");
-		// remember whether toolbar was shown, and make invisible or initialize if necessary
-    // default to folder view
-		QI.displayNavigationToolbar(prefs.isShowCurrentFolderToolbar(), ''); 
-		// single Message
-		QI.displayNavigationToolbar(prefs.isShowCurrentFolderToolbar('messageWindow'), 'messageWindow');
+		// add tab listeners to automatically main toolbar when it is not needed
+		QuickFolders.Interface.initToolbarTabListener();
 
-		// new function to automatically main toolbar when it is not needed
-		that.Util.logDebug("call initToolbarHiding.");
-		QI.initToolbarHiding();
 		that.Util.logDebug("QuickFolders.init() ends.");
 		// now make it visible!
 		QuickFolders.Interface.Toolbar.style.display = '-moz-inline-box';
@@ -836,7 +916,8 @@ var QuickFolders = {
 		dragExit: function dragExit(evt) {
 			this.util.logDebugOptional("dnd","toolbarDragObserver.dragExit");
 			if (QuickFolders_globalHidePopupId) {
-				QuickFolders.Interface.removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
+        let doc = evt.target.ownerDocument || this.doc;
+				QuickFolders.Interface.removeLastPopup(QuickFolders_globalHidePopupId, doc);
 			}
 		} ,
 		
@@ -870,7 +951,9 @@ var QuickFolders = {
 			let types = Array.from(evt.dataTransfer.mozTypesAt(0)),
           contentType = types[0];
 			// [Bug 26560] add text/plain
-			if (contentType=="text/x-moz-folder" || contentType=="text/unicode" || contentType=="text/plain" || contentType=="text/x-moz-newsfolder" || contentType=="text/currentfolder") { // only allow folders or  buttons!
+      // only allow folders or  buttons!
+			if (["text/x-moz-folder", "text/x-moz-newsfolder", "text/currentfolder", 
+          "text/unicode",  "text/plain"].includes (contentType))  { 
 				dragSession.canDrop = true;
 			}
 			else {
@@ -1154,7 +1237,7 @@ var QuickFolders = {
               isEncodeUri = prefs.getBoolPref("newFolderCallback.encodeURI");
               
         
-				let step = '',
+				let step = '0 - determine folder URI',
 				    isManyFolders = false,
 				    sourceFolder = null;
             
@@ -1170,10 +1253,10 @@ var QuickFolders = {
 						aFolder = model.getMsgFolderFromUri(FolderParam, true).QueryInterface(Ci.nsIMsgFolder); // inPB case this is just the URI, not the folder itself??
 					}
 					else {
-						if (gFolderDisplay.displayedFolder)
-							currentURI = gFolderDisplay.displayedFolder.URI;
-						else
-							isManyFolders = true;
+						// [issue 381]
+						currentURI = QuickFolders.Util.CurrentFolder.URI;
+						//else -- TO DO - once Thunderbird 115 supports selecting multiple folders, we need to figure this out
+						//	isManyFolders = true;
 						aFolder = FolderParam.QueryInterface(Ci.nsIMsgFolder);
 					}
           
@@ -1291,7 +1374,7 @@ var QuickFolders = {
 			return flavours;
 		},
 
-		startDrag: function msgObs_startDrag(event, transferData, action) {
+		startDrag: function(event, transferData, action) {
       if (!event || !transferData) debugger;
 			// transferData.data = new TransferData(); // legacy code
 			// check event.originalTarget and event.target
@@ -1323,6 +1406,9 @@ var QuickFolders = {
 						prefs = QuickFolders.Preferences,
 			      QI = QuickFolders.Interface,
 			      removeLastPopup = QI.removeLastPopup.bind(QI);
+
+      let doc = evt.target.ownerDocument || this.doc;
+
 			try {
 				if (null==dragSession.sourceNode) {
 					util.logDebugOptional("dnd", "UNEXPECTED ERROR QuickFolders.OnDragEnter - empty sourceNode!");
@@ -1351,30 +1437,34 @@ var QuickFolders = {
 				// somehow, this creates a duplication in linux
 				// delete previous drag folders popup!
         if (button.id && button.id =="QuickFolders-quickMove" || button.id =="QuickFolders-readingList") {
-					if (prefs.isDebugOption('dnd')) debugger;
 					dragSession.canDrop = false;
 					if (dragSession.dataTransfer.items.length) {
 						let firstItem = dragSession.dataTransfer.items[0];
 						if (firstItem.type == "text/x-moz-message") {
 							dragSession.canDrop=true;
-							removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
+							removeLastPopup(QuickFolders_globalHidePopupId, doc);
 						}
 					}
-          if (prefs.isShowRecentTab)
-            removeLastPopup('moveTo_QuickFolders-folder-popup-Recent', this.doc);
+          if (prefs.isShowRecentTab) {
+            removeLastPopup('moveTo_QuickFolders-folder-popup-Recent', doc);
+          }
           return;
         }
 
 				if (button.tagName === "toolbarbutton") {
+          let node = dragSession.sourceNode;
+          let isDragButton = node && node.tagName=="toolbarbutton";
           // new quickMove
 					// highlight drop target
 					if (dragSession.numDropItems==1) {
-						if (dragSession.isDataFlavorSupported("text/unicode")
-							  ||
-							  dragSession.isDataFlavorSupported("text/plain")) {
+            // dragging buttons onlY?
+            if (isDragButton &&
+                  (dragSession.isDataFlavorSupported("text/unicode")
+                  ||
+                  dragSession.isDataFlavorSupported("text/plain"))
+                ) {
               // show reordering target position!
               // right or left of current button! (try styling button with > OR < to show on which side the drop will happen)
-              let node = dragSession.sourceNode;
 
               // find out whether drop target button is right or left from source button:
               if (node && node.hasAttributes()) {
@@ -1403,19 +1493,24 @@ var QuickFolders = {
 					//show context menu if dragged over a button which has subfolders
 					let targetFolder = button.folder || null,
 					    otherPopups = QI.menuPopupsByOffset;
-					for (let i = 0; i < otherPopups.length; i++) {
-						if (otherPopups[i].folder) {
-							if (otherPopups[i].folder !== targetFolder && otherPopups[i].hidePopup)
-								otherPopups[i].hidePopup();
-						}
-						else if (targetFolder) { // there is a targetfolder but the other popup doesn't have one (special tab!).
-							if (otherPopups[i].hidePopup)
-								otherPopups[i].hidePopup();
-							else
-								util.logDebug("otherPopups[" + i + "] (" + otherPopups[i].id + ") does not have a hidePopup method!");
-						}
-					}
-
+          try {
+            for (let i = 0; i < otherPopups.length; i++) {
+              if (otherPopups[i].folder) {
+                if (otherPopups[i].folder !== targetFolder && otherPopups[i].hidePopup) {
+                  otherPopups[i].hidePopup();
+                }
+              }
+              else if (targetFolder) { // there is a targetfolder but the other popup doesn't have one (special tab!).
+                if (otherPopups[i].hidePopup) {
+                  otherPopups[i].hidePopup();
+                } else {
+                  util.logDebug("otherPopups[" + i + "] (" + otherPopups[i].id + ") does not have a hidePopup method!");
+                }              
+              }
+            }
+          } catch (ex) {
+            util.logDebug("Error during dragOver - hiding popups", ex);
+          };
 					let dt = evt.dataTransfer,
 					    types = dt.mozTypesAt(0);
 					if (prefs.isDebugOption('dnd')) {
@@ -1439,29 +1534,36 @@ var QuickFolders = {
 					if(isFlavorMail || isFlavorFolder)  // MOVE FOLDER support
 					try {
 						//close any other context menus
-						if (isFlavorUnicode) {
-							removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
-							return;  // don't show popup when reordering tabs
+						if (isDragButton && node.id != "QuickFolders-CurrentMail") { // was isFlavorUnicode
+							removeLastPopup(QuickFolders_globalHidePopupId, doc);
+              return;  // don't show popup when reordering tabs
 						}
 
-						if (targetFolder)
-							util.logDebugOptional("recentFolders", "creating popupset for " + targetFolder.name );
+						if (targetFolder) {
+							util.logDebugOptional("recentFolders", "creating popupset for " + targetFolder.name);
+            }
 
 						// instead of using the full popup menu (containing the 3 top commands)
 						// try to create droptarget menu that only contains the target subfolders "on the fly"
 						// haven't found a way to tidy these up, yet (should be done in onDragExit?)
 						// Maybe they have to be created at the same time as the "full menus" and part of another menu array like menuPopupsByOffset
 						// no menus necessary for folders without subfolders!
-						let popupset = this.doc.createXULElement('popupset'),
-						    menupopup = this.doc.createXULElement('menupopup'),
+						let popupset = doc.createXULElement('popupset'),
+						    menupopup = doc.createXULElement('menupopup'),
 						    popupId;
-						QI.FoldersBox.appendChild(popupset);
+            if (evt.target.parentElement.classList.contains("contentTabToolbar")) {
+              evt.target.parentElement.appendChild(popupset);
+            } else {
+              if (evt.target.ownerDocument.location.toString().endsWith("messenger.xhtml")) {
+                QI.FoldersBox.appendChild(popupset);
+              }
+            }
             
             let isDisabled = (button && targetFolder) ? (button.getAttribute("disabled") || false) : false;
 
 						if (targetFolder) {
 							popupId = 'moveTo_'+targetFolder.URI;
-              let oldMenu = this.doc.getElementById(popupId);
+              let oldMenu = doc.getElementById(popupId);
 							// excluding TB 2 from "drag to new folder" menu for now
 							if (QuickFolders_globalHidePopupId !== popupId || !oldMenu) {
                 if (oldMenu) {
@@ -1472,14 +1574,14 @@ var QuickFolders = {
 								menupopup.className = 'QuickFolders-folder-popup';
 								menupopup.folder = targetFolder;
 								popupset.appendChild(menupopup);
-								removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
+								removeLastPopup(QuickFolders_globalHidePopupId, doc);
                 
                 if (isDisabled) {
                   let mi = QI.createMenuItem_disabled();
                   menupopup.appendChild(mi);
-                }
-                else
+                } else {
                   QI.addSubFoldersPopup(menupopup, targetFolder, true);
+                }                  
 							}
 						}
 						else { // special folderbutton: recent
@@ -1489,13 +1591,13 @@ var QuickFolders = {
                 menupopup.setAttribute('id', popupId);
                 popupset.appendChild(menupopup);
                 if(QuickFolders_globalHidePopupId && QuickFolders_globalHidePopupId !== popupId) {
-                  removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
+                  removeLastPopup(QuickFolders_globalHidePopupId, doc);
                 }
                 QI.createRecentTab(menupopup, true, button);
               }
               else {
                 if (prefs.isShowRecentTab) {
-                  removeLastPopup('moveTo_QuickFolders-folder-popup-Recent', this.doc);
+                  removeLastPopup('moveTo_QuickFolders-folder-popup-Recent', doc);
                 }
               }
 						}
@@ -1503,7 +1605,7 @@ var QuickFolders = {
               return;
 
 						util.logDebugOptional("dnd", "showPopup with id " + popupId );
-						let p =  this.doc.getElementById(popupId);
+						let p =  doc.getElementById(popupId);
 						if (!p) {
               util.logDebug('Document did not return the popup: ' + popupId);
             }
@@ -1533,7 +1635,7 @@ var QuickFolders = {
 								}
 							}
 						
-							this.doc.popupNode = button;
+							doc.popupNode = button;
               let position = isShift ? "end_before" : "after_start";
               p.targetNode = button;
               p.openPopup(button, // anchor element
@@ -1568,6 +1670,8 @@ var QuickFolders = {
 			  "sourceNode=" + (dragSession ? dragSession.sourceNode : "[no dragSession]\n") +
 				"event.target=" + event.target || "[none]");
 			let button = event.target;
+
+      let doc = button.ownerDocument || this.doc;
       
       // [issue 79] dragover colors not working to deprecated -moz-drag-over pseudoclass
       if (button) {
@@ -1603,7 +1707,7 @@ var QuickFolders = {
 				util.logDebugOptional("dnd", "relatedTarget = " + (rt ? (rt.nodeName + "  " + rt.id) : "null" ) + "\n"
 				  + "QuickFolders_globalHidePopupId = " + QuickFolders_globalHidePopupId);
 				if (rt && (rt.nodeName=='box' || rt.nodeName=='hbox'))
-					QuickFolders.Interface.removeLastPopup(QuickFolders_globalHidePopupId, this.doc);
+					QuickFolders.Interface.removeLastPopup(QuickFolders_globalHidePopupId, doc);
 			}
 
 			// problem: event also fires when dragging into the menu, so we can not remove it then!
@@ -1612,10 +1716,11 @@ var QuickFolders = {
 
 			// this popup needs to be removed if we drag into another button.
 			try {
-				if (this.doc.getElementById(popupId))
+				if (doc.getElementById(popupId)) {
 					QuickFolders_globalHidePopupId = popupId; // arm for hiding! GLOBAL VAR!!
-				else
+        } else {
 					QuickFolders_globalHidePopupId = ""; // consume?
+        }
 			}
 			catch(ex) {
 				window.dump("Cannot setup for delete: popup \n" + ex);
@@ -1668,36 +1773,142 @@ var QuickFolders = {
 					lastAction = "",
 					types = Array.from(evt.dataTransfer.mozTypesAt(0)),
           contentType = types[0];
-          
+
+      const isDropMail = (types.includes("text/x-moz-message"));
+      const isDropFolder = (types.includes("text/x-moz-folder"));
+      const isDropButton = (DropTarget && DropTarget.tagName=="toolbarbutton");
+    
       // [issue 79] dragover colors not working to deprecated -moz-drag-over pseudoclass
       if (DropTarget) {
         DropTarget.classList.remove("dragover");
-      }      
-
-          
+      }
+      
 			if (prefs.isDebugOption("dnd")) debugger;
       try {
-        util.logDebugOptional("dnd", "buttonDragObserver.drop flavour=" + contentType);
+        util.logDebugOptional("dnd", "buttonDragObserver.drop flavour (types[0])=" + contentType);
         util.logToConsole("dragSession = ", dragSession);
       } catch(ex) { util.logDebugOptional("dnd", ex); }
 			QuickFolders_globalHidePopupId = "";
 
-      let isPreventDefault = true,
-          isMoveFolderQuickMove = false;
-			switch (contentType) {
-				case  "text/x-moz-folder": 
-          evt.preventDefault();
-          evt.stopPropagation();
-          // [issue 75] support moving folders through quickMove
-          if (DropTarget.id && DropTarget.id =="QuickFolders-quickMove") {
-            isMoveFolderQuickMove = true;
+      let isMoveFolderQuickMove = false;
+
+      if (isDropMail || isDropFolder || isDropButton) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+
+      if (isDropMail) {
+        // check license restrictions...
+        if (DropTarget.getAttribute("disabled")) {
+          let msg="", maxTabs;
+          if (!util.hasValidLicense()) { // max tab
+            maxTabs = QuickFolders.Model.MAX_UNPAID_TABS;
+            msg = util.getBundleString("license_restriced.unpaid.maxtabs",[maxTabs]);
           }
-					if (!isShift && !isMoveFolderQuickMove) {
-            let sPrompt = util.getBundleString("qfMoveFolderOrNewTab", 
-                "Please drag new folders to an empty area of the toolbar! If you want to MOVE the folder, please hold down SHIFT while dragging.");
-            util.alert(sPrompt);
-            break;
-					}
+          else if (util.hasStandardLicense()) {
+            maxTabs = QuickFolders.Model.MAX_STANDARD_TABS;
+            msg = util.getBundleString("license_restriced.standard.maxtabs",[maxTabs]);
+          }
+          if (msg) {
+            util.popupRestrictedFeature("tabs>" + maxTabs, msg, 2);
+            QuickFolders.Interface.viewSplash(msg);
+            return; // early exit
+          }
+        }
+        // =========== mail processing
+        let messageUris = [],
+        sourceFolder = null,
+        txtUris ='';
+        if (types.includes("text/x-moz-message")) {
+          lastAction = "get data from event.dataTransfer"
+          for (let i=0; i < evt.dataTransfer.mozItemCount; i++) {
+            let messageUri = evt.dataTransfer.mozGetDataAt("text/x-moz-message", i);
+            txtUris += 'dataTransfer [' + i + '] ' + messageUri + '\n';
+            messageUris.push(messageUri);
+          }
+          util.logDebugOptional('dnd', txtUris);
+        }
+        
+        lastAction = "Determine sourceFolder from 1st dropped mail";
+        // note: get CurrentFolder fails when we are in a search results window!!
+        // [Bug 25204] => fixed in 3.10
+        
+        let msgHdr = messenger.msgHdrFromURI(messageUris[0].toString());
+        sourceFolder = msgHdr.folder;
+        //let virtual = util.isVirtual(sourceFolder);
+        if (!sourceFolder) { sourceFolder = util.CurrentFolder; }
+        
+        // handler for dropping messages
+        lastAction = "drop action payload";
+        // quickMove menu
+        if (DropTarget.id && DropTarget.id =="QuickFolders-quickMove") {
+          util.logDebugOptional("dnd", "drop: quickMove button - added " + messageUris.length + " message URIs");
+          // copy message list into "holding area"
+          while (messageUris.length) {
+            let newUri = messageUris.pop();
+            QuickFolders.quickMove.add(newUri, sourceFolder, evt.ctrlKey); // CTRL = copy
+          }
+          QuickFolders.quickMove.update();
+          return;
+        }
+        
+        // reading List menu
+        if (DropTarget.id && DropTarget.id =="QuickFolders-readingList") {
+          let bm = QuickFolders.bookmarks;
+          util.logDebugOptional("dnd", "drop: readingList button - added " + messageUris.length + " message URIs");
+          // copy message list 
+          while (messageUris.length) {
+            let newUri = messageUris.pop();
+            // addMail can cause removal of an invalid item (sets bookmarks.dirty = true)
+            // this will cause a reload in order to rebuild the menu
+            bm.addMail(newUri, sourceFolder);
+          }
+          bm.persist(); // only 1 save is more efficient.
+          return;
+        }
+        
+        try {
+          util.logDebugOptional("dnd", "drop: " + messageUris.length + " messageUris to " + targetFolder.URI);
+          if (messageUris.length > 0) {
+            
+            lastAction = "moveMessages";
+            let msgList = await util.moveMessages(
+              targetFolder,
+              messageUris,
+              dragSession.dragAction === Ci.nsIDragService.DRAGDROP_ACTION_COPY
+            );
+            if (QuickFolders.FilterWorker.FilterMode && QuickFolders.FilterWorker.FilterModeLegacy) {
+              lastAction = "createFilterAsync(" + sourceFolder.prettyName + ", " + targetFolder.prettyName + ", " + (msgList ? msgList[0] : "no Messages returned!") + ")";
+              await QuickFolders.FilterWorker.createFilterAsync(sourceFolder, targetFolder, msgList, false);
+            }
+          }
+
+        }
+        catch(e) {QuickFolders.LocalErrorLogger("Exception in drop -" + lastAction + "... " + e); };
+        // close any top level menu items after message drop!
+
+        //hide popup's menus!
+        util.logDebug ("buttonDragObserver.drop DropTarget = " + DropTarget.tagName + 
+          + (DropTarget.id ? '[' + DropTarget.id + ']' : '')
+          + '  Target Folder:' + targetFolder.name );
+
+        QI.collapseParentMenus(DropTarget);
+
+        if (evt.shiftKey) {
+          QuickFolders_MySelectFolder(targetFolder.URI);
+        }
+  
+      } else if (isDropFolder) {
+        // was "text/x-moz-folder"
+        // [issue 75] support moving folders through quickMove
+        if (DropTarget.id && DropTarget.id =="QuickFolders-quickMove") {
+          isMoveFolderQuickMove = true;
+        }
+        if (!isShift && !isMoveFolderQuickMove) {
+          let sPrompt = util.getBundleString("qfMoveFolderOrNewTab", 
+              "Please drag new folders to an empty area of the toolbar! If you want to MOVE the folder, please hold down SHIFT while dragging.");
+          util.alert(sPrompt);
+        } else {
 					// handler for dropping folders
 					try {
 						if (evt.dataTransfer && evt.dataTransfer.mozGetDataAt) { 
@@ -1733,163 +1944,14 @@ var QuickFolders = {
 					}
 					catch(e) {
             QuickFolders.LocalErrorLogger("Exception in QuickFolders.drop:" + e); 
-           };
-					break;
-				case  "text/x-moz-message":
-				  // use dropData to retrieve the messages!
-					// http://mxr.mozilla.org/comm-central/source/mail/base/content/folderPane.js#823
-					let messageUris = [],
-							sourceFolder = null,
-							txtUris ='',
-							dt = evt.dataTransfer,
-					    types = dt.mozTypesAt(0);
-          evt.preventDefault();
-          evt.stopPropagation();
-        
-          if (DropTarget.getAttribute("disabled")) {
-            let msg="", maxTabs;
-            if (!util.hasValidLicense()) { // max tab
-              maxTabs = QuickFolders.Model.MAX_UNPAID_TABS;
-              msg = util.getBundleString("license_restriced.unpaid.maxtabs",[maxTabs]);
-            }
-            else if (util.hasStandardLicense()) {
-              maxTabs = QuickFolders.Model.MAX_STANDARD_TABS;
-              msg = util.getBundleString("license_restriced.standard.maxtabs",[maxTabs]);
-            }
-            if (msg) {
-              util.popupRestrictedFeature("tabs>" + maxTabs, msg, 2);
-              QuickFolders.Interface.viewSplash(msg);
-              return;
-            }
-          }
-							
-					if (types.contains("text/x-moz-message")) {
-					  lastAction = "get data from event.dataTransfer"
-						for (let i=0; i < dt.mozItemCount; i++) {
-							let messageUri = dt.mozGetDataAt("text/x-moz-message", i);
-							txtUris += 'dataTransfer [' + i + '] ' + messageUri + '\n';
-							messageUris.push(messageUri);
-						}
-						util.logDebugOptional('dnd', txtUris);
-					}
-					else {  // legacy code
-						util.logDebugOptional('dnd', 'LEGACY drag+drop code: using dragSession!');
-						let trans = Cc["@mozilla.org/widget/transferable;1"].createInstance(Ci.nsITransferable);
-					  lastAction = "iterate dragSession"
-						//alert('trans.addDataFlavor: trans=' + trans + '\n numDropItems=' + dragSession.numDropItems);
-						trans.addDataFlavor("text/x-moz-message");
+          };
+        }
+      } else if (isDropButton) {  // reordering button positions
+        // was "text/unicode"
+        let buttonURI = evt.dataTransfer.mozGetDataAt(contentType, 0);
+        QuickFolders.Model.insertAtPosition(buttonURI, DropTarget.folder.URI, "");        
 
-						for (let i = 0; i < dragSession.numDropItems; i++) {
-							//alert('dragSession.getData ... '+(i+1));
-							dragSession.getData (trans, i);
-							let dataObj = new Object(),
-									flavour = new Object(),
-									len = new Object();
-							if (debugDragging ) util.alert('trans.getAnyTransferData ... '+(i+1));
-							try {
-								trans.getAnyTransferData(flavour, dataObj, len);
-
-								if (flavour.value === "text/x-moz-message" && dataObj) {
-
-									dataObj = dataObj.value.QueryInterface(Ci.nsISupportsString);
-									if (debugDragging ) util.alert('getting data from dataObj...');
-									let messageUri = dataObj.data.substring(0, len.value);
-
-									if (debugDragging ) util.alert('messageUris.push: messageUri=' + messageUri) ;
-									messageUris.push(messageUri);
-								}
-							}
-							catch (e) {
-								QuickFolders.LocalErrorLogger("Exception in drop item " + i + " of " + dragSession.numDropItems + "\nException: " + e);
-							}
-						}
-					}
-          
-          lastAction = "Determine sourceFolder from 1st dropped mail";
-          // note: get CurrentFolder fails when we are in a search results window!!
-          // [Bug 25204] => fixed in 3.10
-          
-          let msgHdr = messenger.msgHdrFromURI(messageUris[0].toString());
-          sourceFolder = msgHdr.folder;
-          //let virtual = util.isVirtual(sourceFolder);
-          if (!sourceFolder) {
-            sourceFolder = util.CurrentFolder;
-          }
-          
-					// handler for dropping messages
-					lastAction = "drop action payload";
-          
-          // quickMove menu
-          if (DropTarget.id && DropTarget.id =="QuickFolders-quickMove") {
-            util.logDebugOptional("dnd", "drop: quickMove button - added " + messageUris.length + " message URIs");
-            // copy message list into "holding area"
-            while (messageUris.length) {
-              let newUri = messageUris.pop();
-              QuickFolders.quickMove.add(newUri, sourceFolder, evt.ctrlKey); // CTRL = copy
-            }
-            QuickFolders.quickMove.update();
-            return;
-          }
-          
-          // reading List menu
-          if (DropTarget.id && DropTarget.id =="QuickFolders-readingList") {
-            let bm = QuickFolders.bookmarks;
-            util.logDebugOptional("dnd", "drop: readingList button - added " + messageUris.length + " message URIs");
-            // copy message list 
-            while (messageUris.length) {
-              let newUri = messageUris.pop();
-              // addMail can cause removal of an invalid item (sets bookmarks.dirty = true)
-              // this will cause a reload in order to rebuild the menu
-              bm.addMail(newUri, sourceFolder);
-            }
-            bm.persist(); // only 1 save is more efficient.
-            
-            return;
-          }
-          
-					try {
-						util.logDebugOptional("dnd", "drop: " + messageUris.length + " messageUris to " + targetFolder.URI);
-						if (messageUris.length > 0) {
-							
-							lastAction = "moveMessages";
-							let msgList = await util.moveMessages(
-								targetFolder,
-								messageUris,
-								dragSession.dragAction === Ci.nsIDragService.DRAGDROP_ACTION_COPY
-							);
-							if (QuickFolders.FilterWorker.FilterMode && QuickFolders.FilterWorker.FilterModeLegacy) {
-                lastAction = "createFilterAsync(" + sourceFolder.prettyName + ", " + targetFolder.prettyName + ", " + (msgList ? msgList[0] : "no Messages returned!") + ")";
-                await QuickFolders.FilterWorker.createFilterAsync(sourceFolder, targetFolder, msgList, false);
-							}
-						}
-
-					}
-					catch(e) {QuickFolders.LocalErrorLogger("Exception in drop -" + lastAction + "... " + e); };
-					// close any top level menu items after message drop!
-
-					//hide popup's menus!
-					util.logDebug ("buttonDragObserver.drop DropTarget = " + DropTarget.tagName + 
-            + (DropTarget.id ? '[' + DropTarget.id + ']' : '')
-            + '  Target Folder:' + targetFolder.name );
-
-					QI.collapseParentMenus(DropTarget);
-
-					if (evt.shiftKey) {
-						QuickFolders_MySelectFolder(targetFolder.URI);
-					}
-
-					break;
-        case "text/plain":    // newsgroup names
-				case "text/unicode":  // dropping another tab on this tab inserts it before
-          evt.preventDefault();
-          evt.stopPropagation();
-          // let buttonURI = dropData.data;
-          let buttonURI = evt.dataTransfer.mozGetDataAt(contentType, 0);
-					QuickFolders.Model.insertAtPosition(buttonURI, DropTarget.folder.URI, "");
-					break;
-        default:
-          isPreventDefault = false;
-			}
+      }
       util.logDebugOptional('dnd',"completed buttonDragObserver.drop() !\n==========================");
 		},
 
@@ -1938,7 +2000,7 @@ var QuickFolders = {
 	addTabEventListener: function addTabEventListener() {
 		try {
 		  let tabContainer = QuickFolders.tabContainer;
-      this.TabEventListeners["select"] = function(event) { QuickFolders.TabListener.select(event); }
+      this.TabEventListeners["TabSelect"] = function(event) { QuickFolders.TabListener.selectTab(event); }
       this.TabEventListeners["TabClose"] = function(event) { QuickFolders.TabListener.closeTab(event); }
       this.TabEventListeners["TabOpen"] = function(event) { QuickFolders.TabListener.newTab(event); }
       this.TabEventListeners["TabMove"] = function(event) { QuickFolders.TabListener.moveTab(event); }
@@ -1961,119 +2023,6 @@ var QuickFolders = {
 
 
 // wrap function for session store: persist / restore categories	
-QuickFolders.prepareSessionStore = function () {
-	const util = QuickFolders.Util,
-        model = QuickFolders.Model,
-		    CI = Components.interfaces;
-  util.logDebug("=============================\nPreparing Session Store - for QuickFolders Categories...\n========================");
-	if (!util) {
-		return;
-	}
-	if (typeof mailTabType == "undefined") { // Thunderbird - defined in mailTab.js
-    return;
-  }
-  
-  if (mailTabType.QuickFolders_SessionStore) return; // avoid multiple modifications.
-  mailTabType.QuickFolders_SessionStore = {};
-  // overwrite persist 
-  let orgPersist = mailTabType.modes["folder"].persistTab;
-  mailTabType.QuickFolders_SessionStore.persistTab = orgPersist;
-  mailTabType.modes["folder"].persistTab = function(aTab) {
-    let retval = orgPersist(aTab);
-    if (retval) {
-      retval.QuickFoldersCategory = aTab.QuickFoldersCategory; // add category from the tab to persisted info object
-      util.logDebug("Persisted tab category: " + aTab.QuickFoldersCategory);
-    }
-    return retval; 
-  }
-  // overwrite restoreTab
-  let orgRestore = mailTabType.modes["folder"].restoreTab;
-  mailTabType.QuickFolders_SessionStore.restoreTab = orgRestore;
-  mailTabType.modes["folder"].restoreTab = function(aTabmail, aPersistedState) {
-    orgRestore(aTabmail, aPersistedState);
-    let txt;
-    try {
-      txt = aPersistedState.QuickFoldersCategory || "(no category)";
-    } catch(ex) {;}
-    // let folder = model.getMsgFolderFromUri(aPersistedState.folderURI); 
-    util.logDebug("Restore tabs: QuickFoldersCategory = " + txt + " persisted State = ", aPersistedState);
-    if (aPersistedState.QuickFoldersCategory) {
-      let tabInfo, theUri;
-      // Thunderbird only code, so it is fine to use tabInfo here:
-      for (let i = 0; i < aTabmail.tabInfo.length; i++) {
-        tabInfo = aTabmail.tabInfo[i];
-        if (tabInfo && tabInfo.folderDisplay && tabInfo.folderDisplay.view && tabInfo.folderDisplay.view.displayedFolder) {
-          theUri = tabInfo.folderDisplay.view.displayedFolder.URI;
-          if (theUri == aPersistedState.folderURI) {
-            // util.logDebug("restore category to tabInfo folder [" + theUri + "] + " +  aPersistedState.QuickFoldersCategory);
-            let cat = aPersistedState.QuickFoldersCategory;
-            if (cat) {
-              util.logDebug(`Tab[${i}] Restored category ${cat}`);
-              tabInfo.QuickFoldersCategory = aPersistedState.QuickFoldersCategory;
-            }
-            return;
-          }
-        }
-      }
-    }
-  }
-	
-};
-
-QuickFolders.restoreSessionStore = function() {
-  if (!mailTabType.QuickFolders_SessionStore) return;
-  mailTabType.modes["folder"].persistTab = mailTabType.QuickFolders_SessionStore.persistTab;
-  mailTabType.modes["folder"].restoreTab = mailTabType.QuickFolders_SessionStore.restoreTab;
-}
-
-
-function QuickFolders_MyEnsureFolderIndex(tree, msgFolder) {
-	// try to get the index of the folder in the tree
-	try {
-		let index ;
-
-		if (typeof tree.getIndexOfFolder !== 'undefined')
-			index = tree.getIndexOfFolder(msgFolder);
-		else
-			if (typeof tree.builderView !== 'undefined' && typeof tree.builderView.getIndexOfResource !== 'undefined')
-				index = tree.builderView.getIndexOfResource(msgFolder);
-			else
-				if (typeof EnsureFolderIndex !== 'undefined')
-					index = EnsureFolderIndex(msgFolder);
-				else
-					return -1;
-
-		QuickFolders.Util.logDebugOptional ("folders.select", "QuickFolders_MyEnsureFolderIndex - index of " + msgFolder.name + ": " + index);
-
-		if (index === -1) {
-			if (null==msgFolder.parent)
-				return -1;
-			let parentIndex = QuickFolders_MyEnsureFolderIndex(tree, msgFolder.parent);
-
-			// if we couldn't find the folder, open the parent
-			if (parentIndex !== -1 && !tree.builderView.isContainerOpen(parentIndex)) {
-				tree.builderView.toggleOpenState(parentIndex);
-			}
-
-			if (typeof tree.getIndexOfFolder !== 'undefined')
-				index = tree.getIndexOfFolder(msgFolder);
-			else
-				if (tree.builderView !== 'undefined')
-					index = tree.builderView.getIndexOfResource(msgFolder);
-				else
-					if (typeof EnsureFolderIndex !== 'undefined')
-						index = EnsureFolderIndex(msgFolder);
-					else
-						return -1;
-		}
-		return index;
-	}
-	catch(e) {
-		QuickFolders.Util.logException('Exception in QuickFolders_MyEnsureFolderIndex', e);
-		return -1;
-	}
-
-}
 
 function QuickFolders_MyChangeSelection(tree, newIndex) {
   if(newIndex >= 0)
@@ -2100,18 +2049,10 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
 	  // note: tabmail is declared further down - it is in scope.
 		if (!info)
 			return null;
-		if (info.msgSelectedFolder)
-			return info.msgSelectedFolder.URI; // SM
-		if (    info.folderDisplay
-		     && info.folderDisplay.view
-		     && info.folderDisplay.view.displayedFolder
-		     && info.folderDisplay.view.displayedFolder.URI
-		   )
-		   return info.folderDisplay.view.displayedFolder.URI; //Tb
-		if (info.type 
-		    && info.type == 'folder' 
-		    && info._folderURI)
-				return info._folderURI;  // Postbox
+    // info.mode.name == 'mail3PaneTab' 
+		if (info.folderPaneVisible || info.folder ) {
+		  return info.folder.URI; //Tb
+    }
 		return '';
 	}
   //during QuickFolders_MySelectFolder, disable the listener for tabmail "select"
@@ -2120,8 +2061,14 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
 	
 	if (!folderUri) return false;
 
-	let folderTree = QuickFolders.mailFolderTree,
-	    msgFolder,
+  // TB 115
+  // should we support "mailMessageTab"  ??
+  if (!["mail3PaneTab"].includes( window.gTabmail.currentTabInfo.mode.name)) {
+    QuickFolders.Util.logDebug("QuickFolders_MySelectFolder exit, because of tabMode: " + window.gTabmail.currentTabInfo.mode.name);
+    return false;
+  }
+
+	let msgFolder,
 	    isInvalid = false;
 	try {
 	  msgFolder = model.getMsgFolderFromUri(folderUri, true);  
@@ -2159,33 +2106,27 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
 	}
 	QuickFolders.currentURI = folderUri;
 	
-	let folderIndex, i,
-	    isExistFolderInTab = false,
+	let i, isExistFolderInTab = false,
 	    tabmail = document.getElementById("tabmail");
 	if (tabmail) {
     util.logDebugOptional("folders.select","try to find open tab with folder...");
-	  let len = util.getTabInfoLength(tabmail);
-		for (i = 0; i < len; i++) {
-		  let info = util.getTabInfoByIndex(tabmail, i);
-			let tabURI = getTabURI(info);
-			if (!tabURI)
-				continue; 
-			// SM seems to have "false" tabs (without any info in them) we are not interested in them
-			if (  folderUri === tabURI
-			   && util.getTabMode(info) == "folder"
-			   && i !== QuickFolders.tabContainer.selectedIndex)
-			{
+    for (let info of gTabmail.tabInfo) {  
+      if (info.mode.name != "mail3PaneTab") { // [issue 389]
+        continue;
+      }
+      let tabURI = getTabURI(info);
+      if (!tabURI) continue; 
+      if (folderUri == tabURI && info != gTabmail.currentTabInfo ) {
         util.logDebugOptional("folders.select","matched folder to open tab, switching to tab " + i);
         // strangely switching to tab 0 causes an unnecessary updateFolders call
-				if (tabmail.switchToTab)
-					tabmail.switchToTab(i); // switch to first tab with this URI
-				else {
-					QuickFolders.tabContainer.selectedIndex = i;
-				}
-				isExistFolderInTab = true;
-				break;
-			}
-		}
+        if (tabmail.switchToTab) {
+          tabmail.switchToTab(info); // switch to first tab with this URI
+        }
+
+        isExistFolderInTab = true;
+        break;
+      }
+    }
     util.logDebugOptional("folders.select", isExistFolderInTab ? "...found folder in existing mail Tab." : "...folder is currently not open in any Tab.");
 	}
 
@@ -2215,80 +2156,78 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
 
   util.logDebugOptional("folders.select", "folder [" +  msgFolder.prettyName  + "] flags = " + msgFolder.flags
 	  + (isRoot ? "\nThis is a ROOT folder" : ""));
-  // find out if parent folder is smart and collapsed (bug in TB3!)
-  // in this case getIndexOfFolder returns a faulty index (the parent node of the inbox = the mailbox account folder itself)
-  // therefore, ensureRowIsVisible does not work!
-  let isSelected = false,
-      forceSelect = prefs.isChangeFolderTreeViewEnabled;
-  const theTreeView = gFolderTreeView;
-  let isCompact = gFolderTreeView.toggleCompactMode ? (gFolderTreeView._tree.getAttribute("compact") == "true") : false;
 
+  let forceSelect = prefs.isChangeFolderTreeViewEnabled;
+
+  // TB 115 - this will not select the folder if it is not contained in the current view!
+  gTabmail.currentTabInfo.folder = msgFolder;
   
-  if (gFolderTreeView.mode) {
-    QuickFolders.lastTreeViewMode = gFolderTreeView.mode; // backup of view mode. (TB78)
-  }
-  if (gFolderTreeView._activeModes) {
-    QuickFolders.activeTreeViewModes = gFolderTreeView._activeModes; // backup array of view modes.
+
+  // ############################
+  // ############################
+  // ############### ?????????? TEST IN 115 ==>
+  // ############################
+  // ############################
+  
+  // about3Pane.folderPane
+  // let isCompact = gFolderTreeView.toggleCompactMode ? (gFolderTreeView._tree.getAttribute("compact") == "true") : false;
+
+  let about3Pane = tabmail.currentAbout3Pane;
+  const folderPane = about3Pane.folderPane; 
+  if (folderPane.activeModes) {
+    QuickFolders.activeTreeViewModes = folderPane.activeModes; // backup array of view modes.
   }
 
-  folderIndex = gFolderTreeView.getIndexOfFolder(msgFolder);
-  if (null == folderIndex) {
-    util.logDebugOptional("folders.select","gFolderTreeView.selectFolder(" + msgFolder.prettyName + ", " + forceSelect + ")");
-    isSelected = gFolderTreeView.selectFolder(msgFolder, forceSelect); // forceSelect
-    folderIndex = gFolderTreeView.getIndexOfFolder(msgFolder);
-    if (null == folderIndex && isCompact) {
-      gFolderTreeView.toggleCompactMode(false);
-      isSelected = gFolderTreeView.selectFolder(msgFolder, forceSelect); // forceSelect
-    }
-    folderIndex = gFolderTreeView.getIndexOfFolder(msgFolder);
-    if (isCompact) {
-      gFolderTreeView.toggleCompactMode(true);
-    }
+  let folderRow; 
+  try { folderRow = folderPane.getRowForFolder(msgFolder); }
+  catch(ex) {
+
   }
-  
-  util.logDebugOptional("folders.select","folderIndex = " + folderIndex);
+  util.logDebugOptional("folders.select","folderRow = " + folderRow);
+  if (!folderRow) {  // null == folderIndex
+    util.ensureNormalFolderView(); // make sure "all" is displayed!
+    about3Pane.displayFolder(folderUri);
+  }
   
   if (msgFolder.parent) {
     util.logDebugOptional("folders.select","ensureFolderViewTab()");
-    util.ensureFolderViewTab(); // let's always do this when a folder is clicked!
 
-    if (null==folderIndex) {
+    if (!folderRow) {
       util.logDebugOptional("folders.select","ensureNormalFolderView()");
-      util.ensureNormalFolderView();
-      folderIndex = gFolderTreeView.getIndexOfFolder(msgFolder);
-      util.logDebugOptional("folders.select","folderIndex = " + folderIndex);
+      folderRow = folderPane.getRowForFolder(msgFolder, ["all"]);
+      util.logDebugOptional("folders.select","folderRow[all] = ", folderRow);
     }
 
-    let parentIndex = gFolderTreeView.getIndexOfFolder(msgFolder.parent);
-    util.logDebugOptional("folders.select","parent index: " + parentIndex);
+    let parentRow = folderPane.getRowForFolder(msgFolder.parent);
+    util.logDebugOptional("folders.select","parent row: ", parentRow); // was parentIndex
     // flags from: mozilla 1.8.0 / mailnews/ base/ public/ nsMsgFolderFlags.h
     let specialFlags = Flags.MSG_FOLDER_FLAG_INBOX + Flags.MSG_FOLDER_FLAG_QUEUE + Flags.MSG_FOLDER_FLAG_SENTMAIL 
                      + Flags.MSG_FOLDER_FLAG_TRASH + Flags.MSG_FOLDER_FLAG_DRAFTS + Flags.MSG_FOLDER_FLAG_TEMPLATES 
                      + Flags.MSG_FOLDER_FLAG_JUNK + Flags.MSG_FOLDER_FLAG_ARCHIVES ; 
     if (msgFolder.flags & specialFlags) {
       // is this folder a smartfolder?
-      let isSmartView = (gFolderTreeView.activeModes && gFolderTreeView.activeModes.includes("smart")) ||
-                        (gFolderTreeView.mode && gFolderTreeView.mode=="smart");
+      let isSmartView = (folderPane.activeModes && folderPane.activeModes.includes("smart"));
       
-      if (folderUri.indexOf("nobody@smart")>0 && null==parentIndex && !isSmartView) {
+      if (folderUri.indexOf("nobody@smart")>0 && !parentRow && !isSmartView) {
         util.logDebugOptional("folders.select","smart folder detected, switching treeview mode...");
         // toggle to smartfolder view and reinitalize folder variable!
-        if (gFolderTreeView.activeModes) {
-          gFolderTreeView.activeModes = "smart"; // this is a SETTER which will ADD the mode and rebuild treeview if necessary!
-        } else if (gFolderTreeView.mode) {
-          gFolderTreeView.mode="smart"; // after changing the view, we need to get a new parent!!
+        if (!folderPane.activeModes.includes("smart")) {
+          let modes = folderPane.activeModes;
+          modes.push("smart");
+          folderPane.activeModes = modes; // ? not sur whether this is legal ? TB115
         }
-
         msgFolder = model.getMsgFolderFromUri(folderUri);   // folderResource.QueryInterface(Ci.nsIMsgFolder);
-        parentIndex = theTreeView.getIndexOfFolder(msgFolder.parent);
+        parentRow = folderPane.getRowForFolder(msgFolder.parent);
       }
       
-      isSmartView = (theTreeView.mode && theTreeView.mode=="smart") ||
-                    (theTreeView.activeModes && theTreeView.activeModes.includes("smart"));
+      isSmartView = (folderPane.activeModes.includes("smart"));
 
       // a special folder, its parent is a smart folder?
       if (msgFolder.parent.flags & Flags.MSG_FOLDER_FLAG_VIRTUAL || isSmartView) {
-        if (null === folderIndex || parentIndex > folderIndex) {
+        QuickFolders.Util.logTb115("QuickFolders_MySelectFolder(): open special folder!");
+
+        /*
+        if (null === folderRow || parentIndex > folderRow) {
           // if the parent appears AFTER the folder, then the "real" parent is a smart folder.
           let smartIndex=0;
           // we can have "non-folder" items here
@@ -2299,11 +2238,17 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
             theTreeView._toggleRow(smartIndex, false);
           }
         }
+        */
       }
       else { // all other views:
-        if (null !== parentIndex) {
+        if (null !== parentRow) {
+          QuickFolders.Util.logTb115(
+            `QuickFolders_MySelectFolder(): toggleRow for parent folder: ${parentRow} `
+          );
+          /*
           if (!(theTreeView._rowMap[parentIndex]).open)
             theTreeView._toggleRow(parentIndex, true); // server
+            */
         }
         else {
           util.logDebugOptional("folders.select", "Can not make visible: " + msgFolder.URI + " - not in current folder view?");
@@ -2312,46 +2257,48 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
     }
   }
 
-  if (folderIndex != null) {
+  if (folderRow != null) {
     try {
       util.logDebugOptional("folders.select","Selecting folder via treeview.select(" + msgFolder.prettyName + ")..\n" +
         msgFolder.URI);
       // added forceSelect = true
-      theTreeView.selectFolder (msgFolder, true);
-      util.logDebugOptional("folders.select","ensureRowIsVisible()..");
-      
-      if (theTreeView._treeElement.ensureRowIsVisible)
-        theTreeView._treeElement.ensureRowIsVisible(folderIndex); // Thunderbird 68
-      else
-        theTreeView._treeElement.treeBoxObject.ensureRowIsVisible(folderIndex);
+      // John: gTabmail.currentTabInfo.folder is a setter/getter for the current folder
+      gTabmail.currentTabInfo.folder = msgFolder;
+
+      // theTreeView.selectFolder (msgFolder, true);
+      QuickFolders.Util.logTb115("ensureRowIsVisible()..");
+      // theTreeView._treeElement.treeBoxObject.ensureRowIsVisible(folderIndex);
     }
     catch(e) { util.logException("Exception selecting via treeview: ", e);};
   }
 
-  // reset the view mode.
+  // Restore last the view mode (?)
   if (!prefs.isChangeFolderTreeViewEnabled) {
     // this only works in Thunderbird 78 - Tb91 has the activeModes array... 
-    if (QuickFolders.lastTreeViewMode !== null && theTreeView.mode !== QuickFolders.lastTreeViewMode) {
-      util.logDebugOptional("folders.select","Restoring view mode to " + QuickFolders.lastTreeViewMode + "...");
-      theTreeView.mode = QuickFolders.lastTreeViewMode;
-    }
+    QuickFolders.Util.logTb115("Restore last view mode.. (folderPane.activeModes?)");
+    // do something with folderPane.activeModes
+    // folderPane.activeModes = QuickFolders.activeTreeViewModes;
   }
 
-  //folderTree.treeBoxObject.ensureRowIsVisible(gFolderTreeView.selection.currentIndex); // folderTree.currentIndex
-  if ((msgFolder.flags & Flags.MSG_FOLDER_FLAG_VIRTUAL)) // || folderUri.indexOf("nobody@smart")>0
+  //folderTree.treeBoxObject.ensureRowIsVisible(gFolderTreeView.selection.currentIndex); 
+  if ((msgFolder.flags & Flags.MSG_FOLDER_FLAG_VIRTUAL)) { // || folderUri.indexOf("nobody@smart")>0
     QuickFolders.Interface.onTabSelected();
+  }
 	
 	// could not find folder!
-	if (null == folderIndex || folderIndex<0) {
-    util.logDebugOptional("folders.select", 'Could not find folder in tree (folderIndex = ' + folderIndex + ')');
+	if (!folderRow) {
+    util.logDebugOptional("folders.select", 'Could not find folder in tree (folderRow = ' + folderRow + ')');
 		return false;
 	}
 
-	if (prefs.isFocusPreview && !(QuickFolders.Interface.getThreadPane().collapsed)) {
+	if (prefs.isFocusPreview && (QuickFolders.Interface.getThreadPane())) {
     util.logDebugOptional("folders.select", 'setFocusThreadPane()');
 		QuickFolders.Interface.setFocusThreadPane();
-		document.commandDispatcher.advanceFocus();
-		document.commandDispatcher.rewindFocus();
+    let doc = QuickFolders.Util.document3pane;
+    if (doc) {
+      doc.commandDispatcher.advanceFocus();
+      doc.commandDispatcher.rewindFocus();
+    }
 	}
 	
 	// speed up the highlighting... - is this only necessary on MAC ?

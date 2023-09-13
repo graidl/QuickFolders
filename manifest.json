@@ -3,14 +3,14 @@
   "applications" : {
     "gecko" : {
       "id" : "quickfolders@curious.be",
-      "strict_min_version" : "91.0",
-      "strict_max_version" : "108.0"
+      "strict_min_version" : "111.0",
+      "strict_max_version" : "115.*"
     }
   },
-  "author": "Axel Grude, Klaus Buecher/opto",
+  "author": "Axel Grude",
   "name" : "QuickFolders",
   "description" : "__MSG_extensionDescription__",
-  "version" : "5.15.1",
+  "version" : "6.2",
   "default_locale": "en",
   "developer" : {
       "name" : "Axel Grude",
@@ -26,8 +26,25 @@
     "clipboardRead",
     "clipboardWrite",
     "notifications",
-    "tabs"
+    "tabs", 
+    "sessions"
   ],
+  "browser_action": {
+    "default_icon": {
+      "19": "chrome/content/skin/ico/QuickFolders_32.svg"
+    },
+    "default_title": "QuickFolders",
+    "default_windows": [ "normal", "messageDisplay" ],
+    "type": "button"
+  },
+  "commands": {
+    "toggle-foldertree": {
+      "suggested_key": {
+        "default": "F10"
+      },
+      "description": "Toggle Folder tree visibility"
+    }
+  },    
   "experiment_apis": {
     "WindowListener": {
       "schema": "chrome/content/api/WindowListener/schema.json",

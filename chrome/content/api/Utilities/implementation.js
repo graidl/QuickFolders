@@ -1,7 +1,6 @@
 /* eslint-disable object-shorthand */
 
 var { ExtensionCommon } = ChromeUtils.import("resource://gre/modules/ExtensionCommon.jsm");
-var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var win = Services.wm.getMostRecentWindow("mail:3pane"); 
 
 
@@ -54,13 +53,9 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
           util.logDebug("Storing Path: " + lastPath);
           prefs.setStringPref('files.path', lastPath);
 
-          const {OS} = (typeof ChromeUtils.import == "undefined") ?
-            Components.utils.import("resource://gre/modules/osfile.jsm", {}) :
-            ChromeUtils.import("resource://gre/modules/osfile.jsm", {});
-
           //localFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Ci.nsILocalFile);
           try {
-            return OS.File.read(path, { encoding: "utf-8" }); //  returns promise for Uint8Array
+            return IOUtils.read(path, { encoding: "utf-8" }); //  returns promise for Uint8Array
           }
           catch(reason) {
             util.logDebug ('read() - Failure: ' + reason);
@@ -81,20 +76,16 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
           util.logDebug("Storing Path: " + lastPath);
           prefs.setStringPref('files.path', lastPath);
 
-          const {OS} = (typeof ChromeUtils.import == "undefined") ?
-            Components.utils.import("resource://gre/modules/osfile.jsm", {}) :
-            ChromeUtils.import("resource://gre/modules/osfile.jsm", {});
-
           //localFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Ci.nsILocalFile);
           // if (aResult == Ci.nsIFilePicker.returnReplace)
           try {
-            let promiseDelete = await OS.File.remove(path);
+            let promiseDelete = await IOUtils.remove(path);
             util.logDebug ('saveJSON()…');
             // force appending correct file extension!
             if (!path.toLowerCase().endsWith('.json')) {
               path += '.json';
             }
-            let promiseWrite = await OS.File.writeAtomic(path, jsonData, { encoding: "utf-8"});
+            let promiseWrite = await IOUtils.writeUTF8(path, jsonData);
             util.logDebug ('successfully saved ' + byteCount + ' bytes to file');
           }
           catch(reason) {
@@ -335,6 +326,26 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
             return readData(config);
           else
             return null;
+        },
+
+        // A test function for folder conversion. We need to pass in a nsIMsgFolder
+        // Q: where can this function be called from? We need to pass in a nsIMsgFolder
+        getMailFolder: function(folder) {
+          // convert an nsIMsgFolder to a MailFolder.
+          // see https://webextension-api.thunderbird.net/en/stable/how-to/experiments.html#using-folder-and-message-types
+          return context.extension.folderManager.convert(folder);
+        },
+
+        toggleToolbarAction: function(keepState = false) {
+          const util = win.QuickFolders.Util;
+          let btn = win.document.querySelector("[item-id='ext-quickfolders@curious.be']");
+          if (btn) {
+            util.logDebug("toggleToolbarAction()");
+            console.log(btn);
+            win.QuickFolders.Interface.toggleToolbar(btn, keepState);
+          }
+          
+
         }
        
      }

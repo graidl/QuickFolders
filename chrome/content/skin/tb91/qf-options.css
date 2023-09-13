@@ -29,11 +29,6 @@ menulist > menupopup > menuitem[_moz-menuactive="true"] {
   color: var(--popup-item-hover-text, --box-text-color);
 }
 
-
-description, select[data-pref-name$=".paletteType"] {
-  font-size: 0.85em;
-}
-
 menulist[preference$=".paletteType"]
 {
   color: var(--lwt-text-color,--field-text-color) !important; 
@@ -53,16 +48,6 @@ menulist#QuickFolders-CurrentFolder-Background-Select {
 }
 
 
-tab#QuickFolders-General,
-tab#QuickFolders-Advanced,
-tab#QuickFolders-Layout,
-tab#QuickFolders-Help,
-tab#QuickFolders-Support,
-tab#QuickFolders-Pro {
-  appearance: none; /* themeable */
-  color: var(--lwt-text-color, inherit) !important;
-}
-
 #QuickFolders-Options-Tabbox tabs {
   background-image: var(--lwt-header-image) !important;
   background-position: right -4px top 122px;
@@ -70,4 +55,9 @@ tab#QuickFolders-Pro {
 
 #qf-flat-toolbar {
   padding: 1px 1px;
+}
+
+label.themeable {
+  -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;  
+  background-position: left center;
 }

@@ -88,6 +88,9 @@
   "chkSetMailsUnread.tooltip": {
     "message": "如果将邮件移到该文件夹，则将其设置为未读。"
   },
+  "commands.toggleFolderTree": {
+    "message": "切换文件夹树可见性"
+  },
   "cost-of-independence": {
     "message": "软件开发花费时间和金钱-与许多平台应用程序不同，附加组件不是由大公司编写的，也不是由Mozilla以任何方式赞助的。"
   },
@@ -199,6 +202,9 @@
       }
     }
   },
+  "keyshortcuts.news": {
+    "message": "目前 Thunderbird 不允许插件覆盖这些快捷键，我们会尽快实现一种解决方案。"
+  },
   "lastName.label": {
     "message": "姓氏"
   },
@@ -211,9 +217,6 @@
   },
   "licenseComparison": {
     "message": "要比较不同版本的功能，请{linkStart}阅读此列表{linkEnd}。"
-  },
-  "licenseHead": {
-    "message": "新的许可制度"
   },
   "licenseTypes": {
     "message": "QuickFolders 提供两种许可证，Standard 和 Pro； 这些对于跟上 Thunderbird 平台的变化以及为插件的创新和修复提供资金是必要的。 由于可能破坏扩展功能的更改每年都会部署，因此许可证的有效期也为 1 年。"
@@ -248,6 +251,15 @@
   "mozillas-basic-platform": {
     "message": "Mozilla仅提供了一个向您（最终用户）交付我们软件的基本平台。 如果我们需要向我们的用户付款或提供支持，则不能通过addons.thunderbird.net进行操作-这不是内置付费界面或许可证管理（如iTunes或Google Play）的“应用商店”。"
   },
+  "newsHead": {
+    "message": "最新消息"
+  },
+  "newsSection": {
+    "message": "{P1}完全重写的 QuickFolders 版本可用于新的 Thunderbird SuperNova UI。 Thunderbird 115 将在接下来的几周内向所有启用更新的用户推出，然后 QuickFolders 将自动更新。{P2} {P1}您可以在此处了解这项工作的进度和更改量：[issue 351]{P2}"
+  },
+  "newsSection.license": {
+    "message": "这项工作是独家资助的 通过出售许可证，如果您有兴趣在未来使用 QuickFolders，请考虑购买许可证或更新之前的许可证。"
+  },
   "ongoing-work": {
     "message": "将 $addonName$ 转换为新编程模型的更改花费了数周时间，而且成本很高。 下一个2022版本将有更多更改。 有了这样复杂的附加组件，昂贵的工作就变得不可避免。 请帮助我们。",
     "placeholders": {
@@ -256,6 +268,15 @@
         "example": "QuickFolders"
       }
     }
+  },
+  "pricing.section": {
+    "message": "要了解您的价格，请先选择以下选项之一。 这将打开一个单独的浏览器窗口，您可以在其中完成网上商店的购买。"
+  },
+  "pricing.section.hint": {
+    "message": "注意：价格因许可证型号、国家/地区、增值税税率、当前折扣或已购买的许可证而异。"
+  },  
+  "pricing.title": {
+    "message": "价钱"
   },
   "purchase-a-license": {
     "message": "购买许可证。"
@@ -271,9 +292,6 @@
   },
   "qf.backupAndRestore": {
     "message": "备份/还原"
-  },
-  "qf.btn.applyPosition": {
-    "message": "应用头寸价值！"
   },
   "qf.button.add": {
     "message": "新建"
@@ -820,6 +838,9 @@
   "qf.label.mainToolbar": {
     "message": "主工具栏元素"
   },
+  "qf.label.menuFontSizeNumeric": {
+    "message": "菜单字体大小（0 表示默认）："
+  },
   "qf.label.menus": {
     "message": "菜单配置"
   },
@@ -883,9 +904,6 @@
   "qf.label.themes": {
     "message": "主题:"
   },
-  "qf.label.toolbarPosition": {
-    "message": "QuickFolders工具栏位置"
-  },
   "qf.label.versionhistory": {
     "message": "查看历史版本…"
   },
@@ -925,6 +943,9 @@
   "qf.menuitem.quickfolders.changeOrder": {
     "message": "排序(C)…"
   },
+  "qf.menuitem.quickfolders.checkLicense": {
+    "message": "检查许可证状态..."
+  },  
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "删除无效标签(T)"
   },
@@ -1116,6 +1137,14 @@
   "qf.prefwindow.quickfolders.options": {
     "message": "目录导航卡选项"
   },
+  "qf.premium.renew": {
+    "message": "许可证在 $daysLeft$ 天后到期",
+    "placeholders": {
+      "daysLeft": {
+        "content": "$1"
+      }
+    }
+  },
   "qf.premium.renewLicense.tooltip": {
     "message": "您的许可在 {1} 天前过期"
   },
@@ -1250,9 +1279,6 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "有关 Mac 系统 [Bug 25021]"
-  },
-  "qf.toolbarPosition.tooltip": {
-    "message": "0 = 在其他工具栏的顶部； 100 = 底部。 高价值取决于其他附加组件。"
   },
   "qf.tooltip.RecentFolders": {
     "message": "最近的文件夹"
@@ -1674,7 +1700,7 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "1月8日"
+    "message": "9月12日"
   },
   "special-offer-head": {
     "message": "帮助保持 $addon$ 兼容",
@@ -1780,7 +1806,7 @@
     "message": "在此处阅读详细的更改日志（仅英语）："
   },
   "whats-new-list": {
-    "message": "{L1}5.15.2 将多个邮件拖放到一个选项卡时，不会再多次触发 quickFilters 助手。{L2}{L1}已修复：通过快速移动从不同文件夹移动邮件不会从菜单中删除这些邮件。 [issue 328]{L2} {L1}在按钮上自定义字体大小，子菜单在拖动邮件时也具有一致的字体大小 [issue 329]{L2} {L1}修改内部代码以触发 quickFilters 过滤器助手。 5.7 及更高版本的 quickFilters 插件需要进行这些更改。{L2}"
+    "message": "{L1} 现在您可以独立于按钮字体更改所有弹出菜单的菜单字体大小。[issue 394] {L2} {L1} 您还可以在'Apple Pills'主题中更改文件夹选项卡的字体大小。{L2} {L1} 改进了Apple主题的着色和布局。 {L2} {L1} 在注册对话框中显示本地化的许可到期日期（不以YYYY-MM-DD的格式）。{L2}{L1} 解决了与快速过滤工具栏的键盘冲突；在搜索栏中输入[Shift]+[F]和[Shift]+[M]会触发quickJump搜索。 {L2}{L1} 在某些情况下，quickJump会不稳定地激活单个消息选项卡。 {L2}{L1} 切换经典布局和垂直布局时，导航栏将始终移至顶部。[issue 395]{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -9,7 +9,6 @@ image#logo {
 	height: 4em;
 }
 
-
 #qf-template {
   max-width: 600px; 
 }
@@ -17,10 +16,6 @@ image#logo {
 #qf-filter-templates {
   min-width: 15em;
 	max-height: 19.2em;
-}
-
-hbox.myWizard {
-  max-width: 500px; 
 }
 
 #qf-template-prefpane {
