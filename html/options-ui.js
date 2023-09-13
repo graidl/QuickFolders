@@ -700,7 +700,7 @@ QuickFolders.Options = {
         licenseDateLabel       = getElement("licenseDateLabel"),
         decryptedMail = licenseInfo.email , 
         decryptedDate = licenseInfo.expiryDate,
-        result = licenseInfo.status;
+        result = "Valid"; // GR licenseInfo.status;
 
     validationStandard.setAttribute("collapsed",true);
     validationPassed.setAttribute("collapsed",true);
@@ -724,7 +724,7 @@ QuickFolders.Options = {
       licenseDate.textContent = niceDate; // invalid ??
       switch(result) {
         case "Valid":
-          if (licenseInfo.keyType==2) { // standard license
+          if (false) { // GR licenseInfo.keyType==2) { // standard license
             QuickFolders.Options.showValidationMessage(validationStandard, silent);
             QuickFolders.Options.enableStandardConfig(true);
           }

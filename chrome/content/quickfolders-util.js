@@ -321,6 +321,7 @@ QuickFolders.Util = {
   },
   
   hasStandardLicense: function() {
+    // return true
     if (!QuickFolders.Util.licenseInfo) return false;
     return (QuickFolders.Util.licenseInfo.keyType==2);
   },
@@ -339,6 +340,7 @@ QuickFolders.Util = {
         maindoc = util.getMail3PaneWindow().document,
         licenseInfo = util.licenseInfo,
         levelSelect = (level==2) ? "standard" : "premium";
+    return; // GR: disable for now
     if (util.hasValidLicense()) {
       switch (level) {
         case 0:  // premium feature
@@ -1475,21 +1477,21 @@ allowUndo = true)`
     const util = QuickFolders.Util;
     let isPremiumLicense;
     try {
-      isPremiumLicense = util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
+      isPremiumLicense = util.hasValidLicense(); // GR || QuickFolders.Util.licenseInfo.isExpired;
     }
     catch (ex) {
       return URL;
     }
     try {
-      let uType = "";
-      if (QuickFolders.Util.licenseInfo.isExpired) 
-        uType = "proRenew"
-      else if (util.hasValidLicense()) {
-        if (util.hasStandardLicense())
-          uType = "std";
-        else
-          uType = "pro";
-      }
+      let uType = "pro";
+      // if (QuickFolders.Util.licenseInfo.isExpired) 
+      //  uType = "proRenew"
+      //else if (util.hasValidLicense()) {
+      //   if (util.hasStandardLicense())
+      //     uType = "std";
+      //   else
+      //     uType = "pro";
+      // }
       // make sure we can sanitize all pages for our premium users!
       if (   uType
           && URL.indexOf("user=")==-1 
@@ -1927,7 +1929,7 @@ allowUndo = true)`
           }
         }
         else {    
-          let isPremiumLicense = util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired,
+          let isPremiumLicense = true; // GR util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired,
               versionPage = util.makeUriPremium("https://quickfolders.org/version.html") + "#" + pureVersion;
           // UPDATE CASE 
           // this section does not get loaded if it's a fresh install.

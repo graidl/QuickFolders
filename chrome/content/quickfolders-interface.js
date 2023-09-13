@@ -463,7 +463,7 @@ QuickFolders.Interface = {
     // [issue 320] use CTRL modifier to 
     // mark folder as read and jump to next unread folder
     if (evt.ctrlKey) {
-      if (QuickFolders.Util.licenseInfo.status == "Valid" && QuickFolders.Util.licenseInfo.keyType!=2) {
+      if (true) { //QuickFolders.Util.licenseInfo.status == "Valid" && QuickFolders.Util.licenseInfo.keyType!=2) {
         QuickFolders.Util.CurrentFolder.markAllMessagesRead(msgWindow);
       }
       else {
@@ -594,17 +594,17 @@ QuickFolders.Interface = {
 
 		try {
       util.logDebug("updateQuickFoldersLabel()");
-			let isRenew = (QuickFolders.Util.licenseInfo.isValid && QuickFolders.Util.licenseInfo.licensedDaysLeft<=10),
-			    showLabelBox = isRenew || prefs.isShowQuickFoldersLabel || QuickFolders.Util.licenseInfo.isExpired  || (0==QuickFolders.Model.selectedFolders.length),
+			let isRenew = false, // (QuickFolders.Util.licenseInfo.isValid && QuickFolders.Util.licenseInfo.licensedDaysLeft<=10),
+			    showLabelBox = isRenew || prefs.isShowQuickFoldersLabel || (0==QuickFolders.Model.selectedFolders.length),
 					quickFoldersLabel = this.TitleLabel,
 					qfLabelBox = this.TitleLabelBox,
 					isLicenseNotChecked = !wasLicenseViewedInSession();
 
 			quickFoldersLabel.label = prefs.TextQuickfoldersLabel;
 			quickFoldersLabel.collapsed = !showLabelBox; // force Renew QuickFolders to be visible!
-      if (QuickFolders.Util.licenseInfo.isExpired) {
-				quickFoldersLabel.classList.add("expired");
-      } 
+    // if (QuickFolders.Util.licenseInfo.isExpired) {
+	// 		quickFoldersLabel.classList.add("expired");
+    // } 
       
 			let checkMenu = document.getElementById("QuickFolders-ToolbarPopup-checkLicense");
 			if (checkMenu) {
@@ -621,13 +621,13 @@ QuickFolders.Interface = {
 				quickFoldersLabel.classList.add("newsflash");
 				quickFoldersLabel.setAttribute("tooltiptext", util.getBundleString("update.tooltip",["QuickFolders"]));
       }
-			else if (QuickFolders.Util.licenseInfo.isExpired && isLicenseNotChecked) {
-				quickFoldersLabel.classList.remove("renew");
-				quickFoldersLabel.classList.remove("newsflash");
-				let txtExpired =
-				  util.getBundleString("qf.premium.renewLicense.tooltip").replace("{1}", QuickFolders.Util.licenseInfo.expiredDays);
-				quickFoldersLabel.setAttribute("tooltiptext", txtExpired);
-			}
+			// else if (QuickFolders.Util.licenseInfo.isExpired && isLicenseNotChecked) {
+			// 	quickFoldersLabel.classList.remove("renew");
+			// 	quickFoldersLabel.classList.remove("newsflash");
+			// 	let txtExpired =
+			// 	  util.getBundleString("qf.premium.renewLicense.tooltip").replace("{1}", QuickFolders.Util.licenseInfo.expiredDays);
+			// 	quickFoldersLabel.setAttribute("tooltiptext", txtExpired);
+			// }
 			else {
 				quickFoldersLabel.removeAttribute("tooltiptext");
 				quickFoldersLabel.classList.remove("renew");
@@ -770,16 +770,16 @@ QuickFolders.Interface = {
 					}
 				}
         
-        if (!hasLicense) {
-          if (countValidTabs>QuickFolders.Model.MAX_UNPAID_TABS) { // no license restriction
-            button.setAttribute("disabled",true);
-          }          
-        } 
-        else if (util.licenseInfo.keyType == 2) { // Standard License restriction
-          if (countValidTabs>QuickFolders.Model.MAX_STANDARD_TABS) {
-            button.setAttribute("disabled",true);
-          }          
-        }
+        // if (!hasLicense) {
+        //   if (countValidTabs>QuickFolders.Model.MAX_UNPAID_TABS) { // no license restriction
+        //     button.setAttribute("disabled",true);
+        //   }          
+        // } 
+        // else if (util.licenseInfo.keyType == 2) { // Standard License restriction
+        //   if (countValidTabs>QuickFolders.Model.MAX_STANDARD_TABS) {
+        //     button.setAttribute("disabled",true);
+        //   }          
+        // }
 			}
 
 
@@ -1812,7 +1812,7 @@ QuickFolders.Interface = {
 			logKey(e);
       let QuickMove = QuickFolders.quickMove;
       // only Pro users get the shortcuts!!
-      if (util.hasValidLicense() && util.licenseInfo.keyType!=2) {
+      if (true) { // util.hasValidLicense() && util.licenseInfo.keyType!=2) {
 				let isShiftOnly = !isAlt && !isCtrl && isShift && dir!="up",
             isNoAccelerator = !isAlt && !isCtrl && !isShift && dir!="up",
 				    theKeyPressed = e.key.toLowerCase();
@@ -7290,13 +7290,13 @@ QuickFolders.Interface = {
       // send a notification to update all windows!
       QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFoldersLabel" }); 
     }
-		else if (QuickFolders.Util.licenseInfo.isExpired) {
-			if (!QuickFolders.Util.licenseInfo.isLicenseViewed) {
-				QuickFolders.Util.licenseInfo.isLicenseViewed = true; // session variable to mark license stuff as "seen".
-				QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFoldersLabel"}); 
-			}		
-			QuickFolders.Interface.showLicenseDialog("mainLabelRenewal");
-		}
+		// else if (QuickFolders.Util.licenseInfo.isExpired) {
+		// 	if (!QuickFolders.Util.licenseInfo.isLicenseViewed) {
+		// 		QuickFolders.Util.licenseInfo.isLicenseViewed = true; // session variable to mark license stuff as "seen".
+		// 		QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFoldersLabel"}); 
+		// 	}		
+		// 	QuickFolders.Interface.showLicenseDialog("mainLabelRenewal");
+		// }
 		else { // get context Menu as normal
 			QuickFolders.Interface.showPopup(btn, "QuickFolders-ToolbarPopup");
 		}

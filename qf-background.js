@@ -58,11 +58,13 @@ messenger.runtime.onInstalled.addListener(async (data) => {
     // see below
     case "update":
     {
-      let currentLicenseInfo = currentLicense.info;
-      if (true) {
+      // let currentLicenseInfo = currentLicense.info;
+      // let currentLicenseInfo.status = "Valid";
+      // let currentLicenseInfo.licensedDaysLeft = 1000;
+      if (true) { //currentLicenseInfo.status == "Valid") {
         // suppress update popup for users with licenses that have been recently renewed
-        let gpdays = currentLicenseInfo.licensedDaysLeft,
-            isLicensed = (currentLicenseInfo.status == "Valid");
+        let gpdays = 1000, // currentLicenseInfo.licensedDaysLeft,
+            isLicensed = true; // (currentLicenseInfo.status == "Valid");
         if (isLicensed) {
           if (isDebug) console.log("QuickFolders License - " + gpdays  + " Days left.");
         }
