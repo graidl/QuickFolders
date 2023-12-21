@@ -208,6 +208,12 @@
   "licenseComparison": {
     "message": "Para comparar las características de las diferentes versiones, {linkStart}lea esta lista{linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Continuar con la selección de licencia 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Mostrar términos de la licencia"
+  },
   "licenseTypes": {
     "message": "QuickFolders ofrece dos licencias, Standard y Pro; estos son necesarios para mantenerse al día con los cambios en la plataforma Thunderbird y para financiar innovaciones y reparaciones del complemento. Debido a que los cambios que potencialmente rompen la funcionalidad de la extensión se implementan anualmente, la licencia también será válida por 1 año."
   },
@@ -245,7 +251,13 @@
     "message": "Últimas noticias"
   },
   "newsSection": {
-    "message": "{P1}Hay disponible una versión completamente reescrita de QuickFolders para la nueva interfaz de usuario de Thunderbird SuperNova. Thunderbird 115 se implementará para todos los usuarios que tengan las actualizaciones habilitadas durante las próximas semanas, y QuickFolders se actualizará automáticamente.{P2} {P1}Puede leer sobre el progreso y la cantidad de cambios para este trabajo aquí: [issue 351]{P2}"
+    "message": "{P1} Esta última edición de $addonName$ corrige propiedades avanzadas de pestañas como la dirección automática por pestaña al redactar un nuevo correo. {P2}{P1} También cuenta con muchas más funciones que ahora son accesibles en Mac y Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "Este trabajo está financiado exclusivamente por la venta de licencias, considere comprar una licencia o renovar la anterior si está interesado en usar QuickFolders en el futuro"
@@ -1741,7 +1753,7 @@
     "message": "Cuando actualiza desde Estándar, obtiene un período de licencia de un año completo a partir de la fecha de compra, independientemente de la fecha de vencimiento de su licencia anterior."
   },
   "special-offer-expiry": {
-    "message": "12 de septiembre"
+    "message": "18 de diciembre"
   },
   "special-offer-head": {
     "message": "Ayuda a mantener $addon$ compatible",
@@ -1847,8 +1859,8 @@
     "message": "Lea el registro de cambios detallado aquí (solo en inglés):"
   },
   "whats-new-list": {
-    "message": "{L1} Ahora es posible cambiar el tamaño de la fuente del menú para todos los menús emergentes, independientemente del tamaño de fuente de los botones. [issue 394] {L2} {L1} Ahora también puedes cambiar el tamaño de fuente de las pestañas de carpetas en el tema 'Píldoras de Apple'.{L2} {L1} Mejora en la coloración y diseño para el tema de Apple. {L2} {L1} Mostrar la fecha de vencimiento de la licencia localizada en el cuadro de diálogo de registro (no como AAAA-MM-DD).{L2}{L1} Resuelta la colisión del teclado con la barra de herramientas de filtro rápido; escribir [Shift]+[F] y [Shift]+[M] en la barra de búsqueda activaba la búsqueda de quickJump. {L2}{L1} En algunos casos, quickJump activaba de manera errática las pestañas de mensajes individuales. {L2}{L1} La barra de navegación ahora siempre se colocará en la parte superior al cambiar entre el diseño clásico y el vertical. [issue 395]{L2}"
-  },
+    "message": "{L1}6.4.1: Cualquier elemento del menú de herramientas (como soporte o licencia) ahora activa la página de configuración correcta incluso cuando las configuraciones ya están visibles.{L2}{L1} Se han agregado configuraciones adicionales para QuickFolders y ahora son accesibles en todos los sistemas operativos. Ahora se accede a estos con un pequeño icono de piñón junto a la opción principal.{L2}{L1} La carga de la configuración desde los ajustes funciona nuevamente [issue 425] {L2} {L1} Se eliminaron sombras de texto no deseadas en algunas partes de la interfaz.{L2} {L1} Se corrigieron varios problemas con menús colgantes de carpetas. {L2} {L1} Se mejoró el panel de propiedades específico de la pestaña{L2} {L1} El elemento 'personalizar icono' del menú contextual ya no desaparece.{L2}"
+  },   
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Bienvenido a $addonName$",

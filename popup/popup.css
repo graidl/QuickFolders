@@ -76,9 +76,6 @@ code.keystroke {
   background-color: rgb(80,75,60) !important;
 }
 
-ul.actions {
-  
-}
 
 .actionlinks {
   margin-top: 2em;
@@ -203,8 +200,8 @@ canvas[collapsed=true] {
   transition: transform 0.5s ease;
   border: 15px solid rgba(60, 60, 90, 0.6);
   background-color: rgba(60, 60, 90, 0.6);
-  border-radius: 95px;
-  margin-left: -95px; /* avoid pushing the text to the left! */
+  border-radius: 50px;
+  margin-left: -80px; /* avoid pushing the text to the left! */
   z-index: 10000;
 }
 
@@ -236,14 +233,6 @@ p.featureComparison {
   margin-top: 2em;
   text-align: center;
 }
-
-#purchaseLicenseListItem { /* test */
-/*
-  background-color: lightyellow;
-  color: rgb(120,0,0);
-  */
-}
-
 
 body, body * {
   background-color: white;

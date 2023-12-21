@@ -214,6 +214,12 @@
   "licenseComparison": {
     "message": "Om de kenmerken van de verschillende versies te vergelijken, {linkStart}lees deze lijst{linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Doorgaan naar licentiekeuze 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Licentievoorwaarden weergeven"
+  },
   "licenseTypes": {
     "message": "QuickFolders biedt twee licenties, Standard en Pro; deze zijn nodig om de veranderingen in het Thunderbird-platform bij te houden en om Innovaties en reparaties van de Add-on te financieren. Omdat wijzigingen die mogelijk de extensiefunctionaliteit verbreken jaarlijks worden uitgerold, is de licentie ook 1 jaar geldig."
   },
@@ -251,8 +257,14 @@
     "message": "Laatste nieuws"
   },
   "newsSection": {
-    "message": "{P1}Er is een volledig herschreven versie van QuickFolders beschikbaar voor de nieuwe gebruikersinterface van Thunderbird SuperNova. Thunderbird 115 zal in de komende weken worden uitgerold naar alle gebruikers die updates hebben ingeschakeld, en QuickFolders zal dan automatisch worden bijgewerkt.{P2} {P1}U kunt hier meer lezen over de voortgang en het aantal wijzigingen voor dit werk: [issue 351]{P2}"
-  },
+    "message": "{P1} Deze nieuwste editie van $addonName$ lost geavanceerde tabblad eigenschappen op, zoals automatisch adresseren per tabblad bij het schrijven van een nieuwe e-mail. {P2}{P1} Het heeft ook veel meer functies die nu toegankelijk zijn op Mac en Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
+  },  
   "newsSection.license": {
     "message": "Dit werk wordt exclusief gefinancierd door de verkoop van licenties, overweeg een licentie te kopen of uw vorige licentie te verlengen als u geïnteresseerd bent in het gebruik van QuickFolders in de toekomst"
   },
@@ -1765,8 +1777,8 @@
     "message": "Wanneer u upgradet van Standard, krijgt u een licentietermijn van één jaar vanaf de aankoopdatum, ongeacht de vervaldatum van uw vorige licentie."
   },
   "special-offer-expiry": {
-    "message": "12 september"
-  },
+    "message": "18 december"
+  },  
   "special-offer-head": {
     "message": "Help $addon$ compatibel te houden",
     "placeholders": {
@@ -1871,8 +1883,8 @@
     "message": "Lees hier het gedetailleerde wijzigingslogboek (alleen in het Engels):"
   },
   "whats-new-list": {
-    "message": "{L1} De lettergrootte van het menu kan nu worden gewijzigd voor alle pop-upmenu's, onafhankelijk van de knoplettergrootte. [issue 394] {L2} {L1} U kunt nu ook de lettergrootte van de maptabbladen wijzigen in het 'Apple Pills'-thema.{L2} {L1} Verbeterde kleur en lay-out voor het Apple-thema. {L2} {L1} Toon de gelokaliseerde vervaldatum van de licentie in het registratievenster (niet als JJJJ-MM-DD).{L2}{L1} Opgelost toetsenbordconflict met de snelfilterwerkbalk; typen van [Shift]+[F] en [Shift]+[M] in de zoekbalk activeerde de quickJump-zoekopdracht. {L2}{L1} In sommige gevallen activeerde quickJump willekeurig enkele berichttabbladen. {L2}{L1} De navigatiebalk wordt nu altijd naar boven verplaatst bij het overschakelen tussen de klassieke en verticale lay-out. [issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Elk item in het gereedschapsmenu (zoals ondersteuning of licentie) activeert nu de juiste instellingenpagina, zelfs als de instellingen al worden weergegeven.{L2}{L1} Extra instellingen voor QuickFolders zijn nu toegankelijk voor alle besturingssystemen. Deze zijn nu te bereiken met een klein tandwielicoon naast de hoofdoptie.{L2}{L1} Het laden van de configuratie vanuit de instellingen werkt weer [issue 425] {L2} {L1} Onnodige tekstschaduwen in sommige delen van de UI zijn verwijderd.{L2} {L1} Diverse problemen met hangende submenu's van mappen zijn verholpen. {L2} {L1} Verbeterd eigenschappenpaneel specifiek voor tabbladen{L2} {L1} Het contextmenu-item 'pictogram aanpassen' verdwijnt niet meer.{L2}"
+  },    
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Welkom bij $addonName$",

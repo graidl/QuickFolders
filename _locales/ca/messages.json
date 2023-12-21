@@ -218,6 +218,12 @@
   "licenseComparison": {
     "message": "Per comparar les funcions de les diferents versions, {linkStart} llegiu aquesta llista {linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Continua amb la selecció de la llicència 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Mostra els termes de la llicència"
+  },
   "licenseTypes": {
     "message": "QuickFolders ofereix dues llicències, Standard i Pro; són necessaris per estar al dia dels canvis a la plataforma Thunderbird i per finançar innovacions i reparacions del complement. Com que els canvis que poden trencar la funcionalitat de l'extensió es presenten anualment, la llicència també serà vàlida durant un any."
   },
@@ -259,7 +265,13 @@
     "message": "Últimes notícies"
   },
   "newsSection": {
-    "message": "{P1}QuickFolders ara és compatible amb l'última versió de Thunderbird. Això va requerir un treball considerable de {boldStart}reescriure i provar{boldEnd} tots els elements que interactuen amb la pàgina principal (3 panells) de Thunderbird (botons de la barra d'eines, menús, arbre de carpetes, arrossegar i deixar anar).{P2} {P1}Thunderbird 115 es va llançar per primera vegada l'11 de juliol i té una interfície d'usuari completament nova anomenada 'SuperNova'.{P2} {P1}Encara podeu seguir el progrés d'aquest treball aquí: [issue 351]{P2}"
+    "message": "{P1} Aquesta darrera edició de $addonName$ soluciona propietats avançades de les pestanyes com l'adreça automàtica per pestanya quan redactes un correu nou. {P2}{P1} També inclou moltes més funcionalitats ara accessibles a Mac i Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "Com que aquest treball es finança exclusivament amb la venda de llicències, considereu comprar una llicència o renovar-ne l'anterior si esteu interessats a utilitzar QuickFolders en el futur."
@@ -1707,7 +1719,7 @@
     "message": "Quan actualitzeu des de Standard, obteniu un període de llicència d'un any complet a partir de la data de compra, independentment de la data de caducitat de la vostra llicència anterior."
   },
   "special-offer-expiry": {
-    "message": "12 de setembre"
+    "message": "18 de diciembre"
   },
   "special-offer-head": {
     "message": "Ajudeu a mantenir $addon$ compatible",
@@ -1813,8 +1825,8 @@
     "message": "Llegiu el registre de canvis detallat aquí (només en anglès):"
   },
   "whats-new-list": {
-    "message": "{L1} La mida de la font del menú ara es pot canviar per a tots els menús emergents, independentment de la font del botó. [issue 394] {L2} {L1} Ara també podeu canviar la mida de la font de les pestanyes de carpeta al tema 'Píndoles d'Apple'.{L2} {L1} Millora de la coloració i el disseny per al tema d'Apple. {L2} {L1} Mostra la data d'expiració de la llicència localitzada al quadre de diàleg de registre (no com a AAAA-MM-DD).{L2}{L1} Resolt el conflicte del teclat amb la barra d'eines de filtre ràpid; escriure [Shift]+[F] i [Shift]+[M] a la barra de cerca activava la cerca de quickJump. {L2}{L1} En alguns casos, quickJump activava de manera erràtica les pestanyes de missatges únics. {L2}{L1} La barra de navegació ara sempre es mourà a la part superior en canviar entre el disseny clàssic i vertical. [issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Qualsevol element del menú de ferramentes (com ara suport o llicència) ara activa la pàgina de configuració correcta fins i tot quan les configuracions ja estan visibles.{L2}{L1} Ara es poden accedir a la configuració addicional de QuickFolders des de tots els sistemes operatius. Ara s'accedeix amb un petit icona de rodet a banda de l'opció principal.{L2}{L1} La càrrega de la configuració des de la configuració ja funciona de nou [issue 425] {L2} {L1} S'ha eliminat l'ombra de text no desitjada en algunes parts de la interfície d'usuari.{L2} {L1} S'han resolt diversos problemes amb els submenús de carpetes penjades. {L2} {L1} Millorada la pestanya del panell de propietats específiques{L2} {L1} L'element del menú contextual de la carpeta 'personalitzar icona' ja no desapareix.{L2}"
+  },  
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Benvingut a $addonName$",

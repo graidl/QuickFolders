@@ -58,6 +58,7 @@ pref("extensions.quickfolders.bookmarks.openMethod", "currentTab");
 pref("extensions.quickfolders.toolbar.minHeight", "24");
 pref("extensions.quickfolders.toolbar.hideInSingleMessage", false);
 pref("extensions.quickfolders.toolbar.largeIcons", false); // [issue 191]
+pref("extensions.quickfolders.toolbar.customIconSize", 16); // [issue 407]
 pref("extensions.quickfolders.behavior.nonFolderView.openNewTab", true);
 pref("extensions.quickfolders.style.transitions", true); // changing to true because of wobbly bug
 pref("extensions.quickfolders.tooltips.parentFolder", false);
@@ -80,7 +81,7 @@ pref("extensions.quickfolders.currentFolderBar.showRepairFolderButton", false);
 pref("extensions.quickfolders.currentFolderBar.navigation.showButtons", true);
 pref("extensions.quickfolders.currentFolderBar.folderNavigation.showButtons", false);
 pref("extensions.quickfolders.currentFolderBar.background","linear-gradient(to top, #FFF 7%, rgb(189,185,189) 88%, #EEE 100%)");
-pref("extensions.quickfolders.currentFolderBar.background.selection","default");
+pref("extensions.quickfolders.currentFolderBar.background.selection","lightweight");
 pref("extensions.quickfolders.currentFolderBar.background.lightweight", true);
 pref("extensions.quickfolders.currentFolderBar.folderTreeIcon", true);
 pref("extensions.quickfolders.currentFolderBar.flexLeft", 3);
@@ -156,6 +157,7 @@ pref("extensions.quickfolders.debug.css.styleSheets", false);
 pref("extensions.quickfolders.debug.css.palette.styleSheets", false);
 pref("extensions.quickfolders.debug.css.palette", false);
 pref("extensions.quickfolders.debug.dnd", false);
+pref("extensions.quickfolders.debug.dnd.detail", false);
 pref("extensions.quickfolders.debug.dragToNew", false);
 pref("extensions.quickfolders.debug.events", false);
 pref("extensions.quickfolders.debug.events.keyboard", false);
@@ -176,6 +178,7 @@ pref("extensions.quickfolders.debug.listeners.tabmail", false);
 pref("extensions.quickfolders.debug.interface.tabs", false);
 pref("extensions.quickfolders.debug.interface.update",false);
 pref("extensions.quickfolders.debug.mailTabs", false);
+pref("extensions.quickfolders.debug.tbmenus", false);
 pref("extensions.quickfolders.debug.mouseclicks", false);
 pref("extensions.quickfolders.debug.moveCopy", false);
 pref("extensions.quickfolders.debug.navigation", false);
@@ -200,6 +203,7 @@ pref("extensions.quickfolders.debug.quickMove", false);
 pref("extensions.quickfolders.debug.recentFolders", false);
 pref("extensions.quickfolders.debug.recentFolders.detail", false);
 pref("extensions.quickfolders.debug.saleDate","");
+pref("extensions.quickfolders.debug.advancedTabProperties.forcePopup",false);// force popup mode in LInux + Mac
 pref("extensions.quickfolders.debug.toolbarHiding", false);
 pref("extensions.quickfolders.debug.updateFolders", false);
 

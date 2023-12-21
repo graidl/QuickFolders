@@ -644,7 +644,7 @@ QuickFolders.Util = {
           // if it can't find a tab with folders ideally it should call openTab to display a new folder tab
           for (let i=0;(!found) && i < tabInfoCount; i++) {
             let info = util.getTabInfoByIndex(tabmail, i);
-            if (info && util.getTabMode(info)!='message') { // SM: tabmail.tabInfo[i].getAttribute("type")!='message'
+            if (info && util.getTabMode(info)!="mailMessageTab") { 
               util.logDebugOptional ("mailTabs","Could not find folder tab - switching to msg tab: " + info.title);
               tabmail.switchToTab(i);
               break;
@@ -917,7 +917,7 @@ QuickFolders.Util = {
       let tabmail = document.getElementById("tabmail"),
           currentTabId = tabmail.currentTabInfo.tabId,  //  currentTabInfo = tabmail.tabInfo[QuickFolders.tabContainer.tabbox.selectedIndex]
           moveFromSingleMailTab = false;
-      if (!makeCopy && QuickFolders.Interface.CurrentTabMode == "message") { 
+      if (!makeCopy && QuickFolders.Interface.CurrentTabMode == "mailMessageTab") { 
         moveFromSingleMailTab = true;
         // either go to the next mail... or close the tab
         if (QuickFolders.quickMove.Settings.isGoNext) {
@@ -1313,24 +1313,31 @@ allowUndo = true)`
   },
 
 	// optional logging for important points in flow.
-	logHighlight: function(txt, color="white", background="rgb(80,0,0)", ...args) {
+	logHighlight: function(txt, options={color:"white", background:"rgb(80,0,0)"}, ...args) {
+    let txt2 = null;
+    if (typeof options == "string") {
+      args.unshift(options); // insert as top = add as first additional args element
+      options = {color:"white", background:"rgb(80,0,0)"}; // set color again
+    }
 		if (QuickFolders.Preferences.isDebug) {
-			console.log(`QuickFolders %c${txt}`, `color: ${color}; background: ${background}`, ...args);
+			console.log(`QuickFolders %c${txt}`, 
+      `color: ${options.color}; background: ${options.background}`, 
+      ...args);
 		}
-	},  
+	},
 
   // flags
   // errorFlag    0x0   Error messages. A pseudo-flag for the default, error case.
   // warningFlag    0x1   Warning messages.
   // exceptionFlag  0x2   An exception was thrown for this case - exception-aware hosts can ignore this.
   // strictFlag     0x4
-  logError: function logError(aMessage, aSourceName, aSourceLine, aLineNumber, aColumnNumber, aFlags) {
+  logError: function(aMessage, aSourceName, stack, aLineNumber, aColumnNumber, aFlags) {
     let aCategory = '',
         scriptError = Components.classes["@mozilla.org/scripterror;1"].createInstance(Components.interfaces.nsIScriptError);
     try {
-      scriptError.init(aMessage, aSourceName, aSourceLine, aLineNumber, aColumnNumber, aFlags, aCategory);
+      scriptError.init(aMessage, aSourceName, stack, aLineNumber, aColumnNumber, aFlags, aCategory);
       // Services.console.logMessage(scriptError);  => no output!!
-      console.warn(scriptError) 
+      console.warn(aMessage, `aSourceName: ${aSourceName}, line: ${aLineNumber}, copl: ${aColumnNumber}, flg: ${aFlags}`, stack);
     }
     catch(ex) {
       alert('logError failed: ' + aMessage);
@@ -1343,7 +1350,7 @@ allowUndo = true)`
       stack= ex.stack.replace("@","\n  ");
     // let's display a caught exception as a warning.
     let fn = ex.fileName || "?";
-    this.logError(aMessage + "\n" + ex.message, fn, stack, ex.lineNumber, 0, 0x1);
+    this.logError(aMessage + "\n" + ex.message + "\n", fn, stack, ex.lineNumber, 0, 0x1);
   } ,
 
   logDebug: function (a) {
@@ -1456,17 +1463,17 @@ allowUndo = true)`
   
   // dedicated function for email clients which don't support tabs
   // and for secured pages (donation page).
-  openLinkInBrowserForced: function openLinkInBrowserForced(linkURI) {
-    let Ci = Components.interfaces;
+  openBrowserForced: function (linkURI) {
+    const Ci = Components.interfaces;
     try {
-      this.logDebug("openLinkInBrowserForced (" + linkURI + ")");
+      this.logDebug("openBrowserForced (" + linkURI + ")");
       let service = Components.classes["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService),
           ioservice = Components.classes["@mozilla.org/network/io-service;1"].getService(Ci.nsIIOService),
           uri = ioservice.newURI(linkURI, null, null);
       service.loadURI(uri);
     }
     catch(e) { 
-      this.logDebug("openLinkInBrowserForced (" + linkURI + ") " + e.toString()); 
+      this.logDebug("openBrowserForced (" + linkURI + ") " + e.toString()); 
       // failed to open link in browser, try to open in tab
       QuickFolders_TabURIopener.openURLInTab(linkURI);
     }
@@ -1524,12 +1531,13 @@ allowUndo = true)`
       let service = Cc["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService),
           ioservice = Cc["@mozilla.org/network/io-service;1"].getService(Ci.nsIIOService);
       service.loadURI(ioservice.newURI(linkURI, null, null));
-      if (null!=evt)
+      if (null!=evt) {
         evt.stopPropagation();
+      }
     }
     catch(e) { 
       this.logDebug("openLinkInBrowser (" + linkURI + ") " + e.toString()); 
-      this.openLinkInBrowserForced(linkURI);
+      this.openBrowserForced(linkURI);
     }
   },
 
@@ -1619,8 +1627,9 @@ allowUndo = true)`
             try {baseFolder = ' - ' + folder.rootFolder.name;}
             catch(e) { };
           }
-          else
+          else {
             this.logDebug('getFolderTooltip() - No rootFolder on: ' + folderName + '!');
+          }
         }
         catch(e) { 
           this.logDebug('getFolderTooltip() - No rootFolder on: ' + folderName + '!');
@@ -1725,7 +1734,7 @@ allowUndo = true)`
     let util = QuickFolders.Util,
         tabmail = util.$("tabmail");
     // TO DO - do sanity check on msgHdr (does the message still exist) and throw!
-    tabmail.openTab('message', {msgHdr: hdr, background: false}); 
+    tabmail.openTab("mailMessageTab", {msgHdr: hdr, background: false}); 
   },
   
   // open an email in a new tab

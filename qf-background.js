@@ -2,6 +2,8 @@ import * as util from "./scripts/qf-util.mjs.js";
 import {Licenser} from "./scripts/Licenser.mjs.js";
 
 const QUICKFILTERS_APPNAME = "quickFilters@axelg.com";
+const TOGGLEICON_ID = "toggleQuickFoldersIcon";
+const REMOVEICON_ID = "removeQuickFoldersIcon";
 
 var currentLicense;
 var startupFinished = false;
@@ -114,6 +116,120 @@ function showInstalled() {
   browser.windows.create({ url, type: "popup", width: 910, height: 800, allowScriptsToClose: true });
 }
 
+// future function for icon support  [issue 399]
+async function addFolderPaneMenu() {
+  // replaces code from QuickFolders.Interface.folderPanePopup()
+  let isDebug = await messenger.LegacyPrefs.getPref("extensions.quickfolders.debug.tbmenus"),
+      txtAddIcon = messenger.i18n.getMessage("qf.foldercontextmenu.quickfolders.customizeIcon"),
+      txtRemoveIcon = messenger.i18n.getMessage("qf.foldercontextmenu.quickfolders.removeIcon");
+  if (isDebug) {
+    console.log("QuickFolders: addFolderPaneMenu()");
+  }
+  let menuProps = {
+    contexts: ["folder_pane"],
+    onclick: async (event) => {    
+      if (isDebug) { console.log("QuickFolders folderpane context menu", event); }
+      const menuItem = { id: TOGGLEICON_ID };   // fake menu item to pass to doCommand
+
+      // determine folder of clicked tree item:
+      const selectedFolder = event?.selectedFolder || null;
+      const selectedAccount = event?.selectedAccount || null;
+      let URI = null;  
+      if (selectedFolder) {
+        URI = await messenger.Utilities.getFolderUri(selectedFolder.accountId, selectedFolder.path);
+      } else if (selectedAccount) {
+        URI = await messenger.Utilities.getFolderUri(selectedAccount.id);
+      }      
+
+      messenger.NotifyTools.notifyExperiment( 
+        { 
+          event: "toggleQuickFoldersIcon", 
+          detail: { 
+            commandItem: menuItem, 
+            folderURI: URI, 
+            selectedFolder: event.selectedFolder, 
+            selectedAccount: event.selectedAccount 
+          } 
+        } 
+      );
+    },
+    icons: {
+      "16": "chrome/content/skin/ico/image.svg"
+    } ,
+    enabled: true,
+    id: TOGGLEICON_ID,
+    title: txtAddIcon
+  }
+  let idToggle = await messenger.menus.create(menuProps); // id of menu item
+  let removeProps = {
+    contexts: ["folder_pane"],
+    onclick: async (event) => {    
+      const menuItem = { id: REMOVEICON_ID };   // fake menu item to pass to doCommand
+      let currentTab = await messenger.mailTabs.getCurrent();
+
+      // determine folder of clicked tree item:
+      const selectedFolder = event?.selectedFolder || null;
+      const selectedAccount = event?.selectedAccount || null;
+      let URI = null;  
+      if (selectedFolder) {
+        URI = await messenger.Utilities.getFolderUri(selectedFolder.accountId, selectedFolder.path);
+      } else if (selectedAccount) {
+        URI = await messenger.Utilities.getFolderUri(selectedAccount.id);
+      }      
+
+
+      messenger.NotifyTools.notifyExperiment( 
+        { event: "removeQuickFoldersIcon", 
+          detail: { 
+            commandItem: menuItem,
+            folderURI: URI, 
+            selectedFolder: event.selectedFolder, 
+            selectedAccount: event.selectedAccount 
+          } // , windowId: currentTab.windowId, tabId: currentTab.id
+        } 
+      );
+    },
+    icons: {
+      "16": "chrome/content/skin/ico/picture-remove.svg"
+    } ,
+    enabled: true,
+    visible: false,
+    id: REMOVEICON_ID,
+    title: txtRemoveIcon
+  }
+  let idRemove = await messenger.menus.create(removeProps); 
+  messenger.menus.onShown.addListener(async (info, tab) => {
+    const selectedFolder = info?.selectedFolder || null;
+    const selectedAccount = info?.selectedAccount || null;
+    const isServer = selectedAccount ? true : false;
+
+    let icon = null;
+    if (selectedFolder) {
+      icon = await messenger.Utilities.getFolderIcon(selectedFolder.accountId, selectedFolder.path);
+    } else if (selectedAccount) {
+      icon = await messenger.Utilities.getFolderIcon(selectedAccount.id);
+    }
+    if (isDebug) { 
+      console.log("QuickFolders [debug.tbmenu]\n menus.onShown() - folderpane context menu:", selectedFolder, info, icon); 
+    }
+    let hasIcon = (icon != null && icon.iconURL); // query the icon somehow.
+    if (hasIcon) {
+      await messenger.menus.update(idRemove, {visible: true});
+    } else {
+      await messenger.menus.update(idRemove, {visible: false});
+    }
+    if (!isServer && !selectedFolder) {
+      await messenger.menus.update(idToggle, {visible: false});
+      await messenger.menus.update(idRemove, {visible: false});
+    } else {
+      await messenger.menus.update(idToggle, {visible: true});
+    }
+
+    messenger.menus.refresh();    
+  });
+    
+
+}
 
 async function main() {
     
@@ -223,6 +339,7 @@ async function main() {
         break;
         
       case "showAboutConfig":
+        // to do: create an API for this one
         messenger.NotifyTools.notifyExperiment({
           event: "showAboutConfig", 
           element: null,
@@ -272,14 +389,24 @@ async function main() {
           let found = oldTabs.find( w => w.windowId == currentWin.id);
           if (!found) {
             [found] = oldTabs; // destructure first element
-            await browser.windows.update(found.windowId, {focused:true});
+            await browser.windows.update(found.windowId, {focused:true, drawAttention: true});
+
+          } else {
+            await browser.tabs.update(found.id, {active:true});
           }
-          await browser.tabs.update(found.id, {active:true});
-        }
-        else {
-          let optionWin = await messenger.windows.create(
-            { height: 780, 
-              width: 830, 
+
+          // activate the license tab!
+          if (data.mode) {
+            await browser.runtime.sendMessage({
+              activatePrefsPage: data.mode,
+            });
+          }
+          
+
+        } else {
+          let optionsWin = await messenger.windows.create(
+            { height: 720, 
+              width: 840, 
               type: "panel", 
               url: `/html/options.html?${params.toString()}`,
               allowScriptsToClose : true
@@ -288,6 +415,25 @@ async function main() {
         }
            
         // optionWin.sizeToContent() 
+        break;
+
+      case "openAdvancedProps":
+        {
+          let params = new URLSearchParams();
+          const x = parseInt(data.x,10), y = parseInt(data.y,10);
+          params.append("folderURI", data.folderURI ); // to do: pass folder or url in event
+          params.append("x", x);
+          params.append("y", y);
+          let window = await messenger.windows.create({
+            left: x,
+            top: y,
+            type: "popup",
+            allowScriptsToClose: true,
+            url:  `/html/quickfolders-tab-props.html?${params.toString()}`,
+          });
+          // focused: true,
+
+        }
         break;
 
       case "updateLicense":
@@ -382,6 +528,10 @@ async function main() {
         let status = await messenger.sessions.getTabValue(data.tabId, "QuickFolders_ToolbarStatus");
         return status
       }
+
+      case "addFolderPaneMenu":
+        addFolderPaneMenu();
+        break;
 
 
     }

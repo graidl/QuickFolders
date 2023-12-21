@@ -30,6 +30,40 @@ const activateTab = (event) => {
   }
 }
 
+
+/**
+ * Add a handler for communication with other parts of the extension,
+ * like our messageDisplayScript.
+ *
+ * 👉 There should be only one handler in the background script
+ *    for all incoming messages
+ *    
+ * 👉 Handle the received message by filtering for a distinct property and select
+ *    the appropriate handler
+ */
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message && message.hasOwnProperty("activatePrefsPage")) {
+    // If we have a command, return a promise from the command handler.
+    return doHandleCommand(message, sender);
+  }
+  return false;
+});
+
+const doHandleCommand = async (message, sender) => {
+  const { activatePrefsPage } = message; // destructuring a property of the message
+  /*
+  const {
+    tab: { id: tabId },
+  } = sender;
+  */
+
+  console.log("activatePrefsPage", {activatePrefsPage, message, sender} );
+
+  // select the correct page - use mode!!
+  preselectTab(activatePrefsPage);
+}
+
+
 var licenseInfo;
 async function initLicenseInfo() {
   licenseInfo = await messenger.runtime.sendMessage({command:"getLicenseInfo"});
@@ -204,6 +238,11 @@ document.getElementById("quickMoveAdvanced").addEventListener("click", async (ev
   QuickFolders.Options.quickMoveAdvancedSettings();
 });
 
+let icSize = document.getElementById("customIconSize");
+icSize.addEventListener("change", async (event) => {
+  messenger.runtime.sendMessage({ command:"updateUserStyles" });
+});
+
 
 // add bool preference reactions
 for (let chk of document.querySelectorAll("input[type=checkbox]")) {
@@ -313,7 +352,7 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
       filterConfig="quickfolders.debug"; retVal=false;
       break;
     case "toolbar.hideInSingleMessage":
-      filterConfig="quickfolders.toolbars"; retVal=true;
+      filterConfig="quickfolders.toolbar"; retVal=true;
       break;
     case "showQuickMove":
       filterConfig="quickfolders.premium.findFolder.max"; retVal=false;
@@ -331,8 +370,18 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
   
   if (filterConfig) {
     // add right-click event to containing label
-    chk.parentNode.addEventListener("contextmenu", (event) => {
-      dispatchAboutConfig(filterConfig, true, true);
+    let eventNode = chk.parentNode.querySelector(".configSettings");
+    let eventType;
+    if (eventNode) {
+      eventType = "click";
+    } else {
+      eventNode = chk.parentNode;
+      eventType = "contextmenu";
+    }
+    eventNode.addEventListener(eventType, async(event) =>  {
+      event.preventDefault();
+      event.stopPropagation();
+      await dispatchAboutConfig(filterConfig, true, true);
       if (null!=retVal) return retVal;
     });
   }
@@ -574,14 +623,18 @@ async function loadPrefs() {
 	}  
 }
 
+
 // preselect the correct tab.
-async function preselectTab() {
+// force a mode "helpOnly" "supportOnly" "licenseKey"
+async function preselectTab(mode=null) {
   let selectOptionsPane = await browser.LegacyPrefs.getPref("extensions.quickfolders.lastSelectedOptionsTab"),
       selectedTabElement = document.getElementById("QuickFolders-General"); //default = first tab
     // selectOptionsPane can be overwritten by URL parameter "selectedTab"
   let optionParams = new URLSearchParams(document.location.search);
   let selTab = optionParams ? optionParams.get("selectedTab") : "";
-  let mode = optionParams ? optionParams.get("mode") : "";
+  if (!mode) {
+    mode = optionParams ? optionParams.get("mode") : "";
+  }
   if (null!=selTab && selTab != "" && selTab != "-1") {
     selectOptionsPane = selTab;
   }
@@ -595,6 +648,10 @@ async function preselectTab() {
     case "licenseKey":
       selectOptionsPane = 5;
       break;
+    default:
+      if (mode) {
+        console.log(`preselectTab() unknown mode: {mode}`)
+      }
   }
   // select the tab:
   let tabs = document.querySelectorAll("#QuickFolders-Options-Tabbox button");
@@ -734,7 +791,7 @@ function initButtons() {
   document.getElementById("minHeightFix").addEventListener("click", (event) => { 
     // [issue 372] numeral textbox event bubbled up?
     if (event.target.tagName=="INPUT" || event.target.id=="toolbarMinHeight") return;
-    QuickFolders.Util.logHighlight("minHeightFix event","white","rgb(120,0,0)", event);
+    QuickFolders.Util.logDebug("minHeightFix event", event);
     QuickFolders.Util.openLinkInTab("https://quickfolders.org/bugzilla/bugs/show_bug.cgi@id=25021"); 
   });
   document.getElementById("L0").addEventListener("click", (event) => { 

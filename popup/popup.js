@@ -9,16 +9,16 @@ END LICENSE BLOCK */
 /* shared module for installation popups */
 
 async function updateActions() { 
-  let endSale = new Date("2023-08-13"), // Next Sale End Date
+  let endSale = new Date("2023-12-18"), // Next Sale End Date
       currentTime = new Date();
       
   // Currently we do not notify this page if the license information is updated in the background.
   let licenseInfo = await messenger.runtime.sendMessage({command:"getLicenseInfo"});
   // LICENSING FLOW
-  let isExpired = licenseInfo.isExpired,
-      isValid = licenseInfo.isValid,
+  let isStandard = (licenseInfo.keyType==2),
       isProUser = (licenseInfo.keyType == 0 || licenseInfo.keyType == 1),
-      isStandard = (licenseInfo.keyType==2);
+      isExpired = licenseInfo.isExpired,
+      isValid = licenseInfo.isValid;
   
   function hide(id) {
     let el = document.getElementById(id);
@@ -68,14 +68,15 @@ async function updateActions() {
 
   if (isValid || isExpired) {
     hide('purchaseLicenseListItem');
+    hideSelectorItems('.donations');
     hide('register');
     
     if (isExpired) { // License Renewal
-      hide('purchaseHeader');
       hide('extendLicenseListItem');
       hide('extend');
       show('renewLicenseListItem');
       show('renew');
+      hide('purchaseHeader');
     }
     else { // License Extension
       hide('renewLicenseListItem');
@@ -150,12 +151,13 @@ async function updateActions() {
   }
 
   // resize to contents if necessary...
-  let win = await browser.windows.getCurrent(),
-      wrapper = document.getElementById('innerwrapper'),
+  let win = await browser.windows.getCurrent();
+  let wrapper = document.getElementById('innerwrapper'),
       r = wrapper.getBoundingClientRect(),
       newHeight = Math.round(r.height) + 80,
       maxHeight = window.screen.height;
 
+  
   let { os } = await messenger.runtime.getPlatformInfo(); // mac / win / linux
   wrapper.setAttribute("os", os);
      

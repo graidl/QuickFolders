@@ -93,7 +93,7 @@ QuickFolders.quickMove = {
   // move or copy mails (or both at the same time!)
 	// parentName = optional parameter for remembering for autofill - 
 	// only pass this when search was done in the format parent/folder
-  execute: async function execute(targetFolderUri, parentName) {
+  execute: async function(targetFolderUri, parentName) {
     function showFeedback(actionCount, messageIdList, isCopy) {
       // show notification
       if (!actionCount) 
@@ -106,7 +106,7 @@ QuickFolders.quickMove = {
       let notify = PluralForm.get(actionCount, msg).replace("{1}", actionCount).replace("{2}", fld.prettyName);
       
       // if we are in single message mode we now have to jump into the folder and reselect the message!
-      if (tabMode == 'message' && messageIdList.length) {
+      if (tabMode == "mailMessageTab" && messageIdList.length) {
         let theMessage = messageIdList[0];
         //let treeView = (typeof gFolderTreeView!='undefined') ? gFolderTreeView : GetFolderTree().view; 
         //treeView.selectFolder(fld);
@@ -322,8 +322,8 @@ QuickFolders.quickMove = {
       while (this.folders.length) this.folders.pop();
     }
     if (this.Uris.indexOf(newUri) == -1) { // avoid duplicates!
-      let chevron = ' ' + "\u00BB".toString() + ' ',
-          showFolder = QuickFolders.Preferences.getBoolPref('quickMove.folderLabel'); 
+      const Chevron = ' ' + "\u00BB".toString() + ' ',
+            showFolder = QuickFolders.Preferences.getBoolPref('quickMove.folderLabel'); 
       this.Uris.push(newUri);
       this.IsCopy.push(isCopy);
       this.Origins.push(sourceFolder);
@@ -338,7 +338,7 @@ QuickFolders.quickMove = {
           let label = QuickFolders.Util.getFriendlyMessageLabel(hdr),
               menuitem = document.createXULElement("menuitem");
           if (showFolder && sourceFolder)
-            label = sourceFolder.prettyName + chevron + label;
+            label = sourceFolder.prettyName + Chevron + label;
           menuitem.setAttribute("label", label);
           menuitem.className='msgUri menuitem-iconic' + (isCopy ? ' msgCopy' : '');
           QuickFolders.Interface.setEventAttribute(menuitem, "oncommand","QuickFolders.Util.openMessageTabFromUri('" + newUri + "');");

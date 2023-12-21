@@ -100,6 +100,12 @@
   "licenseComparison": {
     "message": "Để so sánh các tính năng của các phiên bản khác nhau, hãy {linkStart}đọc danh sách này{linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Tiếp tục lựa chọn Giấy phép 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Hiển thị điều khoản giấy phép"
+  },
   "licenseTypes": {
     "message": "QuickFolders cung cấp hai giấy phép, Standard và Pro; những điều này là cần thiết để theo kịp những thay đổi trong nền tảng Thunderbird và tài trợ cho Cải tiến và sửa chữa Tiện ích bổ sung. Vì những thay đổi có khả năng phá vỡ chức năng của tiện ích mở rộng được triển khai hàng năm nên giấy phép cũng sẽ có hiệu lực trong 1 năm."
   },
@@ -134,7 +140,13 @@
     "message": "Tin mới nhất"
   },
   "newsSection": {
-    "message": "{P1}Hiện đã có phiên bản viết lại hoàn toàn của QuickFolders cho giao diện người dùng Thunderbird SuperNova mới. Thunderbird 115 sẽ được triển khai cho tất cả người dùng đã bật cập nhật trong những tuần tới và QuickFolders sau đó sẽ được cập nhật tự động.{P2} {P1}Bạn có thể đọc tiến trình và số lượng thay đổi cho công việc này tại đây: [issue 351]{P2}"
+    "message": "{P1} Bản cập nhật mới nhất của $addonName$ sửa chữa các thuộc tính tab tiên tiến như địa chỉ tự động mỗi tab khi viết thư mới. {P2}{P1} Nó cũng có nhiều tính năng khác có thể truy cập ngay bây giờ trên Mac và Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "Công việc này được tài trợ độc quyền bằng cách bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép trước đó nếu bạn quan tâm đến việc sử dụng QuickFolders trong tương lai."
@@ -1270,7 +1282,7 @@
     "message": "Khi bạn nâng cấp từ Standard, bạn sẽ nhận được thời hạn giấy phép cả năm kể từ ngày mua bất kể ngày hết hạn của giấy phép trước đó của bạn."
   },
   "special-offer-expiry": {
-    "message": "12 tháng 9"
+    "message": "18 tháng 12"
   },
   "special-offer-head": {
     "message": "Giúp giữ cho $addon$ tương thích",
@@ -1367,8 +1379,8 @@
     "message": "Đọc nhật ký thay đổi chi tiết tại đây (chỉ bằng tiếng Anh):"
   },
   "whats-new-list": {
-    "message": "{L1} Bây giờ bạn có thể thay đổi kích thước chữ của menu cho tất cả các menu hiển thị, độc lập với kích thước chữ của nút. [issue 394] {L2} {L1} Bây giờ bạn cũng có thể thay đổi kích thước chữ của các tab thư mục trong chủ đề 'Apple Pills'.{L2} {L1} Cải thiện màu sắc và bố cục cho chủ đề Apple. {L2} {L1} Hiển thị ngày hết hạn giấy phép đã dịch trong hộp thoại đăng ký (không phải dạng NĂM-THÁNG-NGÀY).{L2}{L1} Khắc phục xung đột bàn phím với thanh công cụ lọc nhanh; việc nhập [Shift]+[F] và [Shift]+[M] vào thanh tìm kiếm kích hoạt tìm kiếm quickJump. {L2}{L1} Trong một số trường hợp, quickJump đã kích hoạt tab tin nhắn đơn một cách không đúng đắn. {L2}{L1} Thanh điều hướng sẽ luôn được di chuyển lên phía trên khi chuyển đổi giữa bố cục cổ điển và dọc. [issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Bất kỳ mục trong menu công cụ (như hỗ trợ hoặc giấy phép) bây giờ kích hoạt trang cài đặt đúng ngay cả khi cài đặt đã hiển thị.{L2}{L1} Các cài đặt bổ sung cho QuickFolders hiện có sẵn cho tất cả các hệ điều hành. Chúng có thể truy cập bằng biểu tượng bánh răng nhỏ bên cạnh tùy chọn chính.{L2}{L1} Việc tải cấu hình từ cài đặt lại hoạt động [issue 425] {L2} {L1} Loại bỏ bóng đen văn bản không mong muốn ở một số phần của UI.{L2} {L1} Sửa các vấn đề khác nhau với các menu con thư mục treo. {L2} {L1} Bảng thuộc tính cụ thể cho tab được cải thiện{L2} {L1} Mục menu ngữ cảnh 'tùy chỉnh biểu tượng' không biến mất nữa.{L2}"
+  }, 
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Chào mừng bạn đến với $addonName$",

@@ -59,6 +59,7 @@ async function onLoad(activatedWhileWindowOpen) {
     // parent document should already be patched!
     return;
   }
+  WL.injectCSS("chrome://quickfolders/content/qf-foldertree.css"); // we need this here.
 
 
   window.QuickFolders = window.parent.QuickFolders;
@@ -71,6 +72,7 @@ async function onLoad(activatedWhileWindowOpen) {
       win.QuickFolders.Util.logDebug(`============INJECT==========\nqf-3pane.js onLoad(${activatedWhileWindowOpen})`);
       let layout = WL.injectCSS("chrome://quickfolders/content/quickfolders-layout.css");
       let layout2 = WL.injectCSS("chrome://quickfolders/content/quickfolders-tools.css");
+
       // current folder bar specific styling
       let layout3 = WL.injectCSS("chrome://quickfolders/content/skin/quickfolders-navigation.css"); 
       WL.injectCSS("chrome://quickfolders/content/quickfolders-filters.css");
@@ -123,13 +125,13 @@ async function onLoad(activatedWhileWindowOpen) {
       special="qfMsgFolderNavigation" 
       oncommand="QuickFolders.Interface.onSkipFolder(this);"
       tooltiptext="__MSG_qf.tooltip.skipUnreadFolder__" />
-    <toolbarseparator id="QuickFolders-Navigate-Separator" />
+    <toolbarseparator id="QuickFolders-Navigate-Separator" class="qf_navigation"/>
     <toolbarbutton id="QuickFolders-NavigateUp"
-      class="icon"
+      class="icon qf_navigation"
       onclick="QuickFolders.Interface.goUpFolder();"
       tooltiptext="__MSG_qf.tooltip.folderUp__"/>
     <toolbarbutton id="QuickFolders-NavigateLeft"
-      class="icon"
+      class="icon qf_navigation"
       onclick="QuickFolders.Interface.goPreviousSiblingFolder();"/>
 
     <hbox class="folderBarContainer">
@@ -141,9 +143,9 @@ async function onLoad(activatedWhileWindowOpen) {
     </hbox>
 
     <toolbarbutton id="QuickFolders-NavigateRight"
-      class="icon"
+      class="icon qf_navigation"
       onclick="QuickFolders.Interface.goNextSiblingFolder();"/>
-    <toolbarseparator id="QuickFolders-Navigate-Separator2" />
+    <toolbarseparator id="QuickFolders-Navigate-Separator2" class="qf_navigation"/>
     <toolbarbutton id="QuickFolders-currentFolderMailFolderCommands"
       class="icon"
       tooltiptext="__MSG_qf.tooltip.mailFolderCommands__"
@@ -202,14 +204,24 @@ async function onLoad(activatedWhileWindowOpen) {
         case "about:message":      // inject into messagepane (on top)
           WL.injectElements(`
           <vbox id="messagepanebox">`
-      + INJECTED_ELEMENTS + `   
+      + INJECTED_ELEMENTS + `
           </vbox>
           `);
           if (window.parent.document.URL.endsWith("messageWindow.xhtml")) {
             windowMode = "messageWindow";
+            let ft = contentDoc.getElementById("QuickFolders-CurrentFolderTools");
+            if (ft) { // remove obsolete navigation elements!
+              let navs = ft.querySelectorAll(".qf_navigation");
+              for (let navElement of navs) {
+                navElement.remove();
+              }
+            }
+            let fa = contentDoc.getElementById("QuickFolders-currentFolderFilterActive");
+            if (fa) { fa.remove(); }
           } else {
             windowMode = "singleMailTab";
           } 
+          
           break;
       }
   // when to set windowMode = "messageWindow" ??
@@ -226,7 +238,7 @@ async function onLoad(activatedWhileWindowOpen) {
 
       // relocate to make it visible (bottom of thread)
       win.QuickFolders.Interface.liftNavigationbar(contentDoc);    // passes HTMLDocument "about:3pane"
-      
+
       // remember whether toolbar was shown, and make invisible or initialize if necessary
       // default to folder view
       const prefs = win.QuickFolders.Preferences;
@@ -245,6 +257,12 @@ async function onLoad(activatedWhileWindowOpen) {
       win.QuickFolders.Interface.updateNavigationBar(contentDoc, tabInfo);
       // -- now we have the current folder toolbar, tell quickFilters to inject its buttons:
       window.QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFilters" });
+
+      // initialise custom icons in folder tree (only 3pane tabs)
+      if (windowMode=="" && win.QuickFolders.FolderTree) {
+        win.QuickFolders.FolderTree.init(contentDoc, win.tabOrWindow);
+      }      
+
 
       // add a listener for switching the view
       Services.prefs.addObserver("mail.pane_config.dynamic", viewLayoutObserver);

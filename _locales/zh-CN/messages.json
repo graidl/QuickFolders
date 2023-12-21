@@ -218,6 +218,12 @@
   "licenseComparison": {
     "message": "要比较不同版本的功能，请{linkStart}阅读此列表{linkEnd}。"
   },
+  "licenseTerms.hide": {
+    "message": "🡇 继续选择许可证 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "显示许可协议条款"
+  },
   "licenseTypes": {
     "message": "QuickFolders 提供两种许可证，Standard 和 Pro； 这些对于跟上 Thunderbird 平台的变化以及为插件的创新和修复提供资金是必要的。 由于可能破坏扩展功能的更改每年都会部署，因此许可证的有效期也为 1 年。"
   },
@@ -255,7 +261,13 @@
     "message": "最新消息"
   },
   "newsSection": {
-    "message": "{P1}完全重写的 QuickFolders 版本可用于新的 Thunderbird SuperNova UI。 Thunderbird 115 将在接下来的几周内向所有启用更新的用户推出，然后 QuickFolders 将自动更新。{P2} {P1}您可以在此处了解这项工作的进度和更改量：[issue 351]{P2}"
+    "message": "{P1} 这个最新版本的$addonName$修复了高级选项卡属性，例如在撰写新邮件时每个选项卡的自动 addressing。 {P2}{P1} 它还具有在Mac和Linux上现在可以访问的许多其他功能。 {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "这项工作是独家资助的 通过出售许可证，如果您有兴趣在未来使用 QuickFolders，请考虑购买许可证或更新之前的许可证。"
@@ -1700,8 +1712,8 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "9月12日"
-  },
+    "message": "12月18日"
+  },  
   "special-offer-head": {
     "message": "帮助保持 $addon$ 兼容",
     "placeholders": {
@@ -1806,8 +1818,8 @@
     "message": "在此处阅读详细的更改日志（仅英语）："
   },
   "whats-new-list": {
-    "message": "{L1} 现在您可以独立于按钮字体更改所有弹出菜单的菜单字体大小。[issue 394] {L2} {L1} 您还可以在'Apple Pills'主题中更改文件夹选项卡的字体大小。{L2} {L1} 改进了Apple主题的着色和布局。 {L2} {L1} 在注册对话框中显示本地化的许可到期日期（不以YYYY-MM-DD的格式）。{L2}{L1} 解决了与快速过滤工具栏的键盘冲突；在搜索栏中输入[Shift]+[F]和[Shift]+[M]会触发quickJump搜索。 {L2}{L1} 在某些情况下，quickJump会不稳定地激活单个消息选项卡。 {L2}{L1} 切换经典布局和垂直布局时，导航栏将始终移至顶部。[issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: 任何工具菜单项（如支持或许可）现在即使在已显示设置的情况下也会激活正确的设置页面。{L2}{L1} QuickFolders 的附加设置现在可在所有操作系统上访问。现在可通过主选项旁边的小齿轮图标访问这些设置。{L2}{L1} 从设置中加载配置再次可行 [issue 425] {L2} {L1} 删除了 UI 的某些部分中不需要的文本阴影.{L2} {L1} 解决了与挂起文件夹子菜单相关的各种问题。 {L2} {L1} 改进了特定选项卡属性面板{L2} {L1} 文件夹上下文菜单项'自定义图标'不再消失.{L2}"
+  }, 
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "欢迎使用 $addonName$",

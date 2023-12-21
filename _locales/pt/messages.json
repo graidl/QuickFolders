@@ -211,6 +211,12 @@
   "licenseComparison": {
     "message": "Para comparar os recursos das diferentes versões, {linkStart}leia esta lista{linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Continuar com a seleção da licença 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Mostrar os termos da licença"
+  },
   "licenseTypes": {
     "message": "QuickFolders oferece duas licenças, Standard e Pro; eles são necessários para acompanhar as mudanças na plataforma Thunderbird e para financiar inovações e reparos do add-on. Como as alterações que potencialmente interrompem a funcionalidade de extensão são lançadas anualmente, a licença também será válida por 1 ano."
   },
@@ -248,7 +254,13 @@
     "message": "Últimas notícias"
   },
   "newsSection": {
-    "message": "{P1}Uma versão totalmente reescrita do QuickFolders está disponível para a nova interface do usuário do Thunderbird SuperNova. O Thunderbird 115 será lançado para todos os usuários que tiverem atualizações habilitadas nas próximas semanas, e os QuickFolders serão atualizados automaticamente.{P2} {P1}Você pode ler sobre o progresso e a quantidade de alterações para este trabalho aqui: [issue 351]{P2}"
+    "message": "{P1} Esta última edição do $addonName$ corrige propriedades avançadas de guias, como o endereçamento automático por guia ao escrever um novo e-mail. {P2}{P1} Também possui muitos mais recursos agora acessíveis no Mac e Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "Este trabalho é financiado exclusivamente pela venda de licenças, considere comprar uma licença ou renovar a anterior se estiver interessado em usar QuickFolders no futuro."
@@ -1738,7 +1750,7 @@
     "message": "Ao atualizar do Standard, você obtém um período de licença de um ano inteiro a partir da data de compra, independentemente da data de expiração de sua licença anterior."
   },
   "special-offer-expiry": {
-    "message": "12 de setembro"
+    "message": "18 de dezembro"
   },
   "special-offer-head": {
     "message": "Ajude a manter $addon$ compatível",
@@ -1844,8 +1856,8 @@
     "message": "Leia o registro de alterações detalhado aqui (somente em inglês):"
   },
   "whats-new-list": {
-    "message": "{L1} Agora é possível alterar o tamanho da letra do menu para todos os menus de pop-up, independentemente do tamanho da letra dos botões. [issue 394] {L2} {L1} Agora também é possível alterar o tamanho da letra das abas das pastas no tema 'Apple Pills'.{L2} {L1} Melhoria na coloração e no layout para o tema Apple. {L2} {L1} Mostra a data de expiração da licença localizada na caixa de diálogo de registo (não como AAAA-MM-DD).{L2}{L1} Resolvido o conflito do teclado com a barra de ferramentas de filtro rápido; escrever [Shift]+[F] e [Shift]+[M] na barra de pesquisa ativava a pesquisa quickJump. {L2}{L1} Em alguns casos, o quickJump ativava de forma errática as abas das mensagens individuais. {L2}{L1} A barra de navegação será agora sempre posicionada no topo ao alternar entre o layout clássico e o vertical. [issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Qualquer item do menu de ferramentas (como suporte ou licença) agora ativa a página de configurações correta, mesmo quando as configurações já estão sendo exibidas.{L2}{L1} Configurações adicionais para o QuickFolders estão agora acessíveis a todos os sistemas operativos. Estas são agora acedidas com um pequeno ícone de engrenagem ao lado da opção principal.{L2}{L1} O carregamento da configuração a partir das definições funciona novamente [issue 425] {L2} {L1} Foram removidas sombras de texto indesejadas em algumas partes da interface.{L2} {L1} Resolvidos vários problemas com submenus pendentes de pastas. {L2} {L1} Melhorado o painel de propriedades específico do separador{L2} {L1} O item do menu de contexto 'personalizar ícone' já não desaparece.{L2}"
+  },  
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Bem-vindo a $addonName$",

@@ -188,6 +188,12 @@
   "licenseComparison": {
     "message": "A különböző verziók jellemzőinek összehasonlításához {linkStart} olvassa el ezt a listát {linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Folytatás a licenckiválasztással 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Licencfeltételek megjelenítése"
+  },
   "licenseTypes": {
     "message": "A QuickFolders két licencet kínál: Standard és Pro; ezek szükségesek ahhoz, hogy lépést tudjunk tartani a Thunderbird platform változásaival, és hogy finanszírozzuk a kiegészítő innovációit és javításait. Mivel a kiterjesztési funkciót esetlegesen megszakító változtatások évente bevezetésre kerülnek, a licenc 1 évig is érvényes lesz."
   },
@@ -222,8 +228,14 @@
     "message": "Legfrissebb hírek"
   },
   "newsSection": {
-    "message": "{P1}A QuickFolders teljesen átírt verziója elérhető az új Thunderbird SuperNova UI-hoz. A következő hetekben a Thunderbird 115 minden olyan felhasználó számára elérhető lesz, akinél engedélyezték a frissítéseket, és a QuickFolders automatikusan frissül.{P2} {P1}A munka előrehaladásáról és a módosítások mennyiségéről itt olvashat: [issue 351]{P2}"
-  },
+    "message": "{P1} A $addonName$ legújabb kiadása kijavítja a fejlett lap tulajdonságokat, például az automatikus címzést lapenként az új levél írásakor. {P2}{P1} Emellett még sok más funkciót is tartalmaz, amelyek most már elérhetők Mac-en és Linux-on is. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
+  }, 
   "newsSection.license": {
     "message": "Ezt a munkát kizárólagosan finanszírozzák. Licencek eladása miatt fontolja meg a licenc megvásárlását vagy a korábbi megújítását, ha a jövőben szeretné használni a QuickFolders alkalmazást."
   },
@@ -1529,8 +1541,8 @@
     "message": "A Standard verzióra való frissítéskor a vásárlás dátumától számítva egy teljes év licencidőt kap, függetlenül az előző licenc lejárati dátumától."
   },
   "special-offer-expiry": {
-    "message": "szeptember 12."
-  },
+    "message": "december 18"
+  },  
   "special-offer-head": {
     "message": "Segítsen a $addon$ kompatibilitásának megőrzésében",
     "placeholders": {
@@ -1629,7 +1641,7 @@
     "message": "Olvassa el a részletes változásnaplót itt (csak angolul):"
   },
   "whats-new-list": {
-    "message": "{L1} Mostantól a menü betűmérete megváltoztatható az összes felugró menüben a gomb betűméretétől függetlenül. [issue 394] {L2} {L1} Mostantól megváltoztathatod a mappa fülök betűméretét az 'Apple Pills' témában.{L2} {L1} Jobb színhasználat és elrendezés az Apple témához. {L2} {L1} A lokalizált licenc lejárati dátuma megjelenik a regisztrációs ablakban (nem mint ÉÉÉÉ-HH-NN).{L2}{L1} Megoldva a billentyűzet ütközés a gyors szűrő eszköztárral; [Shift]+[F] és [Shift]+[M] begépelése a keresőmezőbe elindította a quickJump keresést. {L2}{L1} Néhány esetben a quickJump tévesen aktiválta az egyetlen üzenet füleket. {L2}{L1} A navigációs sáv most mindig felülre kerül át a klasszikus és függőleges elrendezés között váltáskor. [issue 395]{L2}"
+    "message": "{L1} 6.4.1: Bármely eszközmenü tétel (például támogatás vagy licenc) mostantól aktiválja a megfelelő beállítási oldalt, akkor is, ha a beállítások már megjelennek.{L2}{L1} További beállítások hozzáadva a QuickFolders-hez, most már elérhetők minden operációs rendszeren. Ezek most egy kis fogaskerék ikonnal érhetők el a fő opció mellett.{L2}{L1} A beállítások betöltése ismét működik [issue 425] {L2} {L1} Eltávolítva a nem kívánt szövegárnyékok bizonyos részein.{L2} {L1} Javítva a függő mappa almenükkel kapcsolatos különféle problémákat. {L2} {L1} Javított fül-specifikus tulajdonságok panel{L2} {L1} A mappa kontextusmenü pontja, az 'ikon testreszabása' többé nem tűnik el.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -223,7 +223,13 @@
     "message": "Thank you for recently extending your license or if you have donated. As you have helped to future proof this Add-on, you can simply close this window."
   },
   "licenseComparison" : {
-    "message": "To compare the features of the different versions, {linkStart}read this list{linkEnd}."
+    "message": "To compare the features of the different licenses, {linkStart}read this list{linkEnd}."
+  },
+  "licenseTerms.hide" : {
+    "message": "🡇 Continue to License Selection 🡇"
+  },
+  "licenseTerms.show" : {
+    "message": "Show license terms"
   },
   "licenseTypes": {
     "message": "QuickFolders offers two licenses, Standard and Pro; these are necessary to keep up with the changes in the Thunderbird platform and to finance Innovations and repairs of the Add-on. Because changes that potentially break extension functionality are rolled out annually, the license will also be valid for 1 year."
@@ -262,7 +268,13 @@
     "message": "Latest News"
   },  
   "newsSection": {
-    "message": "{P1}QuickFolders is now compatible with the latest version of Thunderbird. This required considerable work of {boldStart}rewriting and testing{boldEnd} all elements interacting with the main page (3pane) of Thunderbird (toolbar buttons, menus, folder tree, drag and drop).{P2}{P1}Thunderbird 115 has been released on July 11th and has a completely new user interface called 'SuperNova'. {P2} {P1}You can still follow the ongoing progress of this work here: [issue 351]{P2}"
+    "message": "{P1} This latest edition of $addonName$ fixes advanced tab properties such as automatic addressing per tab when writing new mail. {P2}{P1} It also has many more features that are now accessible on Mac and Linux. {P2}",
+    "placeholders": {
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
+    }
   },
   "newsSection.license": {
     "message": "As this work is exclusively funded by the sale of licenses, please consider buying a license or renewing your previous one if you are interested in using QuickFolders in the future."
@@ -1814,8 +1826,8 @@
     "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
   },
   "special-offer-expiry": {
-    "message": "September 12th"
-  },
+    "message": "December 18th"
+  }, 
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
     "placeholders": {
@@ -1920,7 +1932,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{L1} The menu font size can now be changed for all popup menus, independently of the button font. [issue 394] {L2} {L1} You can now also change the font size of the folder tabs in 'Apple Pills' theme.{L2} {L1} Improved coloring and layout for Apple theme. {L2} {L1} Display localized license expiry date in registration dialog (not as YYYY-MM-DD).{L2}{L1} Resolved keyboard collision with quick filter toolbar; typing [Shift]+[F] and [Shift]+[M] in the search bar triggered the quickJump search. {L2}{L1} In some cases, quickJump erratically activated single message tabs. {L2}{L1} The navigation bar will now always be moved to the top when switching between classic and vertical layout. [issue 395]{L2}"
+    "message": "{L1}6.4.1: Any tool menu item (such as support or license) now activates the correct settings page even when settings are displayed already.{L2}{L1} Additional settings for QuickFolders are now accessible to all operating systems. These are now accessed with a little sprocket icon beside the main option.{L2}{L1} Loading the configuration from settings works again [issue 425] {L2} {L1} Removed unwanted text shadows in some parts of UI.{L2} {L1} Fixed various problems with hanging folder submenus. {L2} {L1} Improved tab-specific properties panel{L2} {L1}The folder context menu item 'customize icon' doesn't disappear anymore.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

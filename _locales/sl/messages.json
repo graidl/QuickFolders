@@ -202,6 +202,12 @@
   "licenseComparison": {
     "message": "Če želite primerjati funkcije različnih različic,{linkStart} preberite ta seznam{linkEdin}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Nadaljuj z izbiro licence 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Prikaži pogoje licence"
+  },
   "licenseTypes": {
     "message": "QuickFolders ponuja dve licenci, Standardno in Pro; ti so potrebni za spremljanje sprememb na platformi Thunderbird in za financiranje inovacij in popravil dodatka. Ker se spremembe, ki bi potencialno motile funkcionalnost razširitve, uvedejo letno, bo licenca veljala tudi 1 leto."
   },
@@ -239,7 +245,13 @@
     "message": "Zadnje novice"
   },
   "newsSection": {
-    "message": "{P1}QuickFolders je zdaj združljiv z najnovejšo različico Thunderbird. To je zahtevalo veliko dela {boldStart}ponovnega pisanja in testiranja{boldEnd} vseh elementov, ki so v interakciji z glavno stranjo (3pane) Thunderbirda (gumbi orodne vrstice, meniji, drevo map, povleci in spusti).{P2} {P1}Thunderbird 115 je bil prvič izdan 11. julija in ima popolnoma nov uporabniški vmesnik, imenovan 'SuperNova'. {P2} {P1}Tukaj lahko še vedno spremljate tekoči napredek tega dela: [issue 351]{P2}"
+    "message": "{P1} Najnovejša izdaja $addonName$ odpravlja napredne lastnosti zavihkov, kot je samodejno naslavljanje na zavihku pri pisanju nove pošte. {P2}{P1} Ima tudi veliko več funkcij, ki so zdaj dostopne na Macu in Linuxu. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "To delo je izključno financirano s prodajo licenc razmislite o nakupu licence ali obnovitvi prejšnje, če vas zanima uporaba QuickFolders v prihodnosti."
@@ -1711,7 +1723,7 @@
     "message": "Ko nadgradite s standardnega, prejmete eno celoletno licenčno obdobje od datuma nakupa, ne glede na datum poteka vaše prejšnje licence."
   },
   "special-offer-expiry": {
-    "message": "12. september"
+    "message": "18. december"
   },
   "special-offer-head": {
     "message": "Pomagajte ohraniti združljivost $addon$",
@@ -1817,7 +1829,7 @@
     "message": "Podroben dnevnik sprememb preberite tukaj (samo v angleščini):"
   },
   "whats-new-list": {
-    "message": "{L1} Zdaj lahko spremenite velikost pisave menija za vsa pojavna okna menijev, ne glede na velikost pisave gumbov. [issue 394] {L2} {L1} Spremenite lahko tudi velikost pisave zavihkov map v temi 'Apple Pills'.{L2} {L1} Izboljšano barvanje in postavitev za temo Apple. {L2} {L1} Prikaže lokalizirani datum poteka licence v pogovornem oknu za registracijo (ne kot LLLL-MM-DD).{L2}{L1} Rešena je bila konflikt tipkovnice s hitrim filtrovskim orodjem; tipkanje [Shift]+[F] in [Shift]+[M] v iskalno vrstico je sprožilo iskanje quickJump. {L2}{L1} V nekaterih primerih je quickJump napačno aktiviral zavihke posameznih sporočil. {L2}{L1} Navigacijska vrstica bo zdaj vedno premaknjena navzgor ob preklopu med klasično in navpično postavitvijo. [issue 395]{L2}"
+    "message": "{L1} 6.4.1: Katera koli postavka menija orodij (na primer podpora ali licenca) zdaj aktivira pravilno stran nastavitev, tudi ko so nastavitve že prikazane.{L2}{L1} Dodatne nastavitve za QuickFolders so zdaj dostopne vsem operacijskim sistemom. Do njih se zdaj dostopa s pomočjo majhne ikone zobnika poleg glavne možnosti.{L2}{L1} Nalaganje konfiguracije iz nastavitev spet deluje [issue 425] {L2} {L1} Odstranjeni neželeni tekstovni senci v nekaterih delih uporabniškega vmesnika.{L2} {L1} Odpravljene različne težave s podmeniji, ki visijo. {L2} {L1} Izboljšana plošča s posebnimi lastnostmi za posamezne zavihke{L2} {L1} Element kontekstnega menija 'prilagodi ikono' več ne izgine.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

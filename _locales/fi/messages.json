@@ -85,6 +85,12 @@
   "licenseComparison": {
     "message": "Voit verrata eri versioiden ominaisuuksia {linkStart} lukemalla tämän luettelon {linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Jatka lisenssin valitsemista 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Näytä lisenssiehdot"
+  },
   "licenseTypes": {
     "message": "QuickFolders tarjoaa kaksi lisenssiä, Standard ja Pro; nämä ovat välttämättömiä Thunderbird-alustan muutosten seuraamiseksi ja lisäosan innovaatioiden ja korjausten rahoittamiseksi. Koska muutokset, jotka mahdollisesti rikkovat laajennustoiminnon, otetaan käyttöön vuosittain, lisenssi on myös voimassa yhden vuoden."
   },
@@ -122,7 +128,13 @@
     "message": "Uusimmat uutiset"
   },
   "newsSection": {
-    "message": "{P1}Täysin uudelleen kirjoitettu versio QuickFoldersista on saatavilla uudelle Thunderbird SuperNova -käyttöliittymälle. Thunderbird 115 julkaistaan kaikille käyttäjille, joilla on päivitykset käytössä seuraavien viikkojen aikana, ja QuickFolders päivitetään sitten automaattisesti.{P2} {P1}Voit lukea tämän työn edistymisestä ja muutosten määrästä täältä: [issue 351]{P2}"
+    "message": "{P1} Tämä $addonName$ -lisäosan uusin versio korjaa edistyneitä välilehtiominaisuuksia, kuten automaattista osoittamista välilehteä kohden kirjoittaessa uutta sähköpostia. {P2}{P1} Siinä on myös paljon muita ominaisuuksia, jotka ovat nyt käytettävissä Mac- ja Linux-ympäristöissä. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
   },
   "newsSection.license": {
     "message": "Tämä työ on yksinomaan rahoitettu lisenssien myynnin vuoksi, harkitse lisenssin ostamista tai edellisen uusimista, jos olet kiinnostunut käyttämään QuickFolderia tulevaisuudessa"
@@ -212,8 +224,8 @@
     "message": "Kun päivität Standard-versiosta, saat yhden täyden vuoden lisenssikauden ostopäivästä lukien edellisen lisenssisi päättymispäivästä riippumatta."
   },
   "special-offer-expiry": {
-    "message": "12. syyskuuta"
-  },
+    "message": "18. joulukuuta"
+  },  
   "special-offer-head": {
     "message": "Auta pitämään $addon$ yhteensopivana",
     "placeholders": {
@@ -300,8 +312,8 @@
     "message": "Lue yksityiskohtainen muutosloki täältä (vain englanniksi):"
   },
   "whats-new-list": {
-    "message": "{L1} Nyt valikon fonttikokoisuus voidaan muuttaa kaikille ponnahdusvalikoille erikseen napin fonttikoosta riippumatta. [issue 394] {L2} {L1} Nyt voit myös muuttaa kansioiden välilehtien fonttikokoa 'Apple Pills' -teemassa.{L2} {L1} Parannettu väritys ja asettelu Apple-teemalle. {L2} {L1} Näytä paikallistettu lisenssin vanhentumispäivämäärä rekisteröinti-ikkunassa (ei muodossa VVVV-KK-PP).{L2}{L1} Ratkaistu näppäimistökonflikti pikasuodatus-työkalurivin kanssa; kirjoittaminen [Shift]+[F] ja [Shift]+[M] hakukenttään laukaisi quickJump-haun. {L2}{L1} Joissain tapauksissa quickJump aktivoi yksittäisten viestien välilehdet virheellisesti. {L2}{L1} Navigointipalkki siirretään nyt aina ylös vaihdettaessa klassisen ja pystysuuntaisen asettelun välillä. [issue 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Mikä tahansa työkaluvalikon kohde (kuten tuki tai lisenssi) aktivoi nyt oikean asetussivun, vaikka asetukset olisivat jo näkyvissä.{L2}{L1} Lisäasetukset QuickFoldersille ovat nyt käytettävissä kaikille käyttöjärjestelmille. Ne ovat nyt saatavilla pienen hammasrattaan kuvakkeen avulla päävaihtoehdon vieressä.{L2}{L1} Asetusten lataaminen toimii jälleen [issue 425] {L2} {L1} Poistettu ei-toivottuja tekstivarjoja joissakin käyttöliittymän osissa.{L2} {L1} Korjattu erilaisia ongelmia roikkuvien kansio-ali valikoiden kanssa. {L2} {L1} Parannettu välilehti-kohtainen ominaisuuspaneeli{L2} {L1} Kansion kontekstivalikon 'mukauta kuvake' ei katoa enää.{L2}"
+  },     
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Tervetuloa osoitteeseen $addonName$",

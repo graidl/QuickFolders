@@ -127,6 +127,12 @@
   "licenseComparison": {
     "message": "Chcete -li porovnat funkce různých verzí, {linkStart}přečtěte si tento seznam{linkEnd}."
   },
+  "licenseTerms.hide": {
+    "message": "🡇 Pokračovat výběrem licence 🡇"
+  },
+  "licenseTerms.show": {
+    "message": "Zobrazit licenční podmínky"
+  },
   "licenseTypes": {
     "message": "QuickFolders nabízí dvě licence, Standard a Pro; jsou nezbytné k udržení kroku se změnami na platformě Thunderbird a k financování inovací a oprav doplňku. Protože změny, které potenciálně narušují funkce rozšíření, jsou vydávány každoročně, licence bude také platná po dobu 1 roku."
   },
@@ -164,8 +170,14 @@
     "message": "Poslední zprávy"
   },
   "newsSection": {
-    "message": "{P1}QuickFolders je nyní kompatibilní s nejnovější verzí Thunderbirdu. To vyžadovalo značnou práci {boldStart}přepsání a testování{boldEnd} všech prvků interagujících s hlavní stránkou (3panel) Thunderbirdu (tlačítka na panelu nástrojů, nabídky, strom složek, přetažení).{P2} {P1}Thunderbird 115 byl poprvé vydán 11. července a má zcela nové uživatelské rozhraní nazvané 'SuperNova'. {P2} {P1}Probíhající postup těchto prací můžete stále sledovat zde: [issue 351]{P2}"
-  },
+    "message": "{P1} Tato nejnovější verze $addonName$ opravuje pokročilé vlastnosti karet, jako je automatické adresování na kartu při psaní nové pošty. {P2}{P1} Obsahuje také mnoho dalších funkcí, které jsou nyní dostupné na Mac a Linux. {P2}",
+    "placeholders": {
+        "addonName": {
+            "content": "$1",
+            "example": "QuickFolders"
+        }
+    }
+}, 
   "newsSection.license": {
     "message": "Vzhledem k tomu, že tato práce je financována výhradně z prodeje licencí, zvažte prosím zakoupení licence nebo obnovení předchozí licence, pokud máte zájem používat QuickFolders v budoucnu."
   },
@@ -283,7 +295,7 @@
     "message": "Když upgradujete ze Standardu, získáte licenční období na jeden celý rok od data nákupu bez ohledu na datum vypršení platnosti vaší předchozí licence."
   },
   "special-offer-expiry": {
-    "message": "12. září"
+    "message": "18. prosince"
   },
   "special-offer-head": {
     "message": "Pomozte zachovat kompatibilitu $addon$",
@@ -371,8 +383,8 @@
     "message": "Přečtěte si podrobný protokol změn zde (pouze v angličtině):"
   },
   "whats-new-list": {
-    "message": "{L1} Nyní lze změnit velikost písma nabídek všech vyskakovacích menu, nezávisle na písmu tlačítek. [problém 394] {L2} {L1} Nyní lze také změnit velikost písma záložek složek v tématu 'Jablečné pilulky'.{L2} {L1} Vylepšené zbarvení a rozvržení pro téma Apple. {L2} {L1} Zobrazit lokalizované datum vypršení platnosti licence v dialogovém okně registrace (nikoli ve formátu RRRR-MM-DD).{L2}{L1} Vyřešen konflikt klávesnice s panelovým nástrojem rychlého filtru; psaní [Shift]+[F] a [Shift]+[M] do vyhledávacího pole spouštělo rychlé vyhledávání. {L2}{L1} V některých případech quickJump nepravidelně aktivovával karty jednotlivých zpráv. {L2}{L1} Navigační panel bude nyní vždy přesunut nahoru při přepínání mezi klasickým a vertikálním uspořádáním. [problém 395]{L2}"
-  },
+    "message": "{L1} 6.4.1: Jakákoli položka nabídky nástrojů (například podpora nebo licence) nyní aktivuje správnou stránku nastavení i tehdy, když jsou nastavení již zobrazena.{L2}{L1} Pro QuickFolders jsou nyní dostupná další nastavení přístupná pro všechny operační systémy. Nyní jsou dostupná pomocí ikony malého ozubeného kola vedle hlavní možnosti.{L2}{L1} Načítání konfigurace ze nastavení opět funguje [issue 425] {L2} {L1} Odstraněn nechtěný textový stín v některých částech uživatelského rozhraní.{L2} {L1} Opraveny různé problémy s visícími podnabídkami složek. {L2} {L1} Vylepšen panel s vlastnostmi specifickými pro záložku{L2} {L1} Položka kontextového menu složky 'přizpůsobit ikonu' už nezmizí.{L2}"
+  },  
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Vítejte v $addonName$",
