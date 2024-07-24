@@ -133,6 +133,15 @@ async function addFolderPaneMenu() {
 
       // determine folder of clicked tree item:
       const selectedFolder = event?.selectedFolder || null;
+      // new multiple folders selection
+      const selectedFolders = event?.selectedFolders || null;
+
+      // multiple folders are selected, we cannot execute
+      if (selectedFolders && selectedFolders.length>1) {
+        console.log("QuickFolders: addFolderPaneMenu -  cannot execute, multiple folders are selected!");
+        return;
+      }
+
       const selectedAccount = event?.selectedAccount || null;
       let URI = null;  
       if (selectedFolder) {
@@ -335,7 +344,7 @@ async function main() {
         
       case "updateMainWindow": // we need to add one parameter (minimal) to pass through!
         let isMinimal = (data.minimal) || false;
-        messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: isMinimal});
+        messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", detail:{ minimal: isMinimal}});
         break;
         
       case "showAboutConfig":
@@ -533,6 +542,25 @@ async function main() {
         addFolderPaneMenu();
         break;
 
+
+      case "openLinkInTab":
+        // https://webextension-api.thunderbird.net/en/stable/tabs.html#query-queryinfo
+        {
+          let baseURI = data.baseURI || data.URL;
+          let found = await browser.tabs.query( { url:baseURI } );
+          if (found.length) {
+            let tab = found[0]; // first result
+            await browser.tabs.update(
+              tab.id, 
+              {active:true, url: data.URL}
+            );
+            return;
+          }
+          browser.tabs.create(
+            { active:true, url: data.URL }
+          );        
+        }
+        break;             
 
     }
   }

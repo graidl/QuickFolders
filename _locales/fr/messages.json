@@ -210,8 +210,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "Actuellement Thunderbird ne permet pas aux modules complémentaires d'écraser ces raccourcis, nous essayons de mettre en place une solution de contournement prochainement."
-  },
+    "message": "Actuellement, Thunderbird utilise ces raccourcis comme raccourcis intégrés, mais vous pouvez les libérer en utilisant le module complémentaire tbkeys lite. Cliquez sur le bouton (?) pour plus d'informations :"
+  },  
     "lastName.label": {
     "message": "Nom :"
   },
@@ -268,12 +268,12 @@
     "message": "Dernières nouveautés"
   },
   "newsSection": {
-    "message": "{P1} Cette dernière édition de $addonName$ corrige les propriétés avancées des onglets telles que l'adressage automatique par onglet lors de la rédaction d'un nouveau courrier. {P2}{P1} Elle comporte également de nombreuses fonctionnalités désormais accessibles sur Mac et Linux. {P2}",
+    "message": "{P1} Thunderbird 128 a été publié pour la première fois le 11 juillet. La dernière édition de $addonName$ est maintenant compatible. Veuillez visiter le journal des modifications complet dans le lien ci-dessous pour voir les problèmes éventuels et comment ils ont été résolus. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
   }, 
   "newsSection.license": {
@@ -309,6 +309,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "Impossible de créer les onglets. Consultez la console outils / erreurs pour plus de détails."
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Type de marque-page actuellement non pris en charge : $bookmarkType$ {NewLine}Sélectionnez au moins un message ou faites simplement glisser les e-mails sur le bouton",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Sauvegarde : Restauration"
   },
@@ -420,7 +428,10 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Mettre en surbrillance les dossiers avec de nouveaux messages"
   },
-  "qf.checkbox.menus.dragToNewFolder": {
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Encadrer également le nom (de préférence avec des arrière-plans sombres / colorés)"
+  },
+   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Glisser vers un nouveau sous-dossier"
   },
   "qf.checkbox.menus.emptyJunk": {
@@ -899,7 +910,10 @@
   "qf.label.menus.mailFolder": {
     "message": "Commandes courriel"
   },
-      "qf.label.menus.options": {
+  "qf.label.menus.openInNewTab": {
+    "message": "Ouvrir dans un nouvel onglet"
+  },
+  "qf.label.menus.options": {
       "message": "Options"
   },
   "qf.label.menus.quickFolder": {
@@ -930,7 +944,7 @@
     "message": "Renommer la catégorie sélectionnée"
   },
   "qf.label.setcolors": {
-    "message": "Définir [la couleur du texte], la couleur d'arrière-plan"
+    "message": "Définir [la couleur du texte], [la couleur d'arrière-plan]"
   },
   "qf.label.tabContent": {
     "message": "Contenu d'onglet"
@@ -1107,7 +1121,7 @@
     "message": "Vous avez à présent défini {1} marque-page(s). La version gratuite de QuickFolders en autorise {2} au maximum."
   },
   "qf.notification.premium.shortcut": {
-    "message": "La licence premium vous offre en plus un raccourci clavier configurable."
+    "message": "La licence Pro vous donne en outre un raccourci clavier configurable."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Vous utilisez maintenant les icônes personnalisées $cntIcons$ pour les onglets. La version gratuite de QuickFolders prend en charge un maximum de $maxFreeIcons$. La licence standard prend en charge $maxStdIcons$. QuickFolders Pro n'a pas de limite.",
@@ -1353,6 +1367,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "Barre d'outils QuickFolders"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Taille personnalisée de l'icône"
+  },  
   "qf.toolbarIconSize": {
     "message": "Grandes icônes de la barre d'outils"
   },
@@ -1362,6 +1379,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Pour les systèmes Mac rencontrant le bogue 25021"
   },
+  "qf.toolbarTopPadding": {
+    "message": "Marge supérieure"
+  },    
   "qf.tooltip.RecentFolders": {
     "message": "Dossiers récents"
   },
@@ -1542,6 +1562,9 @@
   "qfFolderRepairedMsg": {
     "message": "Le dossier a été réparé :"
   },
+  "qfFolderSearchMessages": {
+    "message": "Rechercher des messages"
+  },  
   "qfGetMail": {
     "message": "Relever les messages"
   },
@@ -1560,8 +1583,12 @@
   "qfMarkAllRead": {
     "message": "Marquer le dossier comme lu"
   },
+  "qfMarkAllReadNews": {
+    "message": "Marquer toutes les nouvelles comme lues"
+  },
   "qfMarkAllReadRecursive": {
-    "message": "Marquer le dossier + sous-dossiers comme lus"  },
+    "message": "Marquer le dossier + sous-dossiers comme lus"  
+  },
   "qfMarkAllRead.next": {
     "message": "Marquer le dossier comme lu et passer au prochain dossier non lu"
   },
@@ -1814,8 +1841,8 @@
     "message": "Lorsque vous effectuez une mise à niveau à partir de Standard, vous bénéficiez d'une durée de licence d'un an à compter de la date d'achat, quelle que soit la date d'expiration de votre licence précédente."
   },
   "special-offer-expiry": {
-    "message": "18 décembre"
-  },  
+    "message": "29 avril"
+  },   
   "special-offer-head": {
     "message": "Aidez à garder $addon$ compatible",
     "placeholders": {
@@ -1920,7 +1947,7 @@
     "message": "Lisez le journal des modifications détaillé ici (en anglais uniquement):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Tout élément du menu Outils (comme le support ou la licence) active désormais la bonne page de paramètres même lorsque les paramètres sont déjà affichés.{L2}{L1} Des paramètres supplémentaires pour QuickFolders sont désormais accessibles sur tous les systèmes d'exploitation. Ils sont désormais accessibles avec une petite icône de pignon à côté de l'option principale.{L2}{L1} Le chargement de la configuration depuis les paramètres fonctionne à nouveau [issue 425] {L2} {L1} Les ombres de texte indésirables dans certaines parties de l'interface ont été supprimées.{L2} {L1} Résolution de divers problèmes avec les sous-menus suspendus des dossiers. {L2} {L1} Amélioration du panneau des propriétés spécifiques à l'onglet{L2} {L1} L'élément de menu contextuel 'personnaliser l'icône' ne disparaît plus.{L2}"
+    "message": "{L1} QuickFolders a été rendu compatible avec la toute nouvelle version ESR 128 de Thunderbird. [issue 454]{L2}{L1} Nous avons amélioré la lisibilité et la mise en page du courrier nouvellement arrivé et ajouté une option pour désactiver sa police spéciale. [issue 468]{L2}{L1} QuickFolders prend désormais en charge le déplacement de plusieurs dossiers sélectionnés avec quickMove [issue 475]{L2} {L1} Correction : Ctrl+clic sur un sous-dossier ouvre à nouveau un nouvel onglet.{L2} {L1} Correction du sélecteur de fichiers qui était cassé dans Thunderbird 125 [issue 476] {L2} {L1} Correction : quickMove ne s'est pas complètement terminé sur Thunderbird 128 [issue 480] {L2} {L1} Problème connu : La vérification des licences QuickFolders ne fonctionne actuellement pas lorsque la licence est liée à un compte Exchange lorsqu'il est accédé via Owl. Cela est probablement dû à un bug dans l'API des extensions Web.{L2}"
   },  
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

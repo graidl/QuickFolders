@@ -25,11 +25,16 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 	background: transparent !important;
 	border-style: none !important;
 	min-height: 16px;
-	height: 16px !important;
+	/*! height: 16px !important; */
+  height: 100% !important; /* [issue 462] */  
 	background-size: 16px 16px !important;
-	padding-top: 0;
-	padding-bottom: 0;
+	/*! padding-top: 0; */
+	/*! padding-bottom: 0; */
 	padding-right: 1px;
+}
+
+#QuickFolders-mainPopup.popupButton {
+  padding-right: 1em;
 }
 
 #QuickFolders-quickMoveMenu .msgUri,
@@ -127,6 +132,28 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
   stroke-opacity: 1;
 }
 
+toolbarbutton#QuickFolders-readingList:hover,
+toolbarbutton#QuickFolders-quickMove:hover,
+toolbarbutton#QuickFolders-readingList:-moz-drag-over,
+toolbarbutton#QuickFolders-quickMove:-moz-drag-over,
+toolbarbutton#QuickFolders-readingList.dragover,
+toolbarbutton#QuickFolders-quickMove.dragover {
+  border-bottom-style: dotted !important;
+  border-radius: 6px !important;
+  outline: 2px gray dotted !important;
+  outline-offset: -2px;
+  border-width: 2px;
+  margin-block: 1px;
+ 
+}
+
+toolbarbutton#QuickFolders-readingList:hover image,
+toolbarbutton#QuickFolders-quickMove:hover image,
+toolbarbutton#QuickFolders-readingList.dragover image,
+toolbarbutton#QuickFolders-quickMove.dragover image {
+  scale: 135%;
+}
+
 #QuickFolders-Toolbar toolbarbutton#QuickFolders-readingList {
 	list-style-image: url("chrome://messenger/skin/icons/tag.svg");
   -moz-context-properties: fill;
@@ -205,15 +232,18 @@ menupopup.widerMenu menucaption {
 
 
 #QuickFolders-oneButtonPanel {
-	height: 24px !important;  /* attempted linux squashed height fixes */
+	height: 100% !important;  /* attempted linux squashed height fixes */
 	display: flex;
-	align-items: center;
+	align-items: stretch;
 }
+
+
 #QuickFolders-FindFolder {
-	margin-bottom: 0px;
-	margin-top: 0px;
+	/*! margin-bottom: 0px; */
+	/*! margin-top: 0px; */
 	min-height: 20px !important;
-	width: -moz-min-content;
+	/*! width: -moz-min-content; */
+  align-self: center;
   min-width: 50px;
 	background-color: var(--lwt-toolbar-field-background-color, hsla(0,0%,100%,.8)) !important;
   color: var(--lwt-toolbar-field-color, black) !important;
@@ -346,7 +376,10 @@ menupopup.widerMenu menucaption {
 
 #QuickFolders-Tools-Pane {
 	display: flex;
-	align-items: flex-start; /* = top as this is a vbox */
+	align-items: center; /* = top as this is a vbox */
+  height: 100%;
+  align-self: center !important;
+  
 }
 
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewItalics].has-unread > label,
@@ -360,14 +393,21 @@ menupopup.widerMenu menucaption {
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewMail].has-unread > label,
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewMail].has-unreadSubOnly > label {
 	border-radius: 3px;
-	color: #fff;
-	box-shadow: inset 0 0 6px #080808;
-	text-shadow: 1px 1px 1px rgba(40, 40, 40, 0.9);
-	padding: 0 3px;
+	box-shadow: inset 0 0 4px #080808;
+  padding: 1px 3px;
+  margin-block: -1px;
 	border-style: dotted;
 	border-color: #aaa;
 	border-width: 1px;
 }
+
+#QuickFolders-FoldersBox.outlineBiff toolbarbutton[biffState-NewMail].has-unread > label,
+#QuickFolders-FoldersBox.outlineBiff toolbarbutton[biffState-NewMail].has-unreadSubOnly > label {
+  color: #fff;
+  -webkit-text-stroke: rgba(30, 0, 0, 0.6) thin;
+  font-weight: 900; 
+}
+
 
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewMail].has-unread,
 #QuickFolders-FoldersBox toolbarbutton[biffState-NewMail].has-unreadSubOnly,
@@ -397,7 +437,7 @@ menupopup.widerMenu menucaption {
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton,
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton[checked="true"]:not(.toolbarbutton-1) {
 	padding-block: 0.2rem;   /* vertical */
-	padding-inline: 0.5rem;  /* horizontal */
+	padding-inline: 0.3rem;  /* horizontal */
 }
 
 .quickfolders-flat #QuickFolders-FoldersBox toolbarbutton:not([checked="true"]) {
@@ -444,13 +484,14 @@ toolbarbutton#QuickFoldersCurrentFolder {
 
 /* container for categories drop down*/
 #QuickFolders-Category-Box {
-	display: -moz-inline-box;
+	display: inline-box;
+  height: 100%;
+  align-items: center;  
 	margin: 0;
 	padding: 0;
 	/* float:left; [Bug 25432] */
 	vertical-align: middle;
 	overflow-y: visible;
-	/* max-height: 24px; */
 	margin-top: 0;
 }
 
@@ -693,8 +734,10 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
 
 #QuickFolders-FoldersBox toolbarbutton.icon .toolbarbutton-icon,
 #QuickFolders-CurrentFolderTools toolbarbutton.icon .toolbarbutton-icon {
-  margin-right: 0.2em;
-  margin-left: 0.2em;
+  margin-inline-start: 1px;
+  margin-inline-end: 0.2em;
+  margin-block-start: 0;
+  margin-block-end: 0;
 	/* give enough space to icons even in smaller themes */
 	box-sizing: content-box;
 	min-height: 16px;

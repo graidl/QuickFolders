@@ -140,14 +140,14 @@
     "message": "Tin mới nhất"
   },
   "newsSection": {
-    "message": "{P1} Bản cập nhật mới nhất của $addonName$ sửa chữa các thuộc tính tab tiên tiến như địa chỉ tự động mỗi tab khi viết thư mới. {P2}{P1} Nó cũng có nhiều tính năng khác có thể truy cập ngay bây giờ trên Mac và Linux. {P2}",
+    "message": "{P1} Thunderbird 128 được phát hành lần đầu tiên vào ngày 11 tháng 7. Phiên bản mới nhất của $addonName$ hiện đã tương thích. Vui lòng truy cập nhật ký thay đổi đầy đủ trong liên kết dưới đây để xem các sự cố có liên quan và cách chúng đã được giải quyết. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  }, 
   "newsSection.license": {
     "message": "Công việc này được tài trợ độc quyền bằng cách bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép trước đó nếu bạn quan tâm đến việc sử dụng QuickFolders trong tương lai."
   },
@@ -169,6 +169,20 @@
   "qf.accounts": {
     "message": "Tài khoản"
   },
+  "qf.alert.pasteFolders.formatErr": {
+    "message": "Không thể tạo tab. Xem công cụ/bảng điều khiển lỗi để biết thêm chi tiết."
+  },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Loại đánh dấu hiện tại không được hỗ trợ: $bookmarkType$ {NewLine}Chọn ít nhất một tin nhắn hoặc chỉ cần kéo thư vào trên nút",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
+  "qf.backupAndRestore": {
+    "message": "Sao lưu / Khôi phục"
+  },  
   "qf.button.add": {
     "message": "Thêm!"
   },
@@ -244,6 +258,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Làm nổi bật các thư mục có thư mới"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Cũng làm nổi bật tên (tốt nhất với nền tối / có màu)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Kéo vào một thư mục con mới"
   },
@@ -283,6 +300,9 @@
   "qf.checkbox.showIcons": {
     "message": "Hiển thị các biểu tượng (Hộp thư đến, hộp thư đi, hiện tại, thùng rác)"
   },
+  "qf.checkbox.showIconButtons": {
+    "message": "Tùy chỉnh biểu tượng"
+  },  
   "qf.checkbox.showMessageNavigation": {
     "message": "Nút Điều Hướng Tin Nhắn"
   },
@@ -603,6 +623,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Các Lệnh về Thư"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Mở trong tab mới"
+  },
   "qf.label.menus.options": {
     "message": "Tùy chọn"
   },
@@ -625,7 +648,7 @@
     "message": "Đổi tên danh mục được chọn"
   },
   "qf.label.setcolors": {
-    "message": "Chọn [Màu chữ, màu nền"
+    "message": "Chọn [Màu chữ], [màu nền]"
   },
   "qf.label.tabContent": {
     "message": "Nội dung thẻ"
@@ -772,7 +795,7 @@
     "message": "Bây giờ bạn đã xác định {1} dấu trang. Phiên bản miễn phí của QuickFolders cho phép tối đa {2}."
   },
   "qf.notification.premium.shortcut": {
-    "message": "Giấy phép cao cấp cũng cung cấp cho bạn một phím tắt có thể định cấu hình."
+    "message": "Giấy phép Pro cung cấp thêm một phím tắt có thể cấu hình."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Bây giờ bạn sử dụng $cntIcons$ biểu tượng tùy chỉnh cho các Tab. Phiên bản QuickFolders không phải trả phí hỗ trợ tối đa $maxFreeIcons$. Giấy phép tiêu chuẩn hỗ trợ $maxStdIcons $. QuickFolders Pro không có giới hạn.",
@@ -925,9 +948,15 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "Thanh công cụ QuickFolders"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Kích thước biểu tượng tùy chỉnh"
+  },  
   "qf.toolbarIconSize": {
     "message": "Các biểu tượng trên Thanh công cụ lớn"
   },
+  "qf.toolbarTopPadding": {
+    "message": "Lề trên"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "Các thư mục gần đây nhất"
   },
@@ -1101,6 +1130,12 @@
   },
   "qfMarkAllReadAccess": {
     "message": "u"
+  },
+  "qfMarkAllReadNews": {
+    "message": "Đánh dấu tất cả các tin tức là đã đọc"
+  },  
+  "qfMarkAllReadRecursive": {
+    "message": "Đánh dấu thư mục + thư mục con đã đọc"
   },
   "qfMarkAllRead.next": {
     "message": "Đánh dấu thư mục là Đã đọc và chuyển đến thư mục chưa đọc tiếp theo"
@@ -1282,8 +1317,8 @@
     "message": "Khi bạn nâng cấp từ Standard, bạn sẽ nhận được thời hạn giấy phép cả năm kể từ ngày mua bất kể ngày hết hạn của giấy phép trước đó của bạn."
   },
   "special-offer-expiry": {
-    "message": "18 tháng 12"
-  },
+    "message": "29 tháng 4"
+  },  
   "special-offer-head": {
     "message": "Giúp giữ cho $addon$ tương thích",
     "placeholders": {
@@ -1379,8 +1414,8 @@
     "message": "Đọc nhật ký thay đổi chi tiết tại đây (chỉ bằng tiếng Anh):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Bất kỳ mục trong menu công cụ (như hỗ trợ hoặc giấy phép) bây giờ kích hoạt trang cài đặt đúng ngay cả khi cài đặt đã hiển thị.{L2}{L1} Các cài đặt bổ sung cho QuickFolders hiện có sẵn cho tất cả các hệ điều hành. Chúng có thể truy cập bằng biểu tượng bánh răng nhỏ bên cạnh tùy chọn chính.{L2}{L1} Việc tải cấu hình từ cài đặt lại hoạt động [issue 425] {L2} {L1} Loại bỏ bóng đen văn bản không mong muốn ở một số phần của UI.{L2} {L1} Sửa các vấn đề khác nhau với các menu con thư mục treo. {L2} {L1} Bảng thuộc tính cụ thể cho tab được cải thiện{L2} {L1} Mục menu ngữ cảnh 'tùy chỉnh biểu tượng' không biến mất nữa.{L2}"
-  }, 
+    "message": "{L1} QuickFolders đã được làm tương thích với phiên bản ESR 128 mới của Thunderbird. [issue 454]{L2}{L1} Chúng tôi đã cải thiện khả năng đọc và bố cục cho thư mới đến và thêm tùy chọn để tắt phông chữ đặc biệt của nó. [issue 468]{L2}{L1} QuickFolders hiện hỗ trợ di chuyển nhiều thư mục đã chọn với quickMove [issue 475]{L2} {L1} Đã sửa: Ctrl+nhấp vào một thư mục con hiện lại mở một tab mới.{L2} {L1} Đã sửa bộ chọn tệp bị hỏng trong Thunderbird 125 [issue 476] {L2} {L1} Đã sửa: quickMove không hoàn thành đầy đủ trong Thunderbird 128 [issue 480] {L2} {L1} Vấn đề đã biết: Việc xác minh giấy phép QuickFolders hiện không hoạt động khi giấy phép được liên kết với tài khoản trao đổi khi truy cập bằng Owl. Điều này có thể do lỗi trong API tiện ích mở rộng web.{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Chào mừng bạn đến với $addonName$",

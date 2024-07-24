@@ -410,13 +410,54 @@ END LICENSE BLOCK */
     ## [issue 433] Problems in tab-specific properties panel on Mac (Tb 115)
     ## [issue 439] Thunderbird 122 beta - cannot add new tabs to toolbar
 
-  6.4.1 QuickFolders Pro - WIP    
+  6.4.1 QuickFolders Pro - 10/12/2023
     ## Improvement: activate the correct settings page (license check, Support or help) if the 
     ##   settings dialog or tab is already open
 
+  6.5 QuickFolders Pro - 15/04/2024
+    ## Improved Italian Translations thanks to Leopoldo Saggin 
+    ## Localized hard coded English strings (thanks to Leopoldo Saggin for finding these)
+    ## Fixed layout issues in advanced tab settings
+    ## [issue 461] Accessibility improvements for fonts (quickJump) - increase font size of category and find folder elements
+    ## [issue 462] Accessibility Improvement: increased (vertical) space around quickJump and reading list buttons
+    ## [issue 458] Feature: Mark Newsgroup Read
+    ## [issue 459] Ctrl+Right-click QuickFolders Commands don't work
+    ## [issue 455] Reading list: add current item to list not working 
+    ## [issue 457] Paint Mode - brush icon too big
+    ## Opening support sites in a tab is now using API method
+    ## [issue 451] quickMove error in conversation view (when results are restricted to current mail account)
+    ## [issue 464] Advanced Search Settings - unchecking more multiple Accounts failed to save
+    ## Add Alias to register dialog if already set in a license
+    ## Added tip about using tbkeys-lite on ALT+Number settings page
+
+  6.5.1 QuickFolders Pro - 16/04/2024
+    ## [issue 467] Mark as Read (and similar commands) in Navigation bar may address wrong folder
+
+  6.6 QuickFolders Pro - 21/07/2024
+    ## [issue 454] Made QuickFolders compatible with Thunderbird 128
+    ## [issue 468] Improved readability & layout for "newly arrived" mail - outlined instead of text shadow
+                   (biffstate - true) and added an option to disable special font
+    ## [issue 471] Settings Advanced - Hardcoded Localisation for 'Open in New Tab'
+    ## [issue 474] Ctrl+click on a subfolder should open new tab, this was fixed.
+    ## optimize licenser (omit folders while listing accounts)
+    ## [issue 475] Support moving multiple folders with quickMove
+    ## [issue 476] Fix file picker which is broken in Thunderbird 125 [bug 1882701]
+    ## [issue 480] Fixed: quickMove doesn't fully complete on Tb 128
+
+  6.6.1 QuickFolders Pro - 21/07/2024
+    ## removed non-conditional debugger statements.
+    ## Holidays!
+    
+
+	TO DO next
+	==========
+    ## [issue 423] Color Tabs with unread messages
+    ## [issue ]
+    ## [issue ]
+
+
 	Future Work
 	===========
-    ## [issue ]
     ## [issue ]
     ## [issue ]
     ## [issue 354] Add permanent notifications for messages moved.
@@ -984,7 +1025,7 @@ var QuickFolders = {
 		canDrop: function (e,s) {
 			try {
 				// this.util.logDebugOptional("dnd","toolbarDragObserver.canDrop - Session.canDrop = " +  s.canDrop);
-				if (this.prefs.isDebugOption('dnd') && (!s || s && !s.canDrop)) debugger;
+				if (this.prefs.isDebugOption('dnd') && (!s || s && !s.canDrop)) { debugger; }
 				if (s) {
 					s.canDrop = true;
 				}
@@ -1404,8 +1445,7 @@ var QuickFolders = {
 		},
 
 		startDrag: function(event, transferData, action) {
-      if (!event || !transferData) debugger;
-			// transferData.data = new TransferData(); // legacy code
+      // if (!event || !transferData) { debugger; }
 			// check event.originalTarget and event.target
 			QuickFolders.Util.threadPaneOnDragStart(event);
 		}
@@ -1828,13 +1868,14 @@ var QuickFolders = {
       const isDropMail = (types.includes("text/x-moz-message"));
       const isDropFolder = (types.includes("text/x-moz-folder"));
       const isDropButton = (DropTarget && DropTarget.tagName=="toolbarbutton");
+      const isDropFile = (types.includes("application/x-moz-file"));
     
       // [issue 79] dragover colors not working to deprecated -moz-drag-over pseudoclass
       if (DropTarget) {
         DropTarget.classList.remove("dragover");
       }
       
-			if (prefs.isDebugOption("dnd")) debugger;
+			if (prefs.isDebugOption("dnd")) { debugger; }
       try {
         util.logDebugOptional("dnd", "buttonDragObserver.drop flavour (types[0])=" + contentType);
         util.logToConsole("dragSession = ", dragSession);
@@ -1843,7 +1884,7 @@ var QuickFolders = {
 
       let isMoveFolderQuickMove = false;
 
-      if (isDropMail || isDropFolder || isDropButton) {
+      if (isDropMail || isDropFolder || isDropButton || isDropFile) {
         evt.preventDefault();
         evt.stopPropagation();
       }
@@ -1997,6 +2038,8 @@ var QuickFolders = {
             QuickFolders.LocalErrorLogger("Exception in QuickFolders.drop:" + e); 
           };
         }
+      } else if (isDropFile) {  // eml file?
+        util.logToConsole("dropping eml file: currently unsupported.");
       } else if (isDropButton) {  // reordering button positions
         // was "text/unicode"
         let buttonURI = evt.dataTransfer.mozGetDataAt(contentType, 0);
@@ -2301,8 +2344,7 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst) {
           if (!(theTreeView._rowMap[parentIndex]).open)
             theTreeView._toggleRow(parentIndex, true); // server
             */
-        }
-        else {
+        } else {
           util.logDebugOptional("folders.select", "Can not make visible: " + msgFolder.URI + " - not in current folder view?");
         }
       }
@@ -2701,12 +2743,13 @@ QuickFolders.FolderListener = {
 }
 
 QuickFolders.CopyListener = {
-  OnStartCopy: function copyLst_OnStartCopy() { },
-  OnProgress: function copyLst_OnProgress(Progress, ProgressMax) { },
-  SetMessageKey: function copyLst_SetMessageKey(key) { },
-  GetMessageId: function copyLst_GetMessageId(msgId) { // out ACString aMessageId 
+  onStartCopy: function () { },
+  onProgress: function (Progress, ProgressMax) { },
+  setMessageKey: function (key) { },
+  getMessageId: function (msgId) { // out ACString aMessageId 
+    return null;
   },
-  OnStopCopy: function copyLst_OnStopCopy(status) { // in nsresult aStatus
+  onStopCopy: function (status) { // in nsresult aStatus
     if (QuickFolders.bookmarks && Components.isSuccessCode(status)) {
       if (QuickFolders.bookmarks.dirty) {
         let invalidCount = 0;
@@ -2737,8 +2780,17 @@ QuickFolders.CopyListener = {
         }
       }
     }
+  },
+  // legacy functions < Tb125
+  OnStartCopy: function () { },
+  OnProgress: function (Progress, ProgressMax) { },
+  SetMessageKey: function (key) { },
+  GetMessageId: function (msgId) { // out ACString aMessageId 
+    return null;
+  },
+  OnStopCopy: function(status) {
+    this.onStopCopy(status)
   }
-  
 }
 
 QuickFolders.LocalErrorLogger = function(msg) {

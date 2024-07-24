@@ -106,8 +106,8 @@
     "message": "Roční licence pro QuickFolders Pro vám poskytuje všechny prémiové funkce za rok. To nám také umožňuje další podporu a růst produktu a proměnit ho v něco, co je ještě úžasnější."
   },
   "keyshortcuts.news": {
-    "message": "V současné době Thunderbird nedovoluje doplňkům přepsat tyto zkratky, brzy se pokusíme implementovat provizorní řešení."
-  },
+    "message": "V současné době Thunderbird používá tyto klávesové zkratky jako vestavěné, ale můžete je uvolnit pomocí doplňku tbkeys lite. Klikněte na tlačítko (?) pro více informací:"
+  },  
   "lastName.label": {
     "message": "Příjmení:"
   },  
@@ -170,14 +170,14 @@
     "message": "Poslední zprávy"
   },
   "newsSection": {
-    "message": "{P1} Tato nejnovější verze $addonName$ opravuje pokročilé vlastnosti karet, jako je automatické adresování na kartu při psaní nové pošty. {P2}{P1} Obsahuje také mnoho dalších funkcí, které jsou nyní dostupné na Mac a Linux. {P2}",
+    "message": "{P1} Thunderbird 128 byl poprvé vydán 11. července. Nejnovější vydání $addonName$ je nyní kompatibilní. Navštivte prosím úplný seznam změn na níže uvedeném odkazu a zjistěte možné související problémy a jejich řešení. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-}, 
+  },
   "newsSection.license": {
     "message": "Vzhledem k tomu, že tato práce je financována výhradně z prodeje licencí, zvažte prosím zakoupení licence nebo obnovení předchozí licence, pokud máte zájem používat QuickFolders v budoucnu."
   },
@@ -295,8 +295,8 @@
     "message": "Když upgradujete ze Standardu, získáte licenční období na jeden celý rok od data nákupu bez ohledu na datum vypršení platnosti vaší předchozí licence."
   },
   "special-offer-expiry": {
-    "message": "18. prosince"
-  },
+    "message": "29. dubna"
+  },  
   "special-offer-head": {
     "message": "Pomozte zachovat kompatibilitu $addon$",
     "placeholders": {
@@ -383,8 +383,8 @@
     "message": "Přečtěte si podrobný protokol změn zde (pouze v angličtině):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Jakákoli položka nabídky nástrojů (například podpora nebo licence) nyní aktivuje správnou stránku nastavení i tehdy, když jsou nastavení již zobrazena.{L2}{L1} Pro QuickFolders jsou nyní dostupná další nastavení přístupná pro všechny operační systémy. Nyní jsou dostupná pomocí ikony malého ozubeného kola vedle hlavní možnosti.{L2}{L1} Načítání konfigurace ze nastavení opět funguje [issue 425] {L2} {L1} Odstraněn nechtěný textový stín v některých částech uživatelského rozhraní.{L2} {L1} Opraveny různé problémy s visícími podnabídkami složek. {L2} {L1} Vylepšen panel s vlastnostmi specifickými pro záložku{L2} {L1} Položka kontextového menu složky 'přizpůsobit ikonu' už nezmizí.{L2}"
-  },  
+    "message": "{L1} QuickFolders bylo přizpůsobeno nové verzi Thunderbird ESR 128. [issue 454]{L2}{L1} Zlepšili jsme čitelnost a rozvržení nově příchozí pošty a přidali jsme možnost zakázat speciální písmo. [issue 468]{L2}{L1} QuickFolders nyní podporuje přesouvání více vybraných složek pomocí quickMove [issue 475]{L2} {L1} Opraveno: Ctrl+kliknutí na podsložku nyní opět otevírá novou kartu.{L2} {L1} Opraveno: výběr souboru, který byl nefunkční v Thunderbird 125 [issue 476] {L2} {L1} Opraveno: quickMove se v Thunderbird 128 nedokončilo [issue 480] {L2} {L1} Známý problém: Ověřování licencí QuickFolders aktuálně nefunguje, když je licence vázána na účet Exchange, když je přistupováno pomocí Owl. Pravděpodobně se jedná o chybu v API webových rozšíření.{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Vítejte v $addonName$",

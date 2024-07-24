@@ -203,8 +203,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "目前 Thunderbird 不允许插件覆盖这些快捷键，我们会尽快实现一种解决方案。"
-  },
+    "message": "目前，Thunderbird 将这些作为内置快捷键使用，但您可以使用附加组件 tbkeys lite 将它们释放。单击 (?) 按钮获取更多信息："
+  },  
   "lastName.label": {
     "message": "姓氏"
   },
@@ -261,14 +261,14 @@
     "message": "最新消息"
   },
   "newsSection": {
-    "message": "{P1} 这个最新版本的$addonName$修复了高级选项卡属性，例如在撰写新邮件时每个选项卡的自动 addressing。 {P2}{P1} 它还具有在Mac和Linux上现在可以访问的许多其他功能。 {P2}",
+    "message": "{P1} Thunderbird 128 于 7 月 11 日首次发布。最新版本的 $addonName$ 现在兼容。请访问下面的链接查看完整的变更日志，以了解可能的相关问题以及如何解决这些问题。 {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  },  
   "newsSection.license": {
     "message": "这项工作是独家资助的 通过出售许可证，如果您有兴趣在未来使用 QuickFolders，请考虑购买许可证或更新之前的许可证。"
   },
@@ -301,6 +301,14 @@
   },
   "qf.alert.pasteFolders.formatErr": {
     "message": "无法创建选项卡。 有关更多详细信息，请参阅工具/错误控制台。"
+  },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "当前不支持的书签类型：$bookmarkType$ {NewLine}请选择至少一封邮件或者直接拖动邮件到按钮上",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
   },
   "qf.backupAndRestore": {
     "message": "备份/还原"
@@ -401,6 +409,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "高亮有新邮件的文件夹"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "同时勾勒名称（最适合深色/彩色背景）"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "拖动到新子文件夹"
   },
@@ -471,7 +482,7 @@
     "message": "文件夹导航按钮"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "自定义图标按钮"
+    "message": "自定义图标"
   },
   "qf.checkbox.showIcons": {
     "message": "显示图标(收件箱，发件箱，废件箱，垃圾箱，草稿箱，存档箱，模板)"
@@ -871,6 +882,9 @@
   "qf.label.menus.mailFolder": {
     "message": "邮件命令"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "在新标签页中打开"
+  },
   "qf.label.menus.options": {
     "message": "选项"
   },
@@ -1046,7 +1060,7 @@
     "message": "现在，您已经定义了{1}个书签。 免费版本的QuickFolders最多允许{2}。"
   },
   "qf.notification.premium.shortcut": {
-    "message": "高级许可证还为您提供了一个可配置的键盘快捷键。"
+    "message": "Pro授权还提供了可配置的键盘快捷键。"
   },
   "qf.notification.premium.tabIcons": {
     "message": "您现在为选项卡使用 $cntIcons$ 自定义图标。 QuickFolders 的免費版本最多支持 $maxFreeIcons$。 標准許可證支持 $maxStdIcons$。 QuickFolders Pro 沒有限制。",
@@ -1283,6 +1297,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "目录导航栏"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "自定义图标大小"
+  },  
   "qf.toolbarIconSize": {
     "message": "大工具栏图标"
   },
@@ -1292,6 +1309,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "有关 Mac 系统 [Bug 25021]"
   },
+  "qf.toolbarTopPadding": {
+    "message": "顶部填充"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "最近的文件夹"
   },
@@ -1457,8 +1477,11 @@
   "qfFolderRepairedMsg": {
     "message": "已修复文件夹:"
   },
+  "qfFolderSearchMessages": {
+    "message": "搜索邮件"
+  },  
   "qfGetMail": {
-    "message": "获取消息"
+    "message": "獲取訊息"
   },
   "qfInsertLineBreak": {
     "message": "插入换行符"
@@ -1472,6 +1495,9 @@
   "qfMarkAllRead": {
     "message": "标记文件夹为已读"
   },
+  "qfMarkAllReadNews": {
+    "message": "标记所有新闻为已读"
+  },  
   "qfMarkAllReadRecursive": {
     "message": "标记文件夹+子文件夹为已读"
   },
@@ -1712,8 +1738,8 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "12月18日"
-  },  
+    "message": "4月29日"
+  },   
   "special-offer-head": {
     "message": "帮助保持 $addon$ 兼容",
     "placeholders": {
@@ -1818,8 +1844,8 @@
     "message": "在此处阅读详细的更改日志（仅英语）："
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: 任何工具菜单项（如支持或许可）现在即使在已显示设置的情况下也会激活正确的设置页面。{L2}{L1} QuickFolders 的附加设置现在可在所有操作系统上访问。现在可通过主选项旁边的小齿轮图标访问这些设置。{L2}{L1} 从设置中加载配置再次可行 [issue 425] {L2} {L1} 删除了 UI 的某些部分中不需要的文本阴影.{L2} {L1} 解决了与挂起文件夹子菜单相关的各种问题。 {L2} {L1} 改进了特定选项卡属性面板{L2} {L1} 文件夹上下文菜单项'自定义图标'不再消失.{L2}"
-  }, 
+    "message": "{L1} QuickFolders 与 Thunderbird 的全新 ESR 版本 128 兼容。 [issue 454]{L2}{L1} 我们改进了新到邮件的可读性和布局，并添加了禁用特殊字体的选项。 [issue 468]{L2}{L1} QuickFolders 现在支持使用 quickMove 移动多个选定的文件夹 [issue 475]{L2} {L1} 修复：Ctrl+单击子文件夹现在再次打开新标签页。{L2} {L1} 修复了在 Thunderbird 125 中损坏的文件选择器 [issue 476] {L2} {L1} 修复：quickMove 在 Thunderbird 128 中未完全完成 [issue 480] {L2} {L1} 已知问题：当许可证绑定到使用 Owl 访问的 Exchange 帐户时，QuickFolders 许可证验证当前不起作用。这可能是由于 web extensions API 中的错误导致的。{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "欢迎使用 $addonName$",

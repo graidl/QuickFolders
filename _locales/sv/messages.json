@@ -199,8 +199,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "För närvarande tillåter inte Thunderbird tillägg att skriva över dessa genvägar, vi försöker implementera en lösning snart."
-  },
+    "message": "För närvarande använder Thunderbird dessa som inbyggda genvägar, men du kan frigöra dem med tillägget tbkeys lite. Klicka på (?) knappen för mer information:"
+  },  
   "lastName.label": {
     "message": "Efternamn:"
   },
@@ -257,14 +257,14 @@
     "message": "Senaste nytt"
   },
   "newsSection": {
-    "message": "{P1} Denna senaste upplaga av $addonName$ åtgärdar avancerade flikegenskaper, såsom automatisk adressering per flik vid skrivande av ny e-post. {P2}{P1} Den har också många fler funktioner som nu är tillgängliga på Mac och Linux. {P2}",
+    "message": "{P1} Thunderbird 128 släpptes första gången den 11 juli. Den senaste utgåvan av $addonName$ är nu kompatibel. Besök den fullständiga ändringsloggen på länken nedan för att se eventuella relaterade problem och hur de har åtgärdats. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  }, 
   "newsSection.license": {
     "message": "Detta arbete är exklusivt finansierat genom försäljning av licenser, överväg att köpa en licens eller förnya din tidigare om du är intresserad av att använda QuickFolders i framtiden."
   },
@@ -298,6 +298,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "Kunde inte skapa flikar. Se verktyg / felkonsol för fler detaljer."
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "För närvarande stöds inte bokmärkestypen: $bookmarkType$ {NewLine}Välj minst ett meddelande eller dra bara e-postmeddelanden över knappen",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Säkerhetskopiering / återställning"
   },
@@ -406,6 +414,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Färgmarkera mappar med nya meddelanden"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Markera även namnet (bäst med mörka / färgade bakgrunder)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Dra till ny undermapp"
   },
@@ -479,7 +490,7 @@
     "message": "Mappnavigeringsknappar"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Anpassa ikon-knappar"
+    "message": "Anpassa ikon"
   },
   "qf.checkbox.showIcons": {
     "message": "Visa ikoner (Inkorgen, Skickat, Skräp, Papperskorgen, Utkast, Arkiverat, Mallar)"
@@ -879,6 +890,9 @@
   "qf.label.menus.mailFolder": {
     "message": "E-postkommandon"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Öppna i ny flik"
+  },
   "qf.label.menus.options": {
     "message": "Inställningar"
   },
@@ -907,7 +921,7 @@
     "message": "Byt namn på markerad kategori"
   },
   "qf.label.setcolors": {
-    "message": "Ange [Textfärg], Bakgrundsfärg"
+    "message": "Ange [Textfärg], [Bakgrundsfärg]"
   },
   "qf.label.tabContent": {
     "message": "Flikinnehåll"
@@ -1081,7 +1095,7 @@
     "message": "Du har nu {1} definierade bokmärken. Gratisversionen av QuickFolders tillåter maximalt {2}."
   },
   "qf.notification.premium.shortcut": {
-    "message": "Premiumlicensen ger dig dessutom en konfigurerbar kortkommando."
+    "message": "Pro-licensen ger dig dessutom en konfigurerbar tangentbordsblixt."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Du använder nu $cntIcons$ anpassade ikoner för flikar. Den fria versionen av QuickFolders stöder högst $maxFreeIcons$. Standardlicensen stöder $maxStdIcons$. QuickFolders Pro har ingen gräns.",
@@ -1321,6 +1335,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders verktygsfält"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Anpassad ikonstorlek"
+  },  
   "qf.toolbarIconSize": {
     "message": "Stora verktygsfältikoner"
   },
@@ -1329,6 +1346,9 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "För Mac-datorer som stöter på buggen [Bug 25021]"
+  },
+  "qf.toolbarTopPadding": {
+    "message": "Övre stoppning"
   },
   "qf.tooltip.RecentFolders": {
     "message": "Nyligen använda mappar"
@@ -1513,6 +1533,9 @@
   "qfFolderRepairedMsg": {
     "message": "En mapp reparerades:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Sök meddelanden"
+  },  
   "qfGetMail": {
     "message": "Hämta meddelanden"
   },
@@ -1534,6 +1557,12 @@
   "qfMarkAllReadAccess": {
     "message": "l"
   },
+  "qfMarkAllReadNews": {
+    "message": "Markera alla nyheter som lästa"
+  },
+  "qfMarkAllReadRecursive": {
+    "message": "Markera mapp + undermappar som lästa"
+  },  
   "qfMarkAllRead.next": {
     "message": "Markera mapp som läst och hoppa till nästa olästa mapp"
   },
@@ -1786,8 +1815,8 @@
     "message": "När du uppgraderar från Standard får du ett helt års licensperiod från inköpsdatumet oavsett utgångsdatum för din tidigare licens."
   },
   "special-offer-expiry": {
-    "message": "18 december"
-  },
+    "message": "29 april"
+  },  
   "special-offer-head": {
     "message": "Hjälp till att hålla $addon$ kompatibel",
     "placeholders": {
@@ -1892,8 +1921,8 @@
     "message": "Läs den detaljerade ändringsloggen här (endast engelska):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Varje verktygsmenyobjekt (till exempel support eller licens) aktiverar nu rätt inställningssida även när inställningarna redan visas.{L2}{L1} Ytterligare inställningar för QuickFolders är nu tillgängliga för alla operativsystem. Dessa nås nu med en liten kugghjulsikon bredvid huvudalternativet.{L2}{L1} Laddning av konfiguration från inställningar fungerar igen [issue 425] {L2} {L1} Borttagning av oönskade textskuggor på vissa delar av gränssnittet.{L2} {L1} Åtgärdade olika problem med hängande mapp-undermenyer. {L2} {L1} Förbättrad flik-specifik egenskapspanel{L2} {L1} Kontextmenyn 'anpassa ikon' försvinner inte längre.{L2}"
-  }, 
+    "message": "{L1} QuickFolders gjordes kompatibel med Thunderbirds helt nya ESR-version 128. [issue 454]{L2}{L1} Vi förbättrade läsbarheten och layouten för nyanländ e-post och lade till ett alternativ för att inaktivera dess specialteckensnitt. [issue 468]{L2}{L1} QuickFolders stöder nu flyttning av flera valda mappar med quickMove [issue 475]{L2} {L1} Åtgärdat: Ctrl+klick på en undermapp öppnar nu en ny flik igen.{L2} {L1} Åtgärdade filväljaren som var trasig i Thunderbird 125 [issue 476] {L2} {L1} Åtgärdat: quickMove slutfördes inte helt i Thunderbird 128 [issue 480] {L2} {L1} Känd fråga: Verifiering av QuickFolders-licenser fungerar för närvarande inte när licensen är bunden till ett Exchange-konto när det nås via Owl. Detta beror förmodligen på ett fel i web extensions API.{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Välkommen till $addonName$",

@@ -157,8 +157,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "Тренутно Тандербирд не дозвољава додацима да пребришу ове пречице, ускоро ћемо покушати да имплементирамо привремено решење."
-  },
+    "message": "Trenutno Thunderbird koristi ove kao ugrađene prečice, ali možete ih osloboditi koristeći dodatak tbkeys lite. Kliknite na (?) dugme za više informacija:"
+  },  
   "lastName.label": {
     "message": "Презиме:"
   },
@@ -215,12 +215,12 @@
     "message": "Најновије вести"
   },
   "newsSection": {
-    "message": "{P1} Ово најновије издање $addonName$ исправља напредне својства језичака као што је аутоматско адресирање по језичку при писању нове поруке. {P2}{P1} Такође има многе друге функције које су сада доступне на Маку и Линуксу. {P2}",
+    "message": "{P1} Thunderbird 128 је први пут објављен 11. јула. Најновије издање $addonName$ сада је компатибилно. Посетите комплетан дневник промена на линку испод да бисте видели могуће повезане проблеме и како су решени. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
   },
   "newsSection.license": {
@@ -253,6 +253,20 @@
   "qf.accounts": {
     "message": "Рачуни"
   },
+  "qf.alert.pasteFolders.formatErr": {
+    "message": "Није могуће креирати картице. Погледајте алате/конзолу грешака за више детаља."
+  },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Тренутно неподржани тип обележивача: $bookmarkType$ {NewLine} Изаберите најмање једну поруку или само превуците мејлове на врх дугмета",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }    
+  },
+  "qf.backupAndRestore": {
+    "message": "Бацкуп / Ресторе"
+  },  
   "qf.button.add": {
     "message": "Додај!"
   },
@@ -343,6 +357,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Истакни фасцикле када стигне нова порука"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Такође истакните име (најбоље са тамним / обојеним позадинама)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Превуци у нову подфасицклу"
   },
@@ -410,7 +427,7 @@
     "message": "Дугмад за кретање кроз фасцикле"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Прилагоди дугмад икона"
+    "message": "Прилагоди икону"
   },
   "qf.checkbox.showIcons": {
     "message": "Прикажи иконе (Примљене, послате, нежељене, избрисане, у припреми, архивиране, обрасци)"
@@ -768,6 +785,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Наредбе поште"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Отвори у новом језичку"
+  },
   "qf.label.menus.options": {
     "message": "Опције"
   },
@@ -796,7 +816,7 @@
     "message": "Преименуј изабрану категорију"
   },
   "qf.label.setcolors": {
-    "message": "Подеси [боју текста], боју позадине"
+    "message": "Подеси [боју текста], [боју позадине]"
   },
   "qf.label.tabContent": {
     "message": "Садржај језичка"
@@ -1160,6 +1180,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders трака са алаткама"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Prilagođena veličina ikone"
+  },  
   "qf.toolbarIconSize": {
     "message": "Велике иконе на траци са алаткама"
   },
@@ -1169,6 +1192,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "За кориснике Mac система који имају проблем са [Bug 25021]"
   },
+  "qf.toolbarTopPadding": {
+    "message": "Gornja ivica"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "Недавне фасцикле"
   },
@@ -1340,6 +1366,9 @@
   "qfFolderRepairedMsg": {
     "message": "Фасцикла је поправљена:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Pretraži poruke"
+  },  
   "qfGetMail": {
     "message": "Прими поруке"
   },
@@ -1361,6 +1390,12 @@
   "qfMarkAllReadAccess": {
     "message": "П"
   },
+  "qfMarkAllReadNews": {
+    "message": "Означи све вести као прочитане"
+  },   
+  "qfMarkAllReadRecursive": {
+    "message": "Означи фасциклу + потфасцикле као прочитане"
+  },    
   "qfMarkAllRead.next": {
     "message": "Означите фолдер као Прочитано и скочите на следећи непрочитани фолдер"
   },
@@ -1598,8 +1633,8 @@
     "message": "Када извршите надоградњу са Стандарда, добијате једну пуну годину лиценцног периода од датума куповине без обзира на датум истека ваше претходне лиценце."
   },
   "special-offer-expiry": {
-    "message": "18. децембар"
-  },
+    "message": "29. априла"
+  },  
   "special-offer-head": {
     "message": "Помозите да $addon$ буде компатибилан",
     "placeholders": {
@@ -1698,7 +1733,7 @@
     "message": "Детаљни дневник промена прочитајте овде (само на енглеском):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Свака ставка менија алата (као што су подршка или лиценца) сада активира исправну страницу поставки чак и када су поставке већ приказане.{L2}{L1} Додатне поставке за QuickFolders су сад доступне свим оперативним системима. Оне се сада приступају помоћу мале иконице покрај главне опције.{L2}{L1} Учитавање конфигурације из поставки поново ради [issue 425] {L2} {L1} Уклоњени нежељени текстуални сенки на неким деловима корисничког интерфејса.{L2} {L1} Осуђени различити проблеми са висећим подменуима фасцикли. {L2} {L1} Побољшан таб-специфични панел својстава{L2} {L1} Додатак за прилагођавање иконе у контекст мениту фасцикле више не исчезава.{L2}"
+    "message": "{L1} QuickFolders је направљен компатибилним са новим ESR верзијом 128 Thunderbird-а. [issue 454]{L2}{L1} Побољшали смо читљивост и распоред за новопристиглу пошту и додали опцију за онемогућавање специјалног фонта. [issue 468]{L2}{L1} QuickFolders сада подржава померање више изабраних фолдера са quickMove [issue 475]{L2} {L1} Поправљено: Ctrl+клик на подфолдер сада поново отвара нову картицу.{L2} {L1} Поправљен селектор фајлова који је био покварен у Thunderbird 125 [issue 476] {L2} {L1} Поправљено: quickMove није у потпуности завршио на Thunderbird 128 [issue 480] {L2} {L1} Познат проблем: Верификација лиценци за QuickFolders тренутно не функционише када је лиценца везана за Exchange налог када се приступа преко Owl-а. Ово је вероватно због грешке у веб-екстензијама API-ја.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -199,8 +199,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "目前 Thunderbird 不允許外掛程式覆蓋這些快速鍵，我們會儘快找到解決方案。"
-  },
+    "message": "目前，Thunderbird 使用這些作為內建快速鍵，但您可以使用附加元件 tbkeys lite 來釋放它們。按一下 (?) 按鈕以取得更多資訊："
+  },  
   "lastName.label": {
     "message": "姓："
   },
@@ -257,14 +257,14 @@
     "message": "最新消息"
   },
   "newsSection": {
-    "message": "{P1} 這個最新版本的$addonName$修復了高級選項卡屬性，例如在撰寫新郵件時每個選項卡的自動 addressing。 {P2}{P1} 它還具有在Mac和Linux上現在可以訪問的許多其他功能。 {P2}",
+    "message": "{P1} Thunderbird 128 於 7 月 11 日首次發行。最新版本的 $addonName$ 現在兼容。請訪問下面的鏈接查看完整的變更日誌，以了解可能的相關問題以及如何解決這些問題。 {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  }, 
   "newsSection.license": {
     "message": "這項工作是獨家資助的 通過出售許可證，如果您有興趣在未來使用 QuickFolders，請考慮購買許可證或更新之前的許可證。"
   },
@@ -298,6 +298,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "無法建立分頁。檢視工具/錯誤主控台來瞭解更多細節。"
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "目前不支援的書籤類型：$bookmarkType$ {NewLine}至少選擇一封訊息，或將郵件拖曳到按鈕上",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "備份 / 還原"
   },
@@ -403,6 +411,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "有新郵件時資料夾高亮度顯示"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "同時勾勒名稱（最適合深色/彩色背景）"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "拖曳到新的子資料夾"
   },
@@ -473,7 +484,7 @@
     "message": "資料夾導航按鈕"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "自訂圖示按鈕"
+    "message": "自訂圖示"
   },
   "qf.checkbox.showIcons": {
     "message": "顯示圖示（收件匣、寄件備份、垃圾信、垃圾桶、草稿、備存、模組）"
@@ -876,6 +887,9 @@
   "qf.label.menus.mailFolder": {
     "message": "信件指令"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "在新分頁中開啟"
+  },
   "qf.label.menus.options": {
     "message": "選項"
   },
@@ -1051,7 +1065,7 @@
     "message": "您現在有{1}個已定義的書籤。免費版本的QuickFolders最多只允許{2}個。"
   },
   "qf.notification.premium.shortcut": {
-    "message": "高級許可證還為您提供了一個可配置的鍵盤快捷鍵。"
+    "message": "Pro 授權另外提供可配置的鍵盤快速鍵。"
   },
   "qf.notification.premium.tabIcons": {
     "message": "您現在為選項卡使用 $cntIcons$ 自定義圖標。 QuickFolders 的免費版本最多支持 $maxFreeIcons$。 標准許可證支持 $maxStdIcons$。",
@@ -1294,6 +1308,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders 工具列"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "自訂圖示大小"
+  },  
   "qf.toolbarIconSize": {
     "message": "大工具欄圖標"
   },
@@ -1303,6 +1320,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "針對遇到[Bug 25021]的Mac系統使用者"
   },
+  "qf.toolbarTopPadding": {
+    "message": "頂部填充"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "最近使用的資料夾"
   },
@@ -1468,6 +1488,13 @@
   "qfFolderRepairedMsg": {
     "message": "已經修復的資料夾："
   },
+  "qfFolderSearchMessages": {
+    "message": "搜尋郵件"
+  },   
+  "qfGetMail": {
+    "message": "获取消息"
+  },
+
   "qfInsertLineBreak": {
     "message": "插入斷行符號"
   },
@@ -1480,6 +1507,9 @@
   "qfMarkAllRead": {
     "message": "將資料夾標記為已讀"
   },
+  "qfMarkAllReadNews": {
+    "message": "將所有新聞標記為已讀"
+  },  
   "qfMarkAllReadRecursive": {
     "message": "標記 資料夾 + 子資料夾 為已讀"
   },
@@ -1723,8 +1753,8 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "12月18日"
-  },
+    "message": "4月29日"
+  },  
   "special-offer-head": {
     "message": "幫助保持 $addon$ 兼容",
     "placeholders": {
@@ -1829,7 +1859,7 @@
     "message": "在此處閱讀詳細的更改日誌（僅英語）："
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: 任何工具選單項目（例如支援或授權）現在即使在已顯示設置的情況下也會啟用正確的設置頁面。{L2}{L1} QuickFolders 的其他設定現在可在所有操作系統上訪問。這些現在可以透過主選項旁邊的小齒輪圖標訪問。{L2}{L1} 再次從設置中加載配置 [issue 425] {L2} {L1} 刪除了 UI 某些部分中不需要的文本陰影.{L2} {L1} 解決了與懸掛文件夾子菜單相關的各種問題。 {L2} {L1} 改進了特定標籤屬性面板{L2} {L1} 文件夾上下文菜單項'自定義圖標'不再消失.{L2}"
+    "message": "{L1} QuickFolders 與 Thunderbird 的全新 ESR 版本 128 兼容。 [issue 454]{L2}{L1} 我們改進了新到郵件的可讀性和佈局，並添加了禁用特殊字體的選項。 [issue 468]{L2}{L1} QuickFolders 現在支持使用 quickMove 移動多個選定的文件夾 [issue 475]{L2} {L1} 修復：Ctrl+單擊子文件夾現在再次打開新標籤頁。{L2} {L1} 修復了在 Thunderbird 125 中損壞的文件選擇器 [issue 476] {L2} {L1} 修復：quickMove 在 Thunderbird 128 中未完全完成 [issue 480] {L2} {L1} 已知問題：當許可證綁定到使用 Owl 訪問的 Exchange 帳戶時，QuickFolders 許可證驗證當前不起作用。這可能是由於 web extensions API 中的錯誤導致的。{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

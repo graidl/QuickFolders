@@ -193,8 +193,9 @@
     "message": "Una licencia anual de QuickFolders Pro le proporciona todas las características Premium por un año. También permite apoyar, hacer crecer el producto y convertirlo en algo aún más impresionante."
   },
   "keyshortcuts.news": {
-    "message": "Actualmente Thunderbird no permite que los complementos sobrescriban estos atajos, estamos tratando de implementar una solución en breve."
+    "message": "Actualmente, Thunderbird utiliza estos como accesos directos integrados, pero puedes liberarlos usando el complemento tbkeys lite. Haz clic en el botón (?) para obtener más información:"
   },
+  
   "lastName.label": {
     "message": "Apellido:"
   },
@@ -251,12 +252,12 @@
     "message": "Últimas noticias"
   },
   "newsSection": {
-    "message": "{P1} Esta última edición de $addonName$ corrige propiedades avanzadas de pestañas como la dirección automática por pestaña al redactar un nuevo correo. {P2}{P1} También cuenta con muchas más funciones que ahora son accesibles en Mac y Linux. {P2}",
+    "message": "{P1} Thunderbird 128 se lanzó por primera vez el 11 de julio. La última edición de $addonName$ ahora es compatible. Por favor, visite el registro completo de cambios en el enlace a continuación para ver posibles problemas relacionados y cómo se han abordado. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
   },
   "newsSection.license": {
@@ -292,6 +293,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "No se pueden crear pestañas. Vea Herramientas | Consola de error para mayores detalles."
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Tipo de marcador actualmente no compatible: $bookmarkType$ {NewLine}Seleccione al menos un mensaje o simplemente arrastre los correos electrónicos sobre el botón",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Respaldo / Restauración"
   },
@@ -400,6 +409,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Resaltar las carpetas con nuevos mensajes de correo"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "También resaltar el nombre (mejor con fondos oscuros / de colores)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Arrastrar a una nueva subcarpeta"
   },
@@ -473,7 +485,7 @@
     "message": "Botones de navegación de carpetas"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Personalizar los íconos de los botones"
+    "message": "Personalizar icono"
   },
   "qf.checkbox.showIcons": {
     "message": "Mostrar íconos (Entrada, Enviados, Actual, Basura, Borradores, Plantillas, Archivados)"
@@ -876,6 +888,12 @@
   "qf.label.menus.mailFolder": {
     "message": "Comandos de Correo"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Abrir en una nueva pestaña"
+  },
+  "qf.toolbarIcon.customSize": {
+    "message": "Tamaño de icono personalizado"
+  },  
   "qf.label.menus.options": {
     "message": "Opciones"
   },
@@ -904,7 +922,7 @@
     "message": "Cambiar el nombre de la categoría seleccionada"
   },
   "qf.label.setcolors": {
-    "message": "Asignar [Color del texto], Color del fondo"
+    "message": "Asignar [Color del texto], [Color del fondo]"
   },
   "qf.label.tabContent": {
     "message": "Contenido de la pestaña"
@@ -1057,7 +1075,7 @@
     "message": "Tienes ahora {1} marcadores definidos. La versión gratuita de QuickFolders permite un máximo de {2}."
   },
   "qf.notification.premium.shortcut": {
-    "message": "La licencia premium también le brinda un atajo de teclado configurable."
+    "message": "La licencia Pro adicionalmente te proporciona un atajo de teclado configurable."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Ahora usa $cntIcons$ iconos personalizados para pestañas. La versión gratuita de QuickFolders admite un máximo de $maxFreeIcons$. La licencia estándar admite $maxStdIcons$. QuickFolders Pro no tiene límite.",
@@ -1306,6 +1324,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Para equipos MAC que encuentren el [BUG 25021]"
   },
+  "qf.toolbarTopPadding": {
+    "message": "Relleno superior"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "Carpetas recientes"
   },
@@ -1486,6 +1507,9 @@
   "qfFolderRepairedMsg": {
     "message": "La carpeta fue reparada:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Buscar mensajes"
+  },  
   "qfGetMail": {
     "message": "Obtener mensajes"
   },
@@ -1507,6 +1531,9 @@
   "qfMarkAllReadAccess": {
     "message": "L"
   },
+  "qfMarkAllReadNews": {
+    "message": "Marcar todas las noticias como leídas"
+  },  
   "qfMarkAllReadRecursive": {
     "message": "Marcar esta carpeta y sus subcarpetas como leídas"
   },
@@ -1753,8 +1780,8 @@
     "message": "Cuando actualiza desde Estándar, obtiene un período de licencia de un año completo a partir de la fecha de compra, independientemente de la fecha de vencimiento de su licencia anterior."
   },
   "special-offer-expiry": {
-    "message": "18 de diciembre"
-  },
+    "message": "29 de abril"
+  },  
   "special-offer-head": {
     "message": "Ayuda a mantener $addon$ compatible",
     "placeholders": {
@@ -1859,8 +1886,8 @@
     "message": "Lea el registro de cambios detallado aquí (solo en inglés):"
   },
   "whats-new-list": {
-    "message": "{L1}6.4.1: Cualquier elemento del menú de herramientas (como soporte o licencia) ahora activa la página de configuración correcta incluso cuando las configuraciones ya están visibles.{L2}{L1} Se han agregado configuraciones adicionales para QuickFolders y ahora son accesibles en todos los sistemas operativos. Ahora se accede a estos con un pequeño icono de piñón junto a la opción principal.{L2}{L1} La carga de la configuración desde los ajustes funciona nuevamente [issue 425] {L2} {L1} Se eliminaron sombras de texto no deseadas en algunas partes de la interfaz.{L2} {L1} Se corrigieron varios problemas con menús colgantes de carpetas. {L2} {L1} Se mejoró el panel de propiedades específico de la pestaña{L2} {L1} El elemento 'personalizar icono' del menú contextual ya no desaparece.{L2}"
-  },   
+    "message": "{L1} QuickFolders se hizo compatible con la nueva versión ESR 128 de Thunderbird. [issue 454]{L2}{L1} Mejoramos la legibilidad y el diseño del correo recién llegado y añadimos una opción para desactivar su fuente especial. [issue 468]{L2}{L1} QuickFolders ahora admite mover varias carpetas seleccionadas con quickMove [issue 475]{L2} {L1} Corregido: Ctrl+clic en una subcarpeta ahora abre una nueva pestaña nuevamente.{L2} {L1} Corregido el selector de archivos que estaba roto en Thunderbird 125 [issue 476] {L2} {L1} Corregido: quickMove no se completó completamente en Thunderbird 128 [issue 480] {L2} {L1} Problema conocido: La verificación de licencias de QuickFolders actualmente no funciona cuando la licencia está vinculada a una cuenta de intercambio cuando se accede a ella mediante Owl. Esto probablemente se deba a un error en la API de extensiones web.{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Bienvenido a $addonName$",

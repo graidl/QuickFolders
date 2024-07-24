@@ -261,22 +261,6 @@ QuickFolders.Util = {
     return singleMessageWindow;
   } ,
   
-  // safe wrapper to get member from account.identities array
-  getIdentityByIndex: function getIdentityByIndex(ids, index) {
-    const Ci = Components.interfaces;
-    if (!ids) return null;
-    try {
-      // replace queryElementAt with array[index].QueryInterface!
-      if (ids[index])
-        return ids[index].QueryInterface(Ci.nsIMsgIdentity);
-      return null;
-    }
-    catch(ex) {
-      QuickFolders.Util.logDebug('Exception in getIdentityByIndex(ids,' + index + ') \n' + ex.toString());
-    }
-    return null;
-  } ,
-  
   get PlatformVersion() {
     if (null==this.mPlatformVer)
       try {
@@ -504,7 +488,7 @@ QuickFolders.Util = {
       }
     }
     catch(ex) { // Bug 26387
-      if (prefs.isDebug) debugger;
+      if (prefs.isDebug) { debugger; }
       this.logException('getSystemColor(' + sColorString + ') failed', ex);
       return "#000000";
     }
@@ -703,7 +687,6 @@ QuickFolders.Util = {
     let trans = Components.classes["@mozilla.org/widget/transferable;1"].createInstance(Components.interfaces.nsITransferable);
     trans.addDataFlavor("text/x-moz-folder");
     trans.addDataFlavor("text/x-moz-newsfolder");
-    if (!evt) debugger;
     if (!dragSession) dragSession = Cc["@mozilla.org/widget/dragservice;1"].getService(Ci.nsIDragService).getCurrentSession(); 
 
     // alert ("numDropItems = " + dragSession.numDropItems + ", isDataFlavorSupported=" + dragSession.isDataFlavorSupported("text/x-moz-folder"));
@@ -756,13 +739,12 @@ QuickFolders.Util = {
   } ,
 
   // change: let's pass back the messageList that was moved / copied
-  moveMessages: async function moveMessages(targetFolder, messageUris, makeCopy) {
+  moveMessages: async function (targetFolder, messageUris, makeCopy) {
     const Ci = Components.interfaces,
           util = QuickFolders.Util,
-          prefs = QuickFolders.Preferences; 
-          
-    let mw = msgWindow; // global
-    let isMove = (!makeCopy);
+          mw =  top?.msgWindow || msgWindow; // global
+
+    const isMove = (!makeCopy);
     let step = 0;
     if (!messageUris) 
       return null;
@@ -789,10 +771,7 @@ QuickFolders.Util = {
           isTargetDifferent = false,
           sourceFolder;
       util.logDebug(`moveMessages  with readStatus = ${readStatus}`);
-      let segmentedMsgArray = [], // group messages by source folder...
-          segmentIndex = -1;
-          
-          
+      const segmentedMsgArray = []; // group messages by source folder...
           
       for (let i = 0; i < messageUris.length; i++) {
         let messageUri = messageUris[i],
@@ -868,35 +847,53 @@ QuickFolders.Util = {
             msgHeaders.push(segment.messages[m].msg);
             origIds.push(segment.messages[m].msg.messageId);
           }          
-          
+
           let p = await new Promise((resolve, reject) => {
-              MailServices.copy.copyMessages(
-                sourceFolder,
-                msgHeaders,
-                targetFolder,
-                isMove && sourceFolder.canDeleteMessages,
-                {
-                  OnStartCopy() {},
-                  OnProgress(progress, progressMax) {},
-                  SetMessageKey(key) {},
-                  GetMessageId(messageId) {},
-                  OnStopCopy(status) {
-                    if (status == Cr.NS_OK) {
-                      resolve(); // returns to await
-                    } else {
-                      reject(status); // this throws !
-                    }
-                  },
-                },
-                mw,  // msgWindow
-                true   // allowUndo
-              );
-            });
+            // AUTF8String getMessageId()
+            // [issue 480] - [Bug 1887047]
+            // camelCase methods new since Thunderbird 125
+            const param5 = {
+              onStartCopy() {},
+              onProgress(progress, progressMax) {},
+              setMessageKey(key) {},
+              getMessageId(messageId) {
+                return null;
+              },
+              onStopCopy(status) {
+                if (status == Cr.NS_OK) {
+                  resolve(); // returns to await
+                } else {
+                  reject(status); // this throws !
+                }
+              },
+
+              OnStartCopy() {},
+              OnProgress(progress, progressMax) {},
+              SetMessageKey(key) {},
+              GetMessageId(messageId) {},
+              OnStopCopy(status) {
+                if (status == Cr.NS_OK) {
+                  resolve(); // returns to await
+                } else {
+                  reject(status); // this throws !
+                }
+              }              
+            }            
+            MailServices.copy.copyMessages(
+              sourceFolder,
+              msgHeaders,
+              targetFolder,
+              isMove && sourceFolder.canDeleteMessages,
+              param5,
+              mw,  // msgWindow
+              true   // allowUndo
+            );
+          });
           // we get here only after success!
           // fix bookmarks
           
           messageIdList.push(...origIds);  // [issue 385] do not wrap array in array!
-          QuickFolders.CopyListener.OnStopCopy(status); 
+          QuickFolders.CopyListener.onStopCopy(status); 
           
         } catch (ex) {
           Cu.reportError(ex);
@@ -934,7 +931,7 @@ QuickFolders.Util = {
       if (QuickFolders.Preferences.isDebugOption("dnd,quickMove,dragToNew")) {
         console.log(
         `QuickFolders.Util.moveMessages()
-  calling CopyMessages (
+  calling copyMessages (
 sourceFolder = ${sourceFolder.prettyName} ,
 messages = ${messageList} ,
 destinationFolder = ${targetFolder.prettyName} ,
@@ -1475,7 +1472,7 @@ allowUndo = true)`
     catch(e) { 
       this.logDebug("openBrowserForced (" + linkURI + ") " + e.toString()); 
       // failed to open link in browser, try to open in tab
-      QuickFolders_TabURIopener.openURLInTab(linkURI);
+      QuickFolders.Util.openURLInTab(linkURI);
     }
   },
   
@@ -1541,12 +1538,36 @@ allowUndo = true)`
     }
   },
 
-  openURL: function openURL(evt,URL) { // workaround for a bug in TB3 that causes href's not be followed anymore.
-    if (QuickFolders_TabURIopener.openURLInTab(URL) && null!=evt) {
+  openURL: async function (URL, evt=null) { // workaround for a bug in TB3 that causes href's not be followed anymore.
+    if (await QuickFolders.Util.openURLInTab.call(QuickFolders.Util, URL) && evt) {
       if (evt.preventDefault)  evt.preventDefault();
       if (evt.stopPropagation)  evt.stopPropagation();
     }
   },
+
+	openURLInTab: async function (URL) {
+		try {
+			URL = SmartTemplate4.Util.makeUriPremium(URL);
+
+			// use API. Look Ma, no tabmail!
+			// getBaseURI to check if we already opened the page and need to 
+			// jump to a different anchor.
+			await QuickFolders.Util.notifyTools.notifyBackground(
+				{ 
+					func: "openLinkInTab", 
+					URL: URL, 
+					baseURI: QuickFolders.Util.getBaseURI(URL)
+				}
+			);
+			return true;
+		}
+		catch(e) {
+			QuickFolders.Util.logException('openURLInTab(' + URL + ')', e);
+			return false;
+		}
+	} ,  
+
+
 
   getBundleString: function getBundleString(id, substitions = []) { // moved from local copies in various modules.
     // [mx-l10n]
@@ -1660,14 +1681,13 @@ allowUndo = true)`
   // get the parent button of a popup menu, in order to get its attributes:
   // - folder
   // - label
-  getPopupNode: function getPopupNode(callerThis) {
-    if (document.popupNode != null) {
-      if (document.popupNode.folder)
-        return document.popupNode;
+  getPopupNode: function (callerThis) {
+    if (callerThis?.ownerDocument?.popupNode != null && callerThis?.ownerDocument?.folder) {
+      return callerThis?.ownerDocument?.popupNode;
     }
-    if (callerThis.parentNode.triggerNode != null)
+    if (callerThis.parentNode.triggerNode != null) {
       return callerThis.parentNode.triggerNode;
-    else {
+    } else {
       let theParent = callerThis.parentNode;
       while (theParent!=null && theParent.tagName!="toolbarbutton")
         theParent = theParent.parentNode;
@@ -1846,10 +1866,10 @@ allowUndo = true)`
     }
   },
   
-  showVersionHistory: function showVersionHistory() {
+  showVersionHistory: function () {
     const util = QuickFolders.Util;
     let version = util.VersionSanitized;
-    util.openURL(null, util.makeUriPremium("https://quickfolders.org/version.html") + "#" + version);
+    util.openURLInTab(util.makeUriPremium("https://quickfolders.org/version.html") + "#" + version);
   } ,
   
   
@@ -1933,7 +1953,7 @@ allowUndo = true)`
             // on very first run, we go to the index page - welcome blablabla
             util.logDebugOptional ("firstrun","setTimeout for content tab (index.html)");
             window.setTimeout(function() {
-              util.openURL(null, "https://quickfolders.org/index.html");
+              util.openURLInTab("https://quickfolders.org/index.html");
             }, 1500); 
           }
         }
@@ -1964,7 +1984,7 @@ allowUndo = true)`
               // display version history - disable by right-clicking label above show history panel
               if (!suppressVersionScreen) {
                 util.logDebugOptional ("firstrun","open tab for version history, QF " + current);
-                window.setTimeout(function(){ util.openURL(null, versionPage); }, 2200);
+                window.setTimeout(function(){ util.openURLInTab(versionPage); }, 2200);
               }
             }
 
@@ -2301,9 +2321,17 @@ allowUndo = true)`
       return false;
     } 
     return (f.URI.startsWith("mailbox://nobody@smart%20mailboxes/"));
-  }
+  },
 
-  
+	getFileInitArg: function(win) {
+		// [bug 1882701] nsIFilePicker.init() first parameter changed from Tb125
+		if (!win) return null;
+		if (this.versionGreaterOrEqual(this.ApplicationVersion, "125")) {    
+			return win.browsingContext;
+		}
+		return win;
+	}
+
   
 };  // QuickFolders.Util
 
@@ -2322,57 +2350,6 @@ Object.defineProperty(QuickFolders.Util, "Accounts",
     return aAccounts;
   }
 });
-
-var QuickFolders_TabURIregexp = {
-  get _thunderbirdRegExp() {
-    delete this._thunderbirdRegExp;
-    return this._thunderbirdRegExp = new RegExp("^https://quickfolders.org/");
-  }
-};
-// open the new content tab for displaying support info, see
-// https://developer.mozilla.org/en/Thunderbird/Content_Tabs
-var QuickFolders_TabURIopener = {
-  openURLInTab: function openURLInTab(URL) {
-    let util = QuickFolders.Util;
-    URL = util.makeUriPremium(URL);
-    try {
-      let sTabMode="",
-          tabmail;
-      tabmail = document.getElementById("tabmail");
-      if (!tabmail) {
-        // Try opening new tabs in an existing 3pane window
-        let mail3PaneWindow = util.getMail3PaneWindow();
-        if (mail3PaneWindow) {
-          tabmail = mail3PaneWindow.document.getElementById("tabmail");
-          mail3PaneWindow.focus();
-        }
-      }
-      if (tabmail) {
-        // find existing tab with URL
-        if (!util.findMailTab(tabmail, URL)) {
-          sTabMode = "contentTab";
-          tabmail.openTab(sTabMode,
-          {contentPage: URL, url: URL, clickHandler: "specialTabs.siteClickHandler(event, QuickFolders_TabURIregexp._thunderbirdRegExp);"});
-        }
-      }
-      else
-        window.openDialog(
-          "chrome://messenger/content/", "_blank",
-          "chrome,dialog=no,all", null,
-          { tabType: "contentTab", 
-            tabParams: {
-              contentPage: URL, 
-              url: URL, 
-              clickHandler: "specialTabs.siteClickHandler(event, QuickFolders_TabURIregexp._thunderbirdRegExp);", 
-              id: "QuickFolders_Weblink"
-            } 
-          } 
-        );
-    }
-    catch(e) { return false; }
-    return true;
-  }
-};
 
 
 // the following adds the notifyTools API as a util method to communicate with the background page

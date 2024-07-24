@@ -63,7 +63,7 @@ var Register = {
         form.removeAttribute("collapsed");
       }
     }
-    let buy = document.getElementById("buyBox");
+    let buy = document.getElementById("registrationPurchaseActions");
     if (buy) {
       if (collapsed) {
         buy.setAttribute("collapsed", "true")
@@ -208,7 +208,9 @@ var Register = {
   updateUI: async function updateUI() {
     const getElement = document.getElementById.bind(document),
           util = QuickFolders.Util,
-          prefs = QuickFolders.Preferences;
+          prefs = QuickFolders.Preferences,
+          Ci = Components.interfaces;
+
         
     let dropdownCount = 0;
     function appendIdentity(dropdown, id, account) {
@@ -245,13 +247,22 @@ var Register = {
     }
 		
     // iterate accounts
+    const isAllowAlias = QuickFolders.Preferences.getBoolPref("licenser.forceSecondaryIdentity"); // QuickFolders.Util.licenseInfo.ForceSecondaryIdentity;
     let idSelector = getElement('mailIdentity'),
         popup = idSelector.menupopup,
         myAccounts = util.Accounts,
-        acCount = myAccounts.length;
+        acCount = myAccounts.length,
+        aliasIdentity = null;
+
     util.logDebugOptional('identities', 'iterating accounts: (' + acCount + ')…');
     for (let a=0; a < myAccounts.length; a++) { 
       let ac = myAccounts[a];
+      if (isAllowAlias && !aliasIdentity) {
+        let aliasIdentity = ac.identities.find(id => id.email == QuickFolders.Util.licenseInfo.email);
+        if (aliasIdentity && (aliasIdentity != ac.defaultIdentity)) {
+          appendIdentity(popup, aliasIdentity, ac);
+        }
+      }
       if (ac.defaultIdentity) {
         util.logDebugOptional('identities', ac.key + ': appending default identity…');
         appendIdentity(popup, ac.defaultIdentity, ac);
@@ -260,11 +271,10 @@ var Register = {
       let ids = ac.identities; // array of nsIMsgIdentity
       if (ids) {
         let idCount = ids ? ids.length : 0;
-        util.logDebugOptional('identities', ac.key + ': iterate ' + idCount + ' identities…');
+        util.logDebugOptional('identities', `${ac.key} : iterate ${idCount} identities…`);
         for (let i=0; i<idCount; i++) {
-          // use ac.defaultIdentity ??
           // populate the dropdown with nsIMsgIdentity details
-          let id = util.getIdentityByIndex(ids, i);
+          let id = ids[i].QueryInterface(Ci.nsIMsgIdentity);
           if (!id) continue;
           appendIdentity(popup, id, ac);
         }
@@ -285,12 +295,11 @@ var Register = {
   } ,
   
   goPro: function goPro(license_type, isRenew = false) {
-    const productDetail = "https://sites.fastspring.com/quickfolders/product/quickfolders",
-					prefs =  QuickFolders.Preferences,
+    const prefs =  QuickFolders.Preferences,
           util = QuickFolders.Util;
     // redirect to registration site; pass in the feature that brought user here
     // short order process
-    if (util.isDebug) debugger;
+    if (util.isDebug) { debugger; }
     let shortOrder,
 		    featureName = document.getElementById("referrer").value; // hidden field
     if (isRenew || license_type==3) {
@@ -300,26 +309,24 @@ var Register = {
 			case 0:  // pro license
 				if (isRenew) { 
 					shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfoldersrenew";
-				}
-				else // NEW
+				} else { // NEW
 					shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfolders";
-				
+        }
 			  break;
 			case 1: // domain license
         if (isRenew) { 
           shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfoldersdomainrenewal";
-        }
-        else
+        } else {
           shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfoldersdomain";
+        }
 			  break;
 			case 2: // standard license
 				if (isRenew) { 
 					shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfoldersstdrenewal";
-				}
-				else
+				} else {
 					shortOrder = "https://sites.fastspring.com/quickfolders/instant/quickfoldersstandard";
+        }
 			  break;
-
 			case 3: // upgrade standard to pro
 				shortOrder = "https://sites.fastspring.com/quickfolders/product/quickfoldersupgrade"; // product to be created
 			  break;
@@ -355,7 +362,7 @@ var Register = {
   } ,
   
   premiumInfo: function premiumInfo(event) {
-    QuickFolders.Util.openURL(event,'https://quickfolders.org/premium.html');
+    QuickFolders.Util.openURL('https://quickfolders.org/premium.html', event);
   },
   
   sanitizeName: function sanitizeName(name) {

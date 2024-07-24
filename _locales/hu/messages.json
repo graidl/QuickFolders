@@ -173,8 +173,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "Jelenleg a Thunderbird nem engedi a kiegészítőknek, hogy felülírják ezeket a gyorsbillentyűket, hamarosan próbálunk egy megoldást végrehajtani."
-  },
+    "message": "Jelenleg a Thunderbird beépített gyorsbillentyűként használja ezeket, de felszabadíthatja őket a tbkeys lite bővítménnyel. További információkért kattintson a (?) gombra:"
+  },  
   "lastName.label": {
     "message": "Vezetéknév:"
   },
@@ -228,14 +228,14 @@
     "message": "Legfrissebb hírek"
   },
   "newsSection": {
-    "message": "{P1} A $addonName$ legújabb kiadása kijavítja a fejlett lap tulajdonságokat, például az automatikus címzést lapenként az új levél írásakor. {P2}{P1} Emellett még sok más funkciót is tartalmaz, amelyek most már elérhetők Mac-en és Linux-on is. {P2}",
+    "message": "{P1} A Thunderbird 128 először július 11-én jelent meg. A $addonName$ legújabb kiadása most kompatibilis. Kérjük, látogasson el az alábbi linken található teljes változási naplóba, hogy lássa a kapcsolódó problémákat és azok megoldásait. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  }, 
+  },
   "newsSection.license": {
     "message": "Ezt a munkát kizárólagosan finanszírozzák. Licencek eladása miatt fontolja meg a licenc megvásárlását vagy a korábbi megújítását, ha a jövőben szeretné használni a QuickFolders alkalmazást."
   },
@@ -266,6 +266,14 @@
   "qf.accounts": {
     "message": "Fiókok"
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Jelenleg nem támogatott könyvjelző típus: $bookmarkType$ {NewLine}Válasszon ki legalább egy üzenetet, vagy csak húzza az e-maileket a gombra",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Biztonsági mentés visszaállítása"
   },
@@ -368,6 +376,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Új üzeneteket tartalmazó mappák kiemelése"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Emelje ki a nevet is (legjobb sötét / színes háttérrel)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Húzza az új almappába"
   },
@@ -417,7 +428,7 @@
     "message": "Mappa navigációs gombjai"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Az ikonok testreszabása"
+    "message": "Ikon testreszabása"
   },
   "qf.checkbox.showIcons": {
     "message": "Ikonok megjelenítése (Beérkezett üzenetek, Elküldött üzenetek, Spam, Törölt elemek, Piszkozatok, Archívum, Sablonok)"
@@ -796,6 +807,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Mail Parancsok"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Megnyitás új lapon"
+  },
   "qf.label.menus.options": {
     "message": "Opciók"
   },
@@ -980,7 +994,7 @@
     "message": "Frissítés Pro verzióra"
   },
   "qf.notification.premium.shortcut": {
-    "message": "A prémium licenc ezenkívül konfigurálható billentyűparancsot is biztosít."
+    "message": "A Pro licenc egy konfigurálható billentyűparancsot is biztosít."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Most a $cntIcons$ egyéni ikonokat használja a lapokhoz. A QuickFolders fizetetlen verziója legfeljebb $maxFreeIcons$ -t támogat. A szabványos licenc támogatja a $maxStdIcons$. A QuickFolders Pro -nak nincs határa.",
@@ -1175,11 +1189,17 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders eszköztár"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Egyéni ikonméret"
+  },  
   "qf.toolbarIconSize": {
     "message": "Nagy eszköztár ikonok"
   },
   "qf.toolbarMinimumHeight": {
     "message": "Minimális magasság:"
+  },
+  "qf.toolbarTopPadding": {
+    "message": "Felső kitöltés"
   },
   "qf.tooltip.RecentFolders": {
     "message": "Előző mappák"
@@ -1340,6 +1360,9 @@
   "qfFolderRepairedMsg": {
     "message": "Mappa javítva:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Üzenetek keresése"
+  },  
   "qfGetMail": {
     "message": "Üzenetek letöltése"
   },
@@ -1360,6 +1383,9 @@
   },
   "qfMarkAllReadAccess": {
     "message": "o"
+  },
+  "qfMarkAllReadNews": {
+    "message": "Összes hír olvasottnak jelölése"
   },
   "qfMarkAllReadRecursive": {
     "message": "Mappa + almappák megjelölése olvasottként"
@@ -1541,8 +1567,8 @@
     "message": "A Standard verzióra való frissítéskor a vásárlás dátumától számítva egy teljes év licencidőt kap, függetlenül az előző licenc lejárati dátumától."
   },
   "special-offer-expiry": {
-    "message": "december 18"
-  },  
+    "message": "április 29."
+  },   
   "special-offer-head": {
     "message": "Segítsen a $addon$ kompatibilitásának megőrzésében",
     "placeholders": {
@@ -1641,8 +1667,9 @@
     "message": "Olvassa el a részletes változásnaplót itt (csak angolul):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Bármely eszközmenü tétel (például támogatás vagy licenc) mostantól aktiválja a megfelelő beállítási oldalt, akkor is, ha a beállítások már megjelennek.{L2}{L1} További beállítások hozzáadva a QuickFolders-hez, most már elérhetők minden operációs rendszeren. Ezek most egy kis fogaskerék ikonnal érhetők el a fő opció mellett.{L2}{L1} A beállítások betöltése ismét működik [issue 425] {L2} {L1} Eltávolítva a nem kívánt szövegárnyékok bizonyos részein.{L2} {L1} Javítva a függő mappa almenükkel kapcsolatos különféle problémákat. {L2} {L1} Javított fül-specifikus tulajdonságok panel{L2} {L1} A mappa kontextusmenü pontja, az 'ikon testreszabása' többé nem tűnik el.{L2}"
+    "message": "{L1} A QuickFolders kompatibilissé vált a Thunderbird vadonatúj ESR 128-as verziójával. [issue 454]{L2}{L1} Javítottuk az újonnan érkezett levelek olvashatóságát és elrendezését, és hozzáadtunk egy opciót a speciális betűtípus letiltásához. [issue 468]{L2}{L1} A QuickFolders mostantól támogatja több kijelölt mappa mozgatását a quickMove segítségével [issue 475]{L2} {L1} Javítva: A Ctrl+kattintás egy almappára ismét új lapot nyit meg.{L2} {L1} Javítva a fájlválasztó, amely a Thunderbird 125-ben hibás volt [issue 476] {L2} {L1} Javítva: A quickMove nem fejeződött be teljesen a Thunderbird 128-ban [issue 480] {L2} {L1} Ismert probléma: A QuickFolders licenc ellenőrzése jelenleg nem működik, ha a licenc egy Exchange-fiókhoz van kötve, amikor az Owl segítségével férnek hozzá. Ez valószínűleg egy hibának köszönhető a web extensions API-ban.{L2}"
   },
+
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Üdvözöljük a $addonName$ oldalon",

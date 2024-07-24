@@ -187,7 +187,7 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "V trenutnem Thunderbirdu dodatki ne smejo preglasiti teh bližnjic. Poskušamo čim prej implementirati začasno rešitev."
+    "message": "Trenutno Thunderbird uporablja te kot vgrajene bližnjice, vendar jih lahko sprostite z dodatkom tbkeys lite. Kliknite na (?) gumb za več informacij:"
   },
   "lastName.label": {
     "message": "Priimek:"
@@ -245,14 +245,14 @@
     "message": "Zadnje novice"
   },
   "newsSection": {
-    "message": "{P1} Najnovejša izdaja $addonName$ odpravlja napredne lastnosti zavihkov, kot je samodejno naslavljanje na zavihku pri pisanju nove pošte. {P2}{P1} Ima tudi veliko več funkcij, ki so zdaj dostopne na Macu in Linuxu. {P2}",
+    "message": "{P1} Thunderbird 128 je bil prvič izdan 11. julija. Najnovejša izdaja $addonName$ je zdaj združljiva. Obiščite celoten dnevnik sprememb na spodnji povezavi, da vidite morebitne povezane težave in kako so bile rešene. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  }, 
   "newsSection.license": {
     "message": "To delo je izključno financirano s prodajo licenc razmislite o nakupu licence ali obnovitvi prejšnje, če vas zanima uporaba QuickFolders v prihodnosti."
   },
@@ -286,6 +286,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "Zavihkov ni bilo mogoče ustvariti. Za več podrobnosti glejte konzolo orodja/konzolo za napake."
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Trenutno nesprejeti tip zaznamka: $bookmarkType$ {NewLine}Izberite vsaj eno sporočilo ali preprosto povlecite e-pošto na gumb",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Varnostno kopiranje / obnovitev"
   },
@@ -391,6 +399,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Označi mape z novo pošto"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Prav tako obkroži ime (najboljše s temnimi / barvnimi ozadji)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Povleci v novo podmapo"
   },
@@ -458,7 +469,7 @@
     "message": "Gumbi za krmarjenje po mapi"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Prilagodi gumbe ikone"
+    "message": "Prilagodi ikono"
   },
   "qf.checkbox.showIcons": {
     "message": "Prikaži ikone (Prejeto, Poslano, Neželeno, Koš, Osnutki, Arhivirano, Predloge)"
@@ -840,6 +851,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Poštni ukazi"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Odpri v novem zavihku"
+  },
   "qf.label.menus.options": {
     "message": "Možnosti"
   },
@@ -871,7 +885,7 @@
     "message": "Preimenuj izbrano kategorijo"
   },
   "qf.label.setcolors": {
-    "message": "Nastavi [barvo besedila], barvo ozadja"
+    "message": "Nastavi [barvo besedila], [barvo ozadja]"
   },
   "qf.label.tabContent": {
     "message": "Vsebina zavihka"
@@ -1276,6 +1290,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "Orodna vrstica QuickFolders"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Prilagojena velikost ikone"
+  },  
   "qf.toolbarIconSize": {
     "message": "Velike ikone orodne vrstice"
   },
@@ -1285,6 +1302,9 @@
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Za sisteme Mac, ki naletijo na [Hrošča 25021]"
   },
+  "qf.toolbarTopPadding": {
+    "message": "Vrhnji rob"
+  },  
   "qf.tooltip.RecentFolders": {
     "message": "Nedavne mape"
   },
@@ -1459,6 +1479,9 @@
   "qfFolderRepairedMsg": {
     "message": "Mapa je bila popravljena:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Iskanje sporočil"
+  },  
   "qfGetMail": {
     "message": "Prejmi sporočila"
   },
@@ -1483,6 +1506,12 @@
   "qfMarkAllRead.next": {
     "message": "Označite mapo kot prebrano in skočite na naslednjo neprebrano mapo"
   },
+  "qfMarkAllReadNews": {
+    "message": "Označi sve vesti kao pročitane"
+  },
+  "qfMarkAllReadRecursive": {
+    "message": "Označi mapo + podmape kot prebrane"
+  },     
   "qfMenuColor": {
     "message": "Barva"
   },
@@ -1723,8 +1752,8 @@
     "message": "Ko nadgradite s standardnega, prejmete eno celoletno licenčno obdobje od datuma nakupa, ne glede na datum poteka vaše prejšnje licence."
   },
   "special-offer-expiry": {
-    "message": "18. december"
-  },
+    "message": "29. april"
+  },  
   "special-offer-head": {
     "message": "Pomagajte ohraniti združljivost $addon$",
     "placeholders": {
@@ -1829,8 +1858,8 @@
     "message": "Podroben dnevnik sprememb preberite tukaj (samo v angleščini):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Katera koli postavka menija orodij (na primer podpora ali licenca) zdaj aktivira pravilno stran nastavitev, tudi ko so nastavitve že prikazane.{L2}{L1} Dodatne nastavitve za QuickFolders so zdaj dostopne vsem operacijskim sistemom. Do njih se zdaj dostopa s pomočjo majhne ikone zobnika poleg glavne možnosti.{L2}{L1} Nalaganje konfiguracije iz nastavitev spet deluje [issue 425] {L2} {L1} Odstranjeni neželeni tekstovni senci v nekaterih delih uporabniškega vmesnika.{L2} {L1} Odpravljene različne težave s podmeniji, ki visijo. {L2} {L1} Izboljšana plošča s posebnimi lastnostmi za posamezne zavihke{L2} {L1} Element kontekstnega menija 'prilagodi ikono' več ne izgine.{L2}"
-  },
+    "message": "{L1} QuickFolders je bil združljiv z novo različico ESR 128 Thunderbirda. [issue 454]{L2}{L1} Izboljšali smo berljivost in postavitev za novo prispele e-pošte ter dodali možnost onemogočanja posebne pisave. [issue 468]{L2}{L1} QuickFolders zdaj podpira premikanje več izbranih map s quickMove [issue 475]{L2} {L1} Popravljeno: Ctrl+klik na podmapo zdaj znova odpre nov zavihek.{L2} {L1} Popravljen izbirnik datotek, ki je bil pokvarjen v Thunderbird 125 [issue 476] {L2} {L1} Popravljeno: quickMove se ni popolnoma zaključil v Thunderbird 128 [issue 480] {L2} {L1} Znana težava: Preverjanje licenc QuickFolders trenutno ne deluje, ko je licenca vezana na račun Exchange, ko se dostopa prek Owl. To je verjetno posledica napake v API-ju spletnih razširitev.{L2}"
+  },  
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Dobrodošli v $addonName$",

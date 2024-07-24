@@ -203,8 +203,8 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "Actualment, Thunderbird no permet que les complements sobreescriuen aquests dreceres, estem intentant implementar una solució temporal aviat."
-  },
+    "message": "Actualment, Thunderbird utilitza aquestes tecles com a dreceres integrades, però les pots alliberar utilitzant l'add-on tbkeys lite. Fes clic al botó (?) per obtenir més informació:"
+  },  
   "lastName.label": {
     "message": "Cognoms:"
   },
@@ -265,14 +265,14 @@
     "message": "Últimes notícies"
   },
   "newsSection": {
-    "message": "{P1} Aquesta darrera edició de $addonName$ soluciona propietats avançades de les pestanyes com l'adreça automàtica per pestanya quan redactes un correu nou. {P2}{P1} També inclou moltes més funcionalitats ara accessibles a Mac i Linux. {P2}",
+    "message": "{P1} Thunderbird 128 es va llançar per primera vegada l'11 de juliol. L'última edició de $addonName$ ara és compatible. Si us plau, visiteu el registre complet de canvis en l'enllaç a continuació per veure possibles problemes relacionats i com s'han solucionat. {P2}",
     "placeholders": {
-        "addonName": {
-            "content": "$1",
-            "example": "QuickFolders"
-        }
+      "addonName": {
+        "content": "$1",
+        "example": "QuickFolders"
+      }
     }
-  },
+  }, 
   "newsSection.license": {
     "message": "Com que aquest treball es finança exclusivament amb la venda de llicències, considereu comprar una llicència o renovar-ne l'anterior si esteu interessats a utilitzar QuickFolders en el futur."
   },
@@ -306,6 +306,14 @@
   "qf.alert.pasteFolders.formatErr": {
     "message": "No s'han pogut crear les pestanyes. Vegeu eines/consola d'errors per a més detalls."
   },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Tipus de marcador actualment no compatible: $bookmarkType$ {NewLine}Seleccioneu almenys un missatge o simplement arrossegueu els correus electrònics sobre el botó",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }
+  },  
   "qf.backupAndRestore": {
     "message": "Còpia de seguretat / restauració"
   },
@@ -411,6 +419,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Ressalta carpetes amb correu nou"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+  "message": "També ressalta el nom (millor amb fons foscos o de colors)"
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Arrosegar a nova Subcarpeta"
   },
@@ -484,7 +495,7 @@
     "message": "Botons de navegació de carpetes"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Personalitza Icones dels botons"
+    "message": "Personalitza la icona"
   },
   "qf.checkbox.showIcons": {
     "message": "Mostrar Icones (Safata d'entrada, Enviats, Brossa, Escombraries, Esborranys, Arxivat, Plantilles)"
@@ -878,6 +889,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Ordres de correu"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Obrir en una pestanya nova"
+  },
   "qf.label.menus.options": {
     "message": "Opcions"
   },
@@ -906,7 +920,7 @@
     "message": "Reanomenar la categoria seleccionada"
   },
   "qf.label.setcolors": {
-    "message": "Aplica [Color del text], Color del fons"
+    "message": "Aplica [Color del text], [Color del fons]"
   },
   "qf.label.tabContent": {
     "message": "Fitxa de Contingut"
@@ -1047,7 +1061,7 @@
     "message": "Teniu {1} marcadors definits. La versió gratuita de QuickFolders permet un màxim de {2}."
   },
   "qf.notification.premium.shortcut": {
-    "message": "La llicència premium també us proporciona una drecera de teclat configurable."
+    "message": "La llicència Pro et dóna addicionalment un drecera de teclat configurable."
   },
   "qf.notification.premium.tabIcons": {
     "message": "Ara utilitzeu $cntIcons$ icones personalitzades per a les pestanyes. La versió sense pagar de QuickFolders admet un màxim de $maxFreeIcons$. La llicència estàndard admet $maxStdIcons$. QuickFolders Pro no té límit.",
@@ -1290,6 +1304,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "Barra d'eines de QuickFolders"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Mida de la icona personalitzada"
+  },
   "qf.toolbarIconSize": {
     "message": "Icones de barra d'eines grans"
   },
@@ -1298,6 +1315,9 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "Per a sistemes Mac que es troben amb [Bug 25021]"
+  },
+  "qf.toolbarTopPadding": {
+    "message": "Espai superior"
   },
   "qf.tooltip.RecentFolders": {
     "message": "Carpetes Recents"
@@ -1464,6 +1484,9 @@
   "qfFolderRepairedMsg": {
     "message": "S'ha reparat la carpeta:"
   },
+  "qfFolderSearchMessages": {
+    "message": "Cerca missatges"
+  },  
   "qfGetMail": {
     "message": "Recupera Missatges"
   },
@@ -1479,6 +1502,9 @@
   "qfMarkAllRead": {
     "message": "Marca la Carpeta com a LLegida"
   },
+  "qfMarkAllReadNews": {
+    "message": "Marcar totes les notícies com llegides"
+  },  
   "qfMarkAllReadRecursive": {
     "message": "Marca carpeta + subcarpetes com a llegit"
   },
@@ -1719,8 +1745,8 @@
     "message": "Quan actualitzeu des de Standard, obteniu un període de llicència d'un any complet a partir de la data de compra, independentment de la data de caducitat de la vostra llicència anterior."
   },
   "special-offer-expiry": {
-    "message": "18 de diciembre"
-  },
+    "message": "29 d'abril"
+  },  
   "special-offer-head": {
     "message": "Ajudeu a mantenir $addon$ compatible",
     "placeholders": {
@@ -1825,8 +1851,8 @@
     "message": "Llegiu el registre de canvis detallat aquí (només en anglès):"
   },
   "whats-new-list": {
-    "message": "{L1} 6.4.1: Qualsevol element del menú de ferramentes (com ara suport o llicència) ara activa la pàgina de configuració correcta fins i tot quan les configuracions ja estan visibles.{L2}{L1} Ara es poden accedir a la configuració addicional de QuickFolders des de tots els sistemes operatius. Ara s'accedeix amb un petit icona de rodet a banda de l'opció principal.{L2}{L1} La càrrega de la configuració des de la configuració ja funciona de nou [issue 425] {L2} {L1} S'ha eliminat l'ombra de text no desitjada en algunes parts de la interfície d'usuari.{L2} {L1} S'han resolt diversos problemes amb els submenús de carpetes penjades. {L2} {L1} Millorada la pestanya del panell de propietats específiques{L2} {L1} L'element del menú contextual de la carpeta 'personalitzar icona' ja no desapareix.{L2}"
-  },  
+    "message": "{L1} QuickFolders es va fer compatible amb la nova versió ESR 128 de Thunderbird. [issue 454]{L2}{L1} Hem millorat la llegibilitat i el disseny del correu nou i hem afegit una opció per desactivar la seva font especial. [issue 468]{L2}{L1} QuickFolders ara admet el moviment de diverses carpetes seleccionades amb quickMove [issue 475]{L2} {L1} Solucionat: Ctrl+clic en una subcarpeta ara obre una nova pestanya novament.{L2} {L1} S'ha solucionat el selector de fitxers que estava trencat a Thunderbird 125 [issue 476] {L2} {L1} Solucionat: quickMove no es completava completament a Thunderbird 128 [issue 480] {L2} {L1} Problema conegut: La verificació de les llicències de QuickFolders actualment no funciona quan la llicència està vinculada a un compte d'intercanvi quan s'accedeix mitjançant Owl. Això és probablement degut a un error a l'API d'extensions web.{L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Benvingut a $addonName$",

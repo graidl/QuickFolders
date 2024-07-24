@@ -210,7 +210,7 @@
     }
   },
   "keyshortcuts.news": {
-    "message": "Currently Thunderbird doesn't allow Add-ons to overwrite these shortcuts, we are trying to implement a workaround soon."
+    "message": "Currently Thunderbird uses these as built-in shortcuts, but you can free them using the Add-on tbkeys lite. Click the (?) button for more information:"
   },
   "lastName.label": {
     "message": "Last Name:"
@@ -268,7 +268,7 @@
     "message": "Latest News"
   },  
   "newsSection": {
-    "message": "{P1} This latest edition of $addonName$ fixes advanced tab properties such as automatic addressing per tab when writing new mail. {P2}{P1} It also has many more features that are now accessible on Mac and Linux. {P2}",
+    "message": "{P1} Thunderbird 128 was first release on the 11th of July. The latest edition of $addonName$ is now compatible. Please visit the full change log in the link below to see possible related issues and how they have been addressed. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -308,6 +308,14 @@
   },
   "qf.alert.pasteFolders.formatErr": {
     "message": "Could not create tabs. See tools / error console for more detail."
+  },
+  "qf.alert.bookmarks.unsupportedType": {
+    "message": "Currently unsupported bookmark type: $bookmarkType$ {NewLine}Select at least one message or just drag mails on top of the button",
+    "placeholders": {
+      "bookmarkType": {
+        "content": "$1"
+      }
+    }    
   },
   "qf.backupAndRestore": {
     "message": "Backup / Restore"
@@ -417,6 +425,9 @@
   "qf.checkbox.highlightNewMail": {
     "message": "Highlight folders with new mail"
   },
+  "qf.checkbox.highlightNewMail.outline": {
+    "message": "Also outline the name (best with dark / colored backgrounds)"
+  },  
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Drag to new Subfolder"
   },
@@ -490,7 +501,7 @@
     "message": "Folder Navigation buttons"
   },
   "qf.checkbox.showIconButtons": {
-    "message": "Customize Icon buttons"
+    "message": "Customize Icon button"
   },
   "qf.checkbox.showIcons": {
     "message": "Display Icons (Inbox, Sent, Junk, Trash, Drafts, Archived, Templates)"
@@ -896,6 +907,9 @@
   "qf.label.menus.mailFolder": {
     "message": "Mail Commands"
   },
+  "qf.label.menus.openInNewTab": {
+    "message": "Open in New Tab"
+  },
   "qf.label.menus.options": {
     "message": "Options"
   },
@@ -927,7 +941,7 @@
     "message": "Rename selected category"
   },
   "qf.label.setcolors": {
-    "message": "Set [Text Color], Background Color"
+    "message": "Set [Text Color], [Background Color]"
   },
   "qf.label.tabContent": {
     "message": "Tab Content"
@@ -1104,7 +1118,7 @@
     "message": "You have now {1} bookmarks defined. The free version of QuickFolders allows a maximum of {2}."
   },
   "qf.notification.premium.shortcut": {
-    "message": "The premium license additionally gives you a configurable keyboard shortcut."
+    "message": "The Pro license additionally gives you a configurable keyboard shortcut."
   },
   "qf.notification.premium.tabIcons": {
     "message": "You now use $cntIcons$ custom icons for Tabs. The unpaid version of QuickFolders supports a maximum of $maxFreeIcons$. The standard license supports $maxStdIcons$. QuickFolders Pro has no limit.",
@@ -1351,6 +1365,9 @@
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders Toolbar"
   },
+  "qf.toolbarIcon.customSize": {
+    "message": "Custom Icon Size"
+  },
   "qf.toolbarIconSize": {
     "message": "Large Toolbar Icons"
   },
@@ -1359,6 +1376,9 @@
   },
   "qf.toolbarMinimumHeight.tooltip": {
     "message": "For Mac systems who encounter [Bug 25021]"
+  },
+  "qf.toolbarTopPadding": {
+    "message": "Top Padding"
   },
   "qf.tooltip.RecentFolders": {
     "message": "Recent Folders"
@@ -1549,6 +1569,9 @@
   "qfFolderRepairedMsg": {
     "message": "Folder was repaired:"
   },
+  "qfFolderSearchMessages":{
+    "message": "Search Messages"
+  },
   "qfGetMail": {
     "message": "Get Messages"
   },
@@ -1570,6 +1593,9 @@
   "qfMarkAllReadAccess": {
     "message": "M"
   },
+  "qfMarkAllReadNews": {
+    "message": "Mark Newsgroup Read"
+  },  
   "qfMarkAllReadRecursive": {
     "message": "Mark folder + subfolders Read"
   },
@@ -1826,7 +1852,7 @@
     "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
   },
   "special-offer-expiry": {
-    "message": "December 18th"
+    "message": "April 29th"
   }, 
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
@@ -1932,7 +1958,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{L1}6.4.1: Any tool menu item (such as support or license) now activates the correct settings page even when settings are displayed already.{L2}{L1} Additional settings for QuickFolders are now accessible to all operating systems. These are now accessed with a little sprocket icon beside the main option.{L2}{L1} Loading the configuration from settings works again [issue 425] {L2} {L1} Removed unwanted text shadows in some parts of UI.{L2} {L1} Fixed various problems with hanging folder submenus. {L2} {L1} Improved tab-specific properties panel{L2} {L1}The folder context menu item 'customize icon' doesn't disappear anymore.{L2}"
+    "message": "{L1} QuickFolders was made compatible with Thunderbird's brand new ESR version 128. [issue 454]{L2}{L1} We improved readability and layout for newly arrived mail and added an option to disable its special font. [issue 468]{L2}{L1} QuickFolders now supports moving multiple selected folders with quickMove [issue 475]{L2} {L1} Fixed: Ctrl+click on a subfolder now opens a new tab again.{L2} {L1} Fixed file picker which was broken in Thunderbird 125 [issue 476] {L2} {L1} Fixed: quickMove didn't fully complete on Thunderbird 128 [issue 480] {L2} {L1} Known Issue: The verification of QuickFolders licenses currently doesn't work when the license is bound to an exchange account when it is accessed using Owl. This is likely due to a bug in the web extensions API.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
