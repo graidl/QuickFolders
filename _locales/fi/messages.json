@@ -3,7 +3,6 @@
     "message": "SPLASH"
   },
   "active-version-info": {
-    "description": "The boldStart and boldEnd parts will be replaced with html tags",
     "message": "Käytät nyt  {boldStart} versiota $addonVer$ {boldEnd} Thunderbird $appVer$ lla.",
     "placeholders": {
       "addonVer": {
@@ -18,6 +17,65 @@
   },
   "addon-authors-struggle": {
     "message": "Jatkaaksemme hyödyllisyyttä meidän lisäosakehittäjien on nyt rahoitettava korjaamiseen ja uudelleenkirjoittamiseen tarvittavat resurssit, jotta käyttäjät voivat edelleen hyötyä tarjoamistamme toiminnoista."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ lukematonta viestiä",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ lukematta alikansioissa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ viestiä yhteensä",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ yhteensä alikansioissa",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Poista 'Mukauta kuvaketta' -komento kansion pikavalikosta."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Piilota työkaluvihjeet välilehdillä"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Priorizar los marcadores de QuickFolders en los resultados de búsqueda."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Näytä erillinen kohde vanhemmalle kansiolle alavalikossa"
+  },
+  "aria.a11underReview": {
+    "message": "Olemme parhaillaan tarkistamassa ja parantamassa tämän sivun saavutettavuutta. Työskentelemme sen eteen, että kuvattu toiminnallisuus olisi enemmän näppäimistöystävällinen ja yhteensopiva ruudunlukuohjelmien kanssa. Kiitos kärsivällisyydestänne!"
+  },
+  "aria.colorPicker.background": {
+    "message": "värinvalitsin taustalle"
+  },
+  "aria.colorPicker.font": {
+    "message": "värinvalitsin tekstille"
+  },
+  "aria.configSettings": {
+    "message": "Lisäasetukset - lisäasetuksia varten."
+  },
+  "aria.moreInfo": {
+    "message": "Lisätietoja"
   },
   "btn-extend-license": {
     "message": "Haluan jatkaa lisenssini vuodella"
@@ -128,7 +186,7 @@
     "message": "Uusimmat uutiset"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 julkaistiin ensimmäisen kerran 11. heinäkuuta. Uusin $addonName$-versio on nyt yhteensopiva. Vieraile alla olevassa linkissä nähdäksesi täydellisen muutoslokin, mahdolliset siihen liittyvät ongelmat ja niiden ratkaisut. {P2}",
+    "message": "{P1} Tämänhetkinen $addonName$ -versio on nyt yhteensopiva Thunderbird v137:n kanssa ja on alkanut matkan kohti parempaa saavutettavuutta näppäimistöille ja ruudunlukijoille. Yksityiskohtaisen dokumentaation saadaksesi tarkista täydellinen muutoslokit alla olevasta linkistä. {P2}{P1} Huoltoversiossa {boldStart}6.10.1{boldEnd} lisäsimme myös parannetun näppäimistöyhteyden työkalupalkille, jossa on kirjanmerkit ja niiden alivalikot, sekä erityisiä asetuksia saavutettavuusosiossa edistyneissä asetuksissa. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -137,10 +195,10 @@
     }
   },
   "newsSection.license": {
-    "message": "Tämä työ on yksinomaan rahoitettu lisenssien myynnin vuoksi, harkitse lisenssin ostamista tai edellisen uusimista, jos olet kiinnostunut käyttämään QuickFolderia tulevaisuudessa"
+    "message": "Koska kaikki työ QuickFoldersin parissa ja ilmainen tuki rahoitetaan yksinomaan lisenssimyynnillä, harkitse lisenssin ostamista tai nykyisen uusimista."
   },
   "ongoing-work": {
-    "message": "Muutokset $addonName$ muuntamiseksi uudeksi ohjelmointimalliksi kesti viikkoja ja olivat kalliita. Seuraavaa versiota 2022 on paljon enemmän. Tällaisen monimutkaisen lisäosan avulla kalliista työstä tulee väistämätöntä. Auta meitä tässä.",
+    "message": "Jotta $addonName$ pysyy ajan tasalla Thunderbirdin kuukausittaisten julkaisujen kanssa, meidän on jatkuvasti tarkistettava mahdollisia virheitä ja ladattava mukautettuja versioita. Auta meitä tässä, kun olet kokeillut toiminnallisuutta ja todennut sen parantavan tuottavuuttasi!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -148,12 +206,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "Voit tilata lisenssin milloin tahansa suoraan QuickFolders-asetuksista Lisenssi-sivulta."
+  },
+  "preview": {
+    "message": "Esikatselutila"
+  },
   "pricing.section": {
     "message": "Saadaksesi selville hintasi, valitse ensin jokin seuraavista vaihtoehdoista. Tämä avaa erillisen selainikkunan, jossa voit suorittaa ostoksen verkkokaupassa."
   },
   "pricing.section.hint": {
     "message": "Huomautus: Hinta vaihtelee lisenssimallin, maan, ALV-prosentin, nykyisten alennusten tai jo ostettujen lisenssien mukaan."
-  },  
+  },
   "pricing.title": {
     "message": "Hinnoittelu"
   },
@@ -161,7 +225,7 @@
     "message": "Osta lisenssi."
   },
   "purchase-heading": {
-    "message": "Lisenssin ostaminen!"
+    "message": "Tukeminen lisenssillä"
   },
   "qf.menuitem.quickfolders.splash": {
     "message": "Viimeisimmät päivitykset…"
@@ -182,11 +246,10 @@
     "message": "Uusi lisenssi."
   },
   "special-offer-content": {
-    "message": "Päivitä ominaisuudet ja säästä {boldStart} $reduction$ {boldEnd} ostamalla {linkStartPro}QuickFolders Pro -lisenssi{linkEnd}! Tämä erikoistarjous on voimassa {boldStart} $expirydate$ {boldEnd} asti. Tai valitse vakiotoiminnot uudella {linkStart}vakiolisenssillä{linkEnd}.",
+    "message": "Paranna ominaisuuksiasi ja säästä {boldStart}$reduction${boldEnd} ostaessasi {linkStartPro}QuickFolders Pro -lisenssin{linkEnd} ennen {boldStart}$expirydate${boldEnd}. Tai valitse uudet {linkStart}Standardi-lisenssin{linkEnd} ominaisuudet.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -224,8 +287,8 @@
     "message": "Kun päivität Standard-versiosta, saat yhden täyden vuoden lisenssikauden ostopäivästä lukien edellisen lisenssisi päättymispäivästä riippumatta."
   },
   "special-offer-expiry": {
-    "message": "29. huhtikuuta"
-  },   
+    "message": "30. maaliskuuta"
+  },
   "special-offer-head": {
     "message": "Auta pitämään $addon$ yhteensopivana",
     "placeholders": {
@@ -254,11 +317,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Jotta $addonName$ pysyisi toiminnassa ja elossa, tee se elintärkeäksi palvelukseksi:",
+    "message": "Jotta $addonName$ pysyisi toimivana ja ajan tasalla, harkitse sen tukemista:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -312,7 +375,7 @@
     "message": "Lue yksityiskohtainen muutosloki täältä (vain englanniksi):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders tehtiin yhteensopivaksi Thunderbirdin uuden ESR-version 128 kanssa. [issue 454]{L2}{L1} Paransimme juuri saapuneiden viestien luettavuutta ja ulkoasua sekä lisäsimme vaihtoehdon erityisen fontin poistamiseen käytöstä. [issue 468]{L2}{L1} QuickFolders tukee nyt useiden valittujen kansioiden siirtämistä quickMove:lla [issue 475]{L2} {L1} Korjattu: Ctrl+klikkaus alikansioon avaa nyt taas uuden välilehden.{L2} {L1} Korjattu tiedostovalitsin, joka oli rikki Thunderbirdissä 125 [issue 476] {L2} {L1} Korjattu: quickMove ei suorittanut loppuun Thunderbirdissä 128 [issue 480] {L2} {L1} Tunnettu ongelma: QuickFolders-lisenssien tarkistaminen ei tällä hetkellä toimi, kun lisenssi on sidottu vaihtotiliin, kun siihen pääsee Owl:n kautta. Tämä johtuu todennäköisesti virheestä web extensions API:ssa.{L2}"
+    "message": "{P1}{boldStart}Esteettömyysmuutokset{boldEnd}{P2} {P1}Työskentelen parhaillaan sen eteen, että QuickFolders olisi täysin saavutettavissa näppäimistön ja ruudunlukuohjelmien avulla.{P2}{L1} Tukee näppäimistönavigointia QuickFoldersin työkalupalkissa ja QuickFoldersin asetuksissa. [issue 552], [issue 555]{L2}{L1} Voit nyt lisätä QuickFolders-välilehtiä näppäimistöllä [issue 550]{L2}{L1} Etusijavaihtoehto kirjanmerkkikansioille quickJump- ja quickMove-tuloksissa [issue 548]{L2}{L1} Uusi vaihtoehto näyttää QuickFoldersin asetukset aina välilehdessä.{L2} {L1} quickJump-pikanäppäin avaa kansion uuteen välilehteen tai ikkunaan. {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

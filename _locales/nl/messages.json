@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "Selecteer account:"
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "Om nuttig te blijven, moeten wij add-on-ontwikkelaars nu de middelen financieren die nodig zijn om te repareren en te herschrijven, zodat onze gebruikers kunnen blijven profiteren van de functionaliteit die we bieden."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ ongelezen berichten",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ ongelezen in submappen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ berichten in totaal",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ in totaal in submappen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Verwijder het commando 'Pictogram aanpassen' uit het contextmenu van de map."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Tooltips op tabbladen verbergen"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Geef QuickFolders-bladwijzers prioriteit in zoekresultaten."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Toon apart item voor bovenliggende map in submenu"
+  },
+  "aria.a11underReview": {
+    "message": "We zijn momenteel bezig met het beoordelen en verbeteren van de toegankelijkheid van deze pagina. We werken eraan om de beschreven functionaliteit meer geschikt te maken voor toetsenbordgebruik en schermlezers. Bedankt voor uw geduld!"
+  },
+  "aria.colorPicker.background": {
+    "message": "kleurkiezer voor achtergrond"
+  },
+  "aria.colorPicker.font": {
+    "message": "kleurkiezer voor tekst"
+  },
+  "aria.configSettings": {
+    "message": "Geavanceerde configuratie - voor aanvullende instellingen."
+  },
+  "aria.moreInfo": {
+    "message": "Meer info"
   },
   "btn-extend-license": {
     "message": "Ik wil mijn licentie met een jaar verlengen"
@@ -145,6 +207,69 @@
   "firstName.label": {
     "message": "Voornaam:"
   },
+  "findRelated.btnAdd": {
+    "message": "Toevoegen"
+  },
+  "findRelated.btnDelete": {
+    "message": "Verwijderen"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Bijwerken"
+  },
+  "findRelated.btn.label": {
+    "message": "Zoek gerelateerde e-mails"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Vind vergelijkbare e-mails op basis van de geselecteerde e-mail en door de gebruiker gedefinieerde zoekpatronen"
+  },
+  "findRelated.entries": {
+    "message": "Zoekpatronen"
+  },
+  "findRelated.menu.configure": {
+    "message": "Zoekpatronen configureren…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Zoek gerelateerde e-mails: Patroon zoeken"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Om deze functie te gebruiken, hoef je slechts één zoekpatroon in te stellen."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Klik met de rechtermuisknop op [Vind verwante e-mails] om een zoekpatroon te selecteren. Dit voert de zoekopdracht uit en slaat de instellingen op voor de volgende keer dat je de knop klikt."
+  },
+  "findRelated.options.title": {
+    "message": "Opties"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "De knop 'Ga naar volgende e-mail' wist de huidige zoekopdracht."
+  },
+  "findRelated.searchGroup": {
+    "message": "Zoekgroep (0 voor volledige overeenkomst):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Zoekpatroon:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Titel:"
+  },
+  "findRelated.term.subject": {
+    "message": "Onderwerp"
+  },
+  "findRelated.term.sender": {
+    "message": "Afzender"
+  },
+  "findRelated.term.recipients": {
+    "message": "Ontvangers"
+  },
+  "findRelated.term.body": {
+    "message": "Tekst"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Haal zoektekst op van:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Waarnaar te zoeken in gerelateerde e-mails:"
+  },
   "freeLicense": {
     "message": "Als u onlangs aan het QuickFolders-project hebt gedoneerd of een bijdrage hebt geleverd, zoals vertalen of patches schrijven, komt u mogelijk in aanmerking voor een gratis licentiesleutel. Neem contact met mij op via het tabblad Ondersteuning in de QuickFolders-opties."
   },
@@ -200,7 +325,7 @@
   },
   "keyshortcuts.news": {
     "message": "Momenteel gebruikt Thunderbird deze als ingebouwde sneltoetsen, maar je kunt ze vrijmaken met de Add-on tbkeys lite. Klik op de (?) knop voor meer informatie:"
-  },  
+  },
   "lastName.label": {
     "message": "Achternaam:"
   },
@@ -257,32 +382,38 @@
     "message": "Laatste nieuws"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 werd voor het eerst uitgebracht op 11 juli. De nieuwste editie van $addonName$ is nu compatibel. Bezoek de volledige changelog via de onderstaande link om mogelijke gerelateerde problemen en hoe deze zijn opgelost te zien. {P2}",
+    "message": "{P1} De nieuwste versie van $addonName$ is nu compatibel met Thunderbird v137 en is begonnen aan de reis naar verbeterde toegankelijkheid voor toetsenborden en schermlezers. Raadpleeg voor gedetailleerde documentatie het volledige wijzigingslogboek via de onderstaande link. {P2}{P1} In de onderhoudsversie {boldStart}6.10.1{boldEnd} hebben we ook verbeterde toegang via het toetsenbord toegevoegd voor de werkbalk met bladwijzers en hun submenu's, evenals specifieke opties in het toegankelijkheidssectie van de geavanceerde instellingen. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  }, 
+  },
   "newsSection.license": {
-    "message": "Dit werk wordt exclusief gefinancierd door de verkoop van licenties, overweeg een licentie te kopen of uw vorige licentie te verlengen als u geïnteresseerd bent in het gebruik van QuickFolders in de toekomst"
+    "message": "Aangezien al het werk aan QuickFolders en de gratis ondersteuning uitsluitend wordt gefinancierd door licentieverkopen, overweeg dan een licentie aan te schaffen of uw huidige licentie te verlengen."
   },
   "ongoing-work": {
-    "message": "De aanpassingen om $addonName$ om te zetten naar het nieuwe programmeermodel duurden weken en waren kostbaar. Er zijn veel meer wijzigingen voor de volgende 2022-versie. Met een complexe add-on als deze wordt duur werk onvermijdelijk. Help ons hier alstublieft mee.",
+    "message": "Om $addonName$ up-to-date te houden met de maandelijkse releases van Thunderbird, moeten we voortdurend controleren op problemen en aangepaste versies uploaden. Help ons hierbij, zodra je de functionaliteit hebt geprobeerd en hebt gemerkt dat het je productiviteit verbetert!",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
+  },
+  "ongoing-work.order": {
+    "message": "Je kunt op elk moment een licentie bestellen via de instellingen van QuickFolders op de Licentie-pagina."
+  },
+  "preview": {
+    "message": "Voorbeeldmodus"
   },
   "pricing.section": {
     "message": "Selecteer eerst een van de volgende opties om uw prijs te weten te komen. Hierdoor wordt een apart browservenster geopend waar u de aankoop in de webshop kunt afronden."
   },
   "pricing.section.hint": {
     "message": "Opmerking: de prijs varieert afhankelijk van het licentiemodel, het land, het btw-tarief, huidige kortingen of reeds gekochte licenties."
-  },  
+  },
   "pricing.title": {
     "message": "Prijzen"
   },
@@ -290,7 +421,7 @@
     "message": "Koop een licentie."
   },
   "purchase-heading": {
-    "message": "Een licentie kopen!"
+    "message": "Ondersteuning via een licentie"
   },
   "qf.alert.pasteFolders.formatErr": {
     "message": "Kon tabbladen niet aanmaken. Zie Extra > Foutconsole voor meer details."
@@ -364,7 +495,7 @@
     "message": "Gebruik de Shift-toets om meer dan één categorie in het vervolgkeuzemenu te selecteren."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Focus op berichtenlijst leggen bij wisselen van tabblad"
+    "message": "Focus op berichtenlijst bij klikken op tabblad"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Verberg QuickFolders in tabbladen met één bericht"
@@ -385,7 +516,7 @@
     "message": "Foutopsporingsmodus"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "Kik met rechts op dit selectievakje voor geavanceerde foutopsporingsopties"
+    "message": "Klik op het instellingenwiel voor geavanceerde debugopties"
   },
   "qf.checkbox.displaylabel": {
     "message": "Het label ‘QuickFolders’ in de werkbalk weergeven"
@@ -510,8 +641,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Tabblad Recente mappen"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Klik met rechts voor instellingen"
+  "configurable.tooltip": {
+    "message": "Klik op het configuratiewiel voor meer configuratie-opties"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Submappen uitvouwen in pop-upmenu’s"
@@ -725,6 +856,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Filters aanmaken"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Map toevoegen aan de QuickFolders werkbalk…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Pictogram aanpassen…"
   },
@@ -778,6 +912,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Weergave van (inactieve) tabbladen zonder een specifiek geselecteerde kleur"
+  },
+  "qf.label.accessibility": {
+    "message": "Toegankelijkheid"
   },
   "qf.label.appearance": {
     "message": "Vormgeving"
@@ -859,7 +996,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Menugrootte (0 voor standaard):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Menu-instellingen"
   },
@@ -964,7 +1101,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Licentiestatus controleren…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Ongeldige tabbladen verwijderen"
   },
@@ -1239,6 +1376,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Wisselen naar domeinlicentie?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Zoekvak automatisch inklappen."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Escape-toets wist de berichtenlijst."
   },
@@ -1268,6 +1408,9 @@
   },
   "qf.tab.advanced": {
     "message": "Geavanceerd"
+  },
+  "qf.tab.findRelated": {
+    "message": "Gerelateerde e-mails zoeken"
   },
   "qf.tab.general": {
     "message": "Algemeen"
@@ -1322,7 +1465,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Aangepaste pictogramgrootte"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Grote werkbalkpictogrammen"
   },
@@ -1334,7 +1477,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "Bovenste opvulling"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "Recente mappen"
   },
@@ -1383,11 +1526,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Huidige conversatie - sleep naar een QuickFolders-tabblad om conversatie te verplaatsen"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Updates"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "Tabblad met versiegeschiedenis niet openen"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Ongeldige tabbladen markeren 🧹"
   },
   "qf.youtube.description": {
     "message": "Bezoek voor gedetailleerde video’s over Thunderbird-add-ons en hoe u QuickFolders kunt gebruiken mijn YouTube-kanaal ‘Thunderbird Daily’."
@@ -1523,7 +1669,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Berichten zoeken"
-  },  
+  },
   "qfGetMail": {
     "message": "Berichten ophalen"
   },
@@ -1547,7 +1693,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "Markeer alle nieuwsberichten als gelezen"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "Map + submappen als gelezen markeren"
   },
@@ -1749,7 +1895,7 @@
     "message": "Nieuwe submap…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "Overslaan"
+    "message": "Ongelezen e-mails overslaan"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Bericht gekopieerd naar map {2};{1} berichten gekopieerd naar map {2}"
@@ -1761,11 +1907,10 @@
     "message": "Verleng uw licentie."
   },
   "special-offer-content": {
-    "message": "Upgrade uw functies en bespaar {boldStart}$reduction${boldEnd} door een {linkStartPro}QuickFolders Pro-licentie{linkEnd} te kopen! Deze speciale aanbieding is geldig tot {boldStart}$expirydate${boldEnd}. Of kies voor de standaardfuncties met de nieuwe {linkStart}Standaardlicentie{linkEnd}.",
+    "message": "Upgrade je functies en bespaar {boldStart}$reduction${boldEnd} bij het kopen van een {linkStartPro}QuickFolders Pro-licentie{linkEnd} tot {boldStart}$expirydate${boldEnd}. Of kies de standaardfuncties met de nieuwe {linkStart}Standaardlicentie{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1803,8 +1948,8 @@
     "message": "Wanneer u upgradet van Standard, krijgt u een licentietermijn van één jaar vanaf de aankoopdatum, ongeacht de vervaldatum van uw vorige licentie."
   },
   "special-offer-expiry": {
-    "message": "29 april"
-  },    
+    "message": "30 maart"
+  },
   "special-offer-head": {
     "message": "Help $addon$ compatibel te houden",
     "placeholders": {
@@ -1833,11 +1978,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Zodat $addonName$ functioneel en levend blijft, doe het alsjeblieft een belangrijke gunst:",
+    "message": "Om $addonName$ functioneel en up-to-date te houden, overweeg dan om het te ondersteunen:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1909,8 +2054,8 @@
     "message": "Lees hier het gedetailleerde wijzigingslogboek (alleen in het Engels):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders is compatibel gemaakt met de gloednieuwe ESR-versie 128 van Thunderbird. [issue 454]{L2}{L1} We hebben de leesbaarheid en lay-out voor nieuw ontvangen e-mail verbeterd en een optie toegevoegd om het speciale lettertype uit te schakelen. [issue 468]{L2}{L1} QuickFolders ondersteunt nu het verplaatsen van meerdere geselecteerde mappen met quickMove [issue 475]{L2} {L1} Opgelost: Ctrl+klik op een submap opent nu weer een nieuw tabblad.{L2} {L1} Opgelost: bestandskiezer die kapot was in Thunderbird 125 [issue 476] {L2} {L1} Opgelost: quickMove werd niet volledig voltooid in Thunderbird 128 [issue 480] {L2} {L1} Bekend probleem: De verificatie van QuickFolders-licenties werkt momenteel niet wanneer de licentie is gekoppeld aan een exchange-account wanneer deze wordt geopend met Owl. Dit komt waarschijnlijk door een bug in de webextensions-API.{L2}"
-  },  
+    "message": "{P1}{boldStart}Toegankelijkheidswijzigingen{boldEnd}{P2} {P1}Ik werk momenteel hard om QuickFolders volledig toegankelijk te maken voor toetsenborden en schermlezers.{P2}{L1} Ondersteuning voor toetsenbordnavigatie op de QuickFolders werkbalk en QuickFolders instellingen. [issue 552], [issue 555]{L2}{L1} Je kunt nu QuickFolders-tabbladen via het toetsenbord toevoegen [issue 550]{L2}{L1} Prioriteitsoptie voor bladwijzermappen in de quickJump- en quickMove-resultaten [issue 548]{L2}{L1} Nieuwe optie om de QuickFolders-opties altijd in een tabblad weer te geven.{L2} {L1} quickJump sneltoets om een map in een nieuw tabblad of nieuw venster te openen. {L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Welkom bij $addonName$",

@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "Изаберите налог:"
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "Да би и даље били корисни, програмери додатака сада морамо да финансирамо ресурсе потребне за поправљање и преписивање како би наши корисници могли и даље имати користи од функционалности коју пружамо."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ непрочитаних порука",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ непрочитаних у подпапкама",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ укупно порука",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ укупно у подпапкама",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Уклони наредбу 'Прилагоди икону' из контекстног менија фасцикле."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Сакриј савете на картицама"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Дај предност QuickFolders обележивачима у резултатима претраге."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Прикажи одвојени елемент за родитељску фасциклу у подменiju"
+  },
+  "aria.a11underReview": {
+    "message": "Trenutno pregledamo i poboljšavamo pristupačnost ove stranice. Radimo na tome da funkcionalnost opisana bude više kompatibilna sa tastaturom i čitačima ekrana. Hvala na strpljenju!"
+  },
+  "aria.colorPicker.background": {
+    "message": "избор боје за позадину"
+  },
+  "aria.colorPicker.font": {
+    "message": "избор боје за текст"
+  },
+  "aria.configSettings": {
+    "message": "Напредна подешавања - за додатна подешавања."
+  },
+  "aria.moreInfo": {
+    "message": "Више информација"
   },
   "btn-extend-license": {
     "message": "Желим да продужим лиценцу за годину дана"
@@ -115,6 +177,69 @@
   "firstName.label": {
     "message": "Име:"
   },
+  "findRelated.btnAdd": {
+    "message": "Додај"
+  },
+  "findRelated.btnDelete": {
+    "message": "Обриши"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Ажурирај"
+  },
+  "findRelated.btn.label": {
+    "message": "Пронађи повезане имејлове"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Пронађите сличне имејлове на основу изабраног имејла и кориснички дефинисаних шаблона претраге"
+  },
+  "findRelated.entries": {
+    "message": "Шаблони претраге"
+  },
+  "findRelated.menu.configure": {
+    "message": "Подеси обрасце за претрагу…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Пронађи повезане имејлове: Претрага по шаблону"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Да бисте користили ову функцију, довољно је подесити бар један образац претраге."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Кликните десним тастером на [Пронађите повезане поруке] да изаберете образац за претрагу. Ово ће покренути претрагу и сачувати њене поставке за следећи пут када кликнете на дугме."
+  },
+  "findRelated.options.title": {
+    "message": "Опције"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "Тастер 'Прелази на следећи мејл' брише тренутну претрагу."
+  },
+  "findRelated.searchGroup": {
+    "message": "Група за претрагу (0 за потпуно поклапање):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Шаблон претраге:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Наслов:"
+  },
+  "findRelated.term.subject": {
+    "message": "Наслов"
+  },
+  "findRelated.term.sender": {
+    "message": "Пошиљалац"
+  },
+  "findRelated.term.recipients": {
+    "message": "Примаоци"
+  },
+  "findRelated.term.body": {
+    "message": "Тело"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Преузми стринг за претрагу из:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Шта тражити у повезаним мејловима:"
+  },
   "freeLicense": {
     "message": "Ако сте недавно донирали за QuickFolders или помогли радом на пројекту, попут превођења или програмирања, имате право на бесплатну лиценцу. Контактирајте ме из језичка за подршку у опцијама додатка QuickFolders."
   },
@@ -158,7 +283,7 @@
   },
   "keyshortcuts.news": {
     "message": "Trenutno Thunderbird koristi ove kao ugrađene prečice, ali možete ih osloboditi koristeći dodatak tbkeys lite. Kliknite na (?) dugme za više informacija:"
-  },  
+  },
   "lastName.label": {
     "message": "Презиме:"
   },
@@ -215,7 +340,7 @@
     "message": "Најновије вести"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 је први пут објављен 11. јула. Најновије издање $addonName$ сада је компатибилно. Посетите комплетан дневник промена на линку испод да бисте видели могуће повезане проблеме и како су решени. {P2}",
+    "message": "{P1} Najnovija verzija $addonName$ sada je kompatibilna sa Thunderbird v137 i započela je proces poboljšanja pristupačnosti za tastature i čitače ekrana. Za detaljnu dokumentaciju, pogledajte punu listu izmena u linku ispod. {P2}{P1} U održavanju verzije {boldStart}6.10.1{boldEnd} takođe smo dodali poboljšan pristup tastaturom ka traci sa dugmićima za označene stranice i njihovim podmenijima, kao i specifične opcije u sekciji pristupačnosti u naprednim podešavanjima. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -224,10 +349,10 @@
     }
   },
   "newsSection.license": {
-    "message": "Овај рад је искључиво финансиран продајом лиценци, размислите о куповини лиценце или обнови претходне ако сте заинтересовани за коришћење КуицкФолдерс у будућности."
+    "message": "Pošto se sav rad na QuickFolders-u i besplatan support finansiraju isključivo kroz prodaju licenci, razmislite o kupovini licence ili obnavljanju trenutne."
   },
   "ongoing-work": {
-    "message": "Измене за претварање $addonName$ у нови програмски модел трајале су недељама и биле су скупе. Постоји много више промена за следећу верзију 2022. године. Са оваквим сложеним додатком, скуп посао постаје неизбежан. Молимо вас да нам помогнете око овога.",
+    "message": "Да би $addonName$ био усклађен са месечним издањима Thunderbird-а, морамо стално проверавати могуће проблеме и отпремати прилагођене верзије. Помозите нам у томе након што испробате функционалност и уверите се да побољшава вашу продуктивност!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -235,12 +360,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "Лиценцу можете наручити у било ком тренутку директно у подешавањима QuickFolders-а на страници Лиценца."
+  },
+  "preview": {
+    "message": "Режим прегледа"
+  },
   "pricing.section": {
     "message": "Да бисте сазнали своју цену, прво изаберите једну од следећих опција. Ово отвара посебан прозор претраживача у којем можете да завршите куповину у веб продавници."
   },
   "pricing.section.hint": {
     "message": "Напомена: Цена варира у зависности од модела лиценце, земље, стопе ПДВ-а, тренутних попуста или већ купљених лиценци."
-  },  
+  },
   "pricing.title": {
     "message": "Прицинг"
   },
@@ -248,7 +379,7 @@
     "message": "Купите лиценцу."
   },
   "purchase-heading": {
-    "message": "Куповина лиценце!"
+    "message": "Подршка путем лиценце"
   },
   "qf.accounts": {
     "message": "Рачуни"
@@ -262,11 +393,11 @@
       "bookmarkType": {
         "content": "$1"
       }
-    }    
+    }
   },
   "qf.backupAndRestore": {
     "message": "Бацкуп / Ресторе"
-  },  
+  },
   "qf.button.add": {
     "message": "Додај!"
   },
@@ -322,7 +453,7 @@
     "message": "Позадина траке са алаткама тренутне фасцикле"
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Пребаци на списак порука када се мењају језичци"
+    "message": "Фокусирај се на листу порука при клику на картицу"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Сакријте QuickFolders на картицама појединачних порука"
@@ -340,7 +471,7 @@
     "message": "Начин приказивања грешака"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "притисните десни клик на ово поље да бисте приступили напредним опцијама извештавања о грешкама"
+    "message": "Кликните на точак за подешавања за напредне опције отклањања грешака"
   },
   "qf.checkbox.displaylabel": {
     "message": "Прикажи натпис „QuickFolders” на траци са алаткама"
@@ -380,6 +511,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Означи фасциклу као прочитану (рекурзивно)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Увек приказуј опције у картици"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy - копирајте поруку у било коју фасциклу помоћу пречице "
@@ -456,8 +590,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Картица Недавни фолдери"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Притисните десни клик да бисте подесили"
+  "configurable.tooltip": {
+    "message": "Кликните на точкић за додатне опције конфигурације"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Развиј подфасцикле у искачућим менијима"
@@ -650,6 +784,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Прављење филтера"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Додај фасциклу на траку алата QuickFolders…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Прилагоди икону…"
   },
@@ -688,6 +825,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Изглед неактивних језичака без посебно одабране боје"
+  },
+  "qf.label.accessibility": {
+    "message": "Dostopnost"
   },
   "qf.label.appearance": {
     "message": "Изглед"
@@ -769,7 +909,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Veličina fonta menija (0 za podrazumevano):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Подешавање менија"
   },
@@ -865,7 +1005,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Проверите статус лиценце…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Уклоните неважеће картице"
   },
@@ -1102,6 +1242,9 @@
   "qf.prompt.readingList.searchMissingItem": {
     "message": "Није могуће наћи поруку. Могуће је да је негде премештена у међувремену.\n{1}\n\nЖелите ли да је потражите?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Аутоматски склопите поље за претрагу."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Есцапе Кеи брише листу порука."
   },
@@ -1125,6 +1268,9 @@
   },
   "qf.tab.advanced": {
     "message": "Напредно"
+  },
+  "qf.tab.findRelated": {
+    "message": "Пронађи повезане поруке"
   },
   "qf.tab.general": {
     "message": "Основно"
@@ -1182,7 +1328,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Prilagođena veličina ikone"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Велике иконе на траци са алаткама"
   },
@@ -1194,7 +1340,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "Gornja ivica"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "Недавне фасцикле"
   },
@@ -1368,7 +1514,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Pretraži poruke"
-  },  
+  },
   "qfGetMail": {
     "message": "Прими поруке"
   },
@@ -1392,10 +1538,10 @@
   },
   "qfMarkAllReadNews": {
     "message": "Означи све вести као прочитане"
-  },   
+  },
   "qfMarkAllReadRecursive": {
     "message": "Означи фасциклу + потфасцикле као прочитане"
-  },    
+  },
   "qfMarkAllRead.next": {
     "message": "Означите фолдер као Прочитано и скочите на следећи непрочитани фолдер"
   },
@@ -1591,11 +1737,10 @@
     "message": "Обновите лиценцу."
   },
   "special-offer-content": {
-    "message": "Надоградите своје функције и уштедите {boldStart} $reduction$ {boldEnd} куповином лиценце {linkStartPro}QuickFolders Pro{linkEnd}! Ова посебна понуда биће доступна до {boldStart} $expirydate$ {boldEnd}. Или изаберите стандардне функције са новом {linkStart}Стандардном лиценцом{linkEnd}.",
+    "message": "Надоградите своје функције и уштедите {boldStart}$reduction${boldEnd} куповином {linkStartPro}QuickFolders Pro лиценце{linkEnd} до {boldStart}$expirydate${boldEnd}. Или изаберите стандардне функције са новом {linkStart}Стандардном лиценцом{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1633,8 +1778,8 @@
     "message": "Када извршите надоградњу са Стандарда, добијате једну пуну годину лиценцног периода од датума куповине без обзира на датум истека ваше претходне лиценце."
   },
   "special-offer-expiry": {
-    "message": "29. априла"
-  },  
+    "message": "30. март"
+  },
   "special-offer-head": {
     "message": "Помозите да $addon$ буде компатибилан",
     "placeholders": {
@@ -1663,7 +1808,7 @@
     }
   },
   "support-suggestion": {
-    "message": "Да би $addonName$ остао функционалан и жив, учините му виталну услугу:",
+    "message": "Да би $addonName$ остао функционалан и ажуран, молимо вас да размотрите подршку:",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -1733,7 +1878,7 @@
     "message": "Детаљни дневник промена прочитајте овде (само на енглеском):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders је направљен компатибилним са новим ESR верзијом 128 Thunderbird-а. [issue 454]{L2}{L1} Побољшали смо читљивост и распоред за новопристиглу пошту и додали опцију за онемогућавање специјалног фонта. [issue 468]{L2}{L1} QuickFolders сада подржава померање више изабраних фолдера са quickMove [issue 475]{L2} {L1} Поправљено: Ctrl+клик на подфолдер сада поново отвара нову картицу.{L2} {L1} Поправљен селектор фајлова који је био покварен у Thunderbird 125 [issue 476] {L2} {L1} Поправљено: quickMove није у потпуности завршио на Thunderbird 128 [issue 480] {L2} {L1} Познат проблем: Верификација лиценци за QuickFolders тренутно не функционише када је лиценца везана за Exchange налог када се приступа преко Owl-а. Ово је вероватно због грешке у веб-екстензијама API-ја.{L2}"
+    "message": "{P1}{boldStart}Промене приступачности{boldEnd}{P2} {P1}Тренутно напорно радим на томе да QuickFolders буде потпуно приступачан за тастатуре и читаоце екрана.{P2}{L1} Подршка за навигацију тастатуром по алатној траци QuickFolders и подешавањима QuickFolders. [issue 552], [issue 555]{L2}{L1} Сада можете додавати QuickFolders табове помоћу тастатуре [issue 550]{L2}{L1} Опција приоритета за означене фасцикле у резултатима quickJump и quickMove [issue 548]{L2}{L1} Нова опција да увек приказујете опције QuickFolders у табу.{L2} {L1} тастатурска пречица за quickJump за отварање фасцикле у новом табу или прозору. {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

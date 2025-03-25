@@ -6,7 +6,6 @@
     "message": "Select account:"
   },
   "active-version-info": {
-    "description": "The boldStart and boldEnd parts will be replaced with html tags",
     "message": "You are now running {boldStart} version $addonVer$ {boldEnd} on Thunderbird $appVer$.",
     "placeholders": {
       "addonVer": {
@@ -21,6 +20,65 @@
   },
   "addon-authors-struggle": {
     "message": "To continue to be useful, Add-on developers now need to fund the resources needed to fix and rewrite so that our users can keep benefiting from the functionality we bring to the table."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ unread messages",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ unread in subfolders",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ total messages",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ total in subfolders",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Remove the 'Customize Icon' command from the folder context menu."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Hide tooltips on tabs"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Prioritize QuickFolders bookmarks in search results."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Show separate item for parent folder in submenu"
+  },
+  "aria.a11underReview": {
+    "message": "We are currently reviewing and improving the accessibility of this page. We are working on making the described functionality more keyboard-friendly and screen reader compatible. Thank you for your patience!."
+  },
+  "aria.colorPicker.background": {
+    "message": "color picker for background"
+  },
+  "aria.colorPicker.font": {
+    "message": "color picker for text"
+  },
+  "aria.configSettings": {
+    "message": "Advanced configuration - for additional settings."
+  },
+  "aria.moreInfo": {
+    "message": "More info"
   },
   "btn-extend-license": {
     "message": "I want to extend my license by one year"
@@ -153,6 +211,69 @@
   "extensions.quickfolders@curious.be.description": {
     "message": "Bookmark your favorite mail folders in Thunderbird."
   },
+  "findRelated.btnAdd": {
+    "message": "Add"
+  },
+  "findRelated.btnDelete": {
+    "message": "Delete"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Update"
+  },
+  "findRelated.btn.label": {
+    "message": "Find related mails"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Find similar mails based on the selected mail and user-defined search patterns"
+  },
+  "findRelated.entries": {
+    "message": "Search Patterns"
+  },
+  "findRelated.menu.configure": {
+    "message": "Configure search patterns…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Find related mails: Pattern Search"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "To use this feature, set up at least one search pattern."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Right-click [Find Related Mails] to select a search pattern. This runs the search and saves its settings for the next time you click the button."
+  },
+  "findRelated.options.title": {
+    "message": "Options"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "'Move to Next mail' button clears the previous search."
+  },
+  "findRelated.searchGroup": {
+    "message": "Search Group (0 for complete match):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Search Pattern:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Title:"
+  },
+  "findRelated.term.subject": {
+    "message": "Subject"
+  },
+  "findRelated.term.sender": {
+    "message": "Sender"
+  },
+  "findRelated.term.recipients": {
+    "message": "Recipients"
+  },
+  "findRelated.term.body": {
+    "message": "Body"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Retrieve search string from:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "What to search in related mail:"
+  },
   "firstName.label": {
     "message": "First Name:"
   },
@@ -222,18 +343,18 @@
     "description": "Shown if license expires more than a year from now",
     "message": "Thank you for recently extending your license or if you have donated. As you have helped to future proof this Add-on, you can simply close this window."
   },
-  "licenseComparison" : {
+  "licenseComparison": {
     "message": "To compare the features of the different licenses, {linkStart}read this list{linkEnd}."
   },
-  "licenseTerms.hide" : {
+  "licenseTerms.hide": {
     "message": "🡇 Continue to License Selection 🡇"
   },
-  "licenseTerms.show" : {
+  "licenseTerms.show": {
     "message": "Show license terms"
   },
   "licenseTypes": {
     "message": "QuickFolders offers two licenses, Standard and Pro; these are necessary to keep up with the changes in the Thunderbird platform and to finance Innovations and repairs of the Add-on. Because changes that potentially break extension functionality are rolled out annually, the license will also be valid for 1 year."
-  },  
+  },
   "licenseWindow.title": {
     "message": "QuickFolders Pro License"
   },
@@ -266,9 +387,9 @@
   },
   "newsHead": {
     "message": "Latest News"
-  },  
+  },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 was first release on the 11th of July. The latest edition of $addonName$ is now compatible. Please visit the full change log in the link below to see possible related issues and how they have been addressed. {P2}",
+    "message": "{P1} The latest edition of $addonName$ is now compatible with Thunderbird v137 and has begun its journey toward improved accessibility for keyboard and screen readers. For detailed documentation, please check the full change log in the link below. {P2}{P1} In maintenance version {boldStart}6.10.1{boldEnd} we also added improved keyboard access to the toolbar with bookmarks and their subfoldermenus and specific options in the accessibility section in advanced settings. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -277,10 +398,10 @@
     }
   },
   "newsSection.license": {
-    "message": "As this work is exclusively funded by the sale of licenses, please consider buying a license or renewing your previous one if you are interested in using QuickFolders in the future."
-  },  
+    "message": "As all work on QuickFolders and free support are funded exclusively by license sales, please consider buying a license or renewing your current one."
+  },
   "ongoing-work": {
-    "message": "The alterations to convert $addonName$ to the new programming model took weeks and were costly. There are many more changes for the next 2022 version. With a complex Add-on like this, expensive work becomes inevitable. Please help us with this.",
+    "message": "To keep $addonName$ in sync with the monthly releases of Thunderbird, we have to constantly check for breakages and upload adapted versions. Please help us with this, once you have tried out the functionality and you are sure that it improves your productivity as well!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -288,12 +409,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "You can order a license anytime directly from the QuickFolders settings on the License page."
+  },
+  "preview": {
+    "message": "Preview Mode"
+  },
   "pricing.section": {
     "message": "To find out your price, please select one of the following options first. This opens a separate browser window where you may complete the purchase in the web shop."
   },
   "pricing.section.hint": {
     "message": "Note: The price varies depending on the license model, country, VAT rate, current discounts or licenses already purchased."
-  },  
+  },
   "pricing.title": {
     "message": "Pricing"
   },
@@ -301,7 +428,7 @@
     "message": "Purchase a license."
   },
   "purchase-heading": {
-    "message": "Buying a License!"
+    "message": "Supporting through a License"
   },
   "qf.accounts": {
     "message": "Accounts"
@@ -315,7 +442,7 @@
       "bookmarkType": {
         "content": "$1"
       }
-    }    
+    }
   },
   "qf.backupAndRestore": {
     "message": "Backup / Restore"
@@ -381,7 +508,7 @@
     "message": "Use the SHIFT key in order to select more than one category on the dropdown."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Focus on message list when changing tabs"
+    "message": "Focus on message list when clicking on tab"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Hide QuickFolders in single message tabs"
@@ -402,7 +529,7 @@
     "message": "Debug Mode"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "Right click this checkbox for advanced debug options"
+    "message": "Click the settings wheel for advanced debug options"
   },
   "qf.checkbox.displaylabel": {
     "message": "Display the 'QuickFolders' label in the toolbar"
@@ -427,7 +554,7 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "Also outline the name (best with dark / colored backgrounds)"
-  },  
+  },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Drag to new Subfolder"
   },
@@ -448,6 +575,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Mark Folder Read (recursive)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Always display options in a tab"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy - Copy mail to any folder with Shortcut:"
@@ -530,9 +660,6 @@
   "qf.checkbox.showRecentTab": {
     "message": "Recent Folders Tab"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Right click for configuration"
-  },
   "qf.checkbox.showSubfolders": {
     "message": "Expand Subfolders in popup menus"
   },
@@ -601,6 +728,9 @@
   },
   "qf.checkbox.usekeyboardshortcutsCTRL": {
     "message": "Use Ctrl instead of Alt"
+  },
+  "configurable.tooltip": {
+    "message": "Click the config wheel for more configuration options"
   },
   "qf.continueFilter.label": {
     "message": "Create Filter…"
@@ -748,6 +878,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Creating Filters"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Add Folder to QuickFolders Toolbar…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Customize Icon…"
   },
@@ -797,10 +930,13 @@
     "message": "Toolbar Background:"
   },
   "qf.label.UncoloredTab": {
-    "message": "Uncolored Tab"
+    "message": "Default Tab Layout"
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Look of (inactive) tabs without a specifically selected color"
+  },
+  "qf.label.accessibility": {
+    "message": "Accessibility"
   },
   "qf.label.appearance": {
     "message": "Appearance"
@@ -888,7 +1024,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Menu font size (0 for default):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Menu Configuration"
   },
@@ -981,7 +1117,7 @@
   },
   "qf.licenseValidation.standard": {
     "message": "Thanks for registering a QuickFolders License - You are helping the Add-on immensely! If you need more features you can always upgrade to the Pro License."
-  },  
+  },
   "qf.loadConfig": {
     "message": "Load Configuration…"
   },
@@ -1048,7 +1184,7 @@
   "qf.menuitem.quickfolders.repairTreeIcons": {
     "message": "Repair Tree Icons"
   },
-  "qf.menuitem.quickfolders.splash" : {
+  "qf.menuitem.quickfolders.splash": {
     "message": "Latest Update News…"
   },
   "qf.menuitem.quickfolders.support": {
@@ -1281,6 +1417,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Switch to Domain License?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Automatically collapse search box."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Escape Key always clears messages list."
   },
@@ -1310,6 +1449,9 @@
   },
   "qf.tab.advanced": {
     "message": "Advanced"
+  },
+  "qf.tab.findRelated": {
+    "message": "Find related mails"
   },
   "qf.tab.general": {
     "message": "General"
@@ -1428,11 +1570,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Current Thread - drag to a QuickFolders tab to move Conversation"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Updates"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "Do not open tab with version history"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Highlight invalid tabs 🧹"
   },
   "qf.youtube.description": {
     "message": "For detailed videos on Thunderbird Add-ons and how to use QuickFolders visit my YouTube channel Thunderbird Daily."
@@ -1569,7 +1714,7 @@
   "qfFolderRepairedMsg": {
     "message": "Folder was repaired:"
   },
-  "qfFolderSearchMessages":{
+  "qfFolderSearchMessages": {
     "message": "Search Messages"
   },
   "qfGetMail": {
@@ -1595,7 +1740,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "Mark Newsgroup Read"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "Mark folder + subfolders Read"
   },
@@ -1710,7 +1855,7 @@
       "tabName": {
         "content": "$1"
       }
-    }    
+    }
   },
   "qfTidyDeadFolders": {
     "message": "This will remove the Tabs that have no valid folders assigned.\nThis sometimes happens if a folder is deleted or moved without QuickFolders being notified."
@@ -1734,34 +1879,34 @@
     "message": "Stop displaying version history after updates?"
   },
   "quickMove.help.head": {
-    "message" : "Help for {1}"
+    "message": "Help for {1}"
   },
   "quickMove.help.head.advanced": {
-    "message" : "Advanced Features"
+    "message": "Advanced Features"
   },
   "quickMove.help.l1a": {
-    "message" : "Type the start of a folder name or words in it, delimited by space."
-  }, 
+    "message": "Type the start of a folder name or words in it, delimited by space."
+  },
   "quickMove.help.l1b": {
-    "message" : "The following characters are regarded as word boundaries and don't need to be typed:"
-  }, 
+    "message": "The following characters are regarded as word boundaries and don't need to be typed:"
+  },
   "quickMove.help.l2a": {
-    "message" : "Type {1} for entering grandparent/parent/searched folder."
-  }, 
+    "message": "Type {1} for entering grandparent/parent/searched folder."
+  },
   "quickMove.help.l2b": {
-    "message" : "The first 2 letters of any parent are usually sufficient. You can also create new subfolders with this syntax."
-  }, 
+    "message": "The first 2 letters of any parent are usually sufficient. You can also create new subfolders with this syntax."
+  },
   "quickMove.help.l3a": {
-    "message" : "Type {1} for skipping any folders in between."
-  }, 
+    "message": "Type {1} for skipping any folders in between."
+  },
   "quickMove.help.l3b": {
-    "message" : "This is useful for deeper, more complicated or unknown folder hierarchies."
+    "message": "This is useful for deeper, more complicated or unknown folder hierarchies."
   },
   "quickMove.help.l4a": {
-    "message" : "Type {1} to get a list of folders that were entered most recently. The number of results depends on your license level."
-  }, 
+    "message": "Type {1} to get a list of folders that were entered most recently. The number of results depends on your license level."
+  },
   "quickMove.help.advanced": {
-    "message" : "More advanced functions such as keyboard shortcuts to go to a folder / moving mail or excluding folders from search results can be configured on the QuickFolders Pro tab. To access these and other premium features, get a Pro license and support the future of QuickFolders."
+    "message": "More advanced functions such as keyboard shortcuts to go to a folder / moving mail or excluding folders from search results can be configured on the QuickFolders Pro tab. To access these and other premium features, get a Pro license and support the future of QuickFolders."
   },
   "quickMove.singleMessage.goNext": {
     "message": "Display next mail after moving current one"
@@ -1774,6 +1919,9 @@
   },
   "quickfolders.findFolder.placeHolder": {
     "message": "folder name"
+  },
+  "quickfolders.findFolder.help": {
+    "message": "help with search"
   },
   "quickfolders.quickMove.menu.cancel": {
     "message": "Cancel quickMove"
@@ -1800,7 +1948,7 @@
     "message": "New Subfolder…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "Skip"
+    "message": "Skip unread mails"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Mail copied to folder {2};{1} mails copied to folder {2}"
@@ -1812,7 +1960,7 @@
     "message": "Renew your license."
   },
   "special-offer-content": {
-    "message": "Upgrade your features and save {boldStart}$reduction${boldEnd} by buying a {linkStartPro}QuickFolders Pro license{linkEnd}! This special offer will be available until {boldStart}$expirydate${boldEnd}. Or choose the standard functions with the new {linkStart}Standard License{linkEnd}.",
+    "message": "Upgrade your features and save {boldStart}$reduction${boldEnd} when buying a {linkStartPro}QuickFolders Pro license{linkEnd} until {boldStart}$expirydate${boldEnd}. Or choose the standard functions with the new {linkStart}Standard License{linkEnd}.",
     "placeholders": {
       "expirydate": {
         "content": "$1"
@@ -1835,7 +1983,7 @@
         "example": "50%"
       }
     }
-  },   
+  },
   "special-offer-upgrade": {
     "message": "Upgrade now from QuickFolders Standard to Pro and save {boldStart}$reduction${boldEnd}! This special offer will be available until {boldStart}$expirydate${boldEnd}.",
     "placeholders": {
@@ -1847,13 +1995,13 @@
         "example": "50%"
       }
     }
-  },  
+  },
   "special-offer-upgrade-condition": {
     "message": "When you upgrade from Standard, you get one full year's license term from the purchase date regardless of the expiry date of your previous license."
   },
   "special-offer-expiry": {
-    "message": "April 29th"
-  }, 
+    "message": "March 30th"
+  },
   "special-offer-head": {
     "message": "Help keep $addon$ compatible",
     "placeholders": {
@@ -1882,11 +2030,11 @@
     }
   },
   "support-suggestion": {
-    "message": "So that $addonName$ stays functional and alive, please do it a vital favor:",
+    "message": "To keep $addonName$ functional and up to date, please consider supporting it:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1958,7 +2106,7 @@
     "message": "Read the detailed change log here (English only):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders was made compatible with Thunderbird's brand new ESR version 128. [issue 454]{L2}{L1} We improved readability and layout for newly arrived mail and added an option to disable its special font. [issue 468]{L2}{L1} QuickFolders now supports moving multiple selected folders with quickMove [issue 475]{L2} {L1} Fixed: Ctrl+click on a subfolder now opens a new tab again.{L2} {L1} Fixed file picker which was broken in Thunderbird 125 [issue 476] {L2} {L1} Fixed: quickMove didn't fully complete on Thunderbird 128 [issue 480] {L2} {L1} Known Issue: The verification of QuickFolders licenses currently doesn't work when the license is bound to an exchange account when it is accessed using Owl. This is likely due to a bug in the web extensions API.{L2}"
+    "message": "{P1}{boldStart}Accessibility Changes{boldEnd}{P2} {P1}I am currently working hard to make QuickFolders fully accessible to keyboard and screen readers.{P2}{L1} Support keyboard navigation of the QuickFolders toolbar and QuickFolders settings. [issue 552], [issue 555]{L2}{L1} You can now add QuickFolders Tabs through keyboard [issue 550]{L2}{L1} Priority option for bookmarked folders in quickJump and quickMove results [issue 548]{L2}{L1} New option to always display QuickFolders Options in a tab.{L2} {L1} quickJump accelerator key to open Folder in a new tab or window. {L2} {L1} Added Greek and Slovak translations for onboarding and licensing; User interface translation may follow in a future update.{L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

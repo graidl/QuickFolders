@@ -28,7 +28,7 @@ QuickFolders.FilterWorker = {
 	* 
 	* @param {bool} start or stop filter mode
 	*/  
-	toggle_FilterMode: function(active) {
+	toggle_FilterMode: async function(active) {
     function removeOldNotification(box, active, id) {
       if (!active && box) {
         let item = box.getNotificationWithValue(id);
@@ -47,7 +47,7 @@ QuickFolders.FilterWorker = {
 		
 		if (!isQuickFilters) { // if quickFilters is installed, we omit all notifications and leave it to that Add-on to handle
       QuickFolders.FilterWorker.FilterModeLegacy = true;
-      if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) { // Tb 68
+      if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) { 
         notifyBox = specialTabs.msgNotificationBar;
       }
       if (notifyBox) {
@@ -83,44 +83,21 @@ QuickFolders.FilterWorker = {
             }
           ];
 					
-				
-          if (notifyBox.shown) { // new notification format (Post Tb 99)
-            notifyBox.appendNotification( 
-              notificationKey, // "String identifier that can uniquely identify the type of the notification."
-              {
-                priority: notifyBox.PRIORITY_INFO_LOW,
-                label: theText,
-                eventCallback: eventType => { util.onCloseNotification(eventType, notifyBox, notificationKey); } 
-              },
-              nbox_buttons // no buttons
-            );
-          }
-          else {
-            notifyBox.appendNotification(theText, 
-                notificationKey , 
-                "chrome://quickfolders/content/skin/ico/filterTemplate.png" , 
-                notifyBox.PRIORITY_INFO_LOW, 
-                  nbox_buttons,
-                  eventType => { util.onCloseNotification(eventType, notifyBox, notificationKey); } // eventCallback
-            ); 
-          }
-							
-				}
-				else {
-					// fallback for systems that do not support notification (currently: SeaMonkey)
-					let check = {value: false};   // default the checkbox to true  
-						
-					let result = Services.prompt.alertCheck(null, title, theText, dontShow, check);
-					if (check.value==true)
-						QuickFolders.FilterWorker.showMessage(false);
+					await notifyBox.appendNotification( 
+						notificationKey, // "String identifier that can uniquely identify the type of the notification."
+						{
+							priority: notifyBox.PRIORITY_INFO_LOW,
+							label: theText,
+							eventCallback: eventType => { util.onCloseNotification(eventType, notifyBox, notificationKey); } 
+						},
+						nbox_buttons // no buttons
+					);
 				}
 			}
-		}
-    else {
+		} else {
       if (typeof window.quickFilters.isNewAssistantMode == 'undefined') {
         QuickFolders.FilterWorker.FilterModeLegacy = true;
-      }
-      else {
+      } else {
         // setting this flag to false - avoids calling createFilter explicitely and leaves it to the 
         // new MsgFolderListener.msgsMoveCopyCompleted handler...
         QuickFolders.FilterWorker.FilterModeLegacy = !(window.quickFilters.isNewAssistantMode);
@@ -130,15 +107,9 @@ QuickFolders.FilterWorker = {
 		QuickFolders.FilterWorker.FilterMode = active;
 		
     /* Configure Optional buttons on Toolbar */
-		if (QI.CogWheelPopupButton) {
-			QI.CogWheelPopupButton.collapsed = active || !prefs.isShowToolIcon;
-		}
-    if (QI.ReadingListButton) {
-      QI.ReadingListButton.collapsed = !prefs.isShowReadingList;
-		}
-		if (QI.FilterToggleButton){
-			QI.FilterToggleButton.collapsed = !active;
-		}
+		QI.showElement(QI.CogWheelPopupButton, prefs.isShowToolIcon && !active);
+		QI.showElement(QI.ReadingListButton, prefs.isShowReadingList);
+		QI.showElement(QI.FilterToggleButton, active);
 		if (QI.CategoryBox) {
 			QI.CategoryBox.setAttribute('mode', active ? 'filter' : '');
 		}
@@ -152,15 +123,16 @@ QuickFolders.FilterWorker = {
 			// tidy up notifications
 			if (!active && notifyBox) {
 				let item = notifyBox.getNotificationWithValue(notificationKey);
-				if(item)
+				if(item) {
 					notifyBox.removeNotification(item, true);
+				}
 			}
 		}
 			
 		// sync with quickFilters
 		if (isQuickFilters) {
 			if (active != window.quickFilters.Worker.FilterMode) {
-				window.quickFilters.Worker.toggleFilterMode(active);
+				await window.quickFilters.Worker.toggleFilterMode(active);
 				if (!active && notifyBox) {
 					let item = notifyBox.getNotificationWithValue("quickFilters-filter");
 					if(item)
@@ -242,10 +214,16 @@ QuickFolders.FilterWorker = {
 	
   // folder is the target folder - we might also need the source folder
 	createFilterQF: async function(sourceFolder, targetFolder, messageList, isCopy) {
-		let Ci = Components.interfaces,
-        msg,
+		let msg,
         util = QuickFolders.Util;
-    var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
+		var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
+		var ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
+
+		var { MailServices } =
+			 ESM
+				? ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs")
+				: ChromeUtils.import("resource:///modules/MailServices.jsm");
+
 		function getMailKeyword(subject) {
 			let topicFilter = subject,
 			    left,right;
@@ -588,7 +566,7 @@ QuickFolders.FilterWorker = {
   // [legacy] direct call of filter creation - but only applies with quickFilters 5.6 and older
   // where isNewAssistantMode is not defined (or false)
   // going forward this will be handled by quickFilters.MsgFolderListener.msgsMoveCopyCompleted instead.
-	createFilterAsync: async function createFilterAsync(sourceFolder, targetFolder, messageList, isCopy, isSlow) {
+	createFilterAsync: async function (sourceFolder, targetFolder, messageList, isCopy, isSlow) {
     let util = QuickFolders.Util;
     util.logDebugOptional ("filters", "createFilterAsync()");
 		if (QuickFolders.win.quickFilters && QuickFolders.win.quickFilters.Worker) {

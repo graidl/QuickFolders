@@ -290,8 +290,12 @@ QuickFolders.FilterList = {
     let reorderUpButton = document.getElementById("reorderUpButton"),
         reorderDownButton = document.getElementById("reorderDownButton"),
         runFiltersButton =  document.getElementById("runFiltersButton");
-    QuickFolders.Interface.setEventAttribute(reorderUpButton, "oncommand", "QuickFolders.FilterList.onUp(event);");
-    QuickFolders.Interface.setEventAttribute(reorderDownButton, "oncommand", "QuickFolders.FilterList.onDown(event);");
+		QuickFolders.Interface.addUniqueEventListener(reorderUpButton, "command", (event) =>
+			QuickFolders.FilterList.onUp(event)
+		);
+		QuickFolders.Interface.addUniqueEventListener(reorderDownButton, "command", (event) =>
+			QuickFolders.FilterList.onDown(event)
+		);
     
     // find the log button (first button in hbox) and move it down
     let filterLogButton = dropDown.parentNode.getElementsByTagName("button")[0];
@@ -344,7 +348,6 @@ QuickFolders.FilterList = {
 	} ,
 	
 	rebuildFilterList: function() {
-		const util = QuickFolders.Util;
     rebuildFilterList(gCurrentFilterList);
 		this.updateCountBox();
 	} ,
@@ -362,40 +365,21 @@ QuickFolders.FilterList = {
 			return;
 		}
 
-		let rows = this.getListElementCount(filterList); 
-		
+		let rows = this.getListElementCount(filterList);		
 		for (let i = rows - 1; i>=0; i--){
-			let matched = true, item, title;
-			 // SeaMonkey (Postbox) vs Thunderbird - treeview vs listbox
-			if (filterList.nodeName == 'tree') 
-			{
-				// SeaMonkey + Postbox
-				item = getFilter(i); // SM: defined in FilterListDialog.js (SM only)
-				title = item.filterName;
-				if (title.toLocaleLowerCase().indexOf(keyWord) == -1){
-					matched = false;
-					this.gFilterTreeView().performActionOnRow("delete", i);
-					filterList.boxObject.invalidateRow(i);
-					filterList.boxObject.rowCountChanged(i + 1, -1);
-				}
+			let matched = true;
+			const item = filterList.getItemAtIndex(i);
+			const title = item.firstChild.getAttribute("label");
+			if (!title.toLocaleLowerCase().includes(keyWord)) {
+				matched = false;
+				filterList.removeChild(item);
 			}
-			else {
-				// Thunderbird
-				item = filterList.getItemAtIndex(i);
-				title = item.firstChild.getAttribute("label");
-				if (title.toLocaleLowerCase().indexOf(keyWord) == -1) {
-					matched = false;
-					filterList.removeChild(item);
-				}
-				
-			}
-			if (matched)
+			if (matched) {
 				QuickFolders.Util.logDebugOptional("filters", "matched filter: " + title);
+			}				
 		}
 		this.updateCountBox();
-		if (focusSearchBox)
-			searchBox.focus();
-
+		if (focusSearchBox) searchBox.focus();
 	} 
 	
 	

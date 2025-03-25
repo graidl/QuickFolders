@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "アカウント選択:"
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "引き続き有用であるために、アドオン開発者は、ユーザーが提供する機能の恩恵を受け続けることができるように、修正と書き換えに必要なリソースに資金を提供する必要があります。"
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ 件の未読メッセージ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "サブフォルダー内の未読: $count$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "合計 $count$ 件のメッセージ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "サブフォルダー内の合計: $count$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "フォルダーのコンテキストメニューから 'アイコンをカスタマイズ' コマンドを削除する。"
+  },
+  "accessibility.hideTooltips": {
+    "message": "タブのツールチップを非表示にする"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "検索結果で QuickFolders のブックマークを優先表示する。"
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "サブメニューに親フォルダの別個のアイテムを表示"
+  },
+  "aria.a11underReview": {
+    "message": "現在、このページのアクセシビリティを確認および改善しています。記載された機能をキーボードやスクリーンリーダーにより対応できるように改善しています。ご協力ありがとうございます！"
+  },
+  "aria.colorPicker.background": {
+    "message": "背景用のカラーピッカー"
+  },
+  "aria.colorPicker.font": {
+    "message": "テキスト用のカラーピッカー"
+  },
+  "aria.configSettings": {
+    "message": "詳細設定 - 追加の設定を行うにはこちら。"
+  },
+  "aria.moreInfo": {
+    "message": "詳細情報"
   },
   "btn-extend-license": {
     "message": "ライセンスを 1 年延長します"
@@ -133,6 +195,69 @@
   "firstName.label": {
     "message": "名:"
   },
+  "findRelated.btnAdd": {
+    "message": "追加"
+  },
+  "findRelated.btnDelete": {
+    "message": "削除"
+  },
+  "findRelated.btnUpdate": {
+    "message": "更新"
+  },
+  "findRelated.btn.label": {
+    "message": "関連メールを探す"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "選択したメールとユーザー定義の検索パターンに基づいて類似メールを検索"
+  },
+  "findRelated.entries": {
+    "message": "検索パターン"
+  },
+  "findRelated.menu.configure": {
+    "message": "検索パターンを設定…"
+  },
+  "findRelated.prompt.title": {
+    "message": "関連メールを探す: パターン検索"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "この機能を使用するには、少なくとも1つの検索パターンを設定する必要があります。"
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "[関連するメールを検索]を右クリックして検索パターンを選択します。これにより検索が実行され、次回ボタンをクリックしたときの設定が保存されます。"
+  },
+  "findRelated.options.title": {
+    "message": "オプション"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "'次のメールへ移動'ボタンは現在の検索をクリアします。"
+  },
+  "findRelated.searchGroup": {
+    "message": "検索グループ（完全一致は0）："
+  },
+  "findRelated.searchPattern": {
+    "message": "検索パターン："
+  },
+  "findRelated.term.menutitle": {
+    "message": "タイトル："
+  },
+  "findRelated.term.subject": {
+    "message": "件名"
+  },
+  "findRelated.term.sender": {
+    "message": "送信者"
+  },
+  "findRelated.term.recipients": {
+    "message": "受信者"
+  },
+  "findRelated.term.body": {
+    "message": "本文"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "検索文字列を取得する場所："
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "関連メールで検索する内容："
+  },
   "freeLicense": {
     "message": "QuickFolders プロジェクトに最近ご寄付いただいた方や開発に貢献 (翻訳やパッチ提供) していただいている方は、無料ライセンスキーの取得資格があります。QuickFolders オプションのサポートタブからお問い合わせください。"
   },
@@ -188,7 +313,7 @@
   },
   "keyshortcuts.news": {
     "message": "現在、Thunderbird はこれらを組み込みショートカットとして使用していますが、アドオン tbkeys lite を使用してそれらを解放することができます。詳細については (?) ボタンをクリックしてください："
-  },  
+  },
   "lastName.label": {
     "message": "姓:"
   },
@@ -245,7 +370,7 @@
     "message": "最新ニュース"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128は7月11日に初めてリリースされました。 $addonName$の最新バージョンは現在互換性があります。 以下のリンクで完全な変更履歴を確認し、関連する問題とその対処方法をご覧ください。 {P2}",
+    "message": "{P1} 最新の $addonName$ バージョンは Thunderbird v137 と互換性があり、キーボードとスクリーンリーダーのアクセシビリティ向上に向けた取り組みが始まりました。詳細なドキュメントについては、以下のリンクで変更履歴を確認してください。 {P2}{P1} メンテナンスバージョン {boldStart}6.10.1{boldEnd} では、ブックマークとそのサブメニューのツールバーへのキーボードアクセス改善や、詳細設定のアクセシビリティセクションに特定のオプションを追加しました。 {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -254,10 +379,10 @@
     }
   },
   "newsSection.license": {
-    "message": "この作業は独占的に資金提供されています。 ライセンスの販売により、将来的に QuickFolders を使用することに関心がある場合は、ライセンスを購入するか、以前のライセンスを更新することを検討してください。"
+    "message": "QuickFoldersのすべての作業と無料サポートはライセンス販売のみによって資金提供されていますので、ライセンスを購入するか、現在のライセンスを更新することを検討してください。"
   },
   "ongoing-work": {
-    "message": "$addonName$を新しいプログラミングモデルに変換するための変更には数週間かかり、費用がかかりました。 次の2022バージョンにはさらに多くの変更があります。 このような複雑なアドオンを使用すると、コストのかかる作業が避けられなくなります。 これで私たちを助けてください。",
+    "message": "Thunderbirdの月次リリースに$addonName$を対応させるため、常に問題をチェックし、適応したバージョンをアップロードする必要があります。この機能を試して、生産性の向上を実感した後に、ご支援をお願いいたします！",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -265,12 +390,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "QuickFoldersの設定内のライセンスページから、いつでもライセンスを購入できます。"
+  },
+  "preview": {
+    "message": "プレビューモード"
+  },
   "pricing.section": {
     "message": "価格を確認するには、まず次のオプションのいずれかを選択してください。 これにより、別のブラウザ ウィンドウが開き、ウェブ ショップでの購入を完了することができます。"
   },
   "pricing.section.hint": {
     "message": "注: 価格は、ライセンス モデル、国、VAT 率、現在の割引、または購入済みのライセンスによって異なります。"
-  },  
+  },
   "pricing.title": {
     "message": "価格"
   },
@@ -278,7 +409,7 @@
     "message": "ライセンスを購入する。"
   },
   "purchase-heading": {
-    "message": "ライセンスを購入する！"
+    "message": "ライセンスによる支援"
   },
   "qf.accounts": {
     "message": "アカウント"
@@ -293,7 +424,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "復元する"
   },
@@ -355,7 +486,7 @@
     "message": "ドロップダウン上で SHIFT キーを押して複数のカテゴリを選択します。"
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "タブの変更時にメッセージリストをフォーカスする"
+    "message": "タブをクリックするとメッセージリストにフォーカス"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "単一のメッセージタブでQuickFoldersを非表示にする"
@@ -373,7 +504,7 @@
     "message": "デバッグモード"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "このチェックボックスを右クリックすると詳細デバッグオプションを表示します"
+    "message": "詳細なデバッグオプションを表示するには設定ホイールをクリックしてください"
   },
   "qf.checkbox.displaylabel": {
     "message": "ツールバーに 'QuickFolders' ラベルを表示する"
@@ -419,6 +550,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "フォルダを既読にする（再帰的）"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "オプションを常にタブで表示する"
   },
   "qf.checkbox.quickCopy": {
     "message": "クイックコピー - ショートカットキーで任意のフォルダにメールをコピーする:"
@@ -498,8 +632,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "[最近のフォルダ]タブ"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "右クリックで設定を開きます"
+  "configurable.tooltip": {
+    "message": "設定ホイールをクリックして、さらに構成オプションを表示します"
   },
   "qf.checkbox.showSubfolders": {
     "message": "ポップアップメニューにサブフォルダを展開する"
@@ -698,6 +832,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "フィルタ作成"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "フォルダーをQuickFoldersツールバーに追加…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "アイコンをカスタマイズ…"
   },
@@ -748,6 +885,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "タブに特定の色を設定しません"
+  },
+  "qf.label.accessibility": {
+    "message": "アクセシビリティ"
   },
   "qf.label.appearance": {
     "message": "外観"
@@ -835,7 +975,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "メニューフォントサイズ（0 はデフォルト）："
-  },  
+  },
   "qf.label.menus": {
     "message": "メニュー設定"
   },
@@ -937,7 +1077,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "ライセンスのステータスを確認…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "無効なタブを削除する"
   },
@@ -1179,6 +1319,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "ドメインライセンスに切り替えますか？"
   },
+  "qf.quickMove.collapse": {
+    "message": "検索ボックスを自動的に折りたたみます。"
+  },
   "qf.quickMove.escapeClears": {
     "message": "Escキーはメッセージリストをクリアします。"
   },
@@ -1205,6 +1348,9 @@
   },
   "qf.tab.advanced": {
     "message": "詳細"
+  },
+  "qf.tab.findRelated": {
+    "message": "関連するメールを検索"
   },
   "qf.tab.general": {
     "message": "一般"
@@ -1268,7 +1414,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "上の余白"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "最近開いたフォルダ"
   },
@@ -1317,11 +1463,14 @@
   "qf.tooltip.threadIcon": {
     "message": "現在のスレッド - スレッドを QuickFolders タブへドラッグして移動できます"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "アップデート"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "バージョン履歴のあるタブを開かない"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "無効なタブを強調表示 🧹"
   },
   "qf.youtube.description": {
     "message": "Thunderbird アドオンと QuickFolders の使い方についての説明動画は、私の YouTube チャンネル、Thunderbird Daily でご覧ください。"
@@ -1436,7 +1585,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "メッセージを検索"
-  },  
+  },
   "qfInsertLineBreak": {
     "message": "改行を挿入"
   },
@@ -1454,7 +1603,7 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "フォルダー + サブフォルダーに既読のマークを付ける"
-  },     
+  },
   "qfMarkAllRead.next": {
     "message": "フォルダを既読としてマークし、次の未読フォルダにジャンプ"
   },
@@ -1638,7 +1787,7 @@
     "message": "新しいサブフォルダ…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "スキップ"
+    "message": "未読メールをスキップ"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "{1} 通のメールを {2} フォルダへコピーしました"
@@ -1650,11 +1799,10 @@
     "message": "ライセンスを更新する。"
   },
   "special-offer-content": {
-    "message": "ライセンスを選択機能をアップグレードし、{linkStartPro}QuickFolders Pro{linkEnd}ライセンスを購入して{boldStart} $reduction$ {boldEnd}を節約してください。 この特別オファーは、{boldStart} $expirydate$ {boldEnd}までご利用いただけます。 または、新しい{linkStart}標準ライセンス{linkEnd}で標準機能を選択します。",
+    "message": "機能をアップグレードして、{boldStart}$reduction${boldEnd} を節約し、{linkStartPro}QuickFolders Proライセンス{linkEnd}を{boldStart}$expirydate${boldEnd}まで購入してください。 または、新しい{linkStart}スタンダードライセンス{linkEnd}で標準機能を選択できます。",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1692,9 +1840,8 @@
     "message": "Standardからアップグレードすると、以前のライセンスの有効期限に関係なく、購入日から1年間のライセンス期間が与えられます。"
   },
   "special-offer-expiry": {
-    "message": "4月29日"
+    "message": "3月30日"
   },
-    
   "special-offer-head": {
     "message": "$addon$の互換性を維持するのに役立ちます",
     "placeholders": {
@@ -1723,11 +1870,11 @@
     }
   },
   "support-suggestion": {
-    "message": "$addonName$ が機能し、存続できるように、重要なお願いがあります。",
+    "message": "$addonName$を機能させ、最新の状態に保つために、サポートを検討してください：",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1799,8 +1946,8 @@
     "message": "ここで詳細な変更ログを読んでください（英語のみ）："
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders は Thunderbird の新しい ESR バージョン 128 と互換性があります。 [issue 454]{L2}{L1} 新着メールの読みやすさとレイアウトを改善し、特殊フォントを無効にするオプションを追加しました。 [issue 468]{L2}{L1} QuickFolders は、quickMove を使用して複数の選択したフォルダーを移動することをサポートするようになりました [issue 475]{L2} {L1} 修正: サブフォルダーを Ctrl+クリックすると、新しいタブが再び開きます。{L2} {L1} Thunderbird 125 で壊れていたファイル ピッカーを修正しました [issue 476] {L2} {L1} 修正: Thunderbird 128 で quickMove が完全に完了しませんでした [issue 480] {L2} {L1} 既知の問題: QuickFolders ライセンスの検証は、ライセンスが Owl を使用してアクセスされる Exchange アカウントにバインドされている場合、現在機能しません。 これは、おそらく Web 拡張機能 API のバグが原因です。{L2}"
-  }, 
+    "message": "{P1}{boldStart}アクセシビリティの変更{boldEnd}{P2} {P1}現在、QuickFoldersをキーボードとスクリーンリーダーに完全に対応させるために一生懸命取り組んでいます。{P2}{L1} QuickFoldersツールバーとQuickFolders設定でのキーボードナビゲーションをサポート。 [issue 552], [issue 555]{L2}{L1} キーボードでQuickFoldersタブを追加できるようになりました [issue 550]{L2}{L1} quickJumpおよびquickMoveの結果でブックマークされたフォルダーの優先順位オプション [issue 548]{L2}{L1} QuickFoldersのオプションを常にタブに表示する新しいオプション.{L2} {L1} 新しいタブまたはウィンドウでフォルダーを開くためのquickJumpアクセラレータキー。 {L2}"
+  },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "$addonName$ へようこそ",

@@ -19,17 +19,27 @@ const activateTab = (event) => {
   });
   Array.from(tabs).forEach(button => {
     button.classList.remove("active");
+    button.parentElement.removeAttribute("aria-selected");
   });
+  
 
   const { target: { value: activeTabSheetId = "" } } = event;
   if (activeTabSheetId) {
     document.getElementById(activeTabSheetId).classList.add("active");
     btn.classList.add("active");
+    btn.parentElement.setAttribute("aria-selected", true); // li
     // store last selected tab
-    browser.LegacyPrefs.setPref("extensions.quickfolders.lastSelectedOptionsTab", btn.getAttribute("tabNo"));
+    browser.LegacyPrefs.setPref(
+      "extensions.quickfolders.lastSelectedOptionsTab",
+      btn.getAttribute("tabId")
+    );
   }
 }
 
+const LEGACY_SETTINGS_ROOT = "extensions.quickfolders.";
+function legacyPrefPath(setting) {
+  return LEGACY_SETTINGS_ROOT + setting;
+}
 
 /**
  * Add a handler for communication with other parts of the extension,
@@ -84,10 +94,17 @@ function sanitizeCSS(el) {
 var licenseInfo;
 async function initLicenseInfo() {
   licenseInfo = await messenger.runtime.sendMessage({command:"getLicenseInfo"});
-  document.getElementById("txtLicenseKey").value = licenseInfo.licenseKey;
+  const licenseTxt = document.getElementById("txtLicenseKey");
+  licenseTxt.value = licenseInfo.licenseKey;
+  QuickFolders.Options.updateAriaLicenseLabel(licenseTxt);
   
   if (licenseInfo.licenseKey) {
     await validateLicenseInOptions(true);
+    QuickFolders.Options.initStandardFeatureLabels(licenseInfo.isValid); // any license key.
+  } else {
+    // add the [pro] icon to features that are restricted
+    QuickFolders.Options.enableProFeatureLabels(false);
+    QuickFolders.Options.initStandardFeatureLabels(false);
   }
   
   // add an event listener for changes:
@@ -128,12 +145,17 @@ for (let colorpicker of document.querySelectorAll("input[type=color]")) {
         QuickFolders.Options.colorPickerTranslucent.call(QuickFolders.Options, colorpicker);
       } );
     }
+    continue;
   }
-  else {
-    colorpicker.addEventListener("input", function() { // was "input"
-      QuickFolders.Options.styleUpdate(name, style, colorpicker.value, colorpicker.getAttribute("previewLabel"));
-    } );
-  }
+
+  colorpicker.addEventListener("input", function() { // was "input"
+    QuickFolders.Options.styleUpdate(
+      name,
+      style,
+      colorpicker.value,
+      colorpicker.getAttribute("previewLabel") || colorpicker.getAttribute("aria-labelledby")
+    );
+  } );
 }
 
 // all dropdowns that end with "paletteType"
@@ -269,6 +291,9 @@ customBackground.addEventListener("blur", async (event) => {
 
 // add bool preference reactions
 for (let chk of document.querySelectorAll("input[type=checkbox]")) {
+  if (chk.classList.contains("manual")) {
+    continue; // checkboxes without data binding
+  }
   let dataPref = chk.getAttribute("data-pref-name").replace("extensions.quickfolders.","");
   switch (dataPref) {
     case "showShortcutNumber":
@@ -288,6 +313,7 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
     case "showQuickMove":
     case "bookmarks.showButton":
     case "showRecentTab":
+    case "currentFolderBar.showFindRelated":
     case "currentFolderBar.showRecentButton":
     case "currentFolderBar.navigation.showButtons":
     case "currentFolderBar.folderNavigation.showButtons":
@@ -307,6 +333,7 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
         QuickFolders.Options.toggleBoolPreference(chk);
       });
       break;
+    case "currentFolderBar.skipUnreadFolder":
     case "currentFolderBar.iconcolor.custom": // fall-through
     case "currentFolderBar.background.lightweight":
       chk.addEventListener("change", async (event) => {
@@ -390,26 +417,42 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
     case "quickMove.useHotkey":
       filterConfig="quickfolders.quickMove"; retVal=false;
       break;
+    case "currentFolderBar.showFindRelated":
+      filterConfig="quickfolders.findRelated"; retVal=false;
+      break;
   }
+  const isDebug = QuickFolders.Preferences.isDebug;
   
   if (filterConfig) {
-    // add right-click event to containing label
-    let eventNode = chk.parentNode.querySelector(".configSettings");
+    // add click event to associated config button
+    let eventNode = chk.parentNode.parentElement.querySelector(".configSettings");
     let eventType;
     if (eventNode) {
       eventType = "click";
     } else {
+      // add right-click event to containing label
       eventNode = chk.parentNode;
       eventType = "contextmenu";
     }
     eventNode.addEventListener(eventType, async(event) =>  {
+      if (isDebug) debugger;
       event.preventDefault();
       event.stopPropagation();
-      await dispatchAboutConfig(filterConfig, true, true);
+      // 
+      switch(filterConfig) {
+        case "quickfolders.findRelated":
+          const btn = document.querySelector("#QuickFolders-Options-Tabbox button[tabId='findRelated']");
+          btn.click();
+          break;
+        default:
+          await dispatchAboutConfig(filterConfig, true, true);
+      }
       if (null!=retVal) return retVal;
     });
   }
 }
+
+QuickFolders.Options.configureRelatedTab();
 
 // we cannot transmit the element, so removing the first parameter
 async function dispatchAboutConfig(filter, readOnly, updateUI=false) {
@@ -505,27 +548,27 @@ document.getElementById("btnSaveConfig").addEventListener("click", async (event)
      
 document.getElementById("btnLoadConfig").addEventListener("click", async (event) => {
   // legacy code - moved to experiment api (utilities)
-  let config = await messenger.Utilities.loadConfig();  
-  if (config) {
-    const colorpickers = Array.from(document.querySelectorAll("input[type=color]"));      
-    for (let i=0; i<config.length; i++) {
-      let item = config[i];
-      // { key: it.getAttribute("data-pref-name"), val: value, originalId: it.getAttribute("preference") }
-      if (item.key) {
-        await browser.LegacyPrefs.setPref(item.key, item.val);
-      }
-      else if (item.elementInfo) {
-        let colPick = colorpickers.find(e => e.getAttribute("elementInfo") == item.elementInfo);
-        if (colPick) {
-          colPick.value = item.val;
-          let {name, style, label} = QuickFolders.Options.getColorPickerVars(colPick.id);
-          QuickFolders.Options.styleUpdate(name, style, item.val, colPick.getAttribute("previewLabel"));
-        }
+  const config = await messenger.Utilities.loadConfig();  
+  if (!config) { return; }
+  const colorpickers = Array.from(document.querySelectorAll("input[type=color]"));      
+  for (let i=0; i<config.length; i++) {
+    const item = config[i];
+    // { key: it.getAttribute("data-pref-name"), val: value, originalId: it.getAttribute("preference") }
+    if (item.key) {
+      await browser.LegacyPrefs.setPref(item.key, item.val);
+    }
+    else if (item.elementInfo) {
+      let colPick = colorpickers.find(e => e.getAttribute("elementInfo") == item.elementInfo);
+      if (colPick) {
+        colPick.value = item.val;
+        let {name, style, label} = QuickFolders.Options.getColorPickerVars(colPick.id);
+        QuickFolders.Options.styleUpdate(name, style, item.val, 
+          colPick.getAttribute("previewLabel") || colPick.getAttribute("aria-labelledby"));
       }
     }
-    await loadPrefs();
-    QuickFolders.Options.initPreviewTabStyles();
   }
+  await loadPrefs();
+  QuickFolders.Options.initPreviewTabStyles();  
 });
 
 
@@ -546,6 +589,18 @@ themeSelector.addEventListener("change", async (event) => {
   let themeId = event.target.value;
   QuickFolders.Options.selectTheme(window.document, themeId, true); //.bind(QuickFolders.Options);
   // QuickFolders.Options.updateMainWindow();
+});
+
+
+document.getElementById("quickHelpHeading").addEventListener("focus", function () {
+  // Make sure the live region message is announced when the tab is focused
+  const notification = document.getElementById("quickHelpNotification");
+  // Make the notification visible for screen readers
+  notification.style.visibility = "visible";
+
+  setTimeout(function () {
+    notification.style.visibility = "hidden"; // Move it off-screen again after the readout
+  }, 3000); // Keep it visible for the screen reader to announce
 });
 
 
@@ -594,7 +649,7 @@ async function savePref(event) {
 
 
 async function loadPrefs() {
-  console.log("loadPrefs");
+  QuickFolders.Util.logDebug("loadPrefs() ...");
   // use LegacyPrefs
 	const prefElements = Array.from(document.querySelectorAll("[data-pref-name]"));
 	for (let element of prefElements) {
@@ -652,15 +707,14 @@ async function loadPrefs() {
 	}  
 }
 
-
 // preselect the correct tab.
 // force a mode "helpOnly" "supportOnly" "licenseKey"
+// change selectedTab from numeral to string!!
 async function preselectTab(mode=null) {
-  let selectOptionsPane = await browser.LegacyPrefs.getPref("extensions.quickfolders.lastSelectedOptionsTab"),
+  let selectOptionsPane = await browser.LegacyPrefs.getPref("extensions.quickfolders.lastSelectedOptionsTab") || "",
       selectedTabElement = document.getElementById("QuickFolders-General"); //default = first tab
-    // selectOptionsPane can be overwritten by URL parameter "selectedTab"
   let optionParams = new URLSearchParams(document.location.search);
-  let selTab = optionParams ? optionParams.get("selectedTab") : "";
+  let selTab = optionParams ? optionParams.get("selectedTab") : ""; 
   if (!mode) {
     mode = optionParams ? optionParams.get("mode") : "";
   }
@@ -669,13 +723,13 @@ async function preselectTab(mode=null) {
   }
   switch (mode) {
     case "helpOnly":
-      selectOptionsPane = 3;
+      selectOptionsPane = "help";
       break;
     case "supportOnly":
-      selectOptionsPane = 4;
+      selectOptionsPane = "support";
       break;
     case "licenseKey":
-      selectOptionsPane = 5;
+      selectOptionsPane = "license";
       break;
     default:
       if (mode) {
@@ -685,11 +739,13 @@ async function preselectTab(mode=null) {
   // select the tab:
   let tabs = document.querySelectorAll("#QuickFolders-Options-Tabbox button");
   Array.from(tabs).forEach(button => {
-    if (button.getAttribute("tabNo").toString() == selectOptionsPane.toString()) {
+    if (button.getAttribute("tabId").toString() == selectOptionsPane.toString()) {
       selectedTabElement = button;
     }
   });
+  if (!selectedTabElement) return;
   
+  console.log(`activating tab:`, selectedTabElement);
   let tabEvent = new Event("click");
   selectedTabElement.dispatchEvent(tabEvent);
 }
@@ -728,15 +784,14 @@ async function configureBuyButton() {
       // if we were a month ahead would this be expired?
       if (licenseInfo.expiryDate < dateString || forceExtend) {
         QuickFolders.Options.labelLicenseBtn(btnLicense, "extend");
-      }
-      else {
+      } else {
         if (licenseInfo.keyType==2) { // standard license
           btnLicense.classList.add("upgrade"); // removes "pulsing" animation
           btnLicense.setAttribute("collapsed",false);
           QuickFolders.Options.labelLicenseBtn(btnLicense, "upgrade");
-        }
-        else
+        } else {
           btnLicense.setAttribute("collapsed",true);
+        }
       }
       replaceCssClass(proTab, "paid");
       replaceCssClass(btnLicense, "paid");
@@ -778,7 +833,8 @@ async function validateLicenseInOptions(evt = false) {
   // util.logDebug("validateLicense - result = " + result);
 } 
 
-function initButtons() {
+async function initButtons() {
+  QuickFolders.Util.logDebug("initButtons...");
   // License Tab
   document.getElementById("btnValidateLicense").addEventListener("click", QuickFolders.Options.validateNewKey);
   document.getElementById("btnPasteLicense").addEventListener("click", QuickFolders.Options.pasteLicense);
@@ -833,19 +889,51 @@ function initButtons() {
     window.close(); 
   });  
 
-  
+  document.querySelector(".findRelatedSite").addEventListener("click", (event) => {
+    QuickFolders.Util.openLinkInTab("https://quickfolders.org/premium.html#findRelated");
+  });
+
+  document.querySelector(".editRegex").addEventListener("click", async(event) => {
+    const editBox = document.getElementById("findRelatedPattern");
+
+    let searchValue = editBox.value, // allow overwriting in debugger for test!
+      searchFlags = "", 
+      flagsParam = "";
+
+    if (searchValue.charAt(0) == "/") {
+      let endIdx = searchValue.lastIndexOf("/");
+      if (endIdx) { // must be>0! otherwise 2nd slash is missing!!
+        searchValue = editBox.value.substring(1, endIdx);
+        searchFlags = editBox.value.substring(endIdx + 1);
+      } else {
+        QuickFolders.Util.logDebug(`Invalid search string in find Related - missing 2nd '/' : ${searchFlags}`);
+        searchFlags = searchOptions.pattern.substring(1); // removing beginning '/'
+      }
+    } 
+
+    const encodedRegex = searchValue ? encodeURIComponent(searchValue) : "enter search pattern";
+    if (searchFlags) {
+      flagsParam = "&flags=" + encodeURIComponent(searchFlags);
+    }
+
+    const targetUrl = `https://regex101.com/?flavor=javascript&regex=${encodedRegex}${flagsParam}`;
+    QuickFolders.Util.openLinkInTab(targetUrl);
+  });
 
 
 }
 
 async function initToolbarBackground() {
+const colBG = await QuickFolders.Preferences.getStringPref("currentFolderBar.background.selection");
+  QuickFolders.Util.logDebug(`initToolbarBackground: setCurrentToolbarBackground(${colBG})...`);
   QuickFolders.Options.setCurrentToolbarBackground(
-    await QuickFolders.Preferences.getStringPref("currentFolderBar.background.selection"), false);  
+    colBG, false);  
 }
 
 
 
 async function initBling() {
+  QuickFolders.Util.logDebug("initBling...");
   const getElement = document.getElementById.bind(document),
         wd = window.document,
         util = QuickFolders.Util,
@@ -925,20 +1013,37 @@ async function initBling() {
   
 }
 
-console.log("i18n.updateDocument");
-i18n.updateDocument();
 
-let supportLabel = document.getElementById("contactLabel"),
-    supportString = QuickFolders.Util.getBundleString("qf.description.contactMe", [QuickFolders.Util.ADDON_SUPPORT_MAIL]); // substitution parameter
-supportLabel.textContent = supportString;
+const startup = async () => {
+  QuickFolders.Util.logDebug("Options.js - startup()\nCalling i18n.updateDocunent()...");
+  
+  i18n.updateDocument();
 
-loadPrefs();
-preselectTab();
-initLicenseInfo();
-initVersionPanel();
-initButtons();
+  let supportLabel = document.getElementById("contactLabel"),
+      supportString = QuickFolders.Util.getBundleString("qf.description.contactMe", [QuickFolders.Util.ADDON_SUPPORT_MAIL]); // substitution parameter
+  supportLabel.textContent = supportString;  
 
-initToolbarBackground();
-initBling();
+  await loadPrefs();
+  preselectTab();
+  initVersionPanel();
 
- 
+  try {
+    await initLicenseInfo();
+  } catch (ex) {
+    console.log(ex);
+    setTimeout(
+      async () => {
+        await initLicenseInfo();
+        initButtons();
+      },
+      5000
+    );
+  } finally {
+    initButtons();
+    initToolbarBackground();
+    initBling();
+  }
+
+}
+
+startup();

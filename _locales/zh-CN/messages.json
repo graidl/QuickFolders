@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "选择账户："
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "为了继续发挥作用，我们的附加组件开发人员现在需要资助修复和重写所需的资源，以便我们的用户可以继续从我们提供的功能中受益。"
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ 封未读邮件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "子文件夹中有 $count$ 封未读邮件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "总计 $count$ 封邮件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "子文件夹中总计 $count$ 封邮件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "从文件夹上下文菜单中移除“自定义图标”命令。"
+  },
+  "accessibility.hideTooltips": {
+    "message": "隐藏标签页工具提示"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "在搜索结果中优先显示 QuickFolders 书签。"
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "在子菜单中显示父文件夹的独立项"
+  },
+  "aria.a11underReview": {
+    "message": "我们正在审核和改善此页面的可访问性。我们正在努力使描述的功能更加兼容键盘和屏幕阅读器。感谢您的耐心！"
+  },
+  "aria.colorPicker.background": {
+    "message": "背景色选择器"
+  },
+  "aria.colorPicker.font": {
+    "message": "文本色选择器"
+  },
+  "aria.configSettings": {
+    "message": "高级配置 - 用于其他设置。"
+  },
+  "aria.moreInfo": {
+    "message": "更多信息"
   },
   "btn-extend-license": {
     "message": "我想将我的执照延长一年"
@@ -149,6 +211,69 @@
   "firstName.label": {
     "message": "名字"
   },
+  "findRelated.btnAdd": {
+    "message": "添加"
+  },
+  "findRelated.btnDelete": {
+    "message": "删除"
+  },
+  "findRelated.btnUpdate": {
+    "message": "更新"
+  },
+  "findRelated.btn.label": {
+    "message": "查找相关邮件"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "根据所选邮件和用户定义的搜索模式查找类似邮件"
+  },
+  "findRelated.entries": {
+    "message": "搜索模式"
+  },
+  "findRelated.menu.configure": {
+    "message": "配置搜索模式…"
+  },
+  "findRelated.prompt.title": {
+    "message": "查找相关邮件：模式搜索"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "要使用此功能，您只需设置至少一个搜索模式。"
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "右键点击 [查找相关邮件] 以选择搜索模式。这样会执行搜索并保存其设置，以便下次点击按钮时使用。"
+  },
+  "findRelated.options.title": {
+    "message": "选项"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "'前往下一个邮件'按钮会清除当前搜索。"
+  },
+  "findRelated.searchGroup": {
+    "message": "搜索组（0表示完全匹配）："
+  },
+  "findRelated.searchPattern": {
+    "message": "搜索模式："
+  },
+  "findRelated.term.menutitle": {
+    "message": "标题："
+  },
+  "findRelated.term.subject": {
+    "message": "主题"
+  },
+  "findRelated.term.sender": {
+    "message": "发件人"
+  },
+  "findRelated.term.recipients": {
+    "message": "收件人"
+  },
+  "findRelated.term.body": {
+    "message": "正文"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "从以下字段中获取搜索字符串："
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "在相关邮件中搜索内容："
+  },
   "freeLicense": {
     "message": "如果您最近捐助了 QuickFolders 项目或者帮助其完成工作，例如翻译项目或者撰写补丁，您可能有资格获得一个免费的授权密钥。请使用 QuickFolders 选项中的支持选项卡与我联系。"
   },
@@ -204,7 +329,7 @@
   },
   "keyshortcuts.news": {
     "message": "目前，Thunderbird 将这些作为内置快捷键使用，但您可以使用附加组件 tbkeys lite 将它们释放。单击 (?) 按钮获取更多信息："
-  },  
+  },
   "lastName.label": {
     "message": "姓氏"
   },
@@ -261,32 +386,38 @@
     "message": "最新消息"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 于 7 月 11 日首次发布。最新版本的 $addonName$ 现在兼容。请访问下面的链接查看完整的变更日志，以了解可能的相关问题以及如何解决这些问题。 {P2}",
+    "message": "{P1} 最新版本的 $addonName$ 现在兼容 Thunderbird v137，并已开始改善键盘和屏幕阅读器的可访问性。有关详细文档，请查看下面的完整更改日志链接。 {P2}{P1} 在维护版本 {boldStart}6.10.1{boldEnd} 中，我们还增强了键盘访问工具栏上的书签及其子菜单的功能，并在高级设置中的可访问性部分添加了特定选项。 {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  },  
+  },
   "newsSection.license": {
-    "message": "这项工作是独家资助的 通过出售许可证，如果您有兴趣在未来使用 QuickFolders，请考虑购买许可证或更新之前的许可证。"
+    "message": "由于QuickFolders的所有工作和免费支持完全通过许可证销售资助，请考虑购买许可证或续订当前许可证。"
   },
   "ongoing-work": {
-    "message": "将 $addonName$ 转换为新编程模型的更改花费了数周时间，而且成本很高。 下一个2022版本将有更多更改。 有了这样复杂的附加组件，昂贵的工作就变得不可避免。 请帮助我们。",
+    "message": "为了使$addonName$与Thunderbird的每月发布保持同步，我们必须不断检查是否存在问题，并上传调整后的版本。在您尝试过该功能并确信它可以提高您的工作效率后，请支持我们！",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
+  },
+  "ongoing-work.order": {
+    "message": "您可以随时直接在QuickFolders的设置中的许可证页面订购许可证。"
+  },
+  "preview": {
+    "message": "预览模式"
   },
   "pricing.section": {
     "message": "要了解您的价格，请先选择以下选项之一。 这将打开一个单独的浏览器窗口，您可以在其中完成网上商店的购买。"
   },
   "pricing.section.hint": {
     "message": "注意：价格因许可证型号、国家/地区、增值税税率、当前折扣或已购买的许可证而异。"
-  },  
+  },
   "pricing.title": {
     "message": "价钱"
   },
@@ -294,7 +425,7 @@
     "message": "购买许可证。"
   },
   "purchase-heading": {
-    "message": "购买许可证！"
+    "message": "通过许可证支持"
   },
   "qf.accounts": {
     "message": "帳目"
@@ -368,7 +499,7 @@
     "message": "使用SHIFT键可以在下拉菜单上选择多个类别。"
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "切换导航卡时将窗口焦点置于消息列表"
+    "message": "点击标签页时聚焦到邮件列表"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "在单个消息选项卡中隐藏 QuickFolders"
@@ -386,7 +517,7 @@
     "message": "调试模式"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "鼠标右键点选进入高级调试选项"
+    "message": "点击设置齿轮以获取高级调试选项"
   },
   "qf.checkbox.displaylabel": {
     "message": "在工具栏显示「目录导航」标签"
@@ -432,6 +563,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "标记文件夹已读（遞歸）"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "始终在标签页中显示选项"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy-使用键盘快捷键将邮件复制到任何文件夹："
@@ -511,8 +645,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "最近的文件夹选项卡"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "点击鼠标右键可配置选项"
+  "configurable.tooltip": {
+    "message": "点击设置齿轮以获取更多配置选项"
   },
   "qf.checkbox.showSubfolders": {
     "message": "在弹出菜单中关联子文件夹"
@@ -726,6 +860,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "创建过滤器"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "将文件夹添加到 QuickFolders 工具栏…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "自定义图标…"
   },
@@ -776,6 +913,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "没有用户定义颜色的（非活动）选项卡的布局"
+  },
+  "qf.label.accessibility": {
+    "message": "无障碍"
   },
   "qf.label.appearance": {
     "message": "外观"
@@ -971,7 +1111,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "检查许可证状态..."
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "删除无效标签(T)"
   },
@@ -1216,6 +1356,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "切换到域授权？"
   },
+  "qf.quickMove.collapse": {
+    "message": "自动折叠搜索框。"
+  },
   "qf.quickMove.escapeClears": {
     "message": "退出鍵清除消息列表。"
   },
@@ -1245,6 +1388,9 @@
   },
   "qf.tab.advanced": {
     "message": "先进的"
+  },
+  "qf.tab.findRelated": {
+    "message": "查找相关邮件"
   },
   "qf.tab.general": {
     "message": "常规"
@@ -1299,7 +1445,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "自定义图标大小"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "大工具栏图标"
   },
@@ -1311,7 +1457,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "顶部填充"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "最近的文件夹"
   },
@@ -1360,11 +1506,14 @@
   "qf.tooltip.threadIcon": {
     "message": "当前对话 - 拖曳至导航卡可移动对话"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "更新"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "不要打开带有版本历史记录的选项卡"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "突出显示无效选项卡 🧹"
   },
   "qf.youtube.description": {
     "message": "有关Thunderbird附加组件以及如何使用QuickFolders的详细视频，请访问我的YouTube频道Thunderbird Daily。"
@@ -1479,7 +1628,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "搜索邮件"
-  },  
+  },
   "qfGetMail": {
     "message": "獲取訊息"
   },
@@ -1497,7 +1646,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "标记所有新闻为已读"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "标记文件夹+子文件夹为已读"
   },
@@ -1687,7 +1836,7 @@
     "message": "新建子文件夹…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "跳过"
+    "message": "跳过未读邮件"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "邮件已复制到文件夹 {2}；{1} 封邮件已复制到文件夹 {2}"
@@ -1696,11 +1845,10 @@
     "message": "续订您的许可证。"
   },
   "special-offer-content": {
-    "message": "通过购买 {linkStartPro}QuickFolders Pro{linkEnd} 许可证升级您的功能并节省 {boldStart}$reduction${boldEnd}！ 此特别优惠将持续到 {boldStart}$expirydate${boldEnd}。 或者使用新的 {linkStart}Standard License{linkEnd} 选择标准功能。",
+    "message": "升级功能并节省 {boldStart}$reduction${boldEnd}，购买 {linkStartPro}QuickFolders Pro 许可证{linkEnd}，有效期至 {boldStart}$expirydate${boldEnd}。或选择新 {linkStart}标准许可证{linkEnd}，使用标准功能。",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1738,8 +1886,8 @@
     "message": "从 Standard 升级后，您将获得自购买之日起一整年的许可期限，无论您之前的许可的到期日期如何。"
   },
   "special-offer-expiry": {
-    "message": "4月29日"
-  },   
+    "message": "3月30日"
+  },
   "special-offer-head": {
     "message": "帮助保持 $addon$ 兼容",
     "placeholders": {
@@ -1768,11 +1916,11 @@
     }
   },
   "support-suggestion": {
-    "message": "为了使$addonName$保持功能性和活跃性，请务必这样做：",
+    "message": "为了保持 $addonName$ 的功能和更新，请考虑支持它：",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1844,7 +1992,7 @@
     "message": "在此处阅读详细的更改日志（仅英语）："
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders 与 Thunderbird 的全新 ESR 版本 128 兼容。 [issue 454]{L2}{L1} 我们改进了新到邮件的可读性和布局，并添加了禁用特殊字体的选项。 [issue 468]{L2}{L1} QuickFolders 现在支持使用 quickMove 移动多个选定的文件夹 [issue 475]{L2} {L1} 修复：Ctrl+单击子文件夹现在再次打开新标签页。{L2} {L1} 修复了在 Thunderbird 125 中损坏的文件选择器 [issue 476] {L2} {L1} 修复：quickMove 在 Thunderbird 128 中未完全完成 [issue 480] {L2} {L1} 已知问题：当许可证绑定到使用 Owl 访问的 Exchange 帐户时，QuickFolders 许可证验证当前不起作用。这可能是由于 web extensions API 中的错误导致的。{L2}"
+    "message": "{P1}{boldStart}可访问性更改{boldEnd}{P2} {P1}我目前正在努力使QuickFolders完全支持键盘和屏幕阅读器.{P2}{L1} 支持键盘导航QuickFolders工具栏和QuickFolders设置。 [issue 552], [issue 555]{L2}{L1} 现在可以通过键盘添加QuickFolders标签页 [issue 550]{L2}{L1} 快捷方式优先选项，适用于quickJump和quickMove的书签文件夹 [issue 548]{L2}{L1} 新选项，始终在标签中显示QuickFolders选项.{L2} {L1} quickJump快捷键打开文件夹于新标签或窗口中。 {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

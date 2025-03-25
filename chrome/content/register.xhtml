@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
-<?xml-stylesheet href="chrome://quickfolders/content/skin/quickfolders-register.css" title="QuickFolderRegStyles" type="text/css"?>
+<?xml-stylesheet href="chrome://quickfolders/content/skin/quickfolders-register.css?v=2" title="QuickFolderRegStyles" type="text/css"?>
 
 <?xml-stylesheet href="chrome://global/skin/xul.css" type="text/css"?>
 <?xml-stylesheet href="chrome://messenger/skin/input-fields.css" type="text/css" ?>
@@ -41,9 +41,9 @@
 				<label id="haveLicense">__MSG_qf.label.haveLicense__</label>
 				<hbox>
 					<button id="btnEnterCode"
-									label="__MSG_enterLicenseKey.button__"
-									tooltiptext="__MSG_enterLicenseKey.tooltip__"
-									oncommand="QuickFolders.Interface.viewLicense();window.close();" />
+						label="__MSG_enterLicenseKey.button__"
+						tooltiptext="__MSG_enterLicenseKey.tooltip__"
+						/>
 				</hbox>
 			</vbox>
 			
@@ -91,46 +91,41 @@
 				</tr>	
 			</table>
 			<button id="toggleSwitchLicenseTerms"
-						label="__MSG_licenseTerms.show__"
-						oncommand="Register.toggleTerms(this);" />
+				label="__MSG_licenseTerms.show__"/>
 		</vbox>
 	</vbox>
 	
 	<hbox class="form">
 	  <vbox>
 			<hbox>
-				<label class="ref">__MSG_account.label__</label>
-				<menulist id="mailIdentity"
-					sizetopopup="none"
-					oncommand="Register.selectIdentity(this);"
-					>
+				<label class="ref" for="mailIdentity">__MSG_account.label__</label>
+				<menulist id="mailIdentity" sizetopopup="none">
 					<menupopup>
 					</menupopup>
 				</menulist>
 			</hbox>
 			<hbox>
-				<label control="email"
-							 class="ref"
-							 value="__MSG_email.label__" 
-							 />
-				<html:input type="text" id="email" />
+				<label control="email" for="email" class="ref"
+					value="__MSG_email.label__" 
+					/>
+				<html:input type="text" id="email" aria-autocomplete="none"/>
 			</hbox>
 		</vbox>
 	  <spacer flex="1"/>
 	  <vbox>
 			<hbox>
-				<label control="firstName"
+				<label control="firstName" for="firstName"
 							 class="ref"
 							 value="__MSG_firstName.label__" 
 							 />
-				<html:input type="text" id="firstName" />
+				<html:input type="text" id="firstName" aria-autocomplete="none"/>
 			</hbox>
 			<hbox>
-				<label control="lastName"
+				<label control="lastName" for="lastName"
 				       class="ref"
 							 value="__MSG_lastName.label__" 
 							 />
-				<html:input type="text" id="lastName" />
+				<html:input type="text" id="lastName" aria-autocomplete="none"/>
 			</hbox>
 		</vbox>
 		<spacer flex="3" />
@@ -142,13 +137,12 @@
 					<spacer flex="1" />
 				</td>
 				<td>
-					<label class="shilling">__MSG_buyLicense.instruct__</label>
+					<label class="shilling" for="btnLicense">__MSG_buyLicense.instruct__</label>
 				</td>
 				<td class="btnLicenseContainer">
 					<button id="btnLicense"
-					  class="register"
-						label="__MSG_buyProLicense.button__"
-						oncommand="Register.goPro(0);" />
+					  class="register" 
+						label="__MSG_buyProLicense.button__" />
 				</td>
 			</tr>
       
@@ -161,9 +155,7 @@
 				</td>
 				<td class="btnLicenseContainer">
 					<button id="btnStdLicense"
-					  class="register"
-						label="__MSG_buyStandardLicense.button__"
-						oncommand="Register.goPro(2);" />
+						label="__MSG_buyStandardLicense.button__" />
 				</td>
 			</tr>      
       
@@ -176,12 +168,11 @@
 				</td>
 				<td class="btnLicenseContainer">
 					<button id="btnDomainLicense"
-						label="__MSG_buyDomainLicense.button__"
-						oncommand="Register.goPro(1);" />
+						label="__MSG_buyDomainLicense.button__" />
 				</td>
 			</tr>
 		</table>
 	</vbox>
 
-	<html:input type="text" id="referrer" collapsed="true"/>
+	<html:input type="text" id="referrer" collapsed="true" aria-autocomplete="none"/>
 </dialog>

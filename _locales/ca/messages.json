@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "Trieu un compte:"
   },
@@ -18,6 +21,50 @@
   },
   "addon-authors-struggle": {
     "message": "Per continuar sent útils, els desenvolupadors de complements ara han de finançar els recursos necessaris per corregir i reescriure perquè els nostres usuaris es puguin beneficiar de la funcionalitat que presentem a la taula."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ missatges no llegits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ no llegits a les subcarpetes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ missatges en total",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ en total a les subcarpetes",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Elimina l'ordre 'Personalitza la icona' del menú contextual de la carpeta."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Amaga les informacions emergents a les pestanyes"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Prioritza els marcadors de QuickFolders als resultats de cerca."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Mostra un element separat per la carpeta superior al submenú"
   },
   "btn-extend-license": {
     "message": "Vull ampliar la llicència un any"
@@ -149,6 +196,69 @@
   "firstName.label": {
     "message": "Nom:"
   },
+  "findRelated.btnAdd": {
+    "message": "Afegir"
+  },
+  "findRelated.btnDelete": {
+    "message": "Eliminar"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Actualitzar"
+  },
+  "findRelated.btn.label": {
+    "message": "Cercar correus relacionats"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Cerca correus similars basats en el correu seleccionat i en patrons de cerca definits per l'usuari"
+  },
+  "findRelated.menu.configure": {
+    "message": "Configura els patrons de cerca…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Cercar correus relacionats: Cerca per patró"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Per utilitzar aquesta funció, només cal que configureu almenys un patró de cerca."
+  },
+  "findRelated.entries": {
+    "message": "Patrons de cerca"
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Feu clic dret sobre [Trobar correus relacionats] per seleccionar un patró de cerca. Això executa la cerca i desa la seva configuració per a la propera vegada que feu clic al botó."
+  },
+  "findRelated.options.title": {
+    "message": "Opcions"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "El botó 'Mou a l'email següent' esborra la cerca actual."
+  },
+  "findRelated.searchGroup": {
+    "message": "Grup de cerca (0 per coincidència completa):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Patró de cerca:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Títol:"
+  },
+  "findRelated.term.subject": {
+    "message": "Assumpte"
+  },
+  "findRelated.term.sender": {
+    "message": "Remitent"
+  },
+  "findRelated.term.recipients": {
+    "message": "Destinatari(s)"
+  },
+  "findRelated.term.body": {
+    "message": "Cos"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Obtenir cadena de cerca de:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Què cercar a les correus relacionats:"
+  },
   "freeLicense": {
     "message": "Si recentment heu fet una donació al projecte QuickFolders o heu fet una contribució amb la vostra feina, com ara traduïnt, podrieu demanar una llicència gratuita. Contacteu amb mi des de la pestanya de Suport, a les opcions de QuickFolders."
   },
@@ -204,7 +314,7 @@
   },
   "keyshortcuts.news": {
     "message": "Actualment, Thunderbird utilitza aquestes tecles com a dreceres integrades, però les pots alliberar utilitzant l'add-on tbkeys lite. Fes clic al botó (?) per obtenir més informació:"
-  },  
+  },
   "lastName.label": {
     "message": "Cognoms:"
   },
@@ -265,19 +375,19 @@
     "message": "Últimes notícies"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 es va llançar per primera vegada l'11 de juliol. L'última edició de $addonName$ ara és compatible. Si us plau, visiteu el registre complet de canvis en l'enllaç a continuació per veure possibles problemes relacionats i com s'han solucionat. {P2}",
+    "message": "{P1} L'última edició de $addonName$ ja és compatible amb Thunderbird v137 i ha començat el seu camí cap a una millor accessibilitat per a teclats i lectors de pantalles. Per a la documentació detallada, consulteu el registre de canvis complet al següent enllaç. {P2}{P1} En la versió de manteniment {boldStart}6.10.1{boldEnd} també vam afegir una millor accessibilitat al teclat per a la barra d'eines amb marcadors i els seus submenús, així com opcions específiques a la secció d'accessibilitat a les configuracions avançades. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  }, 
+  },
   "newsSection.license": {
-    "message": "Com que aquest treball es finança exclusivament amb la venda de llicències, considereu comprar una llicència o renovar-ne l'anterior si esteu interessats a utilitzar QuickFolders en el futur."
+    "message": "Vzhledem k tomu, že veškerá práce na QuickFolders a bezplatná podpora jsou financovány výhradně z prodeje licencí, prosím zvažte koupi licence nebo prodloužení vaší stávající."
   },
   "ongoing-work": {
-    "message": "Les modificacions per convertir $addonName$ al nou model de programació van trigar setmanes i van ser costoses. Hi ha molts més canvis per a la propera versió del 2022. Amb un complement complex com aquest, es fa inevitable un treball car. Ajudeu-nos amb això.",
+    "message": "Per mantenir $addonName$ sincronitzat amb les versions mensuals de Thunderbird, hem de revisar constantment possibles errors i carregar versions adaptades. Ajudeu-nos amb això quan hàgiu provat la funcionalitat i esteu segurs que millora la vostra productivitat!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -285,14 +395,20 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "Podeu demanar una llicència en qualsevol moment directament des de la configuració de QuickFolders, a la pàgina de llicència."
+  },
+  "preview": {
+    "message": "Mode de previsualització"
+  },
   "pricing.section": {
-    "message": ""
+    "message": "Per conèixer el teu preu, selecciona primer una de les opcions següents. Això obrirà una finestra del navegador separada on podràs completar la compra a la botiga en línia."
   },
   "pricing.section.hint": {
-    "message": ""
-  },  
+    "message": "Nota: El preu varia segons el model de llicència, el país, el tipus d'IVA, els descomptes actuals o les llicències ja adquirides."
+  },
   "pricing.title": {
-    "message": ""
+    "message": "Preus"
   },
   "purchase-a-license": {
     "message": "Compreu una llicència."
@@ -313,7 +429,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Còpia de seguretat / restauració"
   },
@@ -375,7 +491,7 @@
     "message": "Utilitzeu la tecla MAJÚS per seleccionar més d'una categoria al menú desplegable."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Passar el focus a la llista de missatges al canviar de pestanya"
+    "message": "Centra't en la llista de missatges en fer clic a la pestanya"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Amagueu les carpetes ràpides a les pestanyes d'un sol missatge"
@@ -396,7 +512,7 @@
     "message": "Mode de Depuració"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "Feu clic amb el botó dret a aquesta casella per a les opcions avançades de depuració"
+    "message": "Fes clic a la roda de configuració per a opcions avançades de depuració"
   },
   "qf.checkbox.displaylabel": {
     "message": "Mostra 'QuickFolders' a la barra d'eines"
@@ -420,7 +536,7 @@
     "message": "Ressalta carpetes amb correu nou"
   },
   "qf.checkbox.highlightNewMail.outline": {
-  "message": "També ressalta el nom (millor amb fons foscos o de colors)"
+    "message": "També ressalta el nom (millor amb fons foscos o de colors)"
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Arrosegar a nova Subcarpeta"
@@ -442,6 +558,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Marcar la Carpeta com a Llegida (recursiva)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Sempre mostrar les opcions en una pestanya"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy - Copia el correu a qualsevol carpeta amb la drecera:"
@@ -524,8 +643,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Pestanya Carpetes recents"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Botó dret per configurar"
+  "configurable.tooltip": {
+    "message": "Feu clic a la roda de configuració per a més opcions de configuració"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Expandir subcarpetes al menú emergent"
@@ -733,6 +852,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Creació de Filtres"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Afegeix carpeta a la barra d'eines de QuickFolders…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Personalitza Icona…"
   },
@@ -786,6 +908,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Vista de Pestanyes (inactives) sense color seleccionat"
+  },
+  "qf.label.accessibility": {
+    "message": "Accessibilitat"
   },
   "qf.label.appearance": {
     "message": "Aparença"
@@ -972,7 +1097,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Comprova l'estat de la llicència…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Elimina les pestanyes no vàlides"
   },
@@ -1223,6 +1348,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Canviar a la llicència de domini?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Col·lapsa automàticament el quadre de cerca."
+  },
   "qf.quickMove.escapeClears": {
     "message": "La tecla d'escapament sempre esborra la llista de missatges."
   },
@@ -1252,6 +1380,12 @@
   },
   "qf.tab.advanced": {
     "message": "Avançat"
+  },
+  "qf.tab.findRelated": {
+    "message": "Trobar correus relacionats"
+  },
+  "qf.tab.general": {
+    "message": "General"
   },
   "qf.tab.gopro": {
     "message": "Llicències"
@@ -1367,11 +1501,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Conversa Actual - arrossega cap a una pestanaya de QuickFolders per moure la Conversa"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Actualitzacions"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "No obriu la pestanya amb l'historial de versions"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Ressalta les pestanyes no vàlides 🧹"
   },
   "qf.youtube.description": {
     "message": "Per obtenir vídeos detallats sobre els complements de Thunderbird i com utilitzar QuickFolders, visiteu el meu canal de YouTube Thunderbird Daily."
@@ -1486,7 +1623,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Cerca missatges"
-  },  
+  },
   "qfGetMail": {
     "message": "Recupera Missatges"
   },
@@ -1504,7 +1641,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "Marcar totes les notícies com llegides"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "Marca carpeta + subcarpetes com a llegit"
   },
@@ -1691,7 +1828,7 @@
     "message": "Nova subcarpeta…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "Omet"
+    "message": "Ometre els correus electrònics no llegits"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Correu copiat a la carpeta {2};{1} correus copiats a la carpeta {2}"
@@ -1703,11 +1840,10 @@
     "message": "Renoveu la llicència."
   },
   "special-offer-content": {
-    "message": "Actualitzeu les funcions i estalvieu {boldStart}$reduction${boldEnd} comprant una llicència QuickFolders Pro. Aquesta oferta especial estarà disponible fins al dia {boldStart}$expirydate${boldEnd}. O bé escolliu les funcions estàndard amb la nova {linkStart}Llicència estàndard{linkEnd}.",
+    "message": "Millora les teves funcions i estalvia {boldStart}$reduction${boldEnd} en comprar una llicència {linkStartPro}QuickFolders Pro{linkEnd} fins al {boldStart}$expirydate${boldEnd}. O tria les funcions estàndard amb la nova {linkStart}Llicència Estàndard{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1745,8 +1881,8 @@
     "message": "Quan actualitzeu des de Standard, obteniu un període de llicència d'un any complet a partir de la data de compra, independentment de la data de caducitat de la vostra llicència anterior."
   },
   "special-offer-expiry": {
-    "message": "29 d'abril"
-  },  
+    "message": "30 de març"
+  },
   "special-offer-head": {
     "message": "Ajudeu a mantenir $addon$ compatible",
     "placeholders": {
@@ -1775,11 +1911,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Perquè $addonName$ es mantingui viu i funcional, faci un favor vital:",
+    "message": "Per mantenir $addonName$ funcional i actualitzat, si us plau, considera donar-hi suport:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1851,7 +1987,7 @@
     "message": "Llegiu el registre de canvis detallat aquí (només en anglès):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders es va fer compatible amb la nova versió ESR 128 de Thunderbird. [issue 454]{L2}{L1} Hem millorat la llegibilitat i el disseny del correu nou i hem afegit una opció per desactivar la seva font especial. [issue 468]{L2}{L1} QuickFolders ara admet el moviment de diverses carpetes seleccionades amb quickMove [issue 475]{L2} {L1} Solucionat: Ctrl+clic en una subcarpeta ara obre una nova pestanya novament.{L2} {L1} S'ha solucionat el selector de fitxers que estava trencat a Thunderbird 125 [issue 476] {L2} {L1} Solucionat: quickMove no es completava completament a Thunderbird 128 [issue 480] {L2} {L1} Problema conegut: La verificació de les llicències de QuickFolders actualment no funciona quan la llicència està vinculada a un compte d'intercanvi quan s'accedeix mitjançant Owl. Això és probablement degut a un error a l'API d'extensions web.{L2}"
+    "message": "{P1}{boldStart}Canvis d'accessibilitat{boldEnd}{P2} {P1}Estic treballant dur per fer que QuickFolders sigui totalment accessible a teclats i lectors de pantalla.{P2}{L1} Suport per a la navegació amb teclat de la barra d'eines de QuickFolders i la configuració de QuickFolders. [issue 552], [issue 555]{L2}{L1} Ara podeu afegir pestanyes de QuickFolders mitjançant teclat [issue 550]{L2}{L1} Opció de prioritat per a les carpetes marcades a les resultats de quickJump i quickMove [issue 548]{L2}{L1} Nova opció per mostrar sempre les opcions de QuickFolders en una pestanya.{L2} {L1} tecla d'accelerador quickJump per obrir la carpeta en una nova pestanya o finestra. {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

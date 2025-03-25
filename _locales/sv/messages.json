@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "Välj konto:"
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "För att fortsätta vara användbar måste vi tilläggsutvecklare nu finansiera de resurser som behövs för att fixa och skriva om så att våra användare kan dra nytta av den funktionalitet vi tillhandahåller."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ olästa meddelanden",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ olästa i undermappar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ meddelanden totalt",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ totalt i undermappar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Ta bort kommandot 'Anpassa ikon' från mappens snabbmeny."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Dölj verktygstips på flikar"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Prioritera QuickFolders-bokmärken i sökresultaten."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Visa separat objekt för föräldramapp i undermeny"
+  },
+  "aria.a11underReview": {
+    "message": "Vi håller för närvarande på att granska och förbättra tillgängligheten för denna sida. Vi arbetar på att göra den beskrivna funktionaliteten mer kompatibel med tangentbord och skärmläsare. Tack för ditt tålamod!"
+  },
+  "aria.colorPicker.background": {
+    "message": "färgval för bakgrund"
+  },
+  "aria.colorPicker.font": {
+    "message": "färgval för text"
+  },
+  "aria.configSettings": {
+    "message": "Avancerade inställningar - för ytterligare inställningar."
+  },
+  "aria.moreInfo": {
+    "message": "Mer information"
   },
   "btn-extend-license": {
     "message": "Jag vill förlänga min licens med ett år"
@@ -145,6 +207,70 @@
   "firstName.label": {
     "message": "Förnamn:"
   },
+
+  "findRelated.btnUpdate": {
+    "message": "Uppdatera"
+  },
+  "findRelated.btnAdd": {
+    "message": "Lägg till"
+  },
+  "findRelated.btnDelete": {
+    "message": "Ta bort"
+  },
+  "findRelated.btn.label": {
+    "message": "Hitta relaterade e-postmeddelanden"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Hitta liknande e-postmeddelanden baserat på det valda meddelandet och användardefinierade sökmönster"
+  },
+  "findRelated.entries": {
+    "message": "Sök mönster"
+  },
+  "findRelated.menu.configure": {
+    "message": "Konfigurera sökmönster…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Hitta relaterade e-postmeddelanden: Mönstersökning"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "För att använda den här funktionen behöver du bara ställa in minst ett sökmönster."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Högerklicka på [Hitta relaterade e-postmeddelanden] för att välja ett sökmönster. Detta kör sökningen och sparar inställningarna för nästa gång du klickar på knappen."
+  },
+  "findRelated.options.title": {
+    "message": "Alternativ"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "Knappen 'Gå till nästa e-post' rensar den aktuella sökningen."
+  },
+  "findRelated.searchGroup": {
+    "message": "Sökgrupp (0 för exakt matchning):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Sökmönster:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Titel:"
+  },
+  "findRelated.term.subject": {
+    "message": "Ämne"
+  },
+  "findRelated.term.sender": {
+    "message": "Avsändare"
+  },
+  "findRelated.term.recipients": {
+    "message": "Mottagare"
+  },
+  "findRelated.term.body": {
+    "message": "Brödtext"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Hämta söksträng från:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Vad ska sökas i relaterade e-postmeddelanden:"
+  },
   "freeLicense": {
     "message": "Om du tidigare har donerat till QuickFolders-projektet eller har bidragit med arbetsinsatser inom projektet, t.ex. genom att översätta eller skriva korrigeringskod, så kan du vara berättigad till en gratis licensnyckel. Kontakta oss via supportfliken i QuickFolders inställningar."
   },
@@ -200,7 +326,7 @@
   },
   "keyshortcuts.news": {
     "message": "För närvarande använder Thunderbird dessa som inbyggda genvägar, men du kan frigöra dem med tillägget tbkeys lite. Klicka på (?) knappen för mer information:"
-  },  
+  },
   "lastName.label": {
     "message": "Efternamn:"
   },
@@ -257,32 +383,38 @@
     "message": "Senaste nytt"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 släpptes första gången den 11 juli. Den senaste utgåvan av $addonName$ är nu kompatibel. Besök den fullständiga ändringsloggen på länken nedan för att se eventuella relaterade problem och hur de har åtgärdats. {P2}",
+    "message": "{P1} Den senaste versionen av $addonName$ är nu kompatibel med Thunderbird v137 och har påbörjat sin resa mot förbättrad tillgänglighet för tangentbord och skärmläsare. För detaljerad dokumentation, vänligen se hela ändringsloggen via länken nedan. {P2}{P1} I underhållsversion {boldStart}6.10.1{boldEnd} har vi även lagt till förbättrad tangentbordsåtkomst till verktygsfältet med bokmärken och deras undermenyer, samt specifika alternativ i tillgänglighetssektionen i avancerade inställningar. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  }, 
+  },
   "newsSection.license": {
-    "message": "Detta arbete är exklusivt finansierat genom försäljning av licenser, överväg att köpa en licens eller förnya din tidigare om du är intresserad av att använda QuickFolders i framtiden."
+    "message": "Eftersom allt arbete med QuickFolders och gratis support finansieras uteslutande genom licensförsäljning, överväg att köpa en licens eller förnya din nuvarande."
   },
   "ongoing-work": {
-    "message": "Ändringarna för att konvertera $addonName$ till den nya programmeringsmodellen tog veckor och var kostsamma. Det finns många fler ändringar för nästa 2022-version. Med ett komplext tillägg som detta blir dyrt arbete oundvikligt. Snälla hjälp oss med detta.",
+    "message": "För att hålla $addonName$ synkroniserad med de månatliga utgåvorna av Thunderbird måste vi ständigt kontrollera efter förändringar och ladda upp anpassade versioner. Hjälp oss med detta när du har testat funktionerna och är säker på att de förbättrar din produktivitet!",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
+  },
+  "ongoing-work.order": {
+    "message": "Du kan beställa en licens när som helst direkt från inställningarna för QuickFolders på licenssidan."
+  },
+  "preview": {
+    "message": "Förhandsgranskningsläge"
   },
   "pricing.section": {
     "message": "För att ta reda på ditt pris, välj ett av följande alternativ först. Detta öppnar ett separat webbläsarfönster där du kan genomföra köpet i webbshoppen."
   },
   "pricing.section.hint": {
     "message": "Obs: Priset varierar beroende på licensmodell, land, momssats, aktuella rabatter eller redan köpta licenser."
-  },  
+  },
   "pricing.title": {
     "message": "Prissättning"
   },
@@ -290,7 +422,7 @@
     "message": "Köp en licens."
   },
   "purchase-heading": {
-    "message": "Att köpa en licens!"
+    "message": "Stöd genom en licens"
   },
   "qf.accounts": {
     "message": "Konton"
@@ -305,7 +437,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Säkerhetskopiering / återställning"
   },
@@ -370,7 +502,7 @@
     "message": "Använd SHIFT-tangenten för att välja fler än en kategori i rullgardinslisten."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Fokusera på meddelandelistan när du byter flik"
+    "message": "Fokusera på meddelandelistan vid klick på flik"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Dölj QuickFolders i flikar med enstaka meddelanden"
@@ -391,7 +523,7 @@
     "message": "Felsökningsläge"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "högerklicka på den här kryssrutan för avancerade felsökningsalternativ"
+    "message": "Klicka på inställningshjulet för avancerade felsökningsalternativ"
   },
   "qf.checkbox.displaylabel": {
     "message": "Visa 'QuickFolders'-etiketten i verktygsfältet"
@@ -437,6 +569,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Märk mappen som läst (rekursiv)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Visa alltid alternativ i en flik"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy - Kopiera e-post till valfri mapp med kortkommandot:"
@@ -519,8 +654,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Fliken Senaste mappar"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Högerklicka för inställningar"
+  "configurable.tooltip": {
+    "message": "Klicka på konfigurationshjulet för fler alternativ"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Visa undermappar i popup-menyer"
@@ -731,6 +866,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Skapa filter"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Lägg till mapp i QuickFolders verktygsfält…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Anpassa ikon…"
   },
@@ -784,6 +922,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Utseendet på flikar som inte tilldelats en särskild färg"
+  },
+  "qf.label.accessibility": {
+    "message": "Tillgänglighet"
   },
   "qf.label.appearance": {
     "message": "Utseende"
@@ -871,7 +1012,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Menyfontstorlek (0 för standard):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Menykonfiguration"
   },
@@ -979,7 +1120,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Kontrollera licensstatus…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Ta bort ogiltiga flikar"
   },
@@ -1254,6 +1395,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Byt till domänlicens?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Fäll ihop sökrutan automatiskt."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Escape Key rensar meddelandelistan."
   },
@@ -1283,6 +1427,9 @@
   },
   "qf.tab.advanced": {
     "message": "Avancerat"
+  },
+  "qf.tab.findRelated": {
+    "message": "Hitta relaterade mejl"
   },
   "qf.tab.general": {
     "message": "Allmänt"
@@ -1337,7 +1484,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Anpassad ikonstorlek"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Stora verktygsfältikoner"
   },
@@ -1398,11 +1545,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Aktuell tråd - dra till en QuickFolders-flik för att flytta en konversation"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Uppdateringar"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "Öppna inte fliken med versionshistorik"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Markera ogiltiga flikar 🧹"
   },
   "qf.youtube.description": {
     "message": "För detaljerade videor om tillägg till Thunderbird och hur man använder QuickFolders, besök min YouTube-kanal Thunderbird Daily."
@@ -1535,7 +1685,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Sök meddelanden"
-  },  
+  },
   "qfGetMail": {
     "message": "Hämta meddelanden"
   },
@@ -1562,7 +1712,7 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Markera mapp + undermappar som lästa"
-  },  
+  },
   "qfMarkAllRead.next": {
     "message": "Markera mapp som läst och hoppa till nästa olästa mapp"
   },
@@ -1761,7 +1911,7 @@
     "message": "Ny undermapp…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "Hoppa över"
+    "message": "Hoppa över olästa e-postmeddelanden"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Meddelandet har kopierats till mappen {2};{1} meddelanden har kopierats till mappen {2}"
@@ -1773,11 +1923,10 @@
     "message": "Förnya din licens."
   },
   "special-offer-content": {
-    "message": "Uppgradera dina funktioner och spara {boldStart} $reduction$ {boldEnd} genom att köpa en {linkStartPro}QuickFolders Pro -licens{linkEnd}! Detta specialerbjudande är tillgängligt fram till {boldStart} $expirydate$ {boldEnd}. Eller välj standardfunktionerna med den nya {linkStart}standardlicensen{linkEnd}.",
+    "message": "Uppgradera dina funktioner och spara {boldStart}$reduction${boldEnd} när du köper en {linkStartPro}QuickFolders Pro-licens{linkEnd} fram till {boldStart}$expirydate${boldEnd}. Eller välj standardfunktionerna med den nya {linkStart}Standardlicensen{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1815,8 +1964,8 @@
     "message": "När du uppgraderar från Standard får du ett helt års licensperiod från inköpsdatumet oavsett utgångsdatum för din tidigare licens."
   },
   "special-offer-expiry": {
-    "message": "29 april"
-  },  
+    "message": "30 mars"
+  },
   "special-offer-head": {
     "message": "Hjälp till att hålla $addon$ kompatibel",
     "placeholders": {
@@ -1845,11 +1994,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Så att $addonName$ förblir funktionellt och vid liv, gör det en viktig tjänst:",
+    "message": "För att hålla $addonName$ funktionell och uppdaterad, vänligen överväg att stödja den:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1921,7 +2070,7 @@
     "message": "Läs den detaljerade ändringsloggen här (endast engelska):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders gjordes kompatibel med Thunderbirds helt nya ESR-version 128. [issue 454]{L2}{L1} Vi förbättrade läsbarheten och layouten för nyanländ e-post och lade till ett alternativ för att inaktivera dess specialteckensnitt. [issue 468]{L2}{L1} QuickFolders stöder nu flyttning av flera valda mappar med quickMove [issue 475]{L2} {L1} Åtgärdat: Ctrl+klick på en undermapp öppnar nu en ny flik igen.{L2} {L1} Åtgärdade filväljaren som var trasig i Thunderbird 125 [issue 476] {L2} {L1} Åtgärdat: quickMove slutfördes inte helt i Thunderbird 128 [issue 480] {L2} {L1} Känd fråga: Verifiering av QuickFolders-licenser fungerar för närvarande inte när licensen är bunden till ett Exchange-konto när det nås via Owl. Detta beror förmodligen på ett fel i web extensions API.{L2}"
+    "message": "{P1}{boldStart}Tillgänglighetsändringar{boldEnd}{P2} {P1}Jag arbetar för närvarande hårt för att göra QuickFolders helt tillgängligt för tangentbord och skärmläsare.{P2}{L1} Stöd för tangentbordsnavigering på QuickFolders-verktygsfältet och QuickFolders-inställningar. [issue 552], [issue 555]{L2}{L1} Nu kan du lägga till QuickFolders-flikar via tangentbordet [issue 550]{L2}{L1} Prioriteringsalternativ för bokmärkta mappar i quickJump och quickMove resultat [issue 548]{L2}{L1} Nytt alternativ för att alltid visa QuickFolders alternativ i en flik.{L2} {L1} quickJump genvägstangent för att öppna mapp i en ny flik eller fönster. {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

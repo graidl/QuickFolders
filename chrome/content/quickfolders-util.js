@@ -7,8 +7,15 @@
 
   END LICENSE BLOCK */
 
- 
-var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm"); 
+var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
+var QuickFolders_ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
+
+var { MailServices } =
+  QuickFolders_ESM
+    ? ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs")
+    : ChromeUtils.import("resource:///modules/MailServices.jsm");
+
+
 
 var QuickFolders_ConsoleService = null;
 
@@ -90,7 +97,7 @@ QuickFolders.Util = {
         }       
       }      
     }   
-    QuickFolders.Util.notifyTools.registerListener(onBackgroundUpdates);
+    QuickFolders.Util.notifyTools.addListener(onBackgroundUpdates);
     QuickFolders.Util.licenseInfo = await QuickFolders.Util.notifyTools.notifyBackground({ func: "getLicenseInfo" });
     QuickFolders.Util.platformInfo = await QuickFolders.Util.notifyTools.notifyBackground({ func: "getPlatformInfo" });
     QuickFolders.Util.browserInfo = await QuickFolders.Util.notifyTools.notifyBackground({ func: "getBrowserInfo" });
@@ -196,18 +203,20 @@ QuickFolders.Util = {
   } ,
 
   get VersionSanitized() {
-    function strip(version, token) {
-      let cutOff = version.indexOf(token);
-      if (cutOff > 0) {   // make sure to strip of any pre release labels
-        return version.substring(0, cutOff);
+    // List of unwanted tokens to strip from the version string
+    const tokensToRemove = ['pre', 'beta', 'alpha', '.hc'];
+
+    // Strip each token from the version string
+    let pureVersion = QuickFolders.Util.Version;
+    for (let token of tokensToRemove) {
+      const cutOff = pureVersion.indexOf(token);
+      if (cutOff > 0) {
+        pureVersion = pureVersion.substring(0, cutOff);
       }
-      return version;
     }
 
-    let pureVersion = strip(QuickFolders.Util.Version, 'pre');
-    pureVersion = strip(pureVersion, 'beta');
-    pureVersion = strip(pureVersion, 'alpha');
-    return strip(pureVersion, '.hc');
+    // Remove any trailing period
+    return pureVersion.replace(/\.$/, '');
   },
   
   versionGreaterOrEqual: function(a, b) {
@@ -317,14 +326,13 @@ QuickFolders.Util = {
    * @text - [optional] additional text
    * @level: 0 pro, 1 domain, 2 standard. defaults to pro feature
    */
-  popupRestrictedFeature: async function popupRestrictedFeature(featureName, text, level = 0) {
-    let notifyBox,
-        util = QuickFolders.Util,
-        prefs = QuickFolders.Preferences,
-        maindoc = util.getMail3PaneWindow().document,
-        licenseInfo = util.licenseInfo,
-        levelSelect = (level==2) ? "standard" : "premium";
-    return; // GR: disable for now
+  popupRestrictedFeature: async function (featureName, text, level = 0) {
+    let notifyBox;
+    const util = QuickFolders.Util,
+          prefs = QuickFolders.Preferences,
+          licenseInfo = util.licenseInfo,
+          levelSelect = (level==2) ? "standard" : "premium";
+    return; // disable for now
     if (util.hasValidLicense()) {
       switch (level) {
         case 0:  // premium feature
@@ -349,7 +357,7 @@ QuickFolders.Util = {
       prefs.setIntPref("premium." + featureName + ".usage", usage);
     } catch(e) {;}
     
-    if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) { // Tb 68
+    if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) {
       notifyBox = specialTabs.msgNotificationBar;
     }
     let title = util.getBundleString(`qf.notification.${levelSelect}.title`),
@@ -363,9 +371,9 @@ QuickFolders.Util = {
         hotKey = util.getBundleString("qf.notification.premium.btn.hotKey"),
         nbox_buttons;
     // overwrite for renewal
-    if (QuickFolders.Util.licenseInfo.isExpired)
+    if (QuickFolders.Util.licenseInfo.isExpired) {
       regBtn = util.getBundleString("qf.notification.premium.btn.renewLicense");
-    else if (licenseInfo.keyType == 2) { // overwrite for upgrade
+    } else if (licenseInfo.keyType == 2) { // overwrite for upgrade
       regBtn = util.getBundleString("qf.notification.premium.btn.upgrade");
     }
     if (notifyBox) {
@@ -392,37 +400,34 @@ QuickFolders.Util = {
     
       util.logDebugOptional("premium", "notifyBox.appendNotification()…");
       const imgSrc = "chrome://quickfolders/content/skin/ico/proFeature.png";
-      let newNotification;
+      const newNotification = 
+        await notifyBox.appendNotification( 
+          notificationKey, // "String identifier that can uniquely identify the type of the notification."
+          {
+            priority: notifyBox.PRIORITY_INFO_HIGH,
+            label: theText 
+          },
+          nbox_buttons // no buttons
+        );
 
-      if (notifyBox.shown) { // new notification format (Post Tb 99)
-        newNotification = 
-          notifyBox.appendNotification( 
-            notificationKey, // "String identifier that can uniquely identify the type of the notification."
-            {
-              priority: notifyBox.PRIORITY_INFO_HIGH,
-              label: theText 
-            },
-            nbox_buttons // no buttons
-          );
-      }
-      else {
-        newNotification = 
-          notifyBox.appendNotification( theText, 
-            notificationKey, 
-            imgSrc, 
-            notifyBox.PRIORITY_INFO_HIGH, 
-            nbox_buttons ); 
-      }
-          
-      // setting img was removed in Tb91  
-      if (newNotification.messageImage.tagName == "span") {
+      let containerSelector; // 
+      switch (newNotification?.messageImage?.tagName) {
+        case "span":
+          containerSelector = ".container";  // Tb 115
+          break;
+        case "img":
+          containerSelector = ".icon-container";  // Tb 128
+          break;
+      }      
+             
+      if (containerSelector) {
         // style needs to go into shadowroot
         let linkEl = document.createElement("link");
         linkEl.setAttribute("rel", "stylesheet");
         linkEl.setAttribute("href", "chrome://quickfolders-skins/content/qf-notifications.css");
         newNotification.shadowRoot.insertBefore(linkEl, newNotification.shadowRoot.firstChild.nextSibling); 
         
-        let container = newNotification.shadowRoot.querySelector(".container");
+        let container = newNotification.shadowRoot.querySelector(containerSelector);
         if (container) {
           let im = document.createElement("img");
           im.setAttribute("src", imgSrc);
@@ -434,18 +439,11 @@ QuickFolders.Util = {
         }
         
       }          
-    }
-    else {
+    } else {
       // code should not be called, on SM we would have a sliding notification for now
       // fallback for systems that do not support notification (currently: SeaMonkey)
       util.logDebugOptional("premium", "fallback for systems without notification-box…");
       let result = Services.prompt.alert(null, title, theText);
-          // check = {value: false},   // default the checkbox to true  
-          // dontShow = util.getBundleString("qf.notification.dontShowAgain",
-          //            "Do not show this message again.") + ' [' + featureName + ']',
-          
-      //if (check.value==true)
-      //  util.disableFeatureNotification(featureName);
     }
   } ,
 
@@ -735,7 +733,7 @@ QuickFolders.Util = {
       return true;
     if (this.FolderFlags.MSG_FOLDER_FLAG_VIRTUAL & folder.flags)
       return true;
-    return (folder.username && folder.username == 'nobody') || (folder.hostname == 'smart mailboxes');
+    return (folder?.username == 'nobody') || (folder?.hostname == 'smart mailboxes');
   } ,
 
   // change: let's pass back the messageList that was moved / copied
@@ -751,8 +749,9 @@ QuickFolders.Util = {
     try {
       try {
         util.logDebugOptional('dnd,quickMove,moveCopy', 'QuickFolders.Util.moveMessages: target = ' + targetFolder.prettyName + ', makeCopy=' + makeCopy);
+      } catch(e) { 
+        util.alert('QuickFolders.Util.moveMessages:' + e); 
       }
-      catch(e) { util.alert('QuickFolders.Util.moveMessages:' + e); }
 
       if (targetFolder.flags & this.FolderFlags.MSG_FOLDER_FLAG_VIRTUAL) {
         util.slideAlert ("QuickFolders moveMessages()", util.getBundleString ("qfAlertDropFolderVirtual", "you can not drop messages to a search folder"));
@@ -784,8 +783,7 @@ QuickFolders.Util = {
           let newMsgs = segment.messages;
           newMsgs.push({msg: Message, uri: messageUri});
           segment.messages = newMsgs;
-        }
-        else {
+        } else {
           // create new segment
           let newMsgs = [{msg: Message, uri: messageUri}];
           segmentedMsgArray.push({
@@ -921,7 +919,13 @@ QuickFolders.Util = {
           goDoCommand('cmd_nextMsg');
           QuickFolders.Interface.ensureCurrentFolder();
         }
-        document.getElementById('messagepane').focus();
+        try {
+          tabmail.currentTabInfo.browser.focus();
+          // document.getElementById('messagepane').focus();
+        }
+        catch(ex) {
+          console.log(ex);
+        }
       }
       
       step = 6;
@@ -1274,7 +1278,7 @@ allowUndo = true)`
     return timePassed;
   },
 
-  logTime: function logTime() {
+  logTime: function () {
     let timePassed = '',
         end = new Date(),
         endTime = end.getTime();
@@ -1311,7 +1315,6 @@ allowUndo = true)`
 
 	// optional logging for important points in flow.
 	logHighlight: function(txt, options={color:"white", background:"rgb(80,0,0)"}, ...args) {
-    let txt2 = null;
     if (typeof options == "string") {
       args.unshift(options); // insert as top = add as first additional args element
       options = {color:"white", background:"rgb(80,0,0)"}; // set color again
@@ -1417,16 +1420,18 @@ allowUndo = true)`
   } ,
 
   getBaseURI: function baseURI(URL) {
-    let hashPos = URL.indexOf('#'),
-        queryPos = URL.indexOf('?'),
-        baseURL = URL;
+    const hashPos = URL.indexOf('#'),
+      queryPos = URL.indexOf('?');
+    let baseURL = URL;
         
-    if (hashPos>0)
+    if (hashPos>0) {
       baseURL = URL.substr(0, hashPos);
-    else if (queryPos>0)
+    } else if (queryPos>0) {
       baseURL = URL.substr(0, queryPos);
-    if (baseURL.endsWith('/'))
+    }
+    if (baseURL.endsWith('/')) {
       return baseURL.substr(0, baseURL.length-1); // match "x.com" with "x.com/"
+    }
     return baseURL;   
   } ,
   
@@ -1457,24 +1462,6 @@ allowUndo = true)`
     }
     return false;
   } , 
-  
-  // dedicated function for email clients which don't support tabs
-  // and for secured pages (donation page).
-  openBrowserForced: function (linkURI) {
-    const Ci = Components.interfaces;
-    try {
-      this.logDebug("openBrowserForced (" + linkURI + ")");
-      let service = Components.classes["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService),
-          ioservice = Components.classes["@mozilla.org/network/io-service;1"].getService(Ci.nsIIOService),
-          uri = ioservice.newURI(linkURI, null, null);
-      service.loadURI(uri);
-    }
-    catch(e) { 
-      this.logDebug("openBrowserForced (" + linkURI + ") " + e.toString()); 
-      // failed to open link in browser, try to open in tab
-      QuickFolders.Util.openURLInTab(linkURI);
-    }
-  },
   
   // appends user=pro OR user=proRenew if user has a valid / expired license
   makeUriPremium: function makeUriPremium(URL) {
@@ -1519,23 +1506,15 @@ allowUndo = true)`
   } ,
 
   // use this to follow a href that did not trigger the browser to open (from a XUL file)
-  openLinkInBrowser: function openLinkInBrowser(evt, linkURI) {
-    const Cc = Components.classes,
-          Ci = Components.interfaces,
-          util = QuickFolders.Util;
-    linkURI = util.makeUriPremium(linkURI);
-    try {
-      let service = Cc["@mozilla.org/uriloader/external-protocol-service;1"].getService(Ci.nsIExternalProtocolService),
-          ioservice = Cc["@mozilla.org/network/io-service;1"].getService(Ci.nsIIOService);
-      service.loadURI(ioservice.newURI(linkURI, null, null));
-      if (null!=evt) {
-        evt.stopPropagation();
-      }
-    }
-    catch(e) { 
-      this.logDebug("openLinkInBrowser (" + linkURI + ") " + e.toString()); 
-      this.openBrowserForced(linkURI);
-    }
+  openLinkInBrowser: function (evt, linkURI) {
+    if (QuickFolders.Preferences.isDebug) { debugger; }
+    QuickFolders.Util.notifyTools.notifyBackground({
+      func: "openBrowserLink",
+      url: linkURI,
+    });
+
+    evt?.stopPropagation();
+    return;
   },
 
   openURL: async function (URL, evt=null) { // workaround for a bug in TB3 that causes href's not be followed anymore.
@@ -1547,7 +1526,7 @@ allowUndo = true)`
 
 	openURLInTab: async function (URL) {
 		try {
-			URL = SmartTemplate4.Util.makeUriPremium(URL);
+			URL = QuickFolders.Util.makeUriPremium(URL);
 
 			// use API. Look Ma, no tabmail!
 			// getBaseURI to check if we already opened the page and need to 
@@ -1571,7 +1550,9 @@ allowUndo = true)`
 
   getBundleString: function getBundleString(id, substitions = []) { // moved from local copies in various modules.
     // [mx-l10n]
-    var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
+    var { ExtensionParent } = ChromeUtils.importESModule(
+      "resource://gre/modules/ExtensionParent.sys.mjs"
+    );
     let extension = ExtensionParent.GlobalManager.getExtension('quickfolders@curious.be');
     let localized = extension.localeData.localizeMessage(id, substitions);
   
@@ -1602,7 +1583,7 @@ allowUndo = true)`
     }
   } ,
 
-  getFolderTooltip: function getFolderTooltip(folder, btnLabel) {
+  getFolderTooltip: function (folder, btnLabel) {
     // tooltip - see also Attributes section of
     // https://developer.mozilla.org/en/XPCOM_Interface_Reference/nsIMsgFolder#getUriForMsg.28.29
     // and docs for nsIMsgIncomingServer
@@ -1748,34 +1729,29 @@ allowUndo = true)`
     let f = QuickFolders.Model.getMsgFolderFromUri(URI);
     return (f && f.parent) ? true : false;
   },
-  
+
   // open an email in a new tab
-  openMessageTabFromHeader: function openMessageTabFromHeader(hdr) {
-    let util = QuickFolders.Util,
-        tabmail = util.$("tabmail");
-    // TO DO - do sanity check on msgHdr (does the message still exist) and throw!
-    tabmail.openTab("mailMessageTab", {msgHdr: hdr, background: false}); 
-  },
-  
-  // open an email in a new tab
-  openMessageTabFromUri: function openMessageTabFromUri(messageUri) {
+  openMessageTabFromUri: function (messageUri) {
     try {
-      let hdr = MailServices.messageServiceFromURI(messageUri).messageURIToMsgHdr(messageUri);
-      if (!hdr || hdr.messageId==0) {
-        return false;
+      const newTab = tabmail.openTab("mailMessageTab", {
+        messageURI: messageUri,
+        background: true, // [issue 507] a thunderbird bug? [bug 1939577]
+      }); 
+      if (newTab) {
+        // this.panelContainer.selectedPanel = tab.panel;
+        // tabmail.switchToTab(0);
+        tabmail.switchToTab(tabmail.tabInfo[tabmail.tabInfo.length - 1]);
       }
-      this.openMessageTabFromHeader(hdr);
     }
     catch(ex) {
+      QuickFolders.Util.logException(`Couldn't reopen tab with message: ${messageUri}`, ex);
       return false;
     }
     return true;
   } ,
   
   loadPlatformStylesheet: function loadPlatformStylesheet(win) {
-    const QI = QuickFolders.Interface,
-          util = QuickFolders.Util,
-          styleEngine = QuickFolders.Styles;
+    const util = QuickFolders.Util;
     util.logDebug("Loading platform styles for " + util.HostSystem + "…");
     let path="";
     switch (util.HostSystem) {
@@ -1798,7 +1774,7 @@ allowUndo = true)`
     
   } ,
   
-  alertButtonNoFolder: function alertButtonNoFolder(button) {
+  alertButtonNoFolder: function (button) {
     let detail = "";
     if (button) {
       let el = QuickFolders.Model.selectedFolders.find(e => (e.uri == button.getAttribute("folderURI")));
@@ -1875,10 +1851,9 @@ allowUndo = true)`
   
   // All following code was added a shim Objects in earlier versions to be backwards compatible  
   FirstRun : {
-    init: async function init() {
+    init: async function () {
       const util = QuickFolders.Util,
-            prefs = QuickFolders.Preferences,
-            quickMoveSettings = QuickFolders.quickMove.Settings;
+        prefs = QuickFolders.Preferences;
       let prev = -1, firstrun = true,
           showFirsts = true, debugFirstRun = false,
           prefBranchString = "extensions.quickfolders.",
@@ -1928,9 +1903,10 @@ allowUndo = true)`
       }
       finally {
         util.logDebugOptional ("firstrun","finally - firstrun=" + firstrun);
-        let suppressVersionScreen = false,
+        let suppressVersionScreen = false;
+
         // AG if this is a pre-release, cut off everything from "pre" on... e.g. 1.9pre11 => 1.9
-            pureVersion = util.VersionSanitized;
+        const pureVersion = util.VersionSanitized;
         util.logDebugOptional ("firstrun","finally - pureVersion=" + pureVersion);
         
         // STORE CURRENT VERSION NUMBER!
@@ -2013,82 +1989,223 @@ allowUndo = true)`
     return found;
   } , // QuickFolders.Util.iterateFolders
 
+  sleepBlocking: function(ms) {
+    const end = Date.now() + Math.min(ms,20); // don't allow more than 20ms
+    while (Date.now() < end) {
+      // Keep the CPU busy for the specified time (ms)
+    }
+  } ,
+
+  sleepNonBlocking: function(ms) {
+    return new Promise(resolve => {
+      setTimeout(resolve, ms);
+    });
+  },
+
+  sleepIdle: function(ms) {
+    return new Promise((resolve) => {
+      requestIdleCallback(() => {
+        setTimeout(resolve, ms);
+      });
+    });
+  },
 
   // iterate all folders
   // writable - if this is set, exclude folders that do not accept mail from move/copy (e.g. newsgroups)
   // isQuickJumpOrMove - if this is set we do a quickMove / quickJumpor quickCopy, which may return a restricted set of folders
-  allFoldersIterator: function allFoldersIterator(writable, isQuickJumpOrMove = false) {
-    let Ci = Components.interfaces,
-        Cc = Components.classes,
-        acctMgr = MailServices.accounts,
-        FoldersArray, allFolders,
-        util = QuickFolders.Util,
-        quickMoveSettings = QuickFolders.quickMove.Settings,
-        isLockedInAccount = quickMoveSettings.isLockInAccount,
-        currentFolder, currentServer = 0;
+  // function* : using a generator instead of building an array which will support lazy eval.
+  allFoldersIterator: async function* (writable, isQuickJumpOrMove = false, abortSignal = null) {
+    const acctMgr = MailServices.accounts, // FoldersArray,
+      util = QuickFolders.Util,
+      quickMoveSettings = QuickFolders.quickMove.Settings;
+    let isLockedInAccount = quickMoveSettings.isLockInAccount,
+      currentFolder,
+      allFolders,
+      currentServer = 0,
+      keyDelay = 0,
+      count = 0;
+    if (QuickFolders.Preferences.isDebugOption("interface.findFolder")) {
+      keyDelay = QuickFolders.Preferences.getIntPref("debug.interface.findFolder.keyDelay"); // 10ms should do it
+    }
+
     if (isQuickJumpOrMove) {
       currentFolder = util.CurrentFolder;
       if (!currentFolder) { // [issue 136] search result list has no current folder!
         isLockedInAccount = false;
-      }
-      else {
+      } else {
         currentServer = currentFolder.server ? currentFolder.server.key : null;
       }
       quickMoveSettings.loadExclusions(); // prepare list of servers to omit
     }
-    
-    // toXPCOMArray(allFolders, Ci.nsIMutableArray) ? 
-    // var { fixIterator } = ChromeUtils.import('resource:///modules/iteratorUtils.jsm');
-    
-    if (acctMgr.allFolders) { // Thunderbird & modern builds
-      FoldersArray = [];
-      allFolders = acctMgr.allFolders;
-      for (let aFolder of allFolders) { // removed fixIterator in Tb91
-        // filter out non-fileable folders (newsgroups...)
-        if (writable && 
-             (!aFolder.canFileMessages || 
-             (aFolder.flags & util.FolderFlags.MSG_FOLDER_FLAG_NEWSGROUP) ||
-             (aFolder.flags & util.FolderFlags.MSG_FOLDER_FLAG_NEWSHOST))) {
-            continue;
-        }
-        if (isQuickJumpOrMove) {
-          if (isLockedInAccount && aFolder.server && aFolder.server.key!=currentServer)
-            continue;
-          if (quickMoveSettings.excludedIds.length) {
-            // exclude account
-            if (quickMoveSettings.excludedIds.includes(aFolder.server.key)) {
-              continue;
-            }
-          }
-        }
-        FoldersArray.push(aFolder);
-      }          
-      return FoldersArray; 
-    }
-    else { 
+
+    if (!acctMgr.allFolders) { // should exist in all modern builds of Tb
       util.logToConsole("Error: allFolders missing in MailServices.accounts!");
       return [];
     }
+    
+    // FoldersArray = [];
+    allFolders = acctMgr.allFolders;
+    let fCount = 0;
+    for (let aFolder of allFolders) { 
+      fCount++;
+      if (abortSignal?.aborted) {
+        util.logDebugOptional(
+          "interface.findFolder",
+          `Util.allFoldersIterator() aborted due to keystroke after ${fCount} folders`
+        );
+        return; // Stop iteration if aborted
+      }
+
+      count++;
+      // only if AbortController is set up: Simulate some delay (per keystroke) 
+      if (abortSignal && keyDelay && count % 10 === 0) {
+        util.logHighlight(`Test: delay ${keyDelay * 10} ms after ${count} items`, {
+          color: "rgb(27, 63, 8)",
+          background: "rgb(139, 224, 97)",
+        });
+        await util.sleepIdle(keyDelay * 10);
+      }
+
+      // filter out non-fileable folders (newsgroups...)
+      if (writable && 
+            (!aFolder.canFileMessages || 
+            (aFolder.flags & util.FolderFlags.MSG_FOLDER_FLAG_NEWSGROUP) ||
+            (aFolder.flags & util.FolderFlags.MSG_FOLDER_FLAG_NEWSHOST))) {
+          continue;
+      }
+      if (isQuickJumpOrMove) {
+        if (isLockedInAccount && aFolder.server && aFolder.server.key!=currentServer)
+          continue;
+        if (quickMoveSettings.excludedIds.length) {
+          // exclude account
+          if (quickMoveSettings.excludedIds.includes(aFolder.server.key)) {
+            continue;
+          }
+        }
+      }
+      // FoldersArray.push(aFolder);
+      yield aFolder; // returns iterable
+    }        
   },
   
   // find next unread folder
-  getNextUnreadFolder: function getNextUnreadFolder(currentFolder) {
+  getNextUnreadFolder: async function (currentFolder) {
     const util = QuickFolders.Util,
-          unwantedFolders = util.FolderFlags.MSG_FOLDER_FLAG_DRAFTS   // skip drafts
-                               | util.FolderFlags.MSG_FOLDER_FLAG_TRASH // skip trash
-                               | util.FolderFlags.MSG_FOLDER_FLAG_QUEUE // skip queue
-                               | util.FolderFlags.MSG_FOLDER_FLAG_JUNK; // skip spam
+      unwantedFolders =
+        util.FolderFlags.MSG_FOLDER_FLAG_DRAFTS | // skip drafts
+        util.FolderFlags.MSG_FOLDER_FLAG_TRASH | // skip trash
+        util.FolderFlags.MSG_FOLDER_FLAG_QUEUE | // skip queue
+        util.FolderFlags.MSG_FOLDER_FLAG_JUNK; // skip spam
     let found = false,
-        isUnread = false,
-        lastFolder,
-        firstUnread = null,
-        folder; // remember this one for turnaround!
-      // progress the folder variable to the next sibling
-      // if no next sibling available to next sibling of parent folder (recursive)
-      // question: should own child folders also be included?
+      isUnread = false,
+      lastFolder,
+      firstUnread = null,
+      folder; // remember this one for turnaround!
+    // progress the folder variable to the next sibling
+    // if no next sibling available to next sibling of parent folder (recursive)
+    // question: should own child folders also be included?
 
+    // Step 1: Build a map to store server identifiers
+    const accountMap = new Map();
+    let serverIdCounter = 1;
 
-    for (folder of util.allFoldersIterator(false)) {
+    function getServerUri(f) {
+      // Extract the server part (e.g., "imap://example.com")
+      const match = f.URI.match(/^([a-zA-Z]+:\/\/[^\/]+)/);
+      return match ? match[0] : "";
+    }
+
+    // Step 2: Recursive function to build the path based on prettyName
+    function buildPath(folder) {
+      // Base case: if the folder has no parent, return its own prettyName
+      if (!folder.parent) {
+        return folder.prettyName;
+      }
+
+      // Recursively build the path from parent folder + / + prettyName
+      return buildPath(folder.parent) + "/" + folder.prettyName;
+    }
+
+    util.logDebug("iterating all folders");
+
+    // Step 3: Build the list of folders, respecting unread mail filter and account map
+    const allFolders = [];
+    let sortedFolders;
+    for await (let folder of util.allFoldersIterator(false)) {
+      if (folder != currentFolder) {
+        // we must always include current folder even if it is unread!
+        // Only consider folders with unread mails
+        if (folder.flags & unwantedFolders) continue;
+        if (!folder.getNumUnread(false)) continue;
+      }
+      allFolders.push(folder);
+
+      // Step 4: Assign a unique identifier for each server if not already assigned
+      const serverUri = getServerUri(folder); // Extract the server part (e.g., "imap://example.com")
+      if (!accountMap.has(serverUri)) {
+        accountMap.set(serverUri, `id${String(serverIdCounter).padStart(3, "0")}`);
+        serverIdCounter++;
+      }
+    }
+
+    if (QuickFolders.Preferences.getBoolPref("premium.skipUnreadFolder.sort")) {
+      // [issue 513] follow lexical order while skipping
+      if (QuickFolders.Preferences.isDebug) {
+        util.logDebug(
+          "Unread folders + account map",
+          allFolders.map(
+            (a) =>
+              a.parent.prettyName + "/" + a.prettyName + (a == currentFolder ? " [current]" : "")
+          ),
+          Array.from(accountMap.entries()).map(
+            (a) => `${a[1]} : ${a[0]}`
+          )
+        );
+      }
+
+      // Step 5: Build a new "full path" for sorting, using prettyName and server identifier
+      const folderPaths = allFolders.map((folder) => {
+        const serverUri = getServerUri(folder); // Extract the server part
+        const serverId = accountMap.get(serverUri); // Get the server identifier
+        const relativePath = buildPath(folder); // Get the path from prettyName
+
+        // Combine the server identifier with the folder's relative path for sorting
+        const fullPath = `${serverId}/${relativePath}`;
+
+        return { folder, fullPath };
+      });
+
+      // Step 6: Sort the folders by their full path (which includes the server ID)
+      folderPaths.sort((a, b) => {
+        // Split both full paths into components
+        const pathA = a.fullPath.split("/");
+        const pathB = b.fullPath.split("/");
+
+        // Compare each component of the paths using localCompare
+        for (let i = 0; i < Math.max(pathA.length, pathB.length); i++) {
+          const componentA = pathA[i] || ""; // Use empty string for undefined components
+          const componentB = pathB[i] || "";
+          // Use localCompare to compare the components lexicographically
+          const comparison = componentA.localeCompare(componentB, undefined, {
+            sensitivity: "base",
+          });
+          if (comparison !== 0) {
+            return comparison; // Return the result of the comparison
+          }
+        }
+        // If the paths are identical, return 0 (they are equal)
+        return 0;
+      });
+
+      util.logDebug("Map of sorted paths: ", folderPaths);
+      // Step 7: Extract the sorted folders from the result
+      sortedFolders = folderPaths.map((item) => item.folder);
+    } else {
+      // don't sort
+      sortedFolders = allFolders;
+    }
+
+    for (folder of sortedFolders) {
       if (!found && !firstUnread) {
         // get first unread folder (before current folder)
         if (folder.getNumUnread(false) && !(folder.flags & unwantedFolders)) {
@@ -2100,10 +2217,13 @@ allowUndo = true)`
         // after current folder: unread folders only
         if (folder.getNumUnread(false) && !(folder.flags & unwantedFolders)) {
           isUnread = true;
-          util.logDebugOptional("navigation", "Arrived in next unread after found current: " + folder.prettyName);
+          util.logDebugOptional(
+            "navigation",
+            "Arrived in next unread after found current: " + folder.prettyName
+          );
           break; // if we have skipped the folder in the iterator and it has unread items we are in the next unread folder
         }
-      } 
+      }
       if (folder.URI === currentFolder.URI) {
         util.logDebugOptional("navigation", "Arrived in current folder. ");
         found = true; // found current folder
@@ -2111,11 +2231,15 @@ allowUndo = true)`
       lastFolder = folder;
     }
     if (!isUnread) {
-      if (firstUnread && firstUnread!=currentFolder) {
+      if (firstUnread && firstUnread != currentFolder) {
         util.logDebugOptional("navigation", "no folder found. ");
         return firstUnread;
       }
-      util.logDebug("Could not find another unread folder after:" + lastFolder ? lastFolder.URI : currentFolder.URI);
+      util.logDebug(
+        "Could not find another unread folder after:" + lastFolder
+          ? lastFolder.URI
+          : currentFolder.URI
+      );
       return currentFolder;
     }
     return folder;
@@ -2166,47 +2290,57 @@ allowUndo = true)`
       iterateFunction(key,value,obj);
     }
   },
-  
-  allFoldersMatch: function allFoldersMatch(isFiling, isParentMatch, parentString, maxParentLevel, parents, addMatchingFolder, matches) {
+
+  allFoldersMatch: async function (isFiling, isParentMatch, parentString, maxParentLevel, parents, addMatchingFolder, matches, abortSignal) {
     const util = QuickFolders.Util;
-    util.logDebugOptional("interface.findFolder","allFoldersMatch()");
-    for (let folder of util.allFoldersIterator(isFiling, true)) {
+    util.logDebugOptional(
+      "interface.findFolder",
+      `allFoldersMatch(isFiling:${isFiling}, parentString:${parentString}, maxParentLevel:${maxParentLevel})`
+    );
+    for await (let folder of util.allFoldersIterator(isFiling, true, abortSignal)) {
+      if (abortSignal?.aborted) {
+        util.logDebugOptional(
+          "interface.findFolder",
+          "Util.allFoldersMatch() aborted due to keystroke"
+        );
+        return; // Stop iteration if aborted
+      }
       if (!isParentMatch(folder, parentString, maxParentLevel, parents)) continue;
       addMatchingFolder(matches, folder);
     }
   },
   
   // refactored from async Task with help of @freaktechnik
-  getOrCreateFolder: async function (aUrl, aFlags) {
+  getOrCreateFolder: async function (aUrl, aFlags, parentFolder) {
     const Ci = Components.interfaces,
-          Cc = Components.classes,
-          Cr = Components.results,
-          util = QuickFolders.Util,
-          prefs = QuickFolders.Preferences,
-          isDebug = prefs.isDebugOption('getOrCreateFolder');
+      Cr = Components.results,
+      util = QuickFolders.Util,
+      prefs = QuickFolders.Preferences,
+      isDebug = prefs.isDebugOption('getOrCreateFolder');
     let folder = null;
     function logDebug(text) {
-      if (isDebug) 
+      if (isDebug) {
         util.logDebugOptional('getOrCreateFolder', text);
+      }
     }     
     
     logDebug('getOrCreateFolder (' + aUrl + ', ' + aFlags + ')');
-    var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
     let fls = MailServices.folderLookup; // nsIFolderLookupService
     if (fls) {
       folder = fls.getOrCreateFolderForURL(aUrl); 
     }
 
 
-    logDebug('folder = ' + folder);   
+    logDebug("folderForURL: ", folder);   
     // Now try to ask the server if it has the folder. This will force folder
     // discovery, so if the folder exists, its properties will be properly
     // fleshed out if it didn't exist. This also catches folders on servers
     // that don't exist.
     try {
-      folder = folder.server.getMsgFolderFromURI(folder, aUrl);
-    } catch (e) {
-      util.logException('getMsgFolderFromURI ', ex);    
+      let sF = parentFolder || folder; // for getting server folder, let's use parent
+      folder = sF.server.getMsgFolderFromURI(folder, aUrl);
+    } catch (ex) {
+      util.logException("getMsgFolderFromURI ", ex);
       throw Cr.NS_ERROR_INVALID_ARG;
     }
 
@@ -2234,16 +2368,26 @@ allowUndo = true)`
           
       logDebug('no folder parent. needToCreate = ' + needToCreate + ' async = ' + isAsync);   
       
-      
       if (needToCreate) {
         const deferred = new Promise((resolve, reject) => {
           const listener = {
             OnStartRunningUrl(url) {},
             OnStopRunningUrl(url, aExitCode) {
-              if (aExitCode == Cr.NS_OK)
+              if (isDebug) debugger;
+              if (aExitCode == Cr.NS_OK) {
                 resolve();
-              else
+              } else {
+                const { ImapUtils } = QuickFolders_ESM
+                  ? ChromeUtils.importESModule("resource:///modules/ImapUtils.sys.mjs")
+                  : ChromeUtils.import("resource:///modules/ImapUtils.jsm");
+                const hexCode = `0x${aExitCode.toString(16).toUpperCase()}`;
+                let txtDetail = hexCode;
+                if (aExitCode == ImapUtils.NS_MSG_ERROR_IMAP_COMMAND_FAILED) {
+                  txtDetail += " (NS_MSG_ERROR_IMAP_COMMAND_FAILED)";
+                };
+                console.log(`folder.createStorageIfMissing() was rejected with\n${txtDetail}`);
                 reject(aExitCode);
+              }
             },
             QueryInterface: ChromeUtils.generateQI([Ci.nsIUrlListener])
           };
@@ -2258,12 +2402,6 @@ allowUndo = true)`
         await deferred; 
       
       }
-/*
-      if (needToCreate && (folder.parent == null || folder.rootFolder == folder)) {
-        logDebug('unexpected: no folder.parent or folder is its own root');   
-        throw Cr.NS_ERROR_UNEXPECTED;
-      }
-      */
     }
 
     // Finally, we have a valid folder. Return it.
@@ -2354,10 +2492,18 @@ Object.defineProperty(QuickFolders.Util, "Accounts",
 
 // the following adds the notifyTools API as a util method to communicate with the background page
 // this mechanism will be used to replace legacy code with API calls.
-var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionParent.jsm");
-QuickFolders.Util.extension = ExtensionParent.GlobalManager.getExtension("quickfolders@curious.be");
-Services.scriptloader.loadSubScript(
-  QuickFolders.Util.extension.rootURI.resolve("chrome/content/scripts/notifyTools.js"),
-  QuickFolders.Util,
-  "UTF-8"
-);
+try {
+  const { ExtensionParent } = ChromeUtils.importESModule(
+    "resource://gre/modules/ExtensionParent.sys.mjs"
+  );
+
+  QuickFolders.Util.extension = ExtensionParent.GlobalManager.getExtension("quickfolders@curious.be");
+  Services.scriptloader.loadSubScript(
+    QuickFolders.Util.extension.rootURI.resolve("chrome/content/scripts/notifyTools.js"),
+    QuickFolders.Util,
+    "UTF-8"
+  );
+
+} catch(ex) {
+  console.log(ex);
+}

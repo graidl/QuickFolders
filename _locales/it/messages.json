@@ -22,6 +22,65 @@
   "addon-authors-struggle": {
     "message": "Per proseguire il lavoro, gli sviluppatori delle estensioni debbono ora disporre di risorse finanziarie necessarie per poterle correggere e/o riscrivere così che gli utenti possano continuare a usufruire delle loro funzionalità."
   },
+  "accessibility.count.unread": {
+    "message": "$count$ messaggi non letti",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ non letti nelle sottocartelle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ messaggi totali",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ totali nelle sottocartelle",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Rimuovi il comando 'Personalizza icona' dal menu contestuale della cartella."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Nascondi i suggerimenti nelle schede"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Dai priorità ai segnalibri di QuickFolders nei risultati di ricerca."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Mostra un elemento separato per la cartella principale nel sottomenu"
+  },
+  "aria.a11underReview": {
+    "message": "Stiamo attualmente esaminando e migliorando l'accessibilità di questa pagina. Stiamo lavorando per rendere la funzionalità descritta più compatibile con la tastiera e i lettori di schermo. Grazie per la vostra pazienza!"
+  },
+  "aria.colorPicker.background": {
+    "message": "selettore colore per lo sfondo"
+  },
+  "aria.colorPicker.font": {
+    "message": "selettore colore per il testo"
+  },
+  "aria.configSettings": {
+    "message": "Configurazione avanzata - per impostazioni aggiuntive."
+  },
+  "aria.moreInfo": {
+    "message": "Maggiori informazioni"
+  },
   "btn-extend-license": {
     "message": "Voglio estendere di un anno la mia licenza"
   },
@@ -156,6 +215,69 @@
   "firstName.label": {
     "message": "Nome:"
   },
+  "findRelated.btnAdd": {
+    "message": "Aggiungi"
+  },
+  "findRelated.btnDelete": {
+    "message": "Elimina"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Aggiorna"
+  },
+  "findRelated.btn.label": {
+    "message": "Trova e-mail correlate"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Trova e-mail simili basati sull'e-mail selezionata e sui modelli di ricerca definiti dall'utente"
+  },
+  "findRelated.entries": {
+    "message": "Schemi di ricerca"
+  },
+  "findRelated.menu.configure": {
+    "message": "Configura modelli di ricerca…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Trova e-mail correlate: Ricerca per modello"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Per utilizzare questa funzione, basta configurare almeno un modello di ricerca."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Fai clic destro su [Trova email correlate] per selezionare un modello di ricerca. Questo eseguirà la ricerca e salverà le sue impostazioni per la prossima volta che clicchi sul pulsante."
+  },
+  "findRelated.options.title": {
+    "message": "Opzioni"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "Il pulsante 'Vai alla mail successiva' cancella la ricerca corrente."
+  },
+  "findRelated.searchGroup": {
+    "message": "Gruppo di ricerca (0 per corrispondenza completa):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Modello di ricerca:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Titolo:"
+  },
+  "findRelated.term.subject": {
+    "message": "Oggetto"
+  },
+  "findRelated.term.sender": {
+    "message": "Mittente"
+  },
+  "findRelated.term.recipients": {
+    "message": "Destinatari"
+  },
+  "findRelated.term.body": {
+    "message": "Corpo"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Recupera stringa di ricerca da:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Cosa cercare nelle email correlate:"
+  },
   "freeLicense": {
     "message": "Se si è effettuata recentemente una donazione a favore del progetto QuickFolders o se si è dato un contributo al suo sviluppo (per es. traducendolo o creando delle patch), si è idonei a ricevere una chiave di registrazione gratuita. Contattatemi tramite la scheda \"Supporto\" presente nelle \"Opzioni di QuickFolders\"."
   },
@@ -211,7 +333,7 @@
   },
   "keyshortcuts.news": {
     "message": "Attualmente Thunderbird utilizza questi come scorciatoie integrate, ma puoi liberarli utilizzando il componente aggiuntivo tbkeys lite. Fai clic sul pulsante (?) per ulteriori informazioni:"
-  },  
+  },
   "lastName.label": {
     "message": "Cognome:"
   },
@@ -222,13 +344,13 @@
     "description": "Shown if license expires more than a year from now",
     "message": "Grazie per aver recentemente prolungato la tua licenza o per la tua donazione. Poiché hai contribuito a rendere questa estensione a prova di futuro, puoi semplicemente chiudere questa finestra."
   },
-  "licenseComparison" : {
+  "licenseComparison": {
     "message": "Si consiglia di consultare {linkStart}questo elenco{linkEnd} per confrontare le caratteristiche delle diverse licenze (in inglese)."
   },
-  "licenseTerms.hide" : {
+  "licenseTerms.hide": {
     "message": "🡇 Va alla selezione delle Licenze 🡇"
   },
-  "licenseTerms.show" : {
+  "licenseTerms.show": {
     "message": "Mostra le condizioni della licenza"
   },
   "licenseTypes": {
@@ -268,7 +390,7 @@
     "message": "Ultime notizie"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 è stato rilasciato per la prima volta l'11 luglio. L'ultima edizione di $addonName$ è ora compatibile. Si prega di visitare il registro completo delle modifiche nel link sottostante per vedere i possibili problemi correlati e come sono stati risolti. {P2}",
+    "message": "{P1} L'ultima versione di $addonName$ è ora compatibile con Thunderbird v137 e ha iniziato il suo percorso verso un miglioramento dell'accessibilità per tastiere e lettori di schermo. Per la documentazione dettagliata, consulta il registro completo delle modifiche nel link qui sotto. {P2}{P1} Nella versione di manutenzione {boldStart}6.10.1{boldEnd} abbiamo anche aggiunto un miglior accesso tramite tastiera alla barra degli strumenti con i segnalibri e i relativi sottomenù, insieme a opzioni specifiche nella sezione di accessibilità nelle impostazioni avanzate. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -277,10 +399,10 @@
     }
   },
   "newsSection.license": {
-    "message": "Poiché questo lavoro si finanzia unicamente con gli introiti derivanti dalla vendita delle licenze, se si è interessati a usare QuickFolders anche in futuro, vogliate prendere in considerazione l'idea di acquistare o di rinnovare una licenza."
+    "message": "Poiché tutto il lavoro su QuickFolders e il supporto gratuito sono finanziati esclusivamente dalle vendite di licenze, si prega di considerare l'acquisto di una licenza o il rinnovo della licenza attuale."
   },
   "ongoing-work": {
-    "message": "Le modifiche per convertire $addonName$ nel nuovo modello di programmazione hanno richiesto settimane e sono state costose. Ci sono molte altre modifiche previste per la prossima versione. Con una estensione complessa come questa, il lavoro diventa molto oneroso in termini economici. Per favore aiutaci!",
+    "message": "Per mantenere $addonName$ sincronizzato con le versioni mensili di Thunderbird, dobbiamo controllare costantemente eventuali problemi e caricare versioni adattate. Ti chiediamo di aiutarci in questo, dopo aver provato la funzionalità e aver verificato che migliori la tua produttività!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -288,12 +410,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "Puoi acquistare una licenza in qualsiasi momento direttamente dalle impostazioni di QuickFolders nella pagina Licenza."
+  },
+  "preview": {
+    "message": "Modalità anteprima"
+  },
   "pricing.section": {
     "message": "Per scoprire il costo della licenza, facendo clic sul pulsante sottostante \"Va alla selezione delle Licenze\" compare l'elenco delle opzioni disponibili. Selezionare quella di vostro interesse. Si apre un'altra finestra del browser ove è possibile completare l'acquisto online."
   },
   "pricing.section.hint": {
     "message": "Nota: il prezzo varia a seconda del tipo di licenza, del paese, dell'aliquota IVA, degli sconti in corso o di licenze già acquistate."
-  },  
+  },
   "pricing.title": {
     "message": "Prezzi"
   },
@@ -301,7 +429,7 @@
     "message": "Acquista una licenza."
   },
   "purchase-heading": {
-    "message": "Acquisto di una licenza"
+    "message": "Supporto tramite una licenza"
   },
   "qf.accounts": {
     "message": "Account"
@@ -316,7 +444,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Backup / Ripristino"
   },
@@ -381,7 +509,7 @@
     "message": "Utilizzare il tasto Maiusc (Shift) per selezionare più di una categoria dall'elenco a discesa."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Cambiando scheda si porta in primo piano l'elenco dei messaggi"
+    "message": "Focalizza l'elenco dei messaggi quando si fa clic sulla scheda"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Nasconde QuickFolders nelle schede con singoli messaggi"
@@ -402,7 +530,7 @@
     "message": "Modalità di debug"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "Fare clic con il pulsante dx del mouse su questa casella di controllo per le opzioni avanzate di debug"
+    "message": "Fai clic sulla ruota delle impostazioni per opzioni di debug avanzate"
   },
   "qf.checkbox.displaylabel": {
     "message": "Visualizza l'etichetta \"QuickFolders\" sulla barra degli strumenti"
@@ -448,6 +576,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Segna la cartella come già letta (modalità ricorsiva)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Mostra sempre le opzioni in una scheda"
   },
   "qf.checkbox.quickCopy": {
     "message": "quickCopy: copia i messaggi di posta in qualsiasi cartella - Usa la scorciatoia:"
@@ -530,8 +661,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Scheda Cartelle recenti"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Per effettuare la configurazione, fare clic col pulsante dx del mouse"
+  "configurable.tooltip": {
+    "message": "Fai clic sulla ruota delle impostazioni per altre opzioni di configurazione"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Espande le sottocartelle in un menu a pop-up"
@@ -748,6 +879,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Creazione filtri"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Aggiungi cartella alla barra degli strumenti di QuickFolders…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Personalizza icona…"
   },
@@ -801,6 +935,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Aspetto delle schede (inattive) prive di un colore selezionato specificamente"
+  },
+  "qf.label.accessibility": {
+    "message": "Accessibilità"
   },
   "qf.label.appearance": {
     "message": "Aspetto"
@@ -999,7 +1136,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Controlla lo stato della licenza…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Rimuovi schede non valide"
   },
@@ -1281,6 +1418,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Si vuol passare alla licenza di dominio?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Chiudi automaticamente la casella di ricerca."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Il tasto Esc svuota l'elenco dei messaggi."
   },
@@ -1310,6 +1450,9 @@
   },
   "qf.tab.advanced": {
     "message": "Avanzate"
+  },
+  "qf.tab.findRelated": {
+    "message": "Trova e-mail correlate"
   },
   "qf.tab.general": {
     "message": "Generali"
@@ -1367,7 +1510,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Dimensione personalizzata icone"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Icone grandi nella barra degli strumenti"
   },
@@ -1379,7 +1522,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "Spazio dal margine superiore"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "Cartelle recenti"
   },
@@ -1428,11 +1571,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Discussione corrente - trascinarla su una scheda QuickFolders per spostarla"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Aggiornamenti"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "Non aprire la scheda con la cronologia delle versioni"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Evidenzia le schede non valide 🧹"
   },
   "qf.youtube.description": {
     "message": "Per trovare dei video sulle estensioni di Thunderbird e su come usare QuickFolders, visitare il mio canale YouTube \"Thunderbird Daily\"."
@@ -1571,7 +1717,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Cerca messaggi"
-  },  
+  },
   "qfGetMail": {
     "message": "Scarica messaggi"
   },
@@ -1595,7 +1741,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "Segna tutte le notizie come lette"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "Segna la cartella e le sottocartelle come già lette"
   },
@@ -1800,7 +1946,7 @@
     "message": "Nuova sottocartella…"
   },
   "quickfolders.toolbar.skip": {
-    "message": "Salta"
+    "message": "Salta le email non lette"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Messaggio copiato nella cartella {2}; {1} messaggi copiati nella cartella {2}"
@@ -1812,7 +1958,7 @@
     "message": "Rinnova la tua licenza."
   },
   "special-offer-content": {
-    "message": "Aggiorna le caratteristiche a disposizione e risparmia {boldStart}$reduction${boldEnd} acquistando una licenza {linkStartPro}QuickFolders Pro{linkEnd}! Questa offerta speciale sarà disponibile fino a {boldStart}$expirydate${boldEnd}. Oppure scegli le funzioni standard sottoscrivendo la nuova {linkStart}Licenza Standard{linkEnd}.",
+    "message": "Aggiungi funzionalità e risparmia {boldStart}$reduction${boldEnd} acquistando una {linkStartPro}licenza QuickFolders Pro{linkEnd} entro il {boldStart}$expirydate${boldEnd}. Oppure scegli le funzioni standard con la nuova {linkStart}Licenza Standard{linkEnd}.",
     "placeholders": {
       "expirydate": {
         "content": "$1"
@@ -1852,8 +1998,8 @@
     "message": "Quando si esegue l'aggiornamento dalla licenza Standard, si ottiene un anno intero di licenza a partire dalla data di acquisto, indipendentemente dalla data di scadenza della licenza precedente."
   },
   "special-offer-expiry": {
-    "message": "29 aprile"
-  },  
+    "message": "30 marzo"
+  },
   "special-offer-head": {
     "message": "Aiutaci a mantenere $addon$ compatibile",
     "placeholders": {
@@ -1882,11 +2028,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Affinché $addonName$ rimanga funzionante e attivo, ti preghiamo di aiutare il progetto:",
+    "message": "Per mantenere $addonName$ funzionante e aggiornato, considera di supportarlo:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1958,7 +2104,7 @@
     "message": "Leggi qui (in inglese) l'elenco dettagliato delle modifiche:"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders è stato reso compatibile con la nuovissima versione ESR 128 di Thunderbird. [issue 454]{L2}{L1} Abbiamo migliorato la leggibilità e il layout delle email appena arrivate e aggiunto un'opzione per disabilitare il carattere speciale. [issue 468]{L2}{L1} QuickFolders ora supporta lo spostamento di più cartelle selezionate con quickMove [issue 475]{L2} {L1} Risolto: Ctrl+clic su una sottocartella ora apre nuovamente una nuova scheda.{L2} {L1} Risolto il selettore di file che era rotto in Thunderbird 125 [issue 476] {L2} {L1} Risolto: quickMove non si completava completamente su Thunderbird 128 [issue 480] {L2} {L1} Problema noto: La verifica delle licenze di QuickFolders attualmente non funziona quando la licenza è associata a un account Exchange quando viene utilizzato tramite Owl. Questo è probabilmente dovuto a un bug nell'API delle estensioni web.{L2}"
+    "message": "{P1}{boldStart}アクセシビリティの変更{boldEnd}{P2} {P1}現在、QuickFoldersをキーボードとスクリーンリーダーに完全に対応させるために一生懸命取り組んでいます。{P2}{L1} QuickFoldersツールバーとQuickFolders設定でのキーボードナビゲーションをサポート。 [issue 552], [issue 555]{L2}{L1} キーボードでQuickFoldersタブを追加できるようになりました [issue 550]{L2}{L1} quickJumpおよびquickMoveの結果でブックマークされたフォルダーの優先順位オプション [issue 548]{L2}{L1} QuickFoldersのオプションを常にタブに表示する新しいオプション.{L2} {L1} 新しいタブまたはウィンドウでフォルダーを開くためのquickJumpアクセラレータキー。 {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

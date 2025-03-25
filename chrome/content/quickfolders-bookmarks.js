@@ -7,8 +7,19 @@ For details, please refer to license.txt in the root folder of this extension
 
 END LICENSE BLOCK */
 //QuickFolders.Util.logDebug('Defining QuickFolders.bookmarks...');
-var { MailUtils } = ChromeUtils.import("resource:///modules/MailUtils.jsm");
-var {MailServices} = ChromeUtils.import("resource:///modules/MailServices.jsm");
+var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
+var QuickFolders_ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
+var { MailServices } =
+   QuickFolders_ESM
+      ? ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs")
+      : ChromeUtils.import("resource:///modules/MailServices.jsm");
+var { MailUtils } = 
+   QuickFolders_ESM
+      ? ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs")
+      : ChromeUtils.import("resource:///modules/MailUtils.jsm"); 
+
+
+
 
 
 // drop target - persistable "reading list"
@@ -154,10 +165,9 @@ QuickFolders.bookmarks = {
     return false;
   },
   
-  onClick: function onClickBookmark(menuItem, evt, entry) {
+  onClick: function (menuItem, evt, entry) {
     let util = QuickFolders.Util,
         prefs = QuickFolders.Preferences,
-		    isAlt = evt.altKey,
 		    isCtrl = evt.ctrlKey,
 		    isShift = evt.shiftKey;  
     evt.stopPropagation();
@@ -220,7 +230,7 @@ QuickFolders.bookmarks = {
       this.save();
   },  
   
-  addMenuItem: function addMenuItem(entry) {
+  addMenuItem: function (entry) {
     let util = QuickFolders.Util,
         menu = util.$('QuickFolders-readingListMenu'),
         menuitem = document.createXULElement ? document.createXULElement("menuitem") : document.createElement("menuitem");
@@ -595,17 +605,17 @@ QuickFolders.bookmarks = {
   
   // Update the User Interface (Reading List Menu: context items only)
   // the list itself is only rebuilt when calling load() or setting dirty=true and calling persist()
-  update: function update() {
-    let isActive = this.hasEntries,
-        util = QuickFolders.Util,
-        QI = QuickFolders.Interface;
+  update: function () {
+    const isActive = this.hasEntries,
+      util = QuickFolders.Util,
+      QI = QuickFolders.Interface;
     util.logDebug('QuickFolders.bookmarks.update()\n' + 'isActive = ' + isActive);
     // indicate number of messages on the button?
     QI.ReadingListButton.label = 
       isActive ?
       this.Entries.length : '';  
-    let btn = util.$('QuickFolders-readingList-reset');
-    if (btn) btn.collapsed = !isActive;
+    const btn = util.$('QuickFolders-readingList-reset');
+    QI.showElement(btn, isActive);
   } ,
 
   readStringFile: async function readStringFile() {

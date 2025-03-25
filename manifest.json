@@ -4,13 +4,13 @@
     "gecko" : {
       "id" : "quickfolders@curious.be",
       "strict_min_version" : "111.0",
-      "strict_max_version" : "129.*"
+      "strict_max_version" : "137.*"
     }
   },
   "author": "Axel Grude",
   "name" : "QuickFolders",
   "description" : "__MSG_extensionDescription__",
-  "version" : "6.6.1",
+  "version" : "6.10.3",
   "default_locale": "en",
   "developer" : {
       "name" : "Axel Grude",
@@ -26,6 +26,7 @@
     "clipboardRead",
     "clipboardWrite",
     "menus",
+    "messagesRead",
     "notifications",
     "tabs", 
     "sessions"
@@ -44,6 +45,14 @@
         "default": "F10"
       },
       "description": "Toggle Folder tree visibility"
+    },
+    "focus-foldersbox": {
+      "suggested_key": {
+        "default": "Ctrl+Q",
+        "linux": "Alt+Q",
+        "mac": "Alt+Q"
+      },
+      "description": "Keyboard focus on QuickFolders toolbar"
     }
   },    
   "experiment_apis": {

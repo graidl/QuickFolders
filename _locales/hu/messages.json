@@ -22,6 +22,65 @@
   "addon-authors-struggle": {
     "message": "Ahhoz, hogy továbbra is hasznosak legyenek, a bővítmények fejlesztőinek most finanszírozniuk kell a javításhoz és átíráshoz szükséges erőforrásokat, hogy felhasználóink továbbra is részesülhessenek az asztalra hozott funkcionalitásból."
   },
+  "accessibility.count.unread": {
+    "message": "$count$ olvasatlan üzenet",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ olvasatlan az almappákban",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ üzenet összesen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ összesen az almappákban",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Távolítsd el a 'Ikon testreszabása' parancsot a mappa helyi menüjéből."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Eszköztippek elrejtése a lapokon"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Prioritizáld a QuickFolders könyvjelzőket a keresési eredményekben."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Külön elem megjelenítése a szülőmappához az almenüben"
+  },
+  "aria.a11underReview": {
+    "message": "Jelenleg felülvizsgáljuk és javítjuk az oldal hozzáférhetőségét. Dolgozunk azon, hogy a leírt funkciók jobban kompatibilisek legyenek a billentyűzettel és a képernyőolvasókkal. Köszönjük türelmét!"
+  },
+  "aria.colorPicker.background": {
+    "message": "színválasztó háttérhez"
+  },
+  "aria.colorPicker.font": {
+    "message": "színválasztó szöveghez"
+  },
+  "aria.configSettings": {
+    "message": "Fejlett beállítások - további beállításokhoz."
+  },
+  "aria.moreInfo": {
+    "message": "További információk"
+  },
   "btn-extend-license": {
     "message": "Szeretném meghosszabbítani az engedélyemet egy évvel"
   },
@@ -131,6 +190,69 @@
   "firstName.label": {
     "message": "Keresztnév:"
   },
+  "findRelated.btnAdd": {
+    "message": "Hozzáadás"
+  },
+  "findRelated.btnDelete": {
+    "message": "Törlés"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Frissítés"
+  },
+  "findRelated.btn.label": {
+    "message": "Kapcsolódó e-mailek keresése"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Kapcsolódó e-mailek keresése a kijelölt e-mail és a felhasználó által meghatározott keresési minták alapján"
+  },
+  "findRelated.entries": {
+    "message": "Keresési minták"
+  },
+  "findRelated.menu.configure": {
+    "message": "Keresési minták beállítása…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Kapcsolódó e-mailek keresése: Minta keresés"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "A funkció használatához legalább egy keresési mintát kell beállítani."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Kattintson a jobb gombbal [Kapcsolódó levelek keresése] lehetőségre a keresési minta kiválasztásához. Ez végrehajtja a keresést, és elmenti annak beállításait a következő alkalomra, amikor rákattint a gombra."
+  },
+  "findRelated.options.title": {
+    "message": "Beállítások"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "'Ugrás a következő e-mailre' gomb törli a jelenlegi keresést."
+  },
+  "findRelated.searchGroup": {
+    "message": "Keresési csoport (0 a teljes egyezéshez):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Keresési minta:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Cím:"
+  },
+  "findRelated.term.subject": {
+    "message": "Téma"
+  },
+  "findRelated.term.sender": {
+    "message": "Feladó"
+  },
+  "findRelated.term.recipients": {
+    "message": "Címzettek"
+  },
+  "findRelated.term.body": {
+    "message": "Törzs"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Keresési karakterlánc lekérése innen:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Mit keresünk a kapcsolódó e-mailekben:"
+  },
   "fromAddress.tooltip": {
     "message": "Alapértelmezett identitás az e-mailek írása során"
   },
@@ -174,7 +296,7 @@
   },
   "keyshortcuts.news": {
     "message": "Jelenleg a Thunderbird beépített gyorsbillentyűként használja ezeket, de felszabadíthatja őket a tbkeys lite bővítménnyel. További információkért kattintson a (?) gombra:"
-  },  
+  },
   "lastName.label": {
     "message": "Vezetéknév:"
   },
@@ -228,7 +350,7 @@
     "message": "Legfrissebb hírek"
   },
   "newsSection": {
-    "message": "{P1} A Thunderbird 128 először július 11-én jelent meg. A $addonName$ legújabb kiadása most kompatibilis. Kérjük, látogasson el az alábbi linken található teljes változási naplóba, hogy lássa a kapcsolódó problémákat és azok megoldásait. {P2}",
+    "message": "{P1} A legújabb kiadás a $addonName$ most már kompatibilis a Thunderbird v137-tel, és elindította útját a jobb elérhetőség felé, beleértve a billentyűzetek és képernyőolvasók támogatását. Részletes dokumentációért kérjük, tekintse meg a teljes változásnaplót az alábbi linken. {P2}{P1} A karbantartási verzióban {boldStart}6.10.1{boldEnd} szintén hozzáadtuk a billentyűzet-hozzáférés javítását a könyvjelzőket és azok almappáit tartalmazó eszköztárhoz, valamint specifikus lehetőségeket az elérhetőségi szekcióban az fejlett beállításokban. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -237,10 +359,10 @@
     }
   },
   "newsSection.license": {
-    "message": "Ezt a munkát kizárólagosan finanszírozzák. Licencek eladása miatt fontolja meg a licenc megvásárlását vagy a korábbi megújítását, ha a jövőben szeretné használni a QuickFolders alkalmazást."
+    "message": "Mivel a QuickFolders összes munkája és az ingyenes támogatás kizárólag a licenceladásokból finanszírozódik, kérjük, fontolja meg licenc vásárlását vagy a jelenlegi licenc megújítását."
   },
   "ongoing-work": {
-    "message": "A $addonName$ konvertálásának új programozási modellvé történő átalakítása hetekig tartott és költséges volt. Sokkal több változás van a következő 2022-es verzióra. Egy ilyen összetett kiegészítő mellett a drága munka elkerülhetetlenné válik. Kérem, segítsen ebben.",
+    "message": "Ahhoz, hogy a $addonName$ mindig naprakész legyen a Thunderbird havi kiadásaival, folyamatosan ellenőriznünk kell az esetleges hibákat, és frissített verziókat kell feltöltenünk. Kérjük, segíts ebben, miután kipróbáltad a funkciókat, és megbizonyosodtál róla, hogy javítják a termelékenységedet!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -248,12 +370,18 @@
       }
     }
   },
+  "ongoing-work.order": {
+    "message": "Bármikor vásárolhatsz licencet közvetlenül a QuickFolders beállításoknál, a Licenc oldalon."
+  },
+  "preview": {
+    "message": "Előnézeti mód"
+  },
   "pricing.section": {
     "message": "Az ár megtekintéséhez kérjük, először válassza ki az alábbi lehetőségek egyikét. Ezzel megnyílik egy külön böngésző ablak, ahol a webáruházban vásárolhat."
   },
   "pricing.section.hint": {
     "message": "Megjegyzés: Az ár a licencmodelltől, az országtól, az áfakulcstól, az aktuális engedményektől vagy a már megvásárolt licencektől függően változik."
-  },  
+  },
   "pricing.title": {
     "message": "Árazás"
   },
@@ -273,7 +401,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Biztonsági mentés visszaállítása"
   },
@@ -335,7 +463,7 @@
     "message": "A SHIFT gombbal több kategóriát is kiválaszthat a legördülő menüből."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Üzenetlista kijelölése fülek váltásakor"
+    "message": "Fókuszálás az üzenetlistára a fülre kattintáskor"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "A gyorsmappák elrejtése egyetlen üzenet fülén"
@@ -353,7 +481,7 @@
     "message": "Debug mód"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "kattintson jobb gombbal a jelölőnégyzetbe a debug opciókhoz"
+    "message": "Kattintson a beállításkerékre a speciális hibakeresési lehetőségekhez"
   },
   "qf.checkbox.displaylabel": {
     "message": "'QuickFolders' címke megjelenítése az eszköztáron"
@@ -454,8 +582,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Legutóbbi mappák lap"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Kattintson jobb gombbal a beállításokhoz"
+  "configurable.tooltip": {
+    "message": "További beállítási lehetőségekhez kattintson a konfigurációs kerékre"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Fülek kiterjesztése a felugró ablakokban"
@@ -657,6 +785,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Szűrők létrehozása"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Mappa hozzáadása a QuickFolders eszköztárhoz…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Az ikon testreszabása…"
   },
@@ -707,6 +838,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Az (inaktív) fülek megjelenése a felhasználó által kiválasztott szín nélkül"
+  },
+  "qf.label.accessibility": {
+    "message": "Akadálymentesség"
   },
   "qf.label.appearance": {
     "message": "Megjelenés"
@@ -794,7 +928,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Menü betűméret (0 az alapértelmezett):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Menü konfiguráció"
   },
@@ -890,7 +1024,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Ellenőrizze a licenc állapotát…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Távolítsa el az érvénytelen lapokat"
   },
@@ -1117,6 +1251,9 @@
   "qf.prompt.restoreFolders": {
     "message": "Taz ő törli az összes QuickFolders lapot, és lecseréli a fájl elemeire.\n{0} entries were read.\nReplace tabs?"
   },
+  "qf.quickMove.collapse": {
+    "message": "A keresőmező automatikus bezárása."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Az Escape gomb törli az üzenetek listáját."
   },
@@ -1143,6 +1280,9 @@
   },
   "qf.tab.advanced": {
     "message": "Haladó"
+  },
+  "qf.tab.findRelated": {
+    "message": "Kapcsolódó e-mailek keresése"
   },
   "qf.tab.general": {
     "message": "Általános"
@@ -1191,7 +1331,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Egyéni ikonméret"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Nagy eszköztár ikonok"
   },
@@ -1362,7 +1502,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Üzenetek keresése"
-  },  
+  },
   "qfGetMail": {
     "message": "Üzenetek letöltése"
   },
@@ -1525,11 +1665,10 @@
     "message": "Újítsa meg a licencét."
   },
   "special-offer-content": {
-    "message": "Frissítse a szolgáltatásait és spóroljon {boldStart} $reduction$ {boldEnd} a {linkStartPro}QuickFolders Pro licenc megvásárlásával{linkEnd}! Ez a különleges ajánlat {boldStart} $expirydate$ {boldEnd} -ig érhető el. Vagy válassza ki a standard funkciókat az új {linkStart}szabványos licenc{linkEnd} segítségével.",
+    "message": "Bővítse funkcióit, és takarítson meg {boldStart}$reduction${boldEnd} egy {linkStartPro}QuickFolders Pro licenc megvásárlásával{linkEnd} {boldStart}$expirydate${boldEnd} előtt. Vagy válassza az új {linkStart}Standard Licencet{linkEnd} a standard funkciókkal.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1567,8 +1706,8 @@
     "message": "A Standard verzióra való frissítéskor a vásárlás dátumától számítva egy teljes év licencidőt kap, függetlenül az előző licenc lejárati dátumától."
   },
   "special-offer-expiry": {
-    "message": "április 29."
-  },   
+    "message": "Március 30."
+  },
   "special-offer-head": {
     "message": "Segítsen a $addon$ kompatibilitásának megőrzésében",
     "placeholders": {
@@ -1597,11 +1736,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Annak érdekében, hogy a $addonName$ működőképes és életben maradjon, kérjük, tegye meg ezt a szívességet:",
+    "message": "A(z) $addonName$ működőképességének és naprakészen tartásának érdekében kérlek, fontold meg a támogatását:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1667,9 +1806,8 @@
     "message": "Olvassa el a részletes változásnaplót itt (csak angolul):"
   },
   "whats-new-list": {
-    "message": "{L1} A QuickFolders kompatibilissé vált a Thunderbird vadonatúj ESR 128-as verziójával. [issue 454]{L2}{L1} Javítottuk az újonnan érkezett levelek olvashatóságát és elrendezését, és hozzáadtunk egy opciót a speciális betűtípus letiltásához. [issue 468]{L2}{L1} A QuickFolders mostantól támogatja több kijelölt mappa mozgatását a quickMove segítségével [issue 475]{L2} {L1} Javítva: A Ctrl+kattintás egy almappára ismét új lapot nyit meg.{L2} {L1} Javítva a fájlválasztó, amely a Thunderbird 125-ben hibás volt [issue 476] {L2} {L1} Javítva: A quickMove nem fejeződött be teljesen a Thunderbird 128-ban [issue 480] {L2} {L1} Ismert probléma: A QuickFolders licenc ellenőrzése jelenleg nem működik, ha a licenc egy Exchange-fiókhoz van kötve, amikor az Owl segítségével férnek hozzá. Ez valószínűleg egy hibának köszönhető a web extensions API-ban.{L2}"
+    "message": "{P1}{boldStart}Hozzáférhetőségi változások{boldEnd}{P2} {P1}Jelenleg azon dolgozom, hogy a QuickFolders teljes mértékben hozzáférhető legyen billentyűzetek és képernyőolvasók számára.{P2}{L1} Billentyűzetes navigáció támogatása a QuickFolders eszköztáron és a QuickFolders beállításaiban. [issue 552], [issue 555]{L2}{L1} Most már billentyűzettel is hozzáadhatsz QuickFolders lapokat [issue 550]{L2}{L1} Prioritás opció a könyvjelzőként mentett mappák számára quickJump és quickMove eredményekben [issue 548]{L2}{L1} Új opció, hogy mindig egy fülön jelenjenek meg a QuickFolders beállításai.{L2} {L1} quickJump gyorsbillentyű a mappa új fülön vagy ablakban való megnyitásához. {L2}"
   },
-
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
     "message": "Üdvözöljük a $addonName$ oldalon",

@@ -166,7 +166,7 @@ QuickFolders.FolderTree = {
 			}
 			util.logDebugOptional('folderTree.icons','Set element.style.listStyleImage = ' + element.style.listStyleImage);
 		}
-		catch(ex) { util.logException('addFolderIconToElement()',ex) };
+		catch(ex) { util.logException('addFolderIconToElement()', ex) };
 		return hasIcon;
 	} ,
 	
@@ -208,7 +208,7 @@ QuickFolders.FolderTree = {
         iNoIcon = 0,
         iErrors = 0;
 
-		for (let folder of util.allFoldersIterator()) { 
+		for await (let folder of util.allFoldersIterator()) { 
 		  iCount++;
 			if (typeof folder.getStringProperty == 'undefined') continue;
       try {
@@ -495,11 +495,11 @@ QuickFolders.FolderTree = {
           this.debugDictionary(); // test dictionary, just for now
         }
         // [issue 283] - do not force update during setFolderTreeIcon
-        // QI.updateFolders(false, true);  forces rebuilding subfolder menus
       }
       catch (ex) {
-        util.logException('setFolderTreeIcon',ex);
-        return false;
+        util.logException("setFolderTreeIcon", ex);
+        return true; // [issue 546] signal that the change was done anyway!
+          // setForcePropertyEmpty always throws...
       }
       finally {
         if (currentFolderTab && currentFolderTab.folder && currentFolderTab.folder.URI == folder.URI) {
@@ -510,12 +510,10 @@ QuickFolders.FolderTree = {
     return true;
 	},
   
-  refreshTree: function() {
+  refreshTree: async function() {
     const util = QuickFolders.Util,
-          Ci = Components.interfaces,
-          theTreeView = gFolderTreeView,
-          NS_MSG_ERROR_OFFLINE = 0x80550014,
-          ImapNoselect    = 0x01000000; // thrown by performExpand if offline!
+      theTreeView = gFolderTreeView,
+      ImapNoselect    = 0x01000000; // thrown by performExpand if offline!
     let iCount = 0;
         
     let isProfiling = QuickFolders.Preferences.isDebugOption("folderTree,performance");
@@ -524,17 +522,7 @@ QuickFolders.FolderTree = {
     }
     
     function countSubfolders(parentFolder) {
-      let childFolders;
-      if (parentFolder.subFolders.hasMoreElements) { // Tb78 and older
-        let myenum = parentFolder.subFolders;
-        childFolders = [];
-        while (myenum.hasMoreElements()) {
-          childFolders.push(myenum.getNext().QueryInterface(Ci.nsIMsgFolder));
-        }
-      }
-      else { // Tb 88
-        childFolders = parentFolder.subFolders;
-      }
+      let childFolders = parentFolder.subFolders;
       return childFolders.length;
     }
     
@@ -551,7 +539,7 @@ QuickFolders.FolderTree = {
       util.ensureNormalFolderView();
       let collapsedFolders = [];          
       util.logDebug("refreshTree() starting to iterate all folders which Thunderbird sees...");
-      for (let folder of QuickFolders.Util.allFoldersIterator()) {
+      for await (let folder of QuickFolders.Util.allFoldersIterator()) {
         // open folder in tree...
         let rowIndex = theTreeView.getIndexOfFolder(folder),
             isExpanded = rowIndex ? theTreeView._rowMap[rowIndex].open : false;

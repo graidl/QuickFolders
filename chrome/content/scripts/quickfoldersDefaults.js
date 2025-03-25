@@ -3,6 +3,7 @@
 // Model
 pref("extensions.quickfolders.lastSelectedOptionsTab",0);
 pref("extensions.quickfolders.lastActiveCategories","");
+pref("extensions.quickfolders.validityCheck.onUpdate",true);
 // General Prefs
 pref("extensions.quickfolders.showShortcutNumber", false);
 pref("extensions.quickfolders.showUnreadOnButtons", true);
@@ -31,6 +32,9 @@ pref("extensions.quickfolders.rebuildShortcutKey", 'F');
 pref("extensions.quickfolders.quickJump.useHotkey", true);
 pref("extensions.quickfolders.quickJump.Hotkey", 'J');
 pref("extensions.quickfolders.quickJump.Hotkey.Shift", true);
+pref("extensions.quickfolders.accessibility.hideIconMenu", false); // a11y
+pref("extensions.quickfolders.accessibility.subFolderParentEntry", false); // a11y
+pref("extensions.quickfolders.quickMove.priorityTabs", true); // a11y
 pref("extensions.quickfolders.quickMove.createFolderOnTop", false);
 pref("extensions.quickfolders.quickMove.useHotkey", true);
 pref("extensions.quickfolders.quickMove.Hotkey", 'M');
@@ -67,8 +71,21 @@ pref("extensions.quickfolders.tooltips.baseFolder", true);
 pref("extensions.quickfolders.tooltips.serverName", true);
 pref("extensions.quickfolders.tooltips.virtualFlag", true);
 pref("extensions.quickfolders.tooltips.msgFolderFlags", false);
+pref("extensions.quickfolders.tooltips.screenReaderSuppress", false); // acessibility
 pref("extensions.quickfolders.autoValidateFolders", true); // check if folder exists when clicking a tab
 pref("extensions.quickfolders.treeIconsDelay", 7500); // repair icons [Bug 26566] - deprecated from TB102
+pref("extensions.quickfolders.optionsInTab", true);
+pref("extensions.quickfolders.findRelated.list", ""); // json structure
+pref("extensions.quickfolders.findRelated.pattern","");
+pref("extensions.quickfolders.findRelated.group",0);
+pref("extensions.quickfolders.findRelated.searchSelected","[\"subject\"]");
+pref("extensions.quickfolders.findRelated.searchCriteria","[\"subject\",\"sender\",\"recipients\"]");
+pref("extensions.quickfolders.findRelated.lastSearchVal","");
+pref("extensions.quickfolders.findRelated.behavior.goNextResetsSearch", false);
+pref("extensions.quickfolders.findRelated.behavior.selectPrevious", false); // test
+pref("extensions.quickfolders.findRelated.lastIdx",-1); // last selected
+
+
 // Current Folder Toolbar
 pref("extensions.quickfolders.showCurrentFolderToolbar", true);
 pref("extensions.quickfolders.showCurrentFolderToolbar.messageWindow", false);
@@ -76,10 +93,12 @@ pref("extensions.quickfolders.showCurrentFolderToolbar.singleMailTab", true);
 pref("extensions.quickfolders.currentFolderBar.showClose", false);
 pref("extensions.quickfolders.currentFolderBar.showRecentButton", true);
 pref("extensions.quickfolders.currentFolderBar.showFilterButton", true);
+pref("extensions.quickfolders.currentFolderBar.showFindRelated", true);
 pref("extensions.quickfolders.currentFolderBar.showFolderMenuButton", false);
 pref("extensions.quickfolders.currentFolderBar.showIconButtons", true);
 pref("extensions.quickfolders.currentFolderBar.showRepairFolderButton", false);
 pref("extensions.quickfolders.currentFolderBar.navigation.showButtons", true);
+pref("extensions.quickfolders.currentFolderBar.skipUnreadFolder", true);
 pref("extensions.quickfolders.currentFolderBar.folderNavigation.showButtons", false);
 pref("extensions.quickfolders.currentFolderBar.background","linear-gradient(to top, #FFF 7%, rgb(189,185,189) 88%, #EEE 100%)");
 pref("extensions.quickfolders.currentFolderBar.background.selection","lightweight");
@@ -146,6 +165,7 @@ pref("extensions.quickfolders.style.ColoredTab.paletteType", 1); // default to n
 
 // pref("extensions.quickfolders.accounts", "[]"); //  json string with accounts matching with folders array
 // Debugging Options
+pref("extensions.quickfolders.debug.accessibility",false);
 pref("extensions.quickfolders.debug.firstrun", false);
 pref("extensions.quickfolders.debug.buttonStyle", false);
 pref("extensions.quickfolders.debug.bookmarks", false);
@@ -174,6 +194,8 @@ pref("extensions.quickfolders.debug.interface", false);
 pref("extensions.quickfolders.debug.interface.buttonStyles", false);
 pref("extensions.quickfolders.debug.interface.currentFolderBar", false);
 pref("extensions.quickfolders.debug.interface.findFolder", false);
+pref("extensions.quickfolders.debug.interface.findFolder.menus", false);
+pref("extensions.quickfolders.debug.interface.findFolder.keyDelay", 0);
 pref("extensions.quickfolders.debug.listeners.folder", false);
 pref("extensions.quickfolders.debug.listeners.tabmail", false);
 pref("extensions.quickfolders.debug.interface.tabs", false);
@@ -189,7 +211,6 @@ pref("extensions.quickfolders.debug.popupmenus", false);
 pref("extensions.quickfolders.debug.popupmenus.verticalOffset",0);
 pref("extensions.quickfolders.debug.popupmenus.isCommandListeners", false);
 pref("extensions.quickfolders.debug.popupmenus.isOnCommandAttr", false);
-pref("extensions.quickfolders.debug.popupmenus.folderEventType", "oncommand"); // onclick
 pref("extensions.quickfolders.debug.popupmenus.subfolders", false);
 pref("extensions.quickfolders.debug.popupmenus.items", false);
 pref("extensions.quickfolders.debug.popupmenus.collapse", false);
@@ -253,6 +274,7 @@ pref("extensions.quickfolders.hasNews", false); /* splash screen status after up
 pref("extensions.quickfolders.hideVersionOnUpdate", true);
 pref("extensions.quickfolders.folderTree.icons", true);
 pref("extensions.quickfolders.folderTree.icons.injectCSS", true);
+pref("extensions.quickfolders.version", "?");
 
 // Filter Template
 pref("extensions.quickfolders.filters.currentTemplate", "from");
@@ -265,6 +287,8 @@ pref("extensions.quickfolders.premium.findFolder.maxParentLevel", 2);  // Bug 26
 pref("extensions.quickfolders.premium.findFolder.maxPathItems", 3); // Bug 25991
 pref("extensions.quickfolders.premium.findFolder.folderPathDetail", 2); // Bug 25991
 pref("extensions.quickfolders.premium.findFolder.disableSpace", false); // optimization?
+pref("extensions.quickfolders.premium.findFolder.autoCollapse", true); // [issue 534]
+pref("extensions.quickfolders.premium.skipUnreadFolder.sort", true);
 pref("extensions.quickfolders.quickMove.premium.silentMode", false);
 pref("extensions.quickfolders.quickMove.premium.escapeClearsList", false); // [issue 134] 
 pref("extensions.quickfolders.quickMove.premium.excludedAccounts", "");

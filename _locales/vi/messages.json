@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "active-version-info": {
     "description": "The boldStart and boldEnd parts will be replaced with html tags",
     "message": "Bạn hiện đang chạy phiên bản {boldStart} $addonVer$ {boldEnd} trên Thunderbird $appVer$.",
@@ -15,6 +18,65 @@
   },
   "addon-authors-struggle": {
     "message": "Để tiếp tục hữu ích, các nhà phát triển Tiện ích bổ sung của chúng tôi hiện cần tài trợ các tài nguyên cần thiết để sửa và viết lại để người dùng của chúng tôi có thể tiếp tục hưởng lợi từ chức năng mà chúng tôi cung cấp."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ thư chưa đọc",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ chưa đọc trong thư mục con",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "Tổng cộng $count$ thư",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "Tổng cộng $count$ trong thư mục con",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Xóa lệnh 'Tùy chỉnh biểu tượng' khỏi menu ngữ cảnh của thư mục."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Ẩn chú thích công cụ trên tab"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Ưu tiên dấu trang QuickFolders trong kết quả tìm kiếm."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Hiển thị mục riêng cho thư mục cha trong menu con"
+  },
+  "aria.a11underReview": {
+    "message": "Hiện tại chúng tôi đang xem xét và cải thiện khả năng tiếp cận của trang này. Chúng tôi đang làm việc để làm cho các chức năng mô tả trở nên thân thiện hơn với bàn phím và tương thích với các phần mềm đọc màn hình. Cảm ơn bạn đã kiên nhẫn!"
+  },
+  "aria.colorPicker.background": {
+    "message": "chọn màu nền"
+  },
+  "aria.colorPicker.font": {
+    "message": "chọn màu cho văn bản"
+  },
+  "aria.configSettings": {
+    "message": "Cài đặt nâng cao - để thêm cài đặt."
+  },
+  "aria.moreInfo": {
+    "message": "Thêm thông tin"
   },
   "btn-extend-license": {
     "message": "Tôi muốn gia hạn giấy phép của mình thêm một năm"
@@ -43,11 +105,53 @@
   "buyStandardLicense.instruct": {
     "message": "Không có khả năng mua các chức năng cao cấp? Nhận giấy phép tiêu chuẩn có giá cả phải chăng và tiếp tục thử nghiệm các chức năng cao cấp."
   },
+  "chkComposerSubfolders": {
+    "message": "Áp dụng cho các thư mục con"
+  },
+  "chkHideFromQuickJump": {
+    "message": "Bỏ qua trong quickJump / quickMove"
+  },
+  "chkHideFromQuickJump.tooltip": {
+    "message": "Bỏ qua thư mục này và các thư mục con của nó trong kết quả quickJump / quickMove"
+  },
+  "chkIgnoreCounts": {
+    "message": "Ẩn số lượng thư"
+  },
+  "chkIgnoreCounts.tooltip": {
+    "message": "Không bao giờ hiển thị số lượng thư trong thư mục."
+  },
+  "chkIgnoreUnread": {
+    "message": "Ẩn trạng thái chưa đọc"
+  },
+  "chkIgnoreUnread.tooltip": {
+    "message": "Không hiển thị chữ in đậm hoặc số lượng chưa đọc ngay cả khi thư mục chứa thư chưa đọc."
+  },
+  "chkSetMailsUnread": {
+    "message": "Đánh dấu thư là chưa đọc"
+  },
+  "chkSetMailsUnread.tooltip": {
+    "message": "Nếu bạn di chuyển thư vào thư mục này, thư sẽ được đánh dấu là chưa đọc."
+  },
   "commands.toggleFolderTree": {
     "message": "Chuyển đổi chế độ hiển thị cây thư mục"
   },
   "cost-of-independence": {
     "message": "Việc phát triển phần mềm tốn kém thời gian và tiền bạc - không giống như nhiều ứng dụng nền tảng, Tiện ích bổ sung không được viết bởi các tập đoàn lớn, cũng như không được Mozilla tài trợ theo bất kỳ hình thức nào."
+  },
+  "cssBackground": {
+    "message": "Nền"
+  },
+  "cssBackground.tooltip": {
+    "message": "Nhập nền CSS, ví dụ: linear-gradient(to bottom, rgba(254,252,234,1) 0%,rgba(241,218,54,1) 100%)"
+  },
+  "cssColor": {
+    "message": "Màu chữ"
+  },
+  "cssColor.tooltip": {
+    "message": "Nhập màu CSS, ví dụ: rgba(100,20,20,0.8)"
+  },
+  "defaultAccountAddress.value": {
+    "message": "Địa chỉ mặc định của tài khoản"
   },
   "donate": {
     "message": "Giúp đỡ với khoản đóng góp một lần."
@@ -55,14 +159,101 @@
   "donate-heading": {
     "message": "Giúp đỡ bằng cách quyên góp!"
   },
+  "email.label": {
+    "message": "Email:"
+  },
+  "enterLicenseKey.button": {
+    "message": "Nhập Mã Bản Quyền…"
+  },
+  "enterLicenseKey.tooltip": {
+    "message": "Nhập mã bản quyền được gửi cho bạn qua Email."
+  },
   "extend-your-license": {
     "message": "Xem xét gia hạn giấy phép của bạn thêm một năm."
   },
   "extensions.quickfolders@curious.be.description": {
     "message": "Đánh dấu các thư mục yêu thích trong Thunderbird."
   },
+  "findRelated.btnAdd": {
+    "message": "Thêm"
+  },
+  "findRelated.btnDelete": {
+    "message": "Xóa"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Cập nhật"
+  },
+  "findRelated.btn.label": {
+    "message": "Tìm các email liên quan"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Tìm các email tương tự dựa trên email đã chọn và các mẫu tìm kiếm do người dùng định nghĩa"
+  },
+  "findRelated.entries": {
+    "message": "Mẫu tìm kiếm"
+  },
+  "findRelated.menu.configure": {
+    "message": "Cấu hình mẫu tìm kiếm…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Tìm các email liên quan: Tìm kiếm theo mẫu"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Để sử dụng tính năng này, hãy thiết lập ít nhất một mẫu tìm kiếm."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Nhấp chuột phải vào [Tìm các email liên quan] để chọn một mẫu tìm kiếm. Điều này sẽ thực hiện tìm kiếm và lưu cài đặt của nó cho lần tiếp theo bạn nhấp vào nút."
+  },
+  "findRelated.options.title": {
+    "message": "Tùy chọn"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "Nút 'Chuyển đến email tiếp theo' sẽ xóa tìm kiếm hiện tại."
+  },
+  "findRelated.searchGroup": {
+    "message": "Nhóm tìm kiếm (0 để khớp hoàn toàn):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Mẫu tìm kiếm:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Tiêu đề:"
+  },
+  "findRelated.term.subject": {
+    "message": "Chủ đề"
+  },
+  "findRelated.term.sender": {
+    "message": "Người gửi"
+  },
+  "findRelated.term.recipients": {
+    "message": "Người nhận"
+  },
+  "findRelated.term.body": {
+    "message": "Nội dung"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Lấy chuỗi tìm kiếm từ:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Tìm gì trong thư liên quan:"
+  },
+  "fromAddress": {
+    "message": "Từ:"
+  },
+  "fromAddress.tooltip": {
+    "message": "Danh tính mặc định khi soạn email"
+  },
   "getQuickFolders": {
     "message": "Giấy phép QuickFolders"
+  },
+  "grpComposer": {
+    "message": "Trường Email Mặc Định"
+  },
+  "grpCustomCSS": {
+    "message": "CSS Tùy Chỉnh"
+  },
+  "grpTabBehavior": {
+    "message": "Hành Vi Tab Nâng Cao"
   },
   "heading-installed": {
     "description": "page heading. first placeholder will be replaced with Add-on name",
@@ -140,31 +331,34 @@
     "message": "Tin mới nhất"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 được phát hành lần đầu tiên vào ngày 11 tháng 7. Phiên bản mới nhất của $addonName$ hiện đã tương thích. Vui lòng truy cập nhật ký thay đổi đầy đủ trong liên kết dưới đây để xem các sự cố có liên quan và cách chúng đã được giải quyết. {P2}",
+    "message": "{P1} Phiên bản mới nhất của $addonName$ hiện tương thích với Thunderbird v137 và đã bắt đầu hành trình cải thiện khả năng tiếp cận cho bàn phím và phần mềm đọc màn hình. Để tham khảo tài liệu chi tiết, vui lòng kiểm tra toàn bộ nhật ký thay đổi qua liên kết bên dưới. {P2}{P1} Trong phiên bản bảo trì {boldStart}6.10.1{boldEnd}, chúng tôi cũng đã thêm khả năng truy cập bàn phím cải thiện cho thanh công cụ với các dấu trang và các menu con của chúng, cũng như các tùy chọn cụ thể trong phần truy cập trong cài đặt nâng cao. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  }, 
+  },
   "newsSection.license": {
-    "message": "Công việc này được tài trợ độc quyền bằng cách bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép trước đó nếu bạn quan tâm đến việc sử dụng QuickFolders trong tương lai."
+    "message": "Vì tất cả công việc trên QuickFolders và hỗ trợ miễn phí đều được tài trợ hoàn toàn từ việc bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép hiện tại của bạn."
   },
   "ongoing-work": {
-    "message": "Các thay đổi để chuyển $addonName$ sang mô hình lập trình mới mất hàng tuần và tốn kém. Có nhiều thay đổi nữa cho phiên bản 2022 tiếp theo. Với một Add-on phức tạp như thế này, việc tốn kém trở thành điều tất yếu. Xin hãy giúp chúng tôi với điều này.",
+    "message": "Để giữ cho $addonName$ luôn đồng bộ với các bản phát hành hàng tháng của Thunderbird, chúng tôi phải liên tục kiểm tra các sự cố và tải lên các phiên bản đã điều chỉnh. Vui lòng hỗ trợ chúng tôi sau khi bạn đã thử nghiệm các chức năng và chắc chắn rằng nó cải thiện năng suất của bạn!",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
+  },
+  "ongoing-work.order": {
+    "message": "Bạn có thể đặt mua giấy phép bất kỳ lúc nào trực tiếp từ cài đặt QuickFolders trên trang Giấy phép."
   },
   "purchase-a-license": {
     "message": "Mua giấy phép."
   },
   "purchase-heading": {
-    "message": "Mua Giấy phép!"
+    "message": "Hỗ trợ thông qua giấy phép"
   },
   "qf.accounts": {
     "message": "Tài khoản"
@@ -179,10 +373,10 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Sao lưu / Khôi phục"
-  },  
+  },
   "qf.button.add": {
     "message": "Thêm!"
   },
@@ -223,7 +417,7 @@
     "message": "nền của Thanh Công Cụ Thư Mục Hiện Tại"
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Tập trung vào danh sách tin nhắn khi chuyển các thẻ"
+    "message": "Tập trung vào danh sách thư khi nhấp vào tab"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Ẩn QuickFolders trong một tab tin nhắn"
@@ -241,7 +435,7 @@
     "message": "Chế độ sửa lỗi"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "ấn chuột phải vào ô kiểm này cho các tùy chọn sửa lỗi nâng cao"
+    "message": "Nhấp vào bánh xe cài đặt để xem các tùy chọn gỡ lỗi nâng cao"
   },
   "qf.checkbox.displaylabel": {
     "message": "Hiển thị 'QuickFolders' trên thanh công cụ"
@@ -282,6 +476,39 @@
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Đánh dấu thư mục là Đã Đọc (đệ quy)"
   },
+  "qf.checkbox.optionsInTab": {
+    "message": "Visa alltid alternativ i en flik"
+  },
+  "qf.checkbox.quickCopy": {
+    "message": "quickCopy - Sao chép email vào bất kỳ thư mục nào với Phím tắt:"
+  },
+  "qf.checkbox.quickCopy.tip": {
+    "message": "Phím tắt để kéo thư vào nút quickCopy để sao chép nhanh vào bất kỳ thư mục nào thông qua nhập tên."
+  },
+  "qf.checkbox.quickJump": {
+    "message": "quickJump - Đi đến bất kỳ thư mục nào với Phím tắt:"
+  },
+  "qf.checkbox.quickJump.tip": {
+    "message": "Phím tắt để nhấp vào nút quickJump để điều hướng nhanh đến bất kỳ đâu thông qua nhập tên."
+  },
+  "qf.checkbox.quickMove": {
+    "message": "quickMove - Di chuyển email vào bất kỳ thư mục nào với Phím tắt:"
+  },
+  "qf.checkbox.quickMove.tip": {
+    "message": "Phím tắt để kéo thư vào nút quickMove để lưu trữ nhanh vào bất kỳ thư mục nào thông qua nhập tên."
+  },
+  "qf.checkbox.quickmove.autofill": {
+    "message": "Chèn tên thư mục cuối cùng đã sử dụng"
+  },
+  "qf.checkbox.quickmove.autofill.tip": {
+    "message": "Thư mục cuối cùng đã sử dụng thành công sẽ được chèn vào. Nhấn Enter để sử dụng, hoặc chỉ cần nhập tên thư mục khác."
+  },
+  "qf.checkbox.readingList": {
+    "message": "Danh sách Đọc"
+  },
+  "qf.checkbox.readingList.tooltip": {
+    "message": "Danh sách cho các email cần đọc sau. Kéo các email quan trọng của bạn vào nút này."
+  },
   "qf.checkbox.shadows": {
     "message": "Bóng"
   },
@@ -297,12 +524,15 @@
   "qf.checkbox.showFilterButton.tooltip": {
     "message": "Bạn còn có thể tạo Bộ Lọc bằng cách sử dụng trình đơn ngữ cảnh QuickFolders."
   },
-  "qf.checkbox.showIcons": {
-    "message": "Hiển thị các biểu tượng (Hộp thư đến, hộp thư đi, hiện tại, thùng rác)"
+  "qf.checkbox.showFolderNavigation": {
+    "message": "Nút điều hướng thư mục"
   },
   "qf.checkbox.showIconButtons": {
     "message": "Tùy chỉnh biểu tượng"
-  },  
+  },
+  "qf.checkbox.showIcons": {
+    "message": "Hiển thị các biểu tượng (Hộp thư đến, hộp thư đi, hiện tại, thùng rác)"
+  },
   "qf.checkbox.showMessageNavigation": {
     "message": "Nút Điều Hướng Tin Nhắn"
   },
@@ -315,8 +545,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Tab thư mục gần đâyt"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Nhấp chuột phải để chỉnh cấu hình"
+  "configurable.tooltip": {
+    "message": "Nhấp vào bánh răng cài đặt để có thêm tùy chọn cấu hình"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Mở rộng các thư mục con trong trình đơn tự bung"
@@ -506,6 +736,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Tạo các bộ lọc"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Thêm thư mục vào thanh công cụ QuickFolders…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Tùy chỉnh biểu tượng…"
   },
@@ -535,6 +768,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Xem xét các tab (không hoạt động) không có màu được chọn cụ thể"
+  },
+  "qf.label.accessibility": {
+    "message": "Khả năng truy cập"
   },
   "qf.label.appearance": {
     "message": "Vẻ bề ngoài"
@@ -697,7 +933,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Kiểm tra trạng thái giấy phép…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Xóa các tab không hợp lệ"
   },
@@ -879,14 +1115,47 @@
   "qf.premium.renewLicense.tooltip": {
     "message": "Giấy phép của bạn đã hết hạn {1} ngày trước"
   },
+  "qf.premiumConfig": {
+    "message": "Tính năng Cao cấp"
+  },
+  "qf.prompt.category.deleteMultiple": {
+    "message": "Có đồng ý xóa nhiều danh mục không?"
+  },
+  "qf.prompt.contact.subject": {
+    "message": "Vui lòng nhập một dòng chủ đề ngắn:"
+  },
+  "qf.prompt.contact.title": {
+    "message": "Liên hệ Hỗ trợ QuickFolders"
+  },
+  "qf.prompt.loadFolders.confirm": {
+    "message": "Chấp nhận các Tab đã tải không?"
+  },
+  "qf.prompt.newFolder.createQFtab": {
+    "message": "Cũng tạo một Tab QuickFolders"
+  },
   "qf.prompt.newFolder.newChildName": {
     "message": "Nhập tên cho thư mục con mới trong {0}"
   },
   "qf.prompt.newFolder.title": {
     "message": "Thư mục mới"
   },
+  "qf.prompt.pasteFolders": {
+    "message": "Điều này sẽ xóa tất cả các tab QuickFolders và thay thế chúng bằng các mục trong clipboard của bạn.\n{0} mục đã được tìm thấy trong clipboard.\nThay thế các tab?"
+  },
+  "qf.prompt.pasteFolders.confirm": {
+    "message": "Giữ các Tab hiện tại?"
+  },
   "qf.prompt.readingList.removeItem": {
     "message": "Xóa mục này?"
+  },
+  "qf.prompt.readingList.searchMissingItem": {
+    "message": "Không tìm thấy email, có thể nó đã được di chuyển sang nơi khác trong thời gian qua.\n{1}\n\nBạn có muốn tìm kiếm nó không?"
+  },
+  "qf.prompt.restoreFolders": {
+    "message": "Điều này sẽ xóa tất cả các tab QuickFolders và thay thế chúng bằng các mục từ file.\n{0} mục đã được đọc.\nThay thế các tab?"
+  },
+  "qf.quickMove.collapse": {
+    "message": "Thu gọn hộp tìm kiếm tự động."
   },
   "qf.quickMove.escapeClears": {
     "message": "Phím Escape xóa danh sách tin nhắn."
@@ -908,6 +1177,9 @@
   },
   "qf.tab.advanced": {
     "message": "Nâng cao"
+  },
+  "qf.tab.findRelated": {
+    "message": "Tìm liên quan"
   },
   "qf.tab.general": {
     "message": "Tổng quan"
@@ -950,13 +1222,13 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Kích thước biểu tượng tùy chỉnh"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Các biểu tượng trên Thanh công cụ lớn"
   },
   "qf.toolbarTopPadding": {
     "message": "Lề trên"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "Các thư mục gần đây nhất"
   },
@@ -1005,11 +1277,14 @@
   "qf.tooltip.threadIcon": {
     "message": "Đề tài hiện tại - kéo vào thẻ QuickFolder để di chuyển Hội Thoại"
   },
-  "qf.update.title" : {
+  "qf.update.title": {
     "message": "Cập nhật"
   },
-  "qf.update.hideVersionHistory" : {
+  "qf.update.hideVersionHistory": {
     "message": "Không mở tab có lịch sử phiên bản"
+  },
+  "qf.update.markInvalidTabs": {
+    "message": "Làm nổi bật các tab không hợp lệ 🧹"
   },
   "qf.youtube.description": {
     "message": "Để có video chi tiết về Tiện ích bổ sung Thunderbird và cách sử dụng Thư mục nhanh, hãy truy cập kênh YouTube Thunderbird Daily của tôi."
@@ -1133,7 +1408,7 @@
   },
   "qfMarkAllReadNews": {
     "message": "Đánh dấu tất cả các tin tức là đã đọc"
-  },  
+  },
   "qfMarkAllReadRecursive": {
     "message": "Đánh dấu thư mục + thư mục con đã đọc"
   },
@@ -1268,18 +1543,53 @@
   "quickMove.singleMessageTabs": {
     "message": "Tab tin nhắn đơn"
   },
+  "quickfolders.findFolder.placeHolder": {
+    "message": "tên thư mục"
+  },
+  "quickfolders.findFolder.help": {
+    "message": "trợ giúp tìm kiếm"
+  },
+  "quickfolders.quickMove.menu.cancel": {
+    "message": "Hủy quickMove"
+  },
+  "quickfolders.quickMove.menu.hideSearch": {
+    "message": "Ẩn hộp Tên thư mục"
+  },
+  "quickfolders.quickMove.menu.showSearch": {
+    "message": "Hiện hộp Tên thư mục"
+  },
+  "quickfolders.quickMove.menu.suspend": {
+    "message": "Chuyển đến thư mục (không chuyển thư)"
+  },
+  "quickfolders.readingList.addCurrent": {
+    "message": "Thêm mục hiện tại"
+  },
+  "quickfolders.readingList.clear": {
+    "message": "Xóa Danh sách Đọc"
+  },
+  "quickfolders.readingList.tooltip": {
+    "message": "Danh sách Đọc"
+  },
   "quickfolders.toolbar.newsubfolder": {
     "message": "Tạo một thư mục con…"
+  },
+  "quickfolders.toolbar.skip": {
+    "message": "Bỏ qua thư chưa đọc"
+  },
+  "quickfoldersQuickCopiedMails": {
+    "message": "Thư đã được sao chép vào thư mục {2}; {1} thư đã được sao chép vào thư mục {2}"
+  },
+  "quickfoldersQuickMovedMails": {
+    "message": "Thư đã được chuyển đến thư mục {2}; {1} thư đã được chuyển đến thư mục {2}"
   },
   "renew-your-license": {
     "message": "Gia hạn giấy phép của bạn."
   },
   "special-offer-content": {
-    "message": "Nâng cấp các tính năng của bạn và tiết kiệm {boldStart} $reduction$ {boldEnd} bằng cách mua giấy phép {linkStartPro}QuickFolders Pro{linkEnd}! Ưu đãi đặc biệt này sẽ có sẵn cho đến {boldStart}$expirydate${boldEnd}. Hoặc chọn các chức năng tiêu chuẩn với {linkStart}Giấy phép Tiêu chuẩn{linkEnd} mới.",
+    "message": "Nâng cấp tính năng của bạn và tiết kiệm {boldStart}$reduction${boldEnd} khi mua giấy phép {linkStartPro}QuickFolders Pro{linkEnd} đến {boldStart}$expirydate${boldEnd}. Hoặc chọn các chức năng tiêu chuẩn với giấy phép {linkStart}Tiêu chuẩn{linkEnd} mới.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1317,8 +1627,8 @@
     "message": "Khi bạn nâng cấp từ Standard, bạn sẽ nhận được thời hạn giấy phép cả năm kể từ ngày mua bất kể ngày hết hạn của giấy phép trước đó của bạn."
   },
   "special-offer-expiry": {
-    "message": "29 tháng 4"
-  },  
+    "message": "30 tháng 3"
+  },
   "special-offer-head": {
     "message": "Giúp giữ cho $addon$ tương thích",
     "placeholders": {
@@ -1347,11 +1657,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Để $addonName$ vẫn hoạt động và tồn tại, hãy làm điều đó một cách quan trọng:",
+    "message": "Để giữ cho $addonName$ hoạt động và cập nhật, vui lòng xem xét việc hỗ trợ:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1385,6 +1695,12 @@
       }
     }
   },
+  "toAddress": {
+    "message": "Đến:"
+  },
+  "toAddress.tooltip": {
+    "message": "Địa chỉ Mục Tiêu mặc định khi soạn thư mới"
+  },
   "translated-by-google": {
     "description": "disclaimer.",
     "message": "bản dịch do google cung cấp"
@@ -1414,7 +1730,7 @@
     "message": "Đọc nhật ký thay đổi chi tiết tại đây (chỉ bằng tiếng Anh):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders đã được làm tương thích với phiên bản ESR 128 mới của Thunderbird. [issue 454]{L2}{L1} Chúng tôi đã cải thiện khả năng đọc và bố cục cho thư mới đến và thêm tùy chọn để tắt phông chữ đặc biệt của nó. [issue 468]{L2}{L1} QuickFolders hiện hỗ trợ di chuyển nhiều thư mục đã chọn với quickMove [issue 475]{L2} {L1} Đã sửa: Ctrl+nhấp vào một thư mục con hiện lại mở một tab mới.{L2} {L1} Đã sửa bộ chọn tệp bị hỏng trong Thunderbird 125 [issue 476] {L2} {L1} Đã sửa: quickMove không hoàn thành đầy đủ trong Thunderbird 128 [issue 480] {L2} {L1} Vấn đề đã biết: Việc xác minh giấy phép QuickFolders hiện không hoạt động khi giấy phép được liên kết với tài khoản trao đổi khi truy cập bằng Owl. Điều này có thể do lỗi trong API tiện ích mở rộng web.{L2}"
+    "message": "{P1}{boldStart}Thay đổi về khả năng tiếp cận{boldEnd}{P2} {P1}Hiện tôi đang làm việc chăm chỉ để làm cho QuickFolders hoàn toàn khả dụng cho bàn phím và trình đọc màn hình.{P2}{L1} Hỗ trợ điều hướng bằng bàn phím trên thanh công cụ QuickFolders và cài đặt QuickFolders. [issue 552], [issue 555]{L2}{L1} Bạn bây giờ có thể thêm Tab QuickFolders thông qua bàn phím [issue 550]{L2}{L1} Tùy chọn ưu tiên cho các thư mục đã đánh dấu trong kết quả quickJump và quickMove [issue 548]{L2}{L1} Tùy chọn mới để luôn hiển thị Tùy chọn QuickFolders trong một tab.{L2} {L1} phím tắt quickJump để mở Thư mục trong một tab hoặc cửa sổ mới. {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

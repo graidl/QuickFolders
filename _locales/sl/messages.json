@@ -1,4 +1,7 @@
 {
+  "_l10nstatus": {
+    "message": "SPLASH+UI"
+  },
   "account.label": {
     "message": "Izberite račun:"
   },
@@ -18,6 +21,65 @@
   },
   "addon-authors-struggle": {
     "message": "Da bomo še naprej koristni, moramo razvijalci dodatkov zdaj financirati vire, potrebne za popravljanje in prepisovanje, tako da bodo lahko naši uporabniki še naprej koristili funkcionalnost, ki jo ponujamo."
+  },
+  "accessibility.count.unread": {
+    "message": "$count$ neprebranih sporočil",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.unread.subfolders": {
+    "message": "$count$ neprebranih v podmapah",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total": {
+    "message": "$count$ sporočil skupaj",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.count.total.subfolders": {
+    "message": "$count$ skupaj v podmapah",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "accessibility.hideIconMenu": {
+    "message": "Odstrani ukaz 'Prilagodi ikono' iz kontekstnega menija mape."
+  },
+  "accessibility.hideTooltips": {
+    "message": "Skrij orodne namige na zavihkih"
+  },
+  "accessibility.prioritizeQFtabs": {
+    "message": "Daj prednost zaznamkom QuickFolders v rezultatih iskanja."
+  },
+  "accessibility.subFolderParentEntry": {
+    "message": "Pokaži ločen element za nadrejeno mapo v podmeniju"
+  },
+  "aria.a11underReview": {
+    "message": "Trenutno pregledamo in izboljšujemo dostopnost te strani. Delamo na tem, da bi bila opisana funkcionalnost bolj združljiva s tipkovnico in bralniki zaslona. Hvala za potrpežljivost!"
+  },
+  "aria.colorPicker.background": {
+    "message": "izbirnik barve za ozadje"
+  },
+  "aria.colorPicker.font": {
+    "message": "izbirnik barve za besedilo"
+  },
+  "aria.configSettings": {
+    "message": "Napredne nastavitve - za dodatne nastavitve."
+  },
+  "aria.moreInfo": {
+    "message": "Več informacij"
   },
   "btn-extend-license": {
     "message": "Licenco želim podaljšati za eno leto"
@@ -133,6 +195,69 @@
   "firstName.label": {
     "message": "Ime:"
   },
+  "findRelated.btnAdd": {
+    "message": "Добавить"
+  },
+  "findRelated.btnDelete": {
+    "message": "Удалить"
+  },
+  "findRelated.btnUpdate": {
+    "message": "Обновить"
+  },
+  "findRelated.btn.label": {
+    "message": "Najdi povezane e-pošte"
+  },
+  "findRelated.btn.tooltip": {
+    "message": "Poišči podobna e-poštna sporočila na podlagi izbranega sporočila in vzorcev iskanja, ki jih določi uporabnik"
+  },
+  "findRelated.entries": {
+    "message": "Iskalni vzorci"
+  },
+  "findRelated.menu.configure": {
+    "message": "Nastavi iskalne vzorce…"
+  },
+  "findRelated.prompt.title": {
+    "message": "Najdi povezane e-pošte: Iskanje po vzorcu"
+  },
+  "findRelated.prompt.enterPattern": {
+    "message": "Za uporabo te funkcije je dovolj, da nastavite vsaj en iskalni vzorec."
+  },
+  "findRelated.prompt.selectPattern": {
+    "message": "Kliknite desno na [Poišči povezane e-pošte], da izberete iskalni vzorec. To bo izvedlo iskanje in shranilo nastavitve za naslednjič, ko kliknete gumb."
+  },
+  "findRelated.options.title": {
+    "message": "Параметры"
+  },
+  "findRelated.options.goNextResetsSearch": {
+    "message": "Gumb 'Premakni na naslednji e-poštni naslov' izbriše trenutno iskanje."
+  },
+  "findRelated.searchGroup": {
+    "message": "Группа поиска (0 для полного совпадения):"
+  },
+  "findRelated.searchPattern": {
+    "message": "Шаблон поиска:"
+  },
+  "findRelated.term.menutitle": {
+    "message": "Заголовок:"
+  },
+  "findRelated.term.subject": {
+    "message": "Тема"
+  },
+  "findRelated.term.sender": {
+    "message": "Отправитель"
+  },
+  "findRelated.term.recipients": {
+    "message": "Получатели"
+  },
+  "findRelated.term.body": {
+    "message": "Текст"
+  },
+  "findRelated.terms.selectedFields": {
+    "message": "Извлечь строку поиска из:"
+  },
+  "findRelated.terms.searchCriteriaFields": {
+    "message": "Что искать в связанных письмах:"
+  },
   "freeLicense": {
     "message": "V primeru, da ste nedavno prispevali k projektu QuickFolders ali ste sodelovali pri razvoju, kot je prevajanje ali pisanje popravkov, ste morda upravičeni do brezplačnega ključa za dovoljenje. Navežite stik z mano iz zavihka za podporo v možnostih QuickFolders."
   },
@@ -245,19 +370,19 @@
     "message": "Zadnje novice"
   },
   "newsSection": {
-    "message": "{P1} Thunderbird 128 je bil prvič izdan 11. julija. Najnovejša izdaja $addonName$ je zdaj združljiva. Obiščite celoten dnevnik sprememb na spodnji povezavi, da vidite morebitne povezane težave in kako so bile rešene. {P2}",
+    "message": "{P1} Zadnja različica $addonName$ je zdaj združljiva s Thunderbirdom v137 in je začela pot k izboljšani dostopnosti za tipkovnice in bralnike zaslona. Za podrobno dokumentacijo preverite celoten dnevnik sprememb v spodnji povezavi. {P2}{P1} V vzdrževalni različici {boldStart}6.10.1{boldEnd} smo prav tako dodali izboljšan dostop do orodne vrstice z zaznamki in njihovimi podmeniji prek tipkovnice ter specifične možnosti v razdelku dostopnosti v naprednih nastavitvah. {P2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
         "example": "QuickFolders"
       }
     }
-  }, 
+  },
   "newsSection.license": {
-    "message": "To delo je izključno financirano s prodajo licenc razmislite o nakupu licence ali obnovitvi prejšnje, če vas zanima uporaba QuickFolders v prihodnosti."
+    "message": "Ker je vsa dela na QuickFolders in brezplačna podpora financirana izključno z nakupi licenc, razmislite o nakupu licence ali podaljšanju trenutne."
   },
   "ongoing-work": {
-    "message": "Spremembe pretvorbe $addonName$ v novi programski model so trajale tedne in so bile drage. Za naslednjo različico iz leta 2022 je še veliko sprememb. S takšnim kompleksnim dodatkom postane drago delo neizogibno. Prosim, pomagajte nam pri tem.",
+    "message": "Da bo $addonName$ ostal usklajen z mesečnimi izdajami Thunderbirda, moramo nenehno preverjati morebitne napake in nalagati prilagojene različice. Prosimo, pomagajte nam pri tem, ko preizkusite funkcionalnost in ugotovite, da izboljšuje vašo produktivnost!",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -265,12 +390,12 @@
       }
     }
   },
-  "pricing.section": {
-    "message": "Če želite izvedeti svojo ceno, najprej izberite eno od naslednjih možnosti. S tem se odpre ločeno okno brskalnika, kjer lahko zaključite nakup v spletni trgovini."
+  "ongoing-work.order": {
+    "message": "Licenco lahko kadar koli naročite neposredno v nastavitvah QuickFolders na strani z licenco."
   },
   "pricing.section.hint": {
     "message": "Opomba: Cena se razlikuje glede na model licence, državo, stopnjo DDV, trenutne popuste ali že kupljene licence."
-  },  
+  },
   "pricing.title": {
     "message": "Cenitev"
   },
@@ -278,7 +403,7 @@
     "message": "Nakup licence."
   },
   "purchase-heading": {
-    "message": "Nakup licence!"
+    "message": "Podpora z licenco"
   },
   "qf.accounts": {
     "message": "Računi"
@@ -293,7 +418,7 @@
         "content": "$1"
       }
     }
-  },  
+  },
   "qf.backupAndRestore": {
     "message": "Varnostno kopiranje / obnovitev"
   },
@@ -358,7 +483,7 @@
     "message": "Uporabite tipko SHIFT, da v spustnem seznamu izberete več kot eno kategorijo."
   },
   "qf.checkbox.autoFocusPreview": {
-    "message": "Osredotoči se seznam sporočil ob spreminjanju zavihkov"
+    "message": "Osredotoči se na seznam sporočil ob kliku na zavihek"
   },
   "qf.checkbox.hideInSingleMessage": {
     "message": "Skrij mape QuickFolders na zavihkih posameznih sporočil"
@@ -376,7 +501,7 @@
     "message": "Razhroščevalni način"
   },
   "qf.checkbox.debug.tooltip": {
-    "message": "Desni klik na to označno polje za napredne razhroščevalne možnosti"
+    "message": "Kliknite na kolesce za nastavitve za napredne možnosti razhroščevanja"
   },
   "qf.checkbox.displaylabel": {
     "message": "Prikaži oznako 'QuickFolders' v orodni vrstici"
@@ -422,6 +547,9 @@
   },
   "qf.checkbox.menus.markAllReadRecursive": {
     "message": "Označi mapo kot prebrano (rekurzivno)"
+  },
+  "qf.checkbox.optionsInTab": {
+    "message": "Vedno prikaži možnosti znotraj zavihka"
   },
   "qf.checkbox.quickCopy": {
     "message": "Hitro kopiranje - Kopirajte pošto v katerokoli mapo z bližnjico:"
@@ -498,8 +626,8 @@
   "qf.checkbox.showRecentTab": {
     "message": "Zavihek Nedavne mapep"
   },
-  "qf.checkbox.showRecentTab.tooltip": {
-    "message": "Desni klik za nastavitev"
+  "configurable.tooltip": {
+    "message": "Kliknite na kolesce za več možnosti konfiguracije"
   },
   "qf.checkbox.showSubfolders": {
     "message": "Razširi podmape v pojavnih menijih"
@@ -698,6 +826,9 @@
   "qf.filters.toggleMessage.title": {
     "message": "Ustvarjanje filtrov"
   },
+  "qf.foldercontextmenu.quickfolders.addQuickFolder": {
+    "message": "Dodaj mapo v orodno vrstico QuickFolders…"
+  },
   "qf.foldercontextmenu.quickfolders.customizeIcon": {
     "message": "Prilagodi ikono …"
   },
@@ -748,6 +879,9 @@
   },
   "qf.label.UncoloredTab.tooltip": {
     "message": "Videz (nedejavnih) zavihkov brez izbrane barve"
+  },
+  "qf.label.accessibility": {
+    "message": "Dostopnost"
   },
   "qf.label.appearance": {
     "message": "Videz"
@@ -835,7 +969,7 @@
   },
   "qf.label.menuFontSizeNumeric": {
     "message": "Velikost pisave menija (0 za privzeto):"
-  },  
+  },
   "qf.label.menus": {
     "message": "Nastavitev menija"
   },
@@ -943,7 +1077,7 @@
   },
   "qf.menuitem.quickfolders.checkLicense": {
     "message": "Preverite status licence…"
-  },  
+  },
   "qf.menuitem.quickfolders.deleteDeadTabs": {
     "message": "Odstranite neveljavne zavihke"
   },
@@ -1206,6 +1340,9 @@
   "qf.prompt.switchDomainLicense": {
     "message": "Preklopi na domensko dovoljenje?"
   },
+  "qf.quickMove.collapse": {
+    "message": "Samodejno strni iskalno polje."
+  },
   "qf.quickMove.escapeClears": {
     "message": "Escape Key izbriše seznam sporočil."
   },
@@ -1235,6 +1372,9 @@
   },
   "qf.tab.advanced": {
     "message": "Napredno"
+  },
+  "qf.tab.findRelated": {
+    "message": "Poišči povezana sporočila"
   },
   "qf.tab.general": {
     "message": "Splošno"
@@ -1292,7 +1432,7 @@
   },
   "qf.toolbarIcon.customSize": {
     "message": "Prilagojena velikost ikone"
-  },  
+  },
   "qf.toolbarIconSize": {
     "message": "Velike ikone orodne vrstice"
   },
@@ -1304,7 +1444,7 @@
   },
   "qf.toolbarTopPadding": {
     "message": "Vrhnji rob"
-  },  
+  },
   "qf.tooltip.RecentFolders": {
     "message": "Nedavne mape"
   },
@@ -1481,7 +1621,7 @@
   },
   "qfFolderSearchMessages": {
     "message": "Iskanje sporočil"
-  },  
+  },
   "qfGetMail": {
     "message": "Prejmi sporočila"
   },
@@ -1511,7 +1651,7 @@
   },
   "qfMarkAllReadRecursive": {
     "message": "Označi mapo + podmape kot prebrane"
-  },     
+  },
   "qfMenuColor": {
     "message": "Barva"
   },
@@ -1710,11 +1850,10 @@
     "message": "Obnovite licenco."
   },
   "special-offer-content": {
-    "message": "Nadgradite svoje funkcije in prihranite {boldStart} $reduction$ {boldEnd} z nakupom {linkStartPro}licence QuickFolders Pro{linkEnd}! Ta posebna ponudba bo na voljo do {boldStart} $expirydate$ {boldEnd}. Ali pa izberite standardne funkcije z novo {linkStart} standardno licenco {linkEnd}.",
+    "message": "Nadgradite svoje funkcije in prihranite {boldStart}$reduction${boldEnd}, ko kupite {linkStartPro}licenco QuickFolders Pro{linkEnd} do {boldStart}$expirydate${boldEnd}. Ali izberite standardne funkcije z novo {linkStart}Standardno licenco{linkEnd}.",
     "placeholders": {
       "expirydate": {
-        "content": "$1",
-        "example": "August 22"
+        "content": "$1"
       },
       "reduction": {
         "content": "$2",
@@ -1752,8 +1891,8 @@
     "message": "Ko nadgradite s standardnega, prejmete eno celoletno licenčno obdobje od datuma nakupa, ne glede na datum poteka vaše prejšnje licence."
   },
   "special-offer-expiry": {
-    "message": "29. april"
-  },  
+    "message": "30. marec"
+  },
   "special-offer-head": {
     "message": "Pomagajte ohraniti združljivost $addon$",
     "placeholders": {
@@ -1782,11 +1921,11 @@
     }
   },
   "support-suggestion": {
-    "message": "Da bo $addonName$ ostal funkcionalen in živ, storite to zelo pomembno:",
+    "message": "Da bi $addonName$ ostal funkcionalen in posodobljen, prosimo, da ga podprete:",
     "placeholders": {
       "addonName": {
         "content": "$1",
-        "example": "QuickFolders"
+        "example": "quickFilters"
       }
     }
   },
@@ -1858,20 +1997,7 @@
     "message": "Podroben dnevnik sprememb preberite tukaj (samo v angleščini):"
   },
   "whats-new-list": {
-    "message": "{L1} QuickFolders je bil združljiv z novo različico ESR 128 Thunderbirda. [issue 454]{L2}{L1} Izboljšali smo berljivost in postavitev za novo prispele e-pošte ter dodali možnost onemogočanja posebne pisave. [issue 468]{L2}{L1} QuickFolders zdaj podpira premikanje več izbranih map s quickMove [issue 475]{L2} {L1} Popravljeno: Ctrl+klik na podmapo zdaj znova odpre nov zavihek.{L2} {L1} Popravljen izbirnik datotek, ki je bil pokvarjen v Thunderbird 125 [issue 476] {L2} {L1} Popravljeno: quickMove se ni popolnoma zaključil v Thunderbird 128 [issue 480] {L2} {L1} Znana težava: Preverjanje licenc QuickFolders trenutno ne deluje, ko je licenca vezana na račun Exchange, ko se dostopa prek Owl. To je verjetno posledica napake v API-ju spletnih razširitev.{L2}"
-  },  
-  "window-title": {
-    "description": "page title. first placeholder will be replaced with Add-on name",
-    "message": "Dobrodošli v $addonName$",
-    "placeholders": {
-      "addonName": {
-        "content": "$1",
-        "example": "QuickFolders"
-      }
-    }
-  },
-  "windowTitle": {
-    "message": "Napredne lastnosti"
+    "message": "{L1} Pridali sa {boldStart}Slovenské preklady{boldEnd} pre úvod a licenciu. Preklad používateľského rozhrania môže byť pridaný v budúcej aktualizácii.{L2}{P1}{boldStart}Spremembe dostopnosti{boldEnd}{P2} {P1}Trenutno trdo delam, da bi QuickFolders popolnoma podprl tipkovniški dostop in bralnike zaslona.{P2}{L1} Podpora za tipkovniško navigacijo po orodni vrstici QuickFolders in nastavitvah QuickFolders. [issue 552], [issue 555]{L2}{L1} Sedaj lahko dodate QuickFolders zavihek preko tipkovnice [issue 550]{L2}{L1} Možnost prednosti za zaznamkovane mape v rezultatih quickJump in quickMove [issue 548]{L2}{L1} Nova možnost, da vedno prikažete možnosti QuickFolders v zavihku.{L2} {L1} tipkovniška bližnjica za quickJump za odpiranje mape v novem zavihku ali oknu. {L2}"
   },
   "yearlyLicense.premiumFeatures": {
     "message": "QuickFolders Pro vam omogoča poln neomejen dostop do značilnosti Premium."
