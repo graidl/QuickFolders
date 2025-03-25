@@ -509,8 +509,7 @@ QuickFolders.Interface = {
     if (evt.ctrlKey) {
       if (true) { //(QuickFolders.Util.licenseInfo.status == "Valid" && QuickFolders.Util.licenseInfo.keyType!=2) {
         QuickFolders.Util.CurrentFolder.markAllMessagesRead(null);
-      }
-      else {
+      } else {
         let featureText = QuickFolders.Util.getBundleString("qfMarkAllRead.next")
         QuickFolders.Util.popupRestrictedFeature("markFolderReadAndSkip", `(${featureText})`);
       }
@@ -667,11 +666,11 @@ QuickFolders.Interface = {
       const isRenew = false
 				// QuickFolders.Util.licenseInfo.isValid &&
 				// QuickFolders.Util.licenseInfo.licensedDaysLeft <= 10;
-      const showLabelBox = false
-				// isRenew ||
-				// prefs.isShowQuickFoldersLabel ||
+      const showLabelBox =
+				isRenew ||
+				prefs.isShowQuickFoldersLabel ||
 				// QuickFolders.Util.licenseInfo.isExpired ||
-				// 0 == QuickFolders.Model.selectedFolders.length;
+				0 == QuickFolders.Model.selectedFolders.length;
 			const quickFoldersLabel = this.TitleLabel,
 				qfLabelBox = this.TitleLabelBox,
 				isLicenseNotChecked = !wasLicenseViewedInSession();
@@ -699,7 +698,7 @@ QuickFolders.Interface = {
           "tooltiptext",
           util.getBundleString("update.tooltip", ["QuickFolders"])
         );
-      } 
+    //  }
 	//   else if (QuickFolders.Util.licenseInfo.isExpired && isLicenseNotChecked) {
     //     quickFoldersLabel.classList.remove("renew");
     //     quickFoldersLabel.classList.remove("newsflash");
@@ -709,7 +708,7 @@ QuickFolders.Interface = {
     //         .getBundleString("qf.premium.renewLicense.tooltip")
     //         .replace("{1}", QuickFolders.Util.licenseInfo.expiredDays)
     //     );
-	  else {
+	}  else {
         quickFoldersLabel.removeAttribute("tooltiptext");
         quickFoldersLabel.classList.remove("renew");
         quickFoldersLabel.classList.remove("expired");
@@ -2110,7 +2109,7 @@ QuickFolders.Interface = {
       logKey(e);
       let QuickMove = QuickFolders.quickMove;
       // only Pro users get the shortcuts!!
-      if (true) // (util.hasValidLicense() && util.licenseInfo.keyType != 2) {
+      if (true) { // (util.hasValidLicense() && util.licenseInfo.keyType != 2) {
         let isShiftOnly = !isAlt && !isCtrl && isShift && dir != "up",
           isNoAccelerator = !isAlt && !isCtrl && !isShift && dir != "up",
           theKeyPressed = e.key.toLowerCase();

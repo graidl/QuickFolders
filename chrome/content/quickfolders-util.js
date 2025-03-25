@@ -314,7 +314,7 @@ QuickFolders.Util = {
   },
   
   hasStandardLicense: function() {
-    // return true
+    return false; // GR
     if (!QuickFolders.Util.licenseInfo) return false;
     return (QuickFolders.Util.licenseInfo.keyType==2);
   },
@@ -1468,7 +1468,7 @@ allowUndo = true)`
     const util = QuickFolders.Util;
     let isPremiumLicense;
     try {
-      isPremiumLicense = util.hasValidLicense(); // GR || QuickFolders.Util.licenseInfo.isExpired;
+      isPremiumLicense = true;  // util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
     }
     catch (ex) {
       return URL;

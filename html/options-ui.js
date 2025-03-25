@@ -866,7 +866,7 @@ QuickFolders.Options = {
       licenseDate.value = niceDate; // invalid ??
       switch (result) {
         case "Valid":
-          if (false) // (licenseInfo.keyType == 2) {
+          if (false) { // (licenseInfo.keyType == 2) {
             // standard license
             QuickFolders.Options.showValidationMessage(validationStandard, silent);
             QuickFolders.Options.enableStandardConfig(true);
