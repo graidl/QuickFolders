@@ -858,17 +858,20 @@ QuickFolders.Interface = {
 				} else {
 					// now just update the folder count on the button label, if it changed.
 					// button is not newly created. Also it is not recolored.
-					if (folder) {
-						button = this.getButtonByFolder(folder);
-						if (button) {
-							this.addFolderButton(folder, folderEntry, offset, button, null, tabStyle, isFirst, minimalUpdate);
-							isFirst = false;
-							offset++;
-              countValidTabs++;
-						}
+					if (!folder) { continue; }
+
+					button = this.getButtonByFolder(folder);
+					if (button) {
+						this.addFolderButton(folder, folderEntry, offset, button, null, tabStyle, isFirst, minimalUpdate);
+						isFirst = false;
+						offset++;
+						countValidTabs++;
 					}
+					
 				}
-        
+
+        if(!button) continue;
+
         // if (!hasLicense) {
         //   if (countValidTabs>QuickFolders.Model.MAX_UNPAID_TABS) { // no license restriction
         //     button.setAttribute("disabled",true);
@@ -880,7 +883,6 @@ QuickFolders.Interface = {
         //   }          
         // }
 			}
-
 
 			let sDoneWhat = minimalUpdate ? "refreshed on toolbar [minimalUpdate]." : "rebuilt [minimalUpdate=false].";
 			util.logDebug(countFolders + " of " + QuickFolders.Model.selectedFolders.length + " tabs " + sDoneWhat);
@@ -937,7 +939,7 @@ QuickFolders.Interface = {
 			switch (event.key) {
         case "ArrowRight":
         case "ArrowDown":
-					sibling = goNextSibling(1);
+          sibling = goNextSibling(1);
           break;
         case "ArrowLeft":
         case "ArrowUp":
@@ -945,10 +947,10 @@ QuickFolders.Interface = {
           break;
         case "Enter":
           if (isRecentButton(button)) {
-						QuickFolders.Interface.onClickRecent(button, event, true);
-					} else {
-          	QuickFolders.Interface.onButtonClick(button, event, false);
-					}
+            QuickFolders.Interface.onClickRecent(button, event, true);
+          } else {
+            QuickFolders.Interface.onButtonClick(button, event, false);
+          }
           return;
         case "ContextMenu": // Windows Menu key
           // Trigger your context menu logic here
@@ -959,8 +961,8 @@ QuickFolders.Interface = {
           QuickFolders.Interface.onRenameBookmark(button);
           event.preventDefault(); // Prevent any default behavior
           return;
-				default:
-					return;
+        default:
+          return;
       }
 			// add Shift+cursor for moving
 			if (event.shiftKey) {
@@ -2399,9 +2401,8 @@ QuickFolders.Interface = {
       // [issue 557]
       isPreviewMode = false;
     }
+		QuickFolders.Util.logDebugOptional("interface", `showElement(PreviewLabel, ${isPreviewMode})`);
 		QuickFolders.Interface.showElement(this.PreviewLabel, isPreviewMode);
-
-
 		return makeVisible;
 	} ,
 
@@ -5283,219 +5284,215 @@ QuickFolders.Interface = {
 		let idx=0;
 		for (const subfolder of loopFolders) {
 			try {
-				this.debugPopupItems++;
-				let menuitem = this.createIconicElement("menuitem", "*", doc),
-					menuLabel,
-					maxDetail = 4;
-				if (displayFolderPathDetail > maxDetail) displayFolderPathDetail = maxDetail;
+        this.debugPopupItems++;
+        let menuitem = this.createIconicElement("menuitem", "*", doc),
+          menuLabel,
+          maxDetail = 4;
+        if (displayFolderPathDetail > maxDetail) displayFolderPathDetail = maxDetail;
 
-				if (isProfiling) {
-					QuickFolders.Util.stopWatch("start", "addSubFoldersPopupFromList");
-				}
+        if (isProfiling) {
+          QuickFolders.Util.stopWatch("start", "addSubFoldersPopupFromList");
+        }
 
-				menuLabel = this.folderPathLabel(
-					displayFolderPathDetail,
-					subfolder,
-					maxPathItems,
-					options.isUnifiedFolder
-				);
+        menuLabel = this.folderPathLabel(
+          displayFolderPathDetail,
+          subfolder,
+          maxPathItems,
+          options.isUnifiedFolder
+        );
 
-				if (options.isRecentFolderList && prefs.getBoolPref("recentfolders.showTimeStamp")) {
-					menuLabel = util.getMruTime(subfolder) + " - " + menuLabel;
-				}
+        if (options.isRecentFolderList && prefs.getBoolPref("recentfolders.showTimeStamp")) {
+          menuLabel = util.getMruTime(subfolder) + " - " + menuLabel;
+        }
 
-				menuitem.setAttribute("label", menuLabel); //+ subfolder.URI
-				menuitem.setAttribute("tag", "sub");
+        menuitem.setAttribute("label", menuLabel); //+ subfolder.URI
+        menuitem.setAttribute("tag", "sub");
 
-				if (isTreeIcons) {
-					try {
-						let iconURL =
-							subfolder.parent && subfolder.parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH
-								? "url('chrome://quickfolders/content/skin/ico/folder-trash-gnome-qf.png')"
-								: typeof subfolder.getStringProperty != "undefined"
-								? subfolder.getStringProperty("iconURL")
-								: null;
-						if (iconURL) {
-							menuitem.style.setProperty("list-style-image", iconURL, "");
-						}
-					} catch (ex) {
-						if (ex.result != 0x80550007 && prefs.isDebug) {
-							// nsIMsgFolder.getStringProperty
-							util.logException("Error in addSubFoldersPopupFromList", ex);
-							util.logDebug(subfolder);
-						}
-					}
-					if (isProfiling) {
-						let time = QuickFolders.Util.stopWatch("stop", "addSubFoldersPopupFromList");
-						console.log(`Setting icon took: ${time} ms`);
-					}
-				}
+        // use prettyPath: let's exclude accounts: calling getStringProperty() throws anyway!
+        if (isTreeIcons && subfolder.prettyPath) {
+          try {
+            let iconURL =
+              subfolder.parent && subfolder.parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH
+                ? "url('chrome://quickfolders/content/skin/ico/folder-trash-gnome-qf.png')"
+                : typeof subfolder.getStringProperty != "undefined"
+                ? subfolder.getStringProperty("iconURL")
+                : null;
+            if (iconURL) {
+              menuitem.style.setProperty("list-style-image", iconURL, "");
+            }
+          } catch (ex) {
+            if (ex.result != 0x80550007 && prefs.isDebug) {
+              // nsIMsgFolder.getStringProperty
+              util.logException("Error in addSubFoldersPopupFromList", ex);
+              util.logDebug(subfolder);
+            }
+          }
+          if (isProfiling) {
+            let time = QuickFolders.Util.stopWatch("stop", "addSubFoldersPopupFromList");
+            console.log(`Setting icon took: ${time} ms`);
+          }
+        }
 
-				menuitem.classList.add("menuitem-iconic");
-				let numUnread = subfolder.getNumUnread(false),
-					numUnreadInSubFolders = subfolder.getNumUnread(true) - numUnread;
-				const displayNumbers = [];
-				// Create numbers for unread and total counts
-				if (prefs.isShowUnreadCount) {
-					QI._addCountToDisplay(
-						displayNumbers,
-						numUnread,
-						numUnreadInSubFolders,
-						prefs.isShowCountInSubFolders
-					);
-				}
+        menuitem.classList.add("menuitem-iconic");
+        let numUnread = subfolder.getNumUnread(false),
+          numUnreadInSubFolders = subfolder.getNumUnread(true) - numUnread;
+        const displayNumbers = [];
+        // Create numbers for unread and total counts
+        if (prefs.isShowUnreadCount) {
+          QI._addCountToDisplay(
+            displayNumbers,
+            numUnread,
+            numUnreadInSubFolders,
+            prefs.isShowCountInSubFolders
+          );
+        }
 
-				// we only show unread count (no totals, too much info!)
-				const ariaLabel = this._createAriaLabel(
-					menuLabel,
-					prefs.isShowUnreadCount,
-					false,
-					numUnread,
-					numUnreadInSubFolders,
-					0,
-					0
-				);
+        // we only show unread count (no totals, too much info!)
+        const ariaLabel = this._createAriaLabel(
+          menuLabel,
+          prefs.isShowUnreadCount,
+          false,
+          numUnread,
+          numUnreadInSubFolders,
+          0,
+          0
+        );
 
-				if (numUnreadInSubFolders + numUnread > 0) {
-					menuitem.classList.add("hasUnread");
-					if (subfolder.hasNewMessages && prefs.isHighlightNewMail) {
-						menuitem.setAttribute("biffState-NewMail", "true");
-					}
-				}
-				const countLabel = displayNumbers.length
+        if (numUnreadInSubFolders + numUnread > 0) {
+          menuitem.classList.add("hasUnread");
+          if (subfolder.hasNewMessages && prefs.isHighlightNewMail) {
+            menuitem.setAttribute("biffState-NewMail", "true");
+          }
+        }
+        const countLabel = displayNumbers.length
           ? `${menuLabel} (${displayNumbers[0]})`
           : menuLabel;
-				
-				menuitem.setAttribute("label", countLabel);
-				menuitem.setAttribute("aria-label", ariaLabel);
-				
-				if (
-					options.isRecentFolderList ||
-					!(subfolder.hasSubFolders && prefs.isShowRecursiveFolders) ||
-					addedTopFolder == subfolder
-				) {
-					// [issue 254] allow enter on parent folder nodes.
-					// [Bug 26575]
-					util.logDebugOptional(
-						"popupmenus.items",
-						`add command event handler for menuitem ${menuitem.getAttribute("label")} ` +
-							`onSelectSubFolder(${subfolder.URI})`
-					);
 
-					QuickFolders.Interface.addUniqueEventListener(menuitem, "command", (event) => {
-						if (options.isDrag && options.isRecentFolderList) {
-							const parentString = "";
-							QuickFolders.quickMove.execute(subfolder.URI, parentString);
-							event.preventDefault(); // [issue 242] allow moving with recent folder [=] shortcut
-						} else {
-							event.stopPropagation();
-							QuickFolders.Interface.onSelectSubFolder(subfolder.URI, event);
-						}
-					});
+        menuitem.setAttribute("label", countLabel);
+        menuitem.setAttribute("aria-label", ariaLabel);
 
-					if (options.isRecentFolderList) {
-						util.logDebugOptional(
-							"popupmenus",
-							`Added command event to ${menuLabel} for ${subfolder.URI}`
-						);
-					}
-				}
+        if (
+          options.isRecentFolderList ||
+          !(subfolder.hasSubFolders && prefs.isShowRecursiveFolders) ||
+          addedTopFolder == subfolder
+        ) {
+          // [issue 254] allow enter on parent folder nodes.
+          // [Bug 26575]
+          util.logDebugOptional(
+            "popupmenus.items",
+            `add command event handler for menuitem ${menuitem.getAttribute("label")} ` +
+              `onSelectSubFolder(${subfolder.URI})`
+          );
 
-				menuitem.folder = subfolder;
-				// this.setEventAttribute(menuitem, "dragenter","event.preventDefault();");
-				// fix layout issues... [issue 88]
-				menuitem.addEventListener("dragenter", function (e) {
-					e.preventDefault();
-				});
+          QuickFolders.Interface.addUniqueEventListener(menuitem, "command", (event) => {
+            if (options.isDrag && options.isRecentFolderList) {
+              const parentString = "";
+              QuickFolders.quickMove.execute(subfolder.URI, parentString);
+              event.preventDefault(); // [issue 242] allow moving with recent folder [=] shortcut
+            } else {
+              event.stopPropagation();
+              QuickFolders.Interface.onSelectSubFolder(subfolder.URI, event);
+            }
+          });
 
-				QI.addUniqueEventListener(menuitem, "dragover", (event) =>
-					QuickFolders.popupDragObserver.dragOver(event)
-				);
-				QI.addUniqueEventListener(
-					menuitem,
-					"drop",
-					(event) => QuickFolders.buttonDragObserver.drop(event) // use same as buttondragobserver for mail drop!
-				);
-				QI.addUniqueEventListener(menuitem, "dragleave", (event) =>
-					QuickFolders.popupDragObserver.dragLeave(event)
-				);
+          if (options.isRecentFolderList) {
+            util.logDebugOptional(
+              "popupmenus",
+              `Added command event to ${menuLabel} for ${subfolder.URI}`
+            );
+          }
+        }
 
-				popupMenu.appendChild(menuitem);
-				// Insert separator after the first item if addTopFolder is true
-				if (addedTopFolder && idx === 0) {
+        menuitem.folder = subfolder;
+        // this.setEventAttribute(menuitem, "dragenter","event.preventDefault();");
+        // fix layout issues... [issue 88]
+        menuitem.addEventListener("dragenter", function (e) {
+          e.preventDefault();
+        });
+
+        QI.addUniqueEventListener(menuitem, "dragover", (event) =>
+          QuickFolders.popupDragObserver.dragOver(event)
+        );
+        QI.addUniqueEventListener(
+          menuitem,
+          "drop",
+          (event) => QuickFolders.buttonDragObserver.drop(event) // use same as buttondragobserver for mail drop!
+        );
+        QI.addUniqueEventListener(menuitem, "dragleave", (event) =>
+          QuickFolders.popupDragObserver.dragLeave(event)
+        );
+
+        popupMenu.appendChild(menuitem);
+        // Insert separator after the first item if addTopFolder is true
+        if (addedTopFolder && idx === 0) {
           let separator = document.createXULElement("menuseparator");
           popupMenu.appendChild(separator);
         }
-				idx++;
+        idx++;
 
-				if (
-					!isDisableSubfolders &&
-					subfolder.hasSubFolders &&
-					prefs.isShowRecursiveFolders &&
-					subfolder != addedTopFolder
-				) {
-					this.debugPopupItems++;
-					let subMenu = this.createIconicElement("menu", "*", doc);
-					subMenu.setAttribute("label", countLabel);
-					subMenu.className =
-						"QuickFolders-folder-popup menu-iconic" +
-						(numUnreadInSubFolders + numUnread > 0 ? " hasUnread" : "");
+        if (
+          !isDisableSubfolders &&
+          subfolder.hasSubFolders &&
+          prefs.isShowRecursiveFolders &&
+          subfolder != addedTopFolder
+        ) {
+          this.debugPopupItems++;
+          let subMenu = this.createIconicElement("menu", "*", doc);
+          subMenu.setAttribute("label", countLabel);
+          subMenu.className =
+            "QuickFolders-folder-popup menu-iconic" +
+            (numUnreadInSubFolders + numUnread > 0 ? " hasUnread" : "");
 
-					// workaround for Phoenity - add the drop handler for buttons here
-					// this.setEventAttribute(subMenu, "ondrop", "nsDragAndDrop.drop(event,QuickFolders.buttonDragObserver);");
+          // workaround for Phoenity - add the drop handler for buttons here
+          // this.setEventAttribute(subMenu, "ondrop", "nsDragAndDrop.drop(event,QuickFolders.buttonDragObserver);");
 
-					if (subfolder.hasNewMessages) subMenu.setAttribute("biffState-NewMail", "true");
+          if (subfolder.hasNewMessages) subMenu.setAttribute("biffState-NewMail", "true");
 
-					subMenu.folder = subfolder;
-					try {
-						// [Bug 26157] is folder deleted? use different icon!
-						let iconURL =
-							subfolder.parent && subfolder.parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH
-								? "url('chrome://quickfolders/content/skin/ico/folder-trash-gnome-qf.png')"
-								: typeof subfolder.getStringProperty != "undefined"
-								? subfolder.getStringProperty("iconURL")
-								: null;
-						if (iconURL) {
-							subMenu.style.setProperty("list-style-image", iconURL, "");
-						}
-					} catch (ex) {}
+          subMenu.folder = subfolder;
+          try {
+            // [Bug 26157] is folder deleted? use different icon!
+            let iconURL =
+              subfolder.parent && subfolder.parent.flags & util.FolderFlags.MSG_FOLDER_FLAG_TRASH
+                ? "url('chrome://quickfolders/content/skin/ico/folder-trash-gnome-qf.png')"
+                : typeof subfolder.getStringProperty != "undefined"
+                ? subfolder.getStringProperty("iconURL")
+                : null;
+            if (iconURL) {
+              subMenu.style.setProperty("list-style-image", iconURL, "");
+            }
+          } catch (ex) {}
 
-					QI.addUniqueEventListener(subMenu, "dragenter", (event) =>
-						QuickFolders.popupDragObserver.dragEnter(event)
-					);
-					QI.addUniqueEventListener(subMenu, "drop", (event) =>
-						QuickFolders.buttonDragObserver.drop(event)
-					);
-					QI.addUniqueEventListener(subMenu, "dragleave", (event) =>
-						QuickFolders.popupDragObserver.dragLeave(event)
-					);
+          QI.addUniqueEventListener(subMenu, "dragenter", (event) =>
+            QuickFolders.popupDragObserver.dragEnter(event)
+          );
+          QI.addUniqueEventListener(subMenu, "drop", (event) =>
+            QuickFolders.buttonDragObserver.drop(event)
+          );
+          QI.addUniqueEventListener(subMenu, "dragleave", (event) =>
+            QuickFolders.popupDragObserver.dragLeave(event)
+          );
 
-					// 11/08/2010 - had forgotten the possibility of _opening_ the folder popup node's folder!! :)
-					//subMenu.allowEvents=true;
-					// oncommand did not work
-					util.logDebugOptional(
-						"popupmenus.items",
-						`add click listener for subMenu ${subMenu.getAttribute("label")}` +
-							` onSelectParentFolder(${subfolder.URI})`
-					);
-					this.addSubMenuEventListener(subMenu, subfolder.URI); // create a new context for copying URI
+          // 11/08/2010 - had forgotten the possibility of _opening_ the folder popup node's folder!! :)
+          //subMenu.allowEvents=true;
+          // oncommand did not work
+          util.logDebugOptional(
+            "popupmenus.items",
+            `add click listener for subMenu ${subMenu.getAttribute("label")}` +
+              ` onSelectParentFolder(${subfolder.URI})`
+          );
+          this.addSubMenuEventListener(subMenu, subfolder.URI); // create a new context for copying URI
 
-					let subPopup = this.createIconicElement("menupopup", "*", doc);
-					subMenu.appendChild(subPopup);
+          let subPopup = this.createIconicElement("menupopup", "*", doc);
+          subMenu.appendChild(subPopup);
 
-					popupMenu.insertBefore(subMenu, menuitem);
-					subPopup.appendChild(menuitem); // move parent menu entry
+          popupMenu.insertBefore(subMenu, menuitem);
+          subPopup.appendChild(menuitem); // move parent menu entry
 
-					this.addSubFoldersPopup(
-						subPopup,
-						subfolder,
-						options.isDrag,
-						options.isRecentFolderList
-					); // populate the sub menu
+          this.addSubFoldersPopup(subPopup, subfolder, options.isDrag, options.isRecentFolderList); // populate the sub menu
 
-					subPopup.removeChild(menuitem);
-				}
-			} catch (ex) {
+          subPopup.removeChild(menuitem);
+        }
+      } catch (ex) {
 				util.logException("Exception in addSubFoldersPopupFromList: ", ex);
 				// done = true;
 			}
@@ -7856,27 +7853,26 @@ QuickFolders.Interface = {
 
   // Called when we go to a different mail tab in order to show / hide QuickFolders Toolbar accordingly
 	onDeckChange: async function (targetTab) {
-		let util = QuickFolders.Util,
-        prefs = QuickFolders.Preferences,
-        mode = "",
-		    isMailPanel = false; // prefs.getBoolPref("toolbar.onlyShowInMailWindows"); makes no sense as it doesn't work anyway
-    if (prefs.isDebug) {
-      util.logDebugOptional("interface", "onDeckChange("
-        + util.enumProperties(targetTab)  + ")"
-        + "\n" + targetTab.mode ? util.enumProperties(targetTab.mode) : "no mode.");
-		}
+		const util = QuickFolders.Util,
+      prefs = QuickFolders.Preferences,
+      toolbar = this.Toolbar;
 
-		let toolbar = this.Toolbar;
+		let mode = "",
+		  isMailPanel = false; // prefs.getBoolPref("toolbar.onlyShowInMailWindows"); makes no sense as it doesn't work anyway
+		util.logDebugOptional("interface", 
+			`onDeckChange(targetTab.\n${util.enumProperties(targetTab)})\n` 
+			+ `mode = ${targetTab?.mode?.name}`);
+
+		
     mode = util.getTabMode(targetTab);
     if (["mail3PaneTab","3pane","folder","glodaList","threadPaneBox"].includes(mode)) {
       isMailPanel = true;
     }
 		if (targetTab && targetTab.selectedPanel) {
-		 	let panelId = targetTab.selectedPanel.id.toString();
+		 	const panelId = targetTab.selectedPanel.id.toString();
 			util.logDebugOptional("toolbarHiding", "onDeckChange - toolbar: " + toolbar.id + " - panel: " + panelId);
       // mode = panelId;
-		}
-		else { //tab
+		} else { //tab
 			util.logDebugOptional("toolbarHiding", "onDeckChange - toolbar: " + toolbar.id + " - mode: " + mode);
       mode = this.CurrentTabMode;
 		}
@@ -7884,21 +7880,20 @@ QuickFolders.Interface = {
       isMailPanel = false;
 		}
     util.logDebugOptional("interface", "mode = " + mode + "\nisMailPanel = " + isMailPanel);
-		let isMailSingleMessageTab = (mode == "mailMessageTab") ? true  : false,
-		    action = "",
-				isButtonPressed = null;
+		const isMailSingleMessageTab = (mode == "mailMessageTab") ? true  : false;
+		let action = "",
+			isButtonPressed = null;
 
 		if (isMailPanel || isMailSingleMessageTab) {
 			// session value (caused by user pushing the button previously)
 			let tabmail = document.getElementById("tabmail");
 			if (tabmail && tabmail.currentTabInfo) {
-				let info = tabmail.currentTabInfo;
+				const info = tabmail.currentTabInfo;
 				if (info.QuickFolders_ToolbarStatus) { // only if it is stored for this tab, we set a value
 					isButtonPressed = info.QuickFolders_ToolbarStatus.mainVisibleState;
 				}
 			}
-		}
-		else {
+		} else {
 			isButtonPressed = false;
 		}
 		// default value according to settings
@@ -7906,8 +7901,7 @@ QuickFolders.Interface = {
 			if (isMailPanel ||
 		    isMailSingleMessageTab && !prefs.getBoolPref("toolbar.hideInSingleMessage")) {
 				isButtonPressed = true;
-			}
-			else {
+			} else {
 				isButtonPressed = false;
 			}
 		}
@@ -7938,8 +7932,14 @@ QuickFolders.Interface = {
 				}
 			}
 		}
-
-		util.logDebugOptional("toolbarHiding", " (mode=" + mode + ")" + action + " QuickFolders Toolbar ");
+		util.logDebugOptional(
+      "toolbarHiding",
+      ` (mode=${mode}) ${action} QuickFolders Toolbar `
+    );
+    if (isMailPanel || isMailSingleMessageTab) {
+      // make sure to hide "Preview mode"
+      QuickFolders.Interface.showElement(QuickFolders.Interface.PreviewLabel, false);
+    }
 
     // always hide current folder toolbar in single message mode
     // QuickFolders-PreviewToolbarPanel
@@ -8059,7 +8059,7 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-	showPalette: function showPalette(button) {
+	showPalette: function (button) {
 		let context = button.getAttribute("context");
 		QuickFolders.Util.logDebugOptional("interface", "Interface.showPalette(" + button.id + "): context = " + context);
 		this.showPopup(button, context);

@@ -49,6 +49,7 @@ async function onLoad(activatedWhileWindowOpen) {
     <vbox id="titlebar">
       <toolbar
         id="QuickFolders-Toolbar"
+        accesskey=""
         style="display: flex !important;"
         toolbarname="QuickFolders Toolbar"
         class="toolbar-primary contentTabToolbar quickFoldersToolbar"
@@ -61,7 +62,7 @@ async function onLoad(activatedWhileWindowOpen) {
             <toolbarbutton id="QuickFolders-title-label" 
               label="__MSG_qf.label.quickfolders__" 
               tabindex="0"/>
-            <span id="QuickFolders-PreviewToolbar" visible="false">(__MSG_preview__)</span>
+            <span id="QuickFolders-PreviewToolbar" visible="false" collapsed="true">(__MSG_preview__)</span>
           </vbox>
         </div>
         
