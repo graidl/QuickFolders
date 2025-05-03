@@ -14,4 +14,4 @@ mv qf.zip qf.xpi
 # move QuickFolders*.xpi "..\..\Release\_Test Versions\4.18\"
 # pwsh -Command "Start-Sleep -m 150"
 # rename QuickFoldersWeb.zip QuickFolders-wx-4.18.1pre%quickFoldersRev%.xpi
-cp qf.xpi ~/ownCloud/
+cp qf.xpi ~/tucloud/thunderbird-adrbk/
