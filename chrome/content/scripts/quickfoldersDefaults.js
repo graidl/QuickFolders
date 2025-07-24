@@ -1,10 +1,14 @@
-// OBSOLETE:
-// pref("extensions.quickfolders@curious.be.description", "chrome://quickfolders/locale/quickfolders.properties");
+/* 
+  globals
+    pref,
+*/
 // Model
 pref("extensions.quickfolders.lastSelectedOptionsTab",0);
 pref("extensions.quickfolders.lastActiveCategories","");
 pref("extensions.quickfolders.validityCheck.onUpdate",true);
+
 // General Prefs
+pref("extensions.quickfolders.lastUpdateMessage", "0");
 pref("extensions.quickfolders.showShortcutNumber", false);
 pref("extensions.quickfolders.showUnreadOnButtons", true);
 pref("extensions.quickfolders.showQuickfoldersLabel", true);
@@ -26,7 +30,6 @@ pref("extensions.quickfolders.showSubfolders", true);
 pref("extensions.quickfolders.disableFolderSwitching", false);
 pref("extensions.quickfolders.showCountInSubFolders", true); // Bug 25864
 pref("extensions.quickfolders.enableMenuAlphaSorting", false);
-// pref("extensions.quickfolders.markAsReadOnMove", false); // see moveMailStatus instead!
 pref("extensions.quickfolders.useRebuildShortcut", false);
 pref("extensions.quickfolders.rebuildShortcutKey", 'F');
 pref("extensions.quickfolders.quickJump.useHotkey", true);
@@ -85,6 +88,7 @@ pref("extensions.quickfolders.findRelated.lastSearchVal","");
 pref("extensions.quickfolders.findRelated.behavior.goNextResetsSearch", false);
 pref("extensions.quickfolders.findRelated.behavior.selectPrevious", false); // test
 pref("extensions.quickfolders.findRelated.lastIdx",-1); // last selected
+pref("extensions.quickfolders.api.mailTabs.timeout", 5000); // timeout for mailTabs.query() in milliseconds
 
 
 // Current Folder Toolbar
@@ -284,14 +288,15 @@ pref("extensions.quickfolders.contextMenu.hideFilterMode", false);
 // Pro Features
 pref("extensions.quickfolders.licenseType", 0); // private license, 1-domain
 pref("extensions.quickfolders.premium.categories.multiSelect",false);
-pref("extensions.quickfolders.premium.findFolder.maxParentLevel", 2);  // Bug 26088
-pref("extensions.quickfolders.premium.findFolder.maxPathItems", 3); // Bug 25991
-pref("extensions.quickfolders.premium.findFolder.folderPathDetail", 2); // Bug 25991
+pref("extensions.quickfolders.premium.findFolder.maxParentLevel", 2);  
+pref("extensions.quickfolders.premium.findFolder.maxPathItems", 3); 
+pref("extensions.quickfolders.premium.findFolder.folderPathDetail", 2); 
 pref("extensions.quickfolders.premium.findFolder.disableSpace", false); // optimization?
 pref("extensions.quickfolders.premium.findFolder.autoCollapse", true); // [issue 534]
 pref("extensions.quickfolders.premium.skipUnreadFolder.sort", true);
 pref("extensions.quickfolders.quickMove.premium.silentMode", false);
 pref("extensions.quickfolders.quickMove.premium.escapeClearsList", false); // [issue 134] 
+pref("extensions.quickfolders.quickJump.premium.forceTab", false); // [issue 577] 
 pref("extensions.quickfolders.quickMove.premium.excludedAccounts", "");
 pref("extensions.quickfolders.quickMove.premium.lockInAccount", false);
 pref("extensions.quickfolders.quickMove.maxResults", 25);

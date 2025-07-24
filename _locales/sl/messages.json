@@ -366,14 +366,37 @@
       }
     }
   },
+  "message.btn.accept": { "message": "V redu" },
+  "message.btn.cancel": { "message": "Prekliči" },
+  "message.btn.no": { "message": "Ne" },
+  "message.btn.yes": { "message": "Da" },
+  "message.features": { "message": "Primerjaj funkcije…" },
+  "message.placeholder": { "message": "Sporočilo manjka." },
+  "message.licenseScreen": { "message": "Prikaži možnosti licence…" },
+  "message.linkInTab": { "message": "(Povezava odprta v zavihku)" },
   "mozillas-basic-platform": {
     "message": "Mozilla ponuja samo osnovno platformo za dostavo naše programske opreme vam, končnim uporabnikom. Če moramo uporabnike prositi za plačilo ali podporo, tega ne moremo storiti z addons.thunderbird.net - to ni 'trgovina z aplikacijami' z vgrajenimi plačilnimi zidovi ali upravljanjem licenc, kot sta iTunes ali google play."
   },
   "newsHead": {
     "message": "Zadnje novice"
   },
+  "newsMsgEsr140": {
+    "message": "{P1}{boldStart} Kmalu v naslednji veliki izdaji {boldEnd}: Thunderbird vas bo kmalu prosil, da izberete svojo želeno pot posodobitev — letno ESR pot ali hitrejše mesečne izdaje. {ARelease}Več o novem modelu izdaj{A2}.{U1} {L1}ESR različica bo ostala na v140, povečevala bo le manjše številke različic in vključevala le varnostne popravke in popravke napak, kar je pogosto bolj primerno za poslovna okolja.{L2} {L1}Mesečni cikel izdaj bo prinašal nove funkcije in posodobitve vmesnika, ko bodo razvite. Preverite, ali vaši trenutni dodatki podpirajo ta model izdaj. Za pomoč lahko namestite {AcompatCheck}Preverjanje združljivosti dodatkov{A2}.{L2} {U2}{P2}{P1} Z veseljem sporočamo, da je QuickFolders popolnoma združljiv s Thunderbirdom 140, naslednjo izdajo Extended Support Release (ESR). To pomeni stalno zanesljivost in brezskrbnost skozi naslednji glavni cikel podpore.{P2}{P1} QuickFolders bo za zdaj še naprej podpiral uporabnike Thunderbirda 115 in novejših. V prihodnjem letu, ko bomo dodajali nove funkcije, se lahko podpora za Thunderbird 115 ukine v korist Thunderbirda 128 in novejših.{P2}{P1} Neprestano spremljamo spremembe v Thunderbirdu, da zagotovimo, da QuickFolders ostane združljiv in zanesljiv, ne glede na izbrano pot posodobitev.{P2}"
+  },
+  "newsMsg.license.expired": {
+    "message": "{P1} Vse nove funkcije, popravki napak in dolgoročna združljivost so možni zaradi vaše podpore.{P2}{P1 class=specialOffer} Za podporo razvoju QuickFolders lahko svojo licenco obnovite s popustom do {salesEnd}.{P2}{P1 class=bottomhint}🡇 Izberite eno od spodnjih možnosti za več informacij 🡇 {P2}"
+  },
+  "newsMsg.license.none": {
+    "message": "{P1} Tudi vi lahko zdaj podprete prihodnjo združljivost z licenco.{P2}{P1}Vse nove funkcije, popravki napak in dolgoročna združljivost so možni zaradi vaše podpore.{P2}{P1 class=specialOffer}Za podporo razvoju QuickFolders lahko pridobite Standardno ali Pro licenco s popustom do {salesEnd}.{P2}{P1 class=bottomhint} 🡇 Izberite eno od spodnjih možnosti za več informacij 🡇 {P2}"
+  },
+  "newsMsg.license.standard": {
+    "message": "{P1} Hvala, ker podpirate QuickFolders s Standardno licenco.{P2}{P1} Ne glede na to, ali je vaša licenca potekla ali je še vedno aktivna, lahko zdaj nadgradite na Pro s popustom do {salesEnd}. Nadgradnja po poteku vam omogoča celo leto uporabe od datuma nakupa.{P2}{P1 class=bottomhint} 🡇 Izberite eno od spodnjih možnosti za več informacij 🡇 {P2}"
+  },
+  "newsMsg.license.valid": {
+    "message": "{P1} Hvala, ker podpirate QuickFolders s Pro licenco — to omogoča vse nove funkcije, popravke napak in dolgoročno združljivost.{P2}"
+  },
   "newsSection": {
-    "message": "{P1} Zadnja različica $addonName$ je zdaj združljiva s Thunderbirdom v139 in je začela pot k izboljšani dostopnosti za tipkovnice in bralnike zaslona. {P2}{P1} V vzdrževalni različici {boldStart}6.10.1{boldEnd} smo prav tako dodali izboljšan dostop do orodne vrstice z zaznamki in njihovimi podmeniji prek tipkovnice ter specifične možnosti v razdelku dostopnosti v naprednih nastavitvah. {P2}",
+    "message": "{P1}{boldStart} Kmalu v naslednji veliki izdaji {boldEnd}: Thunderbird vas bo kmalu prosil, da izberete svojo želeno pot posodobitev — letno ESR pot ali hitrejše mesečne izdaje. {ARelease}Več o novem modelu izdaj{A2}.{U1} {L1}ESR različica bo ostala na v140, povečevala bo le manjše številke različic in vključevala le varnostne popravke in popravke napak, kar je pogosto bolj primerno za poslovna okolja.{L2} {L1}Mesečni cikel izdaj bo prinašal nove funkcije in posodobitve vmesnika, ko bodo razvite. Preverite, ali vaši trenutni dodatki podpirajo ta model izdaj. Za pomoč lahko namestite {AcompatCheck}Preverjanje združljivosti dodatkov{A2}.{L2} {U2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -508,9 +531,6 @@
   },
   "qf.checkbox.displaylabel": {
     "message": "Prikaži oznako 'QuickFolders' v orodni vrstici"
-  },
-  "qf.checkbox.displaylabel.tooltip": {
-    "message": "Desni klik za spremembo besedila te oznake"
   },
   "qf.checkbox.enableTransitions": {
     "message": "Omogoči prehode CSS"
@@ -1307,6 +1327,7 @@
       }
     }
   },
+  "qf.premium.renew.hide": { "message": "Skrij opozorilo o licenci do ponovnega zagona" },
   "qf.premium.renewLicense.tooltip": {
     "message": "Vaše dovoljenje je poteklo pred {1}-imi dnevi"
   },
@@ -1347,7 +1368,10 @@
     "message": "Samodejno strni iskalno polje."
   },
   "qf.quickMove.escapeClears": {
-    "message": "Escape Key izbriše seznam sporočil."
+    "message": "Tipka Escape odstrani vsa sporočila s seznama za premik."
+  },
+  "qf.quickMove.escapeClears.tip": {
+    "message": "Brez te možnosti lahko uporabite Shift+Escape."
   },
   "qf.quickMove.excludeAccounts": {
     "message": "Izberite vse račune, ki jih je treba izključiti iz rezultatov iskanja:"
@@ -1357,6 +1381,12 @@
   },
   "qf.quickMove.maxResults": {
     "message": "Največje število rezultatov iskanja"
+  },
+  "qf.quickMove.openInTab": {
+    "message": "Vedno odpri mapo v zavihku"
+  },
+  "qf.quickMove.openInTab.tip": {
+    "message": "Brez te možnosti uporabite CTRL+Enter za prisilno odpiranje novega zavihka."
   },
   "qf.quickMove.path.format": {
     "message": "Oblika prikaza:"
@@ -1893,9 +1923,7 @@
   "special-offer-upgrade-condition": {
     "message": "Ko nadgradite s standardnega, prejmete eno celoletno licenčno obdobje od datuma nakupa, ne glede na datum poteka vaše prejšnje licence."
   },
-  "special-offer-expiry": {
-    "message": "30. marec"
-  },
+  "special-offer-expiry": { "message": "8. julij" },
   "special-offer-head": {
     "message": "Pomagajte ohraniti združljivost $addon$",
     "placeholders": {
@@ -2000,7 +2028,7 @@
     "message": "Podroben dnevnik sprememb preberite tukaj (samo v angleščini):"
   },
   "whats-new-list": {
-    "message": "{P1}QuickFolders je zdaj združljiv z Thunderbirdom 139. V prihodnje bo skušal ostati združljiv s trenutnim mesečnim ciklom izdaj.{P2}{L1>Izboljšano pomikanje po drevesu map v Thunderbirdu do trenutne mape. [issue 559]{L2}{L1>Oznaka (Predogledni način) je zdaj vedno odstranjena iz orodne vrstice QuickFolders, razen na zavihku z nastavitvami. [issue 571]{L2}{L1>Odstranjeno (null) za menijsko postavko orodne vrstice QuickFolders v meniju Pogled v Thunderbirdu.{L2}"
+    "message": "{P1} QuickFolders je bil posodobljen za Thunderbird 141 in ostaja popolnoma združljiv z mesečnim ciklom izdaj.{P2}{L1} Velika posodobitev združljivosti za Thunderbird 141.* {L2}{L1} Odpravljena kritična napaka, ki je pokvarila zavihke map in številne glavne funkcije – zaradi spremembe načina notranjega dostopa do imen map. [issue 595] {L2}{L1} quickMove in quickJump sta bila obnovljena, potem ko je Thunderbird posodobil svoj vmesnik in nadomestil stare iskalne elemente. [issue 596] {L2}"
   },
   "yearlyLicense.premiumFeatures": {
     "message": "QuickFolders Pro vam omogoča poln neomejen dostop do značilnosti Premium."

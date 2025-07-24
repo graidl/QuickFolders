@@ -9,6 +9,29 @@
   END LICENSE BLOCK 
 */
 
+function toggleTooltip(button) {
+  const row = button.closest(".option-row");
+  if (!row) {return;}
+
+  const tooltip = row.querySelector(".tooltip-bubble");
+  if (!tooltip) {return;}
+
+  // Hide all other tooltips first
+  document.querySelectorAll(".tooltip-bubble").forEach((t) => {
+    if (t !== tooltip) {t.hidden = true;}
+  });
+  document.querySelectorAll(".tooltipBtn").forEach((t) => {
+    t.removeAttribute("tooltipshown");
+  });
+
+  // Toggle this one
+  tooltip.hidden = !tooltip.hidden;
+  if (tooltip.hidden) {
+    button.removeAttribute("tooltipshown");
+  } else {
+    button.setAttribute("tooltipshown", true);
+  }
+}
 
 {
   const prefs = QuickFolders.Preferences,
@@ -93,6 +116,15 @@
         qmSettings.toggleClearList(chkEsc, evt);
       });
 
+      let chkForceOpenInTab = document.getElementById("chkForceOpenInTab");
+      chkForceOpenInTab.checked = globalQuickMoveSettings.isForceOpenInTab;
+      chkForceOpenInTab.addEventListener("click", function (evt) {
+        qmSettings.toggleForceOpenTab(chkForceOpenInTab, evt);
+      });
+      chkForceOpenInTab.addEventListener("keydown", function (evt) {
+        qmSettings.toggleForceOpenTab(chkForceOpenInTab, evt);
+      });
+
       let chkCollapse = document.getElementById("chkCollapseSearch");
       chkCollapse.checked = globalQuickMoveSettings.isCollapse;
       chkCollapse.addEventListener("click", function (evt) {
@@ -122,8 +154,12 @@
 
       let maxResults = document.getElementById("maxResults");
       maxResults.value = prefs.getIntPref("quickMove.maxResults");
-      maxResults.addEventListener("change", function (evt) {
+      maxResults.addEventListener("change", function (_evt) {
         qmSettings.changeMaxResults(maxResults);
+      });
+      // set up all tooltip buttons
+      document.querySelectorAll(".option-row .tooltipBtn").forEach((button) => {
+        button.addEventListener("click", () => toggleTooltip(button));
       });
 
       // [mx-l10n]
@@ -135,7 +171,7 @@
       let list = globalQuickMoveSettings.excludedIds,
         isModified = false,
         txtDebug = "";
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       if (el.id) {
         if (el.checked) {
           if (!list.includes(el.id)) {
@@ -160,37 +196,43 @@
 
     toggleLockInAccount: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       prefs.setBoolPref("quickMove.premium.lockInAccount", isChecked);
     },
 
     toggleSilent: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       prefs.setBoolPref("quickMove.premium.silentMode", isChecked);
     },
 
     toggleClearList: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       prefs.setBoolPref("quickMove.premium.escapeClearsList", isChecked);
     },
 
     toggleCollapsed: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
-      prefs.setBoolPref("premium.findFolder.autoCollapse", isChecked);
+      if (evt.type == "keydown" && evt.key != " ") {return;}
+      prefs.setBoolPref("quickMove.premium.escapeClearsList", isChecked);
+    },
+
+    toggleForceOpenTab: function (el, evt) {
+      let isChecked = el.checked;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
+      prefs.setBoolPref("quickJump.premium.forceTab", isChecked);
     },
 
     toggleGoNext: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       prefs.setBoolPref("quickMove.gotoNextMsgAfterMove", isChecked);
     },
 
     toggleReopen: function (el, evt) {
       let isChecked = el.checked;
-      if (evt.type == "keydown" && evt.key != " ") return;
+      if (evt.type == "keydown" && evt.key != " ") {return;}
       prefs.setBoolPref("quickMove.reopenMsgTabAfterMove", isChecked);
     },
 

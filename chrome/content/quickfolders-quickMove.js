@@ -44,7 +44,7 @@ QuickFolders.quickMove = {
     return (this.folders.length > 0)
   },
   
-  onClick: function onClick(button, evt, forceDisplay) {
+  onClick: function onClick(_button, _evt, _forceDisplay) {
     // we need to display a popup menu with a "cancel" item (this will delete the list of mails to be moved.
     // this.QuickMoveButton ...
     if (confirm('Cancel quickMove operation?')) {
@@ -65,12 +65,13 @@ QuickFolders.quickMove = {
     let uri = fld.URI;
     QuickFolders.Util.logDebugOptional("quickMove","addToHistory()", fld);
     if (uri) {
-      if (QuickFolders.quickMove.history[0] == uri) return;
+      if (QuickFolders.quickMove.history[0] == uri) {return;}
       let newLogged = [];
       newLogged.push(uri);
       for (let i=0; i<QuickFolders.quickMove.history.length; i++) {
+        // eslint-disable-next-line curly
         if (QuickFolders.quickMove.history[i] == uri) continue;
-        if (i>QuickFolders.quickMove.MAX_HISTORY) continue;
+        if (i>QuickFolders.quickMove.MAX_HISTORY) {continue;}
         newLogged.push(QuickFolders.quickMove.history[i]); // append the rest
       }
       QuickFolders.quickMove.history = newLogged; // discard old array.#
@@ -79,21 +80,27 @@ QuickFolders.quickMove = {
     }
   },  
 	
-	rememberLastFolder: function rememberLastFolder(URIorFolder, parentName) {
+	rememberLastFolder: function (URIorFolder, parentName) {
 		const prefs = QuickFolders.Preferences,
 		      util = QuickFolders.Util;
     try {
       if (prefs.isDebugOption('quickMove')) {
         util.logDebugOptional('quickMove',"rememberLastFolder(" + URIorFolder + ", " + parentName + ")")
       }
-      let fld = (URIorFolder.name) ? URIorFolder : QuickFolders.Model.getMsgFolderFromUri(URIorFolder),
-          sRememberFolder = (parentName) ? parentName + "/" + fld.prettyName : fld.prettyName;
+      if (!URIorFolder) {
+        util.logDebug("rememberLastFolder called with null URIorFolder");
+        return;
+      }
+      const fld = URIorFolder?.name
+          ? URIorFolder
+          : QuickFolders.Model.getMsgFolderFromUri(URIorFolder),
+        name = fld.prettyName || fld.localizedName,
+        sRememberFolder = parentName ? parentName + "/" + name : name;
       prefs.setStringPref("quickMove.lastFolderName", sRememberFolder);
       prefs.setStringPref("quickMove.lastFolderURI", fld.URI);
       util.logDebugOptional("quickMove", "Storing: " + sRememberFolder + " - " + fld.URI);
       QuickFolders.quickMove.addToHistory(fld);
-    }
-    catch (ex) {
+    } catch (ex) {
       util.logException("rememberLastFolder( " + URIorFolder + ", " + parentName + ")", ex);
     }
 	},
@@ -104,20 +111,21 @@ QuickFolders.quickMove = {
   execute: async function(targetFolderUri, parentName, folder) {
     function showFeedback(actionCount, isCopy) {
       // show notification
-      if (!actionCount) 
+      if (!actionCount) {
         return;
+      }
     
       let msg = 
         isCopy 
         ?  util.getBundleString("quickfoldersQuickCopiedMails")
         :  util.getBundleString("quickfoldersQuickMovedMails");
-      let notify = PluralForm.get(actionCount, msg).replace("{1}", actionCount).replace("{2}", fld.prettyName);
+      let notify = PluralForm.get(actionCount, msg).replace("{1}", actionCount).replace("{2}", (fld.prettyName || fld.localizedName));
 			if (!QuickFolders.quickMove.Settings.isSilent) {
 				util.slideAlert("QuickFolders", notify);
       }
     }
     async function copyList(uris, origins, isCopy) {
-      if (!uris.length) return;
+      if (!uris.length) {return;}
       const isSingleMessageTab = (tabMode == "mailMessageTab");
       actionCount = 0;
 
@@ -233,7 +241,7 @@ QuickFolders.quickMove = {
 		finally {
       setTimeout(function(){
         util.touch(fld); // update MRUTime
-        util.logDebugOptional('quickMove', "End of quickMove.execute()\nTimestamp of [" + fld.prettyName + "] = " +  util.getMruTime(fld));
+        util.logDebugOptional('quickMove', "End of quickMove.execute()\nTimestamp of [" + (fld.prettyName || fld.localizedName) + "] = " +  util.getMruTime(fld));
       },
       800);
 		}
@@ -243,11 +251,14 @@ QuickFolders.quickMove = {
     let menu = QuickFolders.Util.$('QuickFolders-quickMoveMenu');
     for (let i = menu.children.length-1; i>0; i--) {
       let item = menu.children[i];
-      if (item.classList.contains('msgUri') || 
-          item.classList.contains('folderUri') || 
-          item.classList.contains('folderCopy') || 
-          item.tagName=='menuseparator')
+      if (
+        item.classList.contains("msgUri") ||
+        item.classList.contains("folderUri") ||
+        item.classList.contains("folderCopy") ||
+        item.tagName == "menuseparator"
+      ) {
         menu.removeChild(item);
+      }
     }    
   },
   
@@ -272,13 +283,13 @@ QuickFolders.quickMove = {
     this.resetList();
   },
   
-  showSearch: function showSearch() {
+  showSearch: function () {
     QuickFolders.Util.logDebugOptional("interface.findFolder,quickMove", "quickMove.showSearch()");
     QuickFolders.Interface.findFolder(true, 'quickMove');
     QuickFolders.Interface.updateFindBoxMenus(true);
   },
   
-  hideSearch: function hideSearch() {
+  hideSearch: function () {
     QuickFolders.Util.logDebugOptional("interface.findFolder,quickMove", "quickMove.hideSearch()");
     QuickFolders.Interface.findFolder(false,"forceHide");
     QuickFolders.Interface.updateFindBoxMenus(false);
@@ -287,7 +298,7 @@ QuickFolders.quickMove = {
   toggleSuspendMove: function(menuitem) {
     if (!menuitem) {
       menuitem = document.getElementById('QuickFolders-quickMove-suspend');
-      if (!menuitem) return;
+      if (!menuitem) {return;}
     }
     this.suspended = !this.suspended;
     menuitem.checked = this.suspended;
@@ -303,23 +314,24 @@ QuickFolders.quickMove = {
     if (!initialCount && this.Uris.length) {
       // clear uris for moving mails
       this.resetMenu();
-      while (this.Uris.length) this.Uris.pop();
+      while (this.Uris.length) {this.Uris.pop();}
     }    
     
     // add folder items to menu
     let menu = QuickFolders.Util.$('QuickFolders-quickMoveMenu');
-    if (!initialCount)
-      menu.appendChild(document.createXULElement('menuseparator'));
+    if (!initialCount) {
+      menu.appendChild(document.createXULElement("menuseparator"));
+    }
     for (let f of foldersArray) {
       if (this.folders.includes(f)) {
         QuickFolders.Util.logDebug(
-          "Omitting folder " + f.prettyname + " as it is already on the list!"
+          "Omitting folder " + (f.prettyName || f.localizedName) + " as it is already on the list!"
         );
         continue;
       }
       this.folders.push(f);
       this.IsCopy.push(isCopy);
-      let label = f.prettyName,
+      let label = (f.prettyName || f.localizedName),
           menuitem = document.createXULElement("menuitem");
       menuitem.setAttribute("label", label);
       menuitem.classList.add(isCopy ? 'folderCopy' : 'folderUri');
@@ -339,7 +351,7 @@ QuickFolders.quickMove = {
     // remove any pending folders to move!
     if (this.hasFolders) {
       this.resetMenu();
-      while (this.folders.length) this.folders.pop();
+      while (this.folders.length) {this.folders.pop();}
     }
     if (this.Uris.indexOf(newUri) == -1) { // avoid duplicates!
       const Chevron = ' ' + "\u00BB".toString() + ' ',
@@ -357,8 +369,9 @@ QuickFolders.quickMove = {
         try {
           let label = QuickFolders.Util.getFriendlyMessageLabel(hdr),
               menuitem = document.createXULElement("menuitem");
-          if (showFolder && sourceFolder)
-            label = sourceFolder.prettyName + Chevron + label;
+          if (showFolder && sourceFolder) {
+            label = (sourceFolder.prettyName || sourceFolder.localizedName) + Chevron + label;
+          }
           menuitem.setAttribute("label", label);
           menuitem.className='msgUri menuitem-iconic' + (isCopy ? ' msgCopy' : '');
           QuickFolders.Interface.addUniqueEventListener(menuitem, "command", (event) => {
@@ -394,7 +407,7 @@ QuickFolders.quickMove = {
     }
   },
   
-  update: function update() {
+  update: function () {
     let isActive = this.hasMails || this.hasFolders, // ? true : false;
         QI = QuickFolders.Interface,
         util = QuickFolders.Util;

@@ -51,13 +51,14 @@ function compareVersions(v1, v2) {
     const part1 = v1Parts[i] || 0; // Default to 0 if segment is missing
     const part2 = v2Parts[i] || 0;
 
-    if (part1 > part2) return 1; // v1 > v2
-    if (part1 < part2) return -1; // v1 < v2
+    if (part1 > part2) {return 1;} // v1 > v2
+    if (part1 < part2) {return -1;} // v1 < v2
   }
 
   return 0; // v1 == v2
 }
 
+// eslint-disable-next-line no-unused-vars
 function versionGreaterOrEqual(v1, v2) {
   return compareVersions(v1, v2) >= 0;
 }
@@ -66,6 +67,7 @@ function versionGreater(v1, v2) {
   return compareVersions(v1, v2) > 0;
 }
 
+// eslint-disable-next-line no-unused-vars
 function versionEqual(v1, v2) {
   return compareVersions(v1, v2) === 0;
 }
@@ -92,7 +94,6 @@ messenger.runtime.onInstalled.addListener(async (data) => {
   const manifest = await messenger.runtime.getManifest();
 
   if (isDebug) {
-    debugger;
     console.log("%cQuickFolders onInstalled:", "background: black; color: yellow;", {
       reason,
       previousVersion,
@@ -104,7 +105,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
   // Wait until the main startup routine has finished!
   await new Promise((resolve) => {
     if (startupFinished) {
-      if (isDebug) console.log("QuickFolders - startup code finished.");
+      if (isDebug) {console.log("QuickFolders - startup code finished.");}
       // Looks like we missed the one send by main()
       resolve();
     }
@@ -116,12 +117,11 @@ messenger.runtime.onInstalled.addListener(async (data) => {
   }
 
   switch (reason) {
-    case "install":
-    {
+    case "install": {
       let url = browser.runtime.getURL("popup/installed.html");
       await browser.windows.create({ url, type: "popup", width: 910, height: 750, });
-    }
-    break;
+      displayUpdateMessage();
+    } break;
     // see below
     case "update":
     {
@@ -133,7 +133,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
         let gpdays = 1000, // currentLicenseInfo.licensedDaysLeft,
             isLicensed = true; // (currentLicenseInfo.status == "Valid");
         if (isLicensed) {
-          if (isDebug) console.log("QuickFolders License - " + gpdays + " Days left.");
+          if (isDebug) {console.log("QuickFolders License - " + gpdays + " Days left.");}
         }
       }
 
@@ -153,7 +153,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
       // Function to check if an update is silent
       function isSilentUpdate(fromVersion, toVersion) {
         const patterns = silentUpdateMap.get(fromVersion);
-        if (!patterns) return false; // No silent updates defined for this `fromVersion`
+        if (!patterns) {return false;} // No silent updates defined for this `fromVersion`
 
         // Check if `toVersion` matches any pattern in the list
         return patterns.some((pattern) => versionMatches(toVersion, pattern));
@@ -190,8 +190,8 @@ messenger.runtime.onInstalled.addListener(async (data) => {
           console.error("Error during QuickFolders onInstalled listener:", error);
         }
       })();
-    }
-    break;
+      displayUpdateMessage();
+    } break;
   // see below
   }    
 
@@ -205,7 +205,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
 function showSplash(msg="") {
   // alternatively display this info in a tab with browser.tabs.create(...)  
   let url = browser.runtime.getURL("popup/update.html");
-  if (msg) url+= "?msg=" + encodeURI(msg);
+  if (msg) {url+= "?msg=" + encodeURI(msg);}
   let screenH = window.screen.height,
       windowHeight = (screenH > 870) ? 870 : screenH;
       
@@ -255,7 +255,7 @@ async function filterMailsRegex(searchOptions, tabId = null) {
   // context.extension.tabManager.getWrapper(tabInfo).id
   if (!tabId) {
     const currentTab = await messenger.tabs.getCurrent();
-    if (!currentTab) return;
+    if (!currentTab) {return;}
     tabId = currentTab.id;
   }
   const selectedMessages = await messenger.mailTabs.getSelectedMessages(tabId);
@@ -403,6 +403,7 @@ async function addFolderPaneMenu() {
     contexts: ["folder_pane"],
     onclick: async (event) => {
       const menuItem = { id: REMOVEICON_ID }; // fake menu item to pass to doCommand
+      // eslint-disable-next-line no-unused-vars
       let currentTab = await messenger.mailTabs.getCurrent();
 
       // determine folder of clicked tree item:
@@ -434,7 +435,7 @@ async function addFolderPaneMenu() {
     title: txtRemoveIcon,
   };
   const idRemove = await messenger.menus.create(removeProps);
-  messenger.menus.onShown.addListener(async (info, tab) => {
+  messenger.menus.onShown.addListener(async (info, _tab) => {
     const isShowIconMenus =  !(await messenger.LegacyPrefs.getPref(legacyPrefPath("accessibility.hideIconMenu")));
     const selectedFolder = info?.selectedFolder || null;
     const selectedAccount = info?.selectedAccount || null;
@@ -504,7 +505,7 @@ async function addFolderPaneMenu() {
     id: ADDQUICKFOLDER_ID,
     title: txtAddQuickFOlder,
   };
-  let idAddQuickFolderTab = await messenger.menus.create(addTabProps);
+  await messenger.menus.create(addTabProps);
 }
 
 async function getFindRelatedStruct() {
@@ -541,6 +542,24 @@ async function getFindRelatedStruct() {
     return findRelatedList;   
 }
 
+function timeoutPromise(ms, msg) {
+  return new Promise((_, reject) => setTimeout(() => reject(new Error(msg)), ms));
+}
+
+async function waitForMailTabsReady(timeoutMs = 5000) {
+  try {
+    await Promise.race([
+      browser.mailTabs.getCurrent(),
+      timeoutPromise(timeoutMs, "mailTabs.getCurrent() timed out"),
+    ]);
+  } catch (ex) {
+    console.warn("QuickFolders: mailTabs.getCurrent() failed or timed out", ex);
+  }
+  console.log("QuickFolders: ready to start WindowListener.");
+}
+
+
+
 async function main() {
   const key = await messenger.LegacyPrefs.getPref(legacyPrefPath("LicenseKey"), ""),
     forceSecondaryIdentity =
@@ -555,8 +574,10 @@ async function main() {
 
   // All important stuff has been done.
   // resolve all promises on the stack
-  if (isDebug) console.log("Finished setting up license startup code");
-  callbacks.forEach(callback => callback());
+  if (isDebug) {
+    console.log("Finished setting up license startup code");
+  }
+  callbacks.forEach((callback) => callback());
   startupFinished = true;
 
   let msg_commands = [
@@ -579,10 +600,9 @@ async function main() {
     "storeCategories",
     "readToolbarStatus",
     "storeToolbarStatus",
-    "toggleNavigationBars"
+    "toggleNavigationBars",
   ];
 
-  
   async function notificationHandler(data) {
     let command = data.func || data.command;
     switch (command) {
@@ -591,8 +611,10 @@ async function main() {
         break;
 
       case "splashScreen":
-        let splashMessage = data.msg || "";
-        showSplash(splashMessage);
+        {
+          let splashMessage = data.msg || "";
+          showSplash(splashMessage);
+        }
         break;
 
       case "splashInstalled":
@@ -649,12 +671,15 @@ async function main() {
         messenger.NotifyTools.notifyExperiment({ event: "updateCategoryBox" });
         break;
 
-      case "updateMainWindow": // we need to add one parameter (minimal) to pass through!
-        let isMinimal = data.minimal || false;
-        messenger.NotifyTools.notifyExperiment({
-          event: "updateMainWindow",
-          detail: { minimal: isMinimal },
-        });
+      case "updateMainWindow":
+        {
+          // we need to add one parameter (minimal) to pass through!
+          let isMinimal = data.minimal || false;
+          messenger.NotifyTools.notifyExperiment({
+            event: "updateMainWindow",
+            detail: { minimal: isMinimal },
+          });
+        }
         break;
 
       case "showAboutConfig":
@@ -688,54 +713,58 @@ async function main() {
         break;
 
       case "openPrefs":
-        let params = new URLSearchParams();
-        if (data.selectedTab) {
-          params.append("selectedTab", data.selectedTab);
-        }
-        if (data.mode) {
-          params.append("mode", data.mode);
-        }
-
-        // to get the tab - we need the activetab permission
-        // query for url
-        const url = browser.runtime.getURL("/html/options.html") + "*";
-        let oldTabs = await browser.tabs.query({ url }); // destructure first
-        if (oldTabs.length) {
-          // get current windowId
-          let currentWin = await browser.windows.getCurrent();
-          let found = oldTabs.find((w) => w.windowId == currentWin.id);
-          if (!found) {
-            [found] = oldTabs; // destructure first element
-            await browser.windows.update(found.windowId, { focused: true, drawAttention: true });
-          } else {
-            await browser.tabs.update(found.id, { active: true });
+        {
+          let params = new URLSearchParams();
+          if (data.selectedTab) {
+            params.append("selectedTab", data.selectedTab);
           }
-          // activate the tab that we need, after the settings page is ready
           if (data.mode) {
-            if (isDebug) console.log(`Activate preference page: ${data.mode}`);
-            await browser.runtime.sendMessage({
-              activatePrefsPage: data.mode,
+            params.append("mode", data.mode);
+          }
+
+          // to get the tab - we need the activetab permission
+          // query for url
+          const url = browser.runtime.getURL("/html/options.html") + "*";
+          let oldTabs = await browser.tabs.query({ url }); // destructure first
+          if (oldTabs.length) {
+            // get current windowId
+            let currentWin = await browser.windows.getCurrent();
+            let found = oldTabs.find((w) => w.windowId == currentWin.id);
+            if (!found) {
+              [found] = oldTabs; // destructure first element
+              await browser.windows.update(found.windowId, { focused: true, drawAttention: true });
+            } else {
+              await browser.tabs.update(found.id, { active: true });
+            }
+            // activate the tab that we need, after the settings page is ready
+            if (data.mode) {
+              if (isDebug) {
+                console.log(`Activate preference page: ${data.mode}`);
+              }
+              await browser.runtime.sendMessage({
+                activatePrefsPage: data.mode,
+              });
+            }
+            return;
+          }
+          if (await messenger.LegacyPrefs.getPref(legacyPrefPath("optionsInTab"))) {
+            // await messenger.runtime.openOptionsPage();
+            const myuri = browser.runtime.getURL(`html/options.html?${params.toString()}`);
+            await browser.tabs.create({
+              active: true,
+              url: myuri,
             });
-          }  
-          return;      
-        } 
-        if (await messenger.LegacyPrefs.getPref(legacyPrefPath("optionsInTab"))) {
-          // await messenger.runtime.openOptionsPage();
-          const myuri = browser.runtime.getURL(`html/options.html?${params.toString()}`);
-          let optionsTab = await browser.tabs.create({
-            active: true,
-            url: myuri,
+            return;
+          }
+          // open options in a window (old)
+          await messenger.windows.create({
+            height: 720,
+            width: 840,
+            type: "panel",
+            url: `/html/options.html?${params.toString()}`,
+            allowScriptsToClose: true,
           });
-          return;
-        } 
-        // open options in a window (old)
-        let optionsWin = await messenger.windows.create({
-          height: 720,
-          width: 840,
-          type: "panel",
-          url: `/html/options.html?${params.toString()}`,
-          allowScriptsToClose: true,
-        });
+        }
         break;
 
       case "openAdvancedProps":
@@ -746,7 +775,7 @@ async function main() {
           params.append("folderURI", data.folderURI); // to do: pass folder or url in event
           params.append("x", x);
           params.append("y", y);
-          let window = await messenger.windows.create({
+          await messenger.windows.create({
             left: x,
             top: y,
             type: "popup",
@@ -757,7 +786,7 @@ async function main() {
         }
         break;
 
-      case "updateLicense":
+      case "updateLicense": {
         let forceSecondaryIdentity = await messenger.LegacyPrefs.getPref(
             legacyPrefPath("licenser.forceSecondaryIdentity")
           ),
@@ -799,6 +828,7 @@ async function main() {
           .catch(logReceptionError);
         // }
         return true;
+      }
 
       case "updateLicenseTimer":
         await currentLicense.updateLicenseDates();
@@ -861,9 +891,12 @@ async function main() {
         await messenger.sessions.setTabValue(data.tabId, "QuickFolders_ToolbarStatus", data.status);
         break;
 
-      case "filterMailsRegex": // filter based on current mail!
-        let regexOption = JSON.parse(data.searchOptions);
-        await filterMailsRegex(regexOption, data.tabId);
+      case "filterMailsRegex":
+        {
+          // filter based on current mail!
+          let regexOption = JSON.parse(data.searchOptions);
+          await filterMailsRegex(regexOption, data.tabId);
+        }
         break;
 
       case "readToolbarStatus": {
@@ -877,8 +910,8 @@ async function main() {
         break;
 
       case "openLinkInTab":
-        // https://webextension-api.thunderbird.net/en/stable/tabs.html#query-queryinfo
         {
+          // https://webextension-api.thunderbird.net/en/stable/tabs.html#query-queryinfo
           let baseURI = data.baseURI || data.URL;
           let found = await browser.tabs.query({ url: baseURI });
           if (found.length) {
@@ -890,26 +923,46 @@ async function main() {
         }
         break;
 
-      case "openBrowserLink": 
+      case "openBrowserLink":
         messenger.windows.openDefaultBrowser(data.url);
         break;
-    }
-  }
-  
-  // background listener
-  messenger.NotifyTools.onNotifyBackground.addListener((data) => {
-    messenger.LegacyPrefs.getPref(legacyPrefPath("debug.notifications")).then(
-      isLog => {
-        if (isLog && data.func) {
-          console.log ("=========================\n" +
-                       "BACKGROUND LISTENER received: " + data.func + "\n" +
-                       "=========================");
+
+      case "showNewsMessage": {
+        // [issue 378]
+        const message = data.msg,
+          messageIds = data.msgIds,
+          mode = data.mode || "standard",
+          referenceFeature = data.addonfeatures || null,
+          features = data.features || ["ok"]; // minimum: an ok button. make array mutable
+
+        switch (mode) {
+          case "standard":
+            return showQFmessage(messageIds, features, message, referenceFeature);
+          case "news":
+            return displayUpdateMessage();
+          default:
+            return "unknown";
         }
       }
-    );
+    }
+  }
+
+  // background listener
+  messenger.NotifyTools.onNotifyBackground.addListener((data) => {
+    messenger.LegacyPrefs.getPref(legacyPrefPath("debug.notifications")).then((isLog) => {
+      if (isLog && data.func) {
+        console.log(
+          "=========================\n" +
+            "BACKGROUND LISTENER received: " +
+            data.func +
+            "\n" +
+            "========================="
+        );
+      }
+    });
     return notificationHandler(data); // returns the promise for notification Handler
   });
-  
+
   // message listener - SELECTIVE!
   // every message listener must have its unique set of messages (if it returns something)
   messenger.runtime.onMessage.addListener((data, sender) => {
@@ -919,78 +972,97 @@ async function main() {
     // Future Work: command handler for tbkeys-lite!
     switch (data.command) {
       case "shortcut":
-        console.log("QuickFolders: Received shortcut:", { data , sender });
+        console.log("QuickFolders: Received shortcut:", { data, sender });
         break;
     }
   });
-  
-  
-  let browserInfo = await messenger.runtime.getBrowserInfo();
-  // Init WindowListener.
-  function getThunderbirdVersion() {
-    let parts = browserInfo.version.split(".");
-    return {
-      major: parseInt(parts[0]),
-      minor: parseInt(parts[1]),
-      revision: parts.length > 2 ? parseInt(parts[2]) : 0,
-    }
-  }  
 
-  messenger.runtime.onMessageExternal.addListener( async  (message, sender) =>  
-  {
-    switch(message.command) {
-      case "queryQuickFoldersLicense": 
-        return { 
+  messenger.runtime.onMessageExternal.addListener(async (message, _sender) => {
+    switch (message.command) {
+      case "queryQuickFoldersLicense":
+        return {
           status: currentLicense.info.status,
-          keyType: currentLicense.info.keyType
-        }
-        break;
+          keyType: currentLicense.info.keyType,
+        };
     }
-  });  
-  
-  messenger.WindowListener.registerChromeUrl([ 
-      ["content", "quickfolders", "chrome/content/"],
-      ["content", "quickfolders-skins", "chrome/content/skin/tb91/"]
+  });
+
+  messenger.WindowListener.registerChromeUrl([
+    ["content", "quickfolders", "chrome/content/"],
+    ["content", "quickfolders-skins", "chrome/content/skin/tb91/"],
   ]);
-  
-  
-  messenger.WindowListener.registerWindow("chrome://messenger/content/messenger.xhtml", "chrome/content/scripts/qf-messenger.js");
+
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messenger.xhtml",
+    "chrome/content/scripts/qf-messenger.js"
+  );
   // inject a separate script for current folder toolbar!
   messenger.WindowListener.registerWindow("about:3pane", "chrome/content/scripts/qf-3pane.js");
   messenger.WindowListener.registerWindow("about:message", "chrome/content/scripts/qf-3pane.js");
 
-  messenger.WindowListener.registerWindow("chrome://messenger/content/messengercompose/messengercompose.xhtml", "chrome/content/scripts/qf-composer.js");
-  messenger.WindowListener.registerWindow("chrome://messenger/content/SearchDialog.xhtml", "chrome/content/scripts/qf-searchDialog.js");
-  messenger.WindowListener.registerWindow("chrome://messenger/content/customizeToolbar.xhtml", "chrome/content/scripts/qf-customizetoolbar.js");
-  messenger.WindowListener.registerWindow("chrome://messenger/content/messageWindow.xhtml", "chrome/content/scripts/qf-messageWindow.js");  
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messengercompose/messengercompose.xhtml",
+    "chrome/content/scripts/qf-composer.js"
+  );
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/SearchDialog.xhtml",
+    "chrome/content/scripts/qf-searchDialog.js"
+  );
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/customizeToolbar.xhtml",
+    "chrome/content/scripts/qf-customizetoolbar.js"
+  );
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messageWindow.xhtml",
+    "chrome/content/scripts/qf-messageWindow.js"
+  );
 
-
- /*
-  * Start listening for opened windows. Whenever a window is opened, the registered
-  * JS file is loaded. To prevent namespace collisions, the files are loaded into
-  * an object inside the global window. The name of that object can be specified via
-  * the parameter of startListening(). This object also contains an extension member.
-  */
   // make sure session has loaded all tabs.
-  let [ mailTab ] = await browser.mailTabs.query({});
-  await browser.mailTabs.get(mailTab.id)
-  messenger.WindowListener.startListening(); 
-  
+  const isBetterbird = navigator.userAgent.toLowerCase().includes("betterbird");
+  // [issue 598] 5000ms default
+  const to = await messenger.LegacyPrefs.getPref(legacyPrefPath("api.mailTabs.timeout"));
+  if (isBetterbird) {
+    console.log("%cRunning in Betterbird", "background: black; color: red;");
+  } else {
+    console.log("%cRunning in Thunderbird", "background: black; color: red;", navigator.userAgent);
+  }
+  // let [mailTab] = await browser.mailTabs.query({}); await browser.mailTabs.get(mailTab.id);
+  console.log(`QuickFolders: Waiting ${to}ms for mailTabs to be ready...`);
+  await waitForMailTabsReady(to);
+
+  /*
+   * Start listening for opened windows. Whenever a window is opened, the registered
+   * JS file is loaded. To prevent namespace collisions, the files are loaded into
+   * an object inside the global window. The name of that object can be specified via
+   * the parameter of startListening(). This object also contains an extension member.
+   */
+  messenger.WindowListener.startListening();
+
   // [issue 296] Exchange account validation (supported since TB98)
-  messenger.accounts.onCreated.addListener( async(id, account) => {
+  messenger.accounts.onCreated.addListener(async (id, account) => {
     if (currentLicense.info.status == "MailNotConfigured") {
       // redo license validation!
-      if (isDebugLicenser) console.log("Account added, redoing license validation", id, account); // test
+      if (isDebugLicenser) {
+        console.log("Account added, redoing license validation", id, account);
+      } // test
       currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
       await currentLicense.validate();
-      if(currentLicense.info.status != "MailNotConfigured") {
-        if (isDebugLicenser) console.log("notify experiment code of new license status: " + currentLicense.info.status);
-        messenger.NotifyTools.notifyExperiment({licenseInfo: currentLicense.info});
-        messenger.NotifyTools.notifyExperiment({event: "updateMainWindow", minimal: false});
+      if (currentLicense.info.status != "MailNotConfigured") {
+        if (isDebugLicenser) {
+          console.log(
+            "notify experiment code of new license status: " + currentLicense.info.status
+          );
+        }
+        messenger.NotifyTools.notifyExperiment({ licenseInfo: currentLicense.info });
+        messenger.NotifyTools.notifyExperiment({ event: "updateMainWindow", minimal: false });
       }
-      if (isDebugLicenser) console.log("QF license info:", currentLicense.info); // test
+      if (isDebugLicenser) {
+        console.log("QF license info:", currentLicense.info);
+      } // test
     } else {
-      if (isDebugLicenser) console.log("QF license state after adding account:", currentLicense.info)
+      if (isDebugLicenser) {
+        console.log("QF license state after adding account:", currentLicense.info);
+      }
     }
   });
 
@@ -1000,17 +1072,23 @@ async function main() {
   }
   function onOptionsTabActivated() {
     // tell experiment to make QuickFolders toolbar visible
-    if (isDebug) console.log("QuickFolders Options tab is displayed. Sending message to experimental code...");
+    if (isDebug) {
+      console.log("QuickFolders Options tab is displayed. Sending message to experimental code...");
+    }
     messenger.Utilities.displayMainToolbar(true, true);
   }
 
   messenger.tabs.onActivated.addListener(async (activeInfo) => {
-    if (isDebug) console.log(activeInfo);
+    if (isDebug) {
+      console.log(activeInfo);
+    }
     const theTab = await messenger.tabs.get(activeInfo.tabId);
-    if (!theTab?.url) return;
+    if (!theTab?.url) {
+      return;
+    }
     if (theTab.url.startsWith(getOptionsPageURL())) {
       onOptionsTabActivated();
-    } 
+    }
   });
 
   const checkTabStatus = async (tabId) => {
@@ -1018,27 +1096,35 @@ async function main() {
       let hasValidURL = false;
       let hasCompleted = false;
 
-      const listener = async (updatedTabId, changeInfo, tab) => {
-        if (updatedTabId !== tabId) return;
+      const listener = async (updatedTabId, changeInfo, _tab) => {
+        if (updatedTabId !== tabId) {
+          return;
+        }
 
         // Reload tab details
         const updatedTab = await messenger.tabs.get(tabId);
 
         if (changeInfo.url) {
-          if (isDebug) console.log(`🔄 Tab URL changed: ${updatedTab.url}`);
+          if (isDebug) {
+            console.log(`🔄 Tab URL changed: ${updatedTab.url}`);
+          }
           if (updatedTab.url.startsWith(getOptionsPageURL())) {
             hasValidURL = true;
           }
         }
 
         if (changeInfo.status === "complete") {
-          if (isDebug) console.log(`✅ Tab status changed to complete`);
+          if (isDebug) {
+            console.log(`✅ Tab status changed to complete`);
+          }
           hasCompleted = true;
         }
 
         // Resolve only when both conditions are met
         if (hasValidURL && hasCompleted) {
-          if (isDebug) console.log(`🎯 Resolving promise for Tab ${tabId}: ${updatedTab.url}`);
+          if (isDebug) {
+            console.log(`🎯 Resolving promise for Tab ${tabId}: ${updatedTab.url}`);
+          }
           messenger.tabs.onUpdated.removeListener(listener);
           resolve(updatedTab.url); // return the full URL
         }
@@ -1048,57 +1134,202 @@ async function main() {
     });
   };
 
-
-
   messenger.tabs.onCreated.addListener(async (activeTab) => {
     try {
-      if (isDebug) console.log("onCreated() - Initial tab:", activeTab);
+      if (isDebug) {
+        console.log("onCreated() - Initial tab:", activeTab);
+      }
 
       // Wait for the URL to be set and tab to complete loading
       const finalUrl = await checkTabStatus(activeTab.id);
-      if (isDebug) console.log(`Tab fully loaded with URL: ${finalUrl}`);
+      if (isDebug) {
+        console.log(`Tab fully loaded with URL: ${finalUrl}`);
+      }
 
       if (finalUrl.startsWith(getOptionsPageURL())) {
         // [issue 557] this can also be triggered by the dialog!! causing toolbar to show in preview mode
         // so it may affect the main window on the mail tab which we don't want...
         const windows = await browser.windows.getAll();
         const activeWin = windows.find((e) => e.id == activeTab.windowId);
-        if (activeWin && activeWin.type=="popup") { return; }
+        if (activeWin && activeWin.type == "popup") {
+          return;
+        }
         onOptionsTabActivated();
       }
     } catch (error) {
       console.error("Error in tabs.onCreated listener:", error);
     }
-  });  
+  });
 
   if (isDebug) {
-    console.log ("QuickFolders: add toggle-foldertree command... ");
+    console.log("QuickFolders: add toggle-foldertree command... ");
   }
 
   let toggleFolderLabel = messenger.i18n.getMessage("commands.toggleFolderTree");
-  await messenger.commands.update({name:"toggle-foldertree", description: toggleFolderLabel });   
+  await messenger.commands.update({ name: "toggle-foldertree", description: toggleFolderLabel });
 
   messenger.commands.onCommand.addListener((command) => {
-    if (isDebug) { console.log("command listener received", command); }
+    if (isDebug) {
+      console.log("command listener received", command);
+    }
     switch (command) {
       case "toggle-foldertree":
-        messenger.NotifyTools.notifyExperiment({event: "toggleFolderTree"});
+        messenger.NotifyTools.notifyExperiment({ event: "toggleFolderTree" });
         break;
       case "focus-foldersbox":
-        messenger.NotifyTools.notifyExperiment({event: "focusFoldersBox"});
+        messenger.NotifyTools.notifyExperiment({ event: "focusFoldersBox" });
         break;
-      }
+    }
   });
 
-  messenger.browserAction.onClicked.addListener((tab, info) => {
+  messenger.browserAction.onClicked.addListener((_tab, _info) => {
     console.log("browserAction.click!");
     messenger.Utilities.toggleToolbarAction(false);
   });
-
-    
-
 } // main
 
 main();
 
 
+const MESSAGE_STORAGE_KEY = "QuickFolders_Message_Key";
+const showQFmessage = async (messageIds, features, message = "", quickfoldersFeatures = null) => {
+  const url = new URL(browser.runtime.getURL("/html/quickfolders-message.html"));
+  if (message) {
+    // Store message globally
+    await browser.storage.local.set({ [MESSAGE_STORAGE_KEY]: message });
+    url.searchParams.set("msg_storage", "true");
+  }
+  if (messageIds) {
+    url.searchParams.set("msgId", messageIds);
+  }
+  if (quickfoldersFeatures) {
+    url.searchParams.set(
+      "addonfeatures",
+      Array.isArray(quickfoldersFeatures)
+        ? quickfoldersFeatures.join(",")
+        : quickfoldersFeatures
+    );
+  }
+  url.searchParams.set("features", features.join(","));
+
+  const createData = {
+    type: "popup",
+    url: url.toString(),
+    allowScriptsToClose: true,
+    titlePreface: "",
+    width: 900,
+    height: 620,
+  };
+
+  const winRet = await messenger.windows.create(createData);
+  console.log(` new QF Message: Tab = ${winRet.tabs[0].id}`);
+  const tabId = winRet.tabs[0].id;
+  // set up to wait for a button press. using promises/ ...
+  // we need to return "ok" when ok is pushed
+  // we need to return "cancel" (provided the feature is requested) when "cancel" button or ESC key is pushed
+  return new Promise((resolve) => {
+    const listener = async (message, sender) => {
+      if (sender.tab && sender.tab.id === tabId && message.command === "quickfolders-message") {
+        browser.runtime.onMessage.removeListener(listener);
+        resolve(message.result);
+
+        if (winRet.id) {
+          try {
+            await messenger.windows.remove(winRet.id);
+            // eslint-disable-next-line no-unused-vars
+          } catch (_e) {
+            // Window already closed, ignore
+          }
+        }
+      }
+    };
+
+    browser.runtime.onMessage.addListener(listener);
+  });
+};
+
+let retryScheduled = false; // session flag to avoid repeat re-scheduling
+const RETRY_MINUTES = 20;
+const LATEST_UPDATEMSG = "6.11.1"; // latest version with update message
+async function displayUpdateMessage() {
+  const messageIds = "newsMsgEsr140",
+    licenseInfo = currentLicense?.info,
+    isDebug = await messenger.LegacyPrefs.getPref("extensions.quickfolders.debug"),
+    hasProLicense = [0, 1].includes(licenseInfo?.keyType); // 0 Pro or none depending on status, 2 std
+
+  const logDebug = (...args) => {
+    if (!isDebug) {
+      return;
+    }
+    console.log("QF displayUpdateMessage()\n", ...args);
+  };
+
+  let features = ["ok", "licensing", "featurecomp"];
+
+  // reflects last addon version installed with a msg.
+  let lastMessage =
+    (await messenger.LegacyPrefs.getPref("extensions.quickfolders.lastUpdateMessage")) || "0";
+  logDebug(`Last update message version: ${lastMessage}`);
+
+  if (compareVersions(lastMessage, LATEST_UPDATEMSG) >= 0) {
+    logDebug(`Message already shown for ${LATEST_UPDATEMSG} – skipping.`);
+    return;
+  }
+  logDebug(`Preparing message for version ${LATEST_UPDATEMSG}`);
+  // ------
+  let licenseMsgId,
+    testStatus = licenseInfo?.status;
+  switch (testStatus) {
+    case "Expired":
+      licenseMsgId = hasProLicense ? "newsMsg.license.expired" : "newsMsg.license.standard";
+      break;
+    case "Valid":
+      licenseMsgId = hasProLicense ? "newsMsg.license.valid" : "newsMsg.license.standard";
+      if (hasProLicense) {
+        // remove unnecessary buttons
+        features = features.filter((f) => f != "featurecomp" && f != "licensing");
+      }
+      break;
+    default:
+      licenseMsgId = "newsMsg.license.none";
+  }
+  logDebug(`Message Id: ${licenseMsgId}`);
+  const transmitIds = messageIds ? `${messageIds},${licenseMsgId}` : licenseMsgId;
+  logDebug(
+    "Calling showQFmessage(msgIds, features, msg='', 'displayUpdateMessage')",
+    transmitIds,
+    features
+  );
+
+  try {
+    const result = await showQFmessage(transmitIds, features, "", "displayUpdateMessage");
+    if (result) {
+      const manifest = await messenger.runtime.getManifest();
+      const installedVersion = manifest.version.replace(/pre.*/, "").replace(/\.$/, "");
+      await messenger.LegacyPrefs.setPref(
+        "extensions.quickfolders.lastUpdateMessage",
+        installedVersion
+      );
+      logDebug("Message shown successfully – version flag saved.");
+    } else {
+      logDebug("Message display was cancelled or failed (no result).");
+      scheduleRetry(); // try again later
+    }
+  } catch (ex) {
+    console.error("displayUpdateMessage() failed:", ex);
+    scheduleRetry();
+  }
+
+  function scheduleRetry() {
+    if (retryScheduled) {
+      return;
+    }
+    retryScheduled = true;
+    logDebug("Scheduling one-time retry in 20 minutes…");
+    setTimeout(() => {
+      displayUpdateMessage().catch((e) =>
+        console.error("Retry of displayUpdateMessage() failed:", e)
+      );
+    }, RETRY_MINUTES * 60 * 1000); // 20 minutes
+  }
+}

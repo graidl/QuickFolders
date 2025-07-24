@@ -378,14 +378,37 @@
       }
     }
   },
+  "message.btn.accept": { "message": "OK" },
+  "message.btn.cancel": { "message": "Annuleren" },
+  "message.btn.no": { "message": "Nee" },
+  "message.btn.yes": { "message": "Ja" },
+  "message.features": { "message": "Vergelijk functies…" },
+  "message.placeholder": { "message": "Bericht ontbreekt." },
+  "message.licenseScreen": { "message": "Licentie-opties weergeven…" },
+  "message.linkInTab": { "message": "(Link geopend in tabblad)" },
   "mozillas-basic-platform": {
     "message": "Mozilla biedt alleen een basisplatform om onze software aan u, de eindgebruikers, te leveren. Als we onze gebruikers om betaling of ondersteuning moeten vragen, kunnen we dit niet doen vanaf addons.thunderbird.net - het is geen 'app store' met ingebouwde paywalls of licentiebeheer zoals iTunes of Google Play."
   },
   "newsHead": {
     "message": "Laatste nieuws"
   },
+  "newsMsgEsr140": {
+    "message": "{P1}{boldStart} Binnenkort in de volgende grote release {boldEnd}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {ARelease}Lees meer over het nieuwe release-model{A2}.{U1} {L1}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{L2} {L1}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {AcompatCheck}Add-on Compatibiliteitscontrole{A2} installeren.{L2} {U2}{P2}{P1} We zijn verheugd aan te kondigen dat QuickFolders volledig compatibel is met Thunderbird 140, de volgende Extended Support Release (ESR). Dit betekent voortdurende betrouwbaarheid en gemoedsrust tijdens de volgende grote ondersteuningscyclus.{P2}{P1} QuickFolders blijft voorlopig gebruikers van Thunderbird 115 en hoger ondersteunen. In de loop van het komende jaar, naarmate we nieuwe functies toevoegen, kan de ondersteuning voor Thunderbird 115 worden beëindigd ten gunste van Thunderbird 128 en nieuwer.{P2}{P1} We volgen de wijzigingen in Thunderbird continu om ervoor te zorgen dat QuickFolders compatibel en betrouwbaar blijft, ongeacht het gekozen updatepad.{P2}"
+  },
+  "newsMsg.license.expired": {
+    "message": "{P1} Alle nieuwe functies, bugfixes en langdurige compatibiliteit zijn mogelijk dankzij uw steun.{P2}{P1 class=specialOffer} Om de ontwikkeling van QuickFolders te ondersteunen, kunt u uw licentie met korting verlengen tot {salesEnd}.{P2}{P1 class=bottomhint}🡇 Kies hieronder een van de opties voor meer informatie 🡇 {P2}"
+  },
+  "newsMsg.license.none": {
+    "message": "{P1} U kunt nu ook toekomstige compatibiliteit ondersteunen met een licentie.{P2}{P1}Alle nieuwe functies, bugfixes en langdurige compatibiliteit zijn mogelijk dankzij uw steun.{P2}{P1 class=specialOffer}Om de ontwikkeling van QuickFolders te ondersteunen, kunt u tot {salesEnd} een Standaard- of Pro-licentie met korting krijgen.{P2}{P1 class=bottomhint} 🡇 Kies hieronder een van de opties voor meer informatie 🡇 {P2}"
+  },
+  "newsMsg.license.standard": {
+    "message": "{P1} Bedankt voor uw steun aan QuickFolders met een Standaard-licentie.{P2}{P1} Of uw licentie nu is verlopen of nog actief is, u kunt nu upgraden naar Pro met een mooie korting tot {salesEnd}. Upgraden na afloop geeft u een volledig jaar gebruik vanaf de aankoopdatum.{P2}{P1 class=bottomhint} 🡇 Kies hieronder een van de opties voor meer informatie 🡇 {P2}"
+  },
+  "newsMsg.license.valid": {
+    "message": "{P1} Bedankt voor uw steun aan QuickFolders met een Pro-licentie — dit maakt alle nieuwe functies, bugfixes en langdurige compatibiliteit mogelijk.{P2}"
+  },
   "newsSection": {
-    "message": "{P1} De nieuwste versie van $addonName$ is nu compatibel met Thunderbird v139 en is begonnen aan de reis naar verbeterde toegankelijkheid voor toetsenborden en schermlezers. {P2}{P1} In de onderhoudsversie {boldStart}6.10.1{boldEnd} hebben we ook verbeterde toegang via het toetsenbord toegevoegd voor de werkbalk met bladwijzers en hun submenu's, evenals specifieke opties in het toegankelijkheidssectie van de geavanceerde instellingen. {P2}",
+    "message": "{P1}{boldStart} Binnenkort in de volgende grote release {boldEnd}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {ARelease}Lees meer over het nieuwe release-model{A2}.{U1} {L1}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{L2} {L1}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {AcompatCheck}Add-on Compatibiliteitscontrole{A2} installeren.{L2} {U2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -523,9 +546,6 @@
   },
   "qf.checkbox.displaylabel": {
     "message": "Het label ‘QuickFolders’ in de werkbalk weergeven"
-  },
-  "qf.checkbox.displaylabel.tooltip": {
-    "message": "Klik met rechts om de tekst van dit label te wijzigen"
   },
   "qf.checkbox.enableTransitions": {
     "message": "CSS-overgangen inschakelen"
@@ -1334,6 +1354,7 @@
       }
     }
   },
+  "qf.premium.renew.hide": { "message": "Licentiewaarschuwing verbergen tot herstart" },
   "qf.premium.renewLicense.tooltip": {
     "message": "Uw licentie is {1} dagen geleden verlopen"
   },
@@ -1383,7 +1404,10 @@
     "message": "Zoekvak automatisch inklappen."
   },
   "qf.quickMove.escapeClears": {
-    "message": "Escape-toets wist de berichtenlijst."
+    "message": "Escape-toets verwijdert alle berichten uit de verplaatslijst."
+  },
+  "qf.quickMove.escapeClears.tip": {
+    "message": "Zonder deze optie kun je Shift+Escape gebruiken."
   },
   "qf.quickMove.excludeAccounts": {
     "message": "Selecteer alle accounts die moeten worden uitgesloten van de zoekresultaten:"
@@ -1393,6 +1417,12 @@
   },
   "qf.quickMove.maxResults": {
     "message": "Maximaal aantal zoekresultaten"
+  },
+  "qf.quickMove.openInTab": {
+    "message": "Map altijd in een tabblad openen"
+  },
+  "qf.quickMove.openInTab.tip": {
+    "message": "Zonder deze optie gebruik je CTRL+Enter om het openen in een nieuw tabblad te forceren."
   },
   "qf.quickMove.path.format": {
     "message": "Weergave:"
@@ -1950,9 +1980,7 @@
   "special-offer-upgrade-condition": {
     "message": "Wanneer u upgradet van Standard, krijgt u een licentietermijn van één jaar vanaf de aankoopdatum, ongeacht de vervaldatum van uw vorige licentie."
   },
-  "special-offer-expiry": {
-    "message": "30 maart"
-  },
+  "special-offer-expiry": { "message": "8 juli" },
   "special-offer-head": {
     "message": "Help $addon$ compatibel te houden",
     "placeholders": {
@@ -2057,7 +2085,7 @@
     "message": "Lees hier het gedetailleerde wijzigingslogboek (alleen in het Engels):"
   },
   "whats-new-list": {
-    "message": "{P1}QuickFolders is nu compatibel met Thunderbird 139. Voortaan is het doel om compatibel te blijven met de huidige maandelijkse releasecyclus.{P2}{L1}Verbeterd scrollen in de mappenboom van Thunderbird om naar de huidige map te gaan. [issue 559]{L2}{L1>Het label (Voorbeeldmodus) wordt nu altijd verwijderd van de QuickFolders-werkbalk, behalve op het tabblad instellingen. [issue 571]{L2}{L1}(null) is verwijderd achter het menu-item van de QuickFolders-werkbalk in het Beeld-menu van Thunderbird.{L2}"
+    "message": "{P1} QuickFolders is bijgewerkt voor Thunderbird 141 en blijft volledig compatibel met de maandelijkse releasecyclus.{P2}{L1} Grote compatibiliteitsupdate voor Thunderbird 141.* {L2}{L1} Kritieke fout opgelost die map-tabs en veel belangrijke functies kapot maakte — door een wijziging in de manier waarop mapnamen intern worden benaderd. [issue 595] {L2}{L1} quickMove en quickJump hersteld nadat Thunderbird zijn interface heeft gemoderniseerd en oudere zoekonderdelen heeft vervangen. [issue 596] {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -25,11 +25,8 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 	background: transparent !important;
 	border-style: none !important;
 	min-height: 16px;
-	/*! height: 16px !important; */
   height: 100% !important; /* [issue 462] */  
 	background-size: 16px 16px !important;
-	/*! padding-top: 0; */
-	/*! padding-bottom: 0; */
 	padding-right: 1px;
 }
 
@@ -137,7 +134,7 @@ toolbarbutton#QuickFolders-readingList:-moz-drag-over,
 toolbarbutton#QuickFolders-quickMove:-moz-drag-over,
 toolbarbutton#QuickFolders-readingList.dragover,
 toolbarbutton#QuickFolders-quickMove.dragover,
-search-textbox#QuickFolders-FindFolder.dragover
+input#QuickFolders-FindFolder.dragover
  {
   border-bottom-style: dotted !important;
   border-radius: 6px !important;
@@ -237,136 +234,6 @@ menupopup.widerMenu menucaption {
 	align-items: stretch;
 }
 
-
-#QuickFolders-FindFolder {
-	/*! margin-bottom: 0px; */
-	/*! margin-top: 0px; */
-	min-height: 20px !important;
-	/*! width: -moz-min-content; */
-  align-self: center;
-  min-width: 50px;
-	background-color: var(--lwt-toolbar-field-background-color, hsla(0,0%,100%,.8)) !important;
-  color: var(--lwt-toolbar-field-color, black) !important;
-}
-
-#QuickFolders-FindFolder.quickMove,
-#QuickFolders-FindFolder.quickMove[type="search"] {
-  appearance:none; /* overwrite the hardcoded backgrounds of moz-binding textbox.xml#search-textbox */
-  background: linear-gradient(to bottom, rgba(242,94,94,1) 0%,rgba(206,9,6,1) 43%,rgba(150,30,30,1) 100%) !important;
-	background-color: rgba(229,132,117,1) !important;
-	color: rgb(255,255,255) !important;
-}
-
-/* help button */
-#QuickFolders-FindFolder-Help {
-  list-style-image: url("skin/ico/help-search.svg");
-  -moz-context-properties: fill;
-  fill: #0079ef; /* currentColor; */
-  padding-left: 0;
-  margin-left: -5px;
-}
-
-#QuickFolders-FindFolder-Help > image.toolbarbutton-icon {
-  height:21px;
-  transition: height 0.2s;
-}
-
-#QuickFolders-FindFolder-Help:hover > image.toolbarbutton-icon {
-  height:25px;
-}
-
-
-#quickMoveHelpOverlay.overlay {
-  position: fixed;
-  inset: 5px 0 0 0;
-  background: rgba(0, 0, 0, 0.25);
-  transition: opacity 500ms;
-  visibility: hidden;
-  opacity: 1;           /* was zero */
-  pointer-events: none; /* click through */
-  z-index: 100;         /* folderpane_splitter and threadpane-splitter are 10! */
-}
-
-
-#quickMoveHelp {
-  background: #fff;
-  border: 1px solid rgba(120,120,120,0.9);
-  border-radius: 8px;
-  box-shadow: 0 0 8px rgba(30,30,30,0.4);  
-  background-color: #ffffff;
-}
-
-
-#quickMoveHelp.popup {
-  border-radius: 5px;
-  float: left; /* may be needed, but really I want to shrink-wrap */
-  font-size: 1.1em;
-  margin-right: 20px;
-  max-width: 60%;
-  padding: 5px 16px;
-  pointer-events: all; /* re-activate click on close button */
-  position: relative;
-  transition: all 5s ease-in-out;
-  width: auto;
-  transform: translate3d(0, 0, 0); /* to "integrate" the arrow */
-}
-
-/* arrow on top */
-#quickMoveHelp.popup:after {
-  background: #f00;
-  border-top: 1px solid rgba(120,120,120,0.9);
-  content: "";
-  width: 13px;
-  height: 13px;
-  transform: rotate(-45deg);
-  background: #fff;
-  position: absolute;
-  z-index: -1;
-  top: -7px;
-  left: 3em;
-}
-
-
-#quickMoveHelp.popup .close {
-  color: #333;
-  font-size: 16px;
-  font-weight: bold;
-  padding: 0px 6px 4px;
-  position: absolute;
-  right: 15px;
-  top: 10px;
-  transition: all 200ms;
-  text-decoration: none;
-}
-
-#quickMoveHelp.popup .close:hover {
-  background-color: rgba(30,30,40,0.85);
-  border-radius: 4px;
-  color: #eeeeee;
-}
-
-
-#quickMoveHelp * {
-  color: rgb(80,80,80);
-  text-align: left;
-  text-shadow: none;
-}
-
-#quickMoveHelp h3 {
-  margin-top: 5px;
-  margin-bottom: 8px;
-}
-
-#quickMoveHelp code {
-  display: inline;
-  padding: 1px 3px;
-  font-family: consolas, Courier, monospace;
-  font-size: 11px;
-  color: rgb(20,20,20);
-  background-color: rgb(210,210,210);
-  border-radius: 2px;
-  margin: 0 3px;
-}
 
 #QuickFolders-Toolbar {
 	min-height: 24px ;

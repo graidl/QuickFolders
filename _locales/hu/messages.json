@@ -352,8 +352,23 @@
   "newsHead": {
     "message": "Legfrissebb hírek"
   },
+  "newsMsgEsr140": {
+    "message": "{P1}{boldStart} Hamarosan a következő nagy kiadásban {boldEnd}: A Thunderbird hamarosan megkéri Önt, hogy válassza ki a kívánt frissítési módot — az éves ESR-ágat vagy a gyorsabb havi kiadásokat. {ARelease}Tudjon meg többet az új kiadási modellről{A2}.{U1} {L1}Az ESR-verzió a v140-en marad, csak a kisebb verziószámokat növeli, és csak biztonsági javításokat és hibajavításokat tartalmaz, ami gyakran előnyösebb vállalati környezetben.{L2} {L1}A havi kiadási ciklus új funkciókat és felületfrissítéseket hoz, amint azok elkészülnek. Ellenőrizze, hogy a jelenlegi kiegészítői támogatják-e ezt a kiadási modellt. Ehhez telepítheti a {AcompatCheck}Kiegészítő kompatibilitás-ellenőrzőt{A2}.{L2} {U2}{P2}{P1} Örömmel jelentjük be, hogy a QuickFolders teljesen kompatibilis a Thunderbird 140-nel, a következő Extended Support Release (ESR) kiadással. Ez folyamatos megbízhatóságot és nyugalmat jelent a következő fő támogatási ciklus során.{P2}{P1} A QuickFolders egyelőre továbbra is támogatja a Thunderbird 115 és újabb verzióit. Az elkövetkező év során, ahogy új funkciókat adunk hozzá, a Thunderbird 115 támogatása megszűnhet a Thunderbird 128 és újabb verziók javára.{P2}{P1} Folyamatosan figyeljük a Thunderbird változásait, hogy a QuickFolders mindig kompatibilis és megbízható maradjon, függetlenül a választott frissítési módtól.{P2}"
+  },
+  "newsMsg.license.expired": {
+    "message": "{P1} Minden új funkció, hibajavítás és hosszú távú kompatibilitás az Ön támogatásának köszönhető.{P2}{P1 class=specialOffer} A QuickFolders fejlesztésének támogatásához kedvezményesen megújíthatja licencét {salesEnd}-ig.{P2}{P1 class=bottomhint}🡇 Válasszon az alábbi lehetőségek közül további információkért 🡇 {P2}"
+  },
+  "newsMsg.license.none": {
+    "message": "{P1} Ön is támogathatja a jövőbeni kompatibilitást licenccel.{P2}{P1}Minden új funkció, hibajavítás és hosszú távú kompatibilitás az Ön támogatásának köszönhető.{P2}{P1 class=specialOffer}A QuickFolders fejlesztésének támogatásához kedvezményesen szerezhet Standard vagy Pro licencet {salesEnd}-ig.{P2}{P1 class=bottomhint} 🡇 Válasszon az alábbi lehetőségek közül további információkért 🡇 {P2}"
+  },
+  "newsMsg.license.standard": {
+    "message": "{P1} Köszönjük, hogy Standard licenccel támogatja a QuickFolders-t.{P2}{P1} Függetlenül attól, hogy licencje lejárt vagy még aktív, most kedvezményesen frissíthet Pro-ra {salesEnd}-ig. A lejárat utáni frissítés a vásárlás dátumától számított teljes év használatot biztosít.{P2}{P1 class=bottomhint} 🡇 Válasszon az alábbi lehetőségek közül további információkért 🡇 {P2}"
+  },
+  "newsMsg.license.valid": {
+    "message": "{P1} Köszönjük, hogy Pro licenccel támogatja a QuickFolders-t — ez teszi lehetővé az összes új funkciót, hibajavítást és hosszú távú kompatibilitást.{P2}"
+  },
   "newsSection": {
-    "message": "{P1} A legújabb kiadás a $addonName$ most már kompatibilis a Thunderbird v139-tel, és elindította útját a jobb elérhetőség felé, beleértve a billentyűzetek és képernyőolvasók támogatását. {P2}{P1} A karbantartási verzióban {boldStart}6.10.1{boldEnd} szintén hozzáadtuk a billentyűzet-hozzáférés javítását a könyvjelzőket és azok almappáit tartalmazó eszköztárhoz, valamint specifikus lehetőségeket az elérhetőségi szekcióban az fejlett beállításokban. {P2}",
+    "message": "{P1}{boldStart} Hamarosan a következő nagy kiadásban {boldEnd}: A Thunderbird hamarosan megkéri Önt, hogy válassza ki a kívánt frissítési módot — az éves ESR-ágat vagy a gyorsabb havi kiadásokat. {ARelease}Tudjon meg többet az új kiadási modellről{A2}.{U1} {L1}Az ESR-verzió a v140-en marad, csak a kisebb verziószámokat növeli, és csak biztonsági javításokat és hibajavításokat tartalmaz, ami gyakran előnyösebb vállalati környezetben.{L2} {L1}A havi kiadási ciklus új funkciókat és felületfrissítéseket hoz, amint azok elkészülnek. Ellenőrizze, hogy a jelenlegi kiegészítői támogatják-e ezt a kiadási modellt. Ehhez telepítheti a {AcompatCheck}Kiegészítő kompatibilitás-ellenőrzőt{A2}.{L2} {U2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -488,9 +503,6 @@
   },
   "qf.checkbox.displaylabel": {
     "message": "'QuickFolders' címke megjelenítése az eszköztáron"
-  },
-  "qf.checkbox.displaylabel.tooltip": {
-    "message": "kattintson jobb gombbal a címke címének megváltoztatásához"
   },
   "qf.checkbox.enableTransitions": {
     "message": "CSS átmenetek engedélyezése"
@@ -1218,6 +1230,7 @@
       }
     }
   },
+  "qf.premium.renew.hide": { "message": "Licenc figyelmeztetés elrejtése újraindításig" },
   "qf.premium.renewLicense.tooltip": {
     "message": "A licenced {1} napja lejárt"
   },
@@ -1258,7 +1271,10 @@
     "message": "A keresőmező automatikus bezárása."
   },
   "qf.quickMove.escapeClears": {
-    "message": "Az Escape gomb törli az üzenetek listáját."
+    "message": "Az Escape gomb eltávolít minden üzenetet az áthelyezési listáról."
+  },
+  "qf.quickMove.escapeClears.tip": {
+    "message": "Enélkül az opció nélkül használhatod a Shift+Escape-et."
   },
   "qf.quickMove.excludeAccounts": {
     "message": "Válassza ki azokat a fiókokat, amelyeket ki kell zárni a keresési eredmények közül:"
@@ -1268,6 +1284,12 @@
   },
   "qf.quickMove.maxResults": {
     "message": "A keresési eredmények maximális száma"
+  },
+  "qf.quickMove.openInTab": {
+    "message": "Mappa mindig új lapon nyíljon meg"
+  },
+  "qf.quickMove.openInTab.tip": {
+    "message": "E lehetőség nélkül a CTRL+Enter kombinációval lehet új lapot nyitni."
   },
   "qf.quickMove.silent": {
     "message": "Nincsenek értesítések a levelek áthelyezése után."
@@ -1708,9 +1730,7 @@
   "special-offer-upgrade-condition": {
     "message": "A Standard verzióra való frissítéskor a vásárlás dátumától számítva egy teljes év licencidőt kap, függetlenül az előző licenc lejárati dátumától."
   },
-  "special-offer-expiry": {
-    "message": "Március 30."
-  },
+  "special-offer-expiry": { "message": "július 8." },
   "special-offer-head": {
     "message": "Segítsen a $addon$ kompatibilitásának megőrzésében",
     "placeholders": {
@@ -1809,7 +1829,7 @@
     "message": "Olvassa el a részletes változásnaplót itt (csak angolul):"
   },
   "whats-new-list": {
-    "message": "{P1}A QuickFolders mostantól kompatibilis a Thunderbird 139-es verziójával. A jövőben célja, hogy kompatibilis maradjon az aktuális havi kiadási ciklussal.{P2}{L1}Javítottuk a Thunderbird mappafa görgetését, hogy az aktuális mappára ugorjon. [issue 559]{L2}{L1}Az (Előnézeti mód) feliratot mostantól mindig eltávolítjuk a QuickFolders eszköztárról, kivéve a beállítások lapon. [issue 571]{L2}{L1}Eltávolítottuk a (null) értéket a QuickFolders eszköztár menüelemének végéről a Thunderbird Nézet menüjében.{L2}"
+    "message": "{P1} A QuickFolders frissítve lett a Thunderbird 141-hez, és továbbra is teljes mértékben kompatibilis a havi kiadási ciklussal.{P2}{L1} Jelentős kompatibilitási frissítés a Thunderbird 141-hez.* {L2}{L1} Javítottunk egy kritikus hibát, amely tönkretette a mappafüleket és sok fontos funkciót — ami a mappanevek belső elérésének megváltozása miatt történt. [issue 595] {L2}{L1} Visszaállítottuk a quickMove és quickJump funkciókat, miután a Thunderbird modernizálta a felületét és lecserélte a régi keresőelemeket. [issue 596] {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

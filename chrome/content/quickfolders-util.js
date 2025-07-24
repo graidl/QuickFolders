@@ -7,6 +7,11 @@
 
   END LICENSE BLOCK */
 
+/*
+  globals  
+    
+*/
+
 var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
 var QuickFolders_ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
 
@@ -19,9 +24,7 @@ var { FolderUtils } = QuickFolders_ESM
   ? ChromeUtils.importESModule("resource:///modules/FolderUtils.sys.mjs")
   : ChromeUtils.import("resource:///modules/FolderUtils.jsm");
 
-var QuickFolders_ConsoleService = null;
-
-if (!QuickFolders.Filter) QuickFolders.Filter = {};
+if (!QuickFolders.Filter) {QuickFolders.Filter = {};}
 
 //if (!QuickFolders.Util)
 QuickFolders.Util = {
@@ -81,6 +84,7 @@ QuickFolders.Util = {
       }
       // Event forwarder - take event from background script and forward to windows with appropriate listeners
       if (data.event) {
+        // eslint-disable-next-line no-prototype-builtins
         if (!data.hasOwnProperty("window") || data.window.includes(window.document.location.href.toString())) {
           QuickFolders.Util.logDebugOptional("notifications", 
             `onBackgroundUpdates - dispatching custom event QuickFolders.BackgroundUpdate.${data.event}\n` +
@@ -117,9 +121,10 @@ QuickFolders.Util = {
     let doc = document; // we want the main document
     if (doc.documentElement && doc.documentElement.tagName) {
       if (doc.documentElement.tagName=="prefwindow" || doc.documentElement.tagName=="dialog") {
-          let mail3PaneWindow = QuickFolders.Util.getMail3PaneWindow();
-          if (mail3PaneWindow && mail3PaneWindow.document)
-            doc = mail3PaneWindow.document;
+        const mail3PaneWindow = QuickFolders.Util.getMail3PaneWindow();
+        if (mail3PaneWindow && mail3PaneWindow.document) {
+          doc = mail3PaneWindow.document;
+        }
       }
     }
     let elem = doc.getElementById(id);
@@ -128,7 +133,7 @@ QuickFolders.Util = {
   
   enumProperties: function (v) {
     let txt = '';
-    if (!v) return '';
+    if (!v) {return '';}
     Object.getOwnPropertyNames(v).forEach(
       (prop) => {
         let lbl = v[prop];
@@ -241,8 +246,7 @@ QuickFolders.Util = {
       const tabMail = tabmail || document.getElementById("tabmail"),
       about3Pane = tabMail.currentAbout3Pane;
       return about3Pane.folderPane; 
-    }
-    catch (ex) {
+    } catch {
       return null;
     }
   },
@@ -250,8 +254,7 @@ QuickFolders.Util = {
   get document3pane() {
     try {
       return window.gTabmail.currentTabInfo.chromeBrowser.contentDocument;
-    }
-    catch (ex) {
+    } catch (ex) {
       QuickFolders.Util.logException("get document3pane()", ex);
       return null;
     }
@@ -259,9 +262,9 @@ QuickFolders.Util = {
   } ,
 
   get folderTree() {
-    if (!document) return null;
+    if (!document) {return null;}
     const tabmail = document.getElementById("tabmail");
-    if (!tabmail) return null;
+    if (!tabmail) {return null;}
     return tabmail.currentAbout3Pane.document.getElementById("folderTree");
 	},
 
@@ -285,14 +288,14 @@ QuickFolders.Util = {
   } ,
   
   get PlatformVersion() {
-    if (null==this.mPlatformVer)
+    if (null==this.mPlatformVer){
       try {
         let appInfo = Services.appinfo;
         this.mPlatformVer = parseFloat(appInfo.platformVersion);
-      }
-      catch(ex) {
+      } catch {
         this.mPlatformVer = 1.0; // just a guess
       }
+    }
     return this.mPlatformVer;
   } ,
 
@@ -309,10 +312,11 @@ QuickFolders.Util = {
     QuickFolders.Util.logDebug ("onCloseNotification(" + notificationKey + ")");
     window.setTimeout(function() {
       // Postbox doesn't tidy up after itself?
-      if (!notifyBox)
+      if (!notifyBox) {
         return;
+      }
       let item = notifyBox.getNotificationWithValue(notificationKey);
-      if(item) {
+      if (item) {
         // http://mxr.mozilla.org/mozilla-central/source/toolkit/content/widgets/notification.xml#164
         notifyBox.removeNotification(item, false);   // skipAnimation
       }
@@ -322,6 +326,7 @@ QuickFolders.Util = {
   // goal - take validation out and put it into an async function
   
   hasValidLicense: function hasValidLicense() {
+    if (!QuickFolders.Util.licenseInfo) {return false;}
     return true;  // GR
     if (!QuickFolders.Util.licenseInfo) return false;
     return QuickFolders.Util.licenseInfo.status == "Valid";
@@ -340,7 +345,7 @@ QuickFolders.Util = {
    * @text - [optional] additional text
    * @level: 0 pro, 1 domain, 2 standard. defaults to pro feature
    */
-  popupRestrictedFeature: async function (featureName, text, level = 0) {
+  popupRestrictedFeature: async function (featureName, text ="", level = 0) {
     let notifyBox;
     const util = QuickFolders.Util,
           prefs = QuickFolders.Preferences,
@@ -350,13 +355,13 @@ QuickFolders.Util = {
     if (util.hasValidLicense()) {
       switch (level) {
         case 0:  // premium feature
-          if (licenseInfo.keyType == 0 || licenseInfo.keyType == 1) return;
+          if (licenseInfo.keyType == 0 || licenseInfo.keyType == 1) {return;}
           break;
         case 1:  // domain feature (future usage)
-          if (licenseInfo.keyType == 1) return;
+          if (licenseInfo.keyType == 1) {return;}
           break;
         case 2:  // standard feature
-          if (licenseInfo.keyType >= 0) return;
+          if (licenseInfo.keyType >= 0) {return;}
           break;
       }
     }
@@ -369,16 +374,15 @@ QuickFolders.Util = {
       let usage = prefs.getIntPref("premium." + featureName + ".usage");
       usage++;
       prefs.setIntPref("premium." + featureName + ".usage", usage);
-    } catch(e) {;}
+    } catch {;}
     
     if (typeof specialTabs == 'object' && specialTabs.msgNotificationBar) {
       notifyBox = specialTabs.msgNotificationBar;
     }
     let title = util.getBundleString(`qf.notification.${levelSelect}.title`),
-        theText = util.getBundleString(`qf.notification.${levelSelect}.text`);
+      theText = util.getBundleString(`qf.notification.${levelSelect}.text`);
     theText = theText.replace ("{1}", "'" + featureName + "'");
-    if (text)
-      theText = theText + '  ' + text;
+    theText = theText + '  ' + text;
     
     
     let regBtn = util.getBundleString("qf.notification.premium.btn.getLicense"),
@@ -408,8 +412,9 @@ QuickFolders.Util = {
       
       if (notifyBox) {
         let item = notifyBox.getNotificationWithValue(notificationKey)
-        if (item)
+        if (item) {
           notifyBox.removeNotification(item, false);
+        }          
       }
     
       util.logDebugOptional("premium", "notifyBox.appendNotification()…");
@@ -457,7 +462,7 @@ QuickFolders.Util = {
       // code should not be called, on SM we would have a sliding notification for now
       // fallback for systems that do not support notification (currently: SeaMonkey)
       util.logDebugOptional("premium", "fallback for systems without notification-box…");
-      let result = Services.prompt.alert(null, title, theText);
+      Services.prompt.alert(null, title, theText);
     }
   } ,
 
@@ -466,8 +471,9 @@ QuickFolders.Util = {
 
     let getContainer = function() {
       let div = QuickFolders.Interface.FoldersBox;
-      if (div)
+      if (div) {
         return div;
+      }
       return QuickFolders.Util.$('qf-options-prefpane');
     }
     
@@ -475,7 +481,7 @@ QuickFolders.Util = {
     
     try {
       let container = getContainer();
-      if (!container) return sColorString;
+      if (!container) {return sColorString;}
       
       if (sColorString.startsWith('rgb')) {
         // rgb colors.
@@ -490,9 +496,9 @@ QuickFolders.Util = {
       theColor = window.getComputedStyle(d,null).color;
       container.removeChild(d);
 
-      if (theColor.search("rgb") == -1)
+      if (theColor.search("rgb") == -1) {
         return theColor; // unchanged
-      else {
+      } else {
         // rgb colors.
         theColor = theColor.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*(\d+(?:\.\d+)?))?\)$/);
         let hexColor = "#" + hex(theColor[1]) + hex(theColor[2]) + hex(theColor[3]);
@@ -500,6 +506,7 @@ QuickFolders.Util = {
       }
     }
     catch(ex) { // Bug 26387
+      // eslint-disable-next-line no-debugger
       if (prefs.isDebug) { debugger; }
       this.logException('getSystemColor(' + sColorString + ') failed', ex);
       return "#000000";
@@ -531,18 +538,19 @@ QuickFolders.Util = {
                hexIn.lastIndexOf(',') :   // replace alpha
                hexIn.indexOf(')');        // append alpha
       hex = hexIn.substring(0, li) + ',' +  alpha.toString() +')';
-      if (!isRGBA)
+      if (!isRGBA) {
         hex = hex.replace('rgb','rgba');
+      }
       return hex;
     }
     else {
       try {
-        if (hex.charAt(0) == '#')
+        if (hex.charAt(0) == '#') {
           parseInt(cutHex(hex),16);
-        else
+        } else {
           hex = QuickFolders.Util.getSystemColor(hex);
-      }
-      catch(e) {
+        }
+      } catch {
         hex = QuickFolders.Util.getSystemColor(hex);
       }
     }
@@ -560,13 +568,13 @@ QuickFolders.Util = {
   },
 
   clearChildren: function clearChildren(element, withCategories) {
-    if (!element) return;
+    if (!element) {return;}
     QuickFolders.Util.logDebugOptional ("events","clearChildren(withCategories= " + withCategories + ")");
-    if (withCategories)
+    if (withCategories) {
       while(element.children.length > 0) {
         element.removeChild(element.children[0]);
       }
-    else {
+    } else {
       let nCount=0; // skip removal of category selection box
       while(element.children.length > nCount) {
         if (element.children[nCount].id=='QuickFolders-Category-Box') {
@@ -620,10 +628,10 @@ QuickFolders.Util = {
             let info = util.getTabInfoByIndex(tabmail, i);
             if (info && this.getTabMode(info) == "folder") { 
               util.logDebugOptional ("mailTabs","switching to tab: " + info.title);
-              if (firstFound<0) firstFound = i;
-              if (!folder) 
+              if (firstFound<0) {firstFound = i;}
+              if (!folder) {
                 break;
-              else {
+              } else {
                 let fD = info ? info.folderDisplay : null;
                 if (fD.view && fD.view.displayedFolder && folder.URI == fD.view.displayedFolder.URI) {
                   firstFound = i;
@@ -652,54 +660,46 @@ QuickFolders.Util = {
     return found;
    } ,
 
-  showStatusMessage: function showStatusMessage(s, isTimeout) {
+  showStatusMessage: function (s, isTimeout) {
     try {
-      let win = QuickFolders_getWindow(),
-          sb = QuickFolders_getDocument().getElementById('status-bar'),
-          el, sbt;
-      if (sb) {
-        for (let i = 0; i < sb.children.length; i++)
-        {
-          el = sb.children[i];
-          if (el.nodeType == 1 && el.id == 'statusTextBox') {
-            sbt = el;
-              break;
-          }
-        }
-        // SeaMonkey
-        if (!sbt)
-          sbt = sb;
-        for (let i = 0; i < sbt.children.length; i++)
-        {
-          el = sbt.children[i];
-          if (el.nodeType == 1 && el.id == 'statusText') {
-              el.label = s;
-              if (isTimeout) {
-                // erase my status message after 5 secs
-                win.setTimeout(function() { 
-                    if (el.label == s) // remove my message if it is still there
-                      el.label = "";
-                  }, 
-                  5000);
-              }
-              break;
-          }
-        }
-      }
-      else
+      const win = Services.wm.getMostRecentWindow("mail:3pane"),
+        sb = win.document.getElementById("status-bar");
+      if (!sb) {
         MsgStatusFeedback.showStatusString(s);
-    }
-    catch(ex) {
+        return;
+      }
+      const sbt = sb.querySelector("#statusTextBox");
+      const el = sbt.querySelector("#statusText");
+      el.label = s;
+      if (isTimeout) {
+        // erase my status message after 5 secs
+        win.setTimeout(function() { 
+          if (el.label === s) { 
+            // remove my message if it is still there
+            el.label = "";
+          }
+        }, 
+        5000);
+      }
+    } catch(ex) {
       this.logToConsole("showStatusMessage - " +  ex);
       MsgStatusFeedback.showStatusString(s);
     }
   } ,
 
   getFolderUriFromDropData: function getFolderUriFromDropData(evt, dragSession) {
-    let trans = Components.classes["@mozilla.org/widget/transferable;1"].createInstance(Components.interfaces.nsITransferable);
+    const Cc = Components.classes;
+    const Ci = Components.interfaces;
+    let trans = Cc["@mozilla.org/widget/transferable;1"].createInstance(
+      Ci.nsITransferable
+    );
     trans.addDataFlavor("text/x-moz-folder");
     trans.addDataFlavor("text/x-moz-newsfolder");
-    if (!dragSession) dragSession = Cc["@mozilla.org/widget/dragservice;1"].getService(Ci.nsIDragService).getCurrentSession(); 
+    if (!dragSession) {
+      dragSession = Cc["@mozilla.org/widget/dragservice;1"]
+        .getService(Ci.nsIDragService)
+        .getCurrentSession();
+    }
 
     // alert ("numDropItems = " + dragSession.numDropItems + ", isDataFlavorSupported=" + dragSession.isDataFlavorSupported("text/x-moz-folder"));
 
@@ -722,8 +722,9 @@ QuickFolders.Util = {
     catch(e) {
       if (evt.dataTransfer.mozGetDataAt) {
         let f = evt.dataTransfer.mozGetDataAt(flavour, 0)
-        if (f && f.URI)
+        if (f && f.URI) {
           return f.URI;
+        }
       }
       this.logToConsole("getTransferData " + e);
     };
@@ -735,34 +736,39 @@ QuickFolders.Util = {
     let msgFolder=null;
 
     let uri = this.getFolderUriFromDropData(evt, dragSession); // older gecko versions.
-    if (!uri)
+    if (!uri) {
       return null;
+    }
     msgFolder = QuickFolders.Model.getMsgFolderFromUri(uri, true).QueryInterface(Components.interfaces.nsIMsgFolder);
 
     return msgFolder;
   } ,
   
   isVirtual: function isVirtual(folder) {
-    if (!folder)
+    if (!folder) { return true;}
+    if (this.FolderFlags.MSG_FOLDER_FLAG_VIRTUAL & folder.flags) {
       return true;
-    if (this.FolderFlags.MSG_FOLDER_FLAG_VIRTUAL & folder.flags)
-      return true;
+    }
     return (folder?.username == 'nobody') || (folder?.hostname == 'smart mailboxes');
   } ,
 
   // change: let's pass back the messageList that was moved / copied
   moveMessages: async function (targetFolder, messageUris, makeCopy) {
     const Ci = Components.interfaces,
-          util = QuickFolders.Util,
-          mw =  top?.msgWindow || msgWindow; // global
+      Cr = Components.results,
+      util = QuickFolders.Util,
+      mw =  top?.msgWindow || msgWindow;
 
     const isMove = (!makeCopy);
     let step = 0;
-    if (!messageUris) 
+    if (!messageUris) {
       return null;
+    }
     try {
       try {
-        util.logDebugOptional('dnd,quickMove,moveCopy', 'QuickFolders.Util.moveMessages: target = ' + targetFolder.prettyName + ', makeCopy=' + makeCopy);
+        util.logDebugOptional('dnd,quickMove,moveCopy', 
+          "QuickFolders.Util.moveMessages: target = " + (targetFolder.prettyName || targetFolder.localizedName) + 
+          ", makeCopy=" + makeCopy);
       } catch(e) { 
         util.alert('QuickFolders.Util.moveMessages:' + e); 
       }
@@ -847,7 +853,9 @@ QuickFolders.Util = {
           isTargetDifferent = true;
         }
         util.logDebugOptional("moveCopy", 
-          `Copying/Moving ${segment.messages.length} messages from ${sourceFolder.prettyName} to ${targetFolder.prettyName} `
+          `Copying/Moving ${segment.messages.length} messages from ${
+            sourceFolder.prettyName || sourceFolder.localizedName} to ${
+            targetFolder.prettyName || targetFolder.localizedName} `
         );
         
         // from https://searchfox.org/comm-central/source/mail/components/extensions/parent/ext-messages.js#195
@@ -860,15 +868,16 @@ QuickFolders.Util = {
             origIds.push(segment.messages[m].msg.messageId);
           }          
 
-          let p = await new Promise((resolve, reject) => {
+          // eslint-disable-next-line no-unused-vars
+          const p = await new Promise((resolve, reject) => {
             // AUTF8String getMessageId()
             // [issue 480] - [Bug 1887047]
             // camelCase methods new since Thunderbird 125
             const param5 = {
               onStartCopy() {},
-              onProgress(progress, progressMax) {},
-              setMessageKey(key) {},
-              getMessageId(messageId) {
+              onProgress(_progress, _progressMax) {},
+              setMessageKey(_key) {},
+              getMessageId(_messageId) {
                 return null;
               },
               onStopCopy(status) {
@@ -880,9 +889,9 @@ QuickFolders.Util = {
               },
 
               OnStartCopy() {},
-              OnProgress(progress, progressMax) {},
-              SetMessageKey(key) {},
-              GetMessageId(messageId) {},
+              OnProgress(_progress, _progressMax) {},
+              SetMessageKey(_key) {},
+              GetMessageId(_messageId) {},
               OnStopCopy(status) {
                 if (status == Cr.NS_OK) {
                   resolve(); // returns to await
@@ -908,7 +917,7 @@ QuickFolders.Util = {
           QuickFolders.CopyListener.onStopCopy(status); 
           
         } catch (ex) {
-          Cu.reportError(ex);
+          Components.utils.reportError(ex);
           throw new ExtensionError(
             `Error ${isMove ? "moving" : "copying"} message: ${ex.message}`
           );
@@ -917,7 +926,7 @@ QuickFolders.Util = {
 
       step = 4;
       if (!isTargetDifferent) {
-        util.slideAlert("QuickFolders", 'Nothing to do: Message is already in folder: ' + targetFolder.prettyName);
+        util.slideAlert("QuickFolders", 'Nothing to do: Message is already in folder: ' + (targetFolder.prettyName || targetFolder.localizedName));
         return null;
       }
       
@@ -948,9 +957,9 @@ QuickFolders.Util = {
         console.log(
         `QuickFolders.Util.moveMessages()
   calling copyMessages (
-sourceFolder = ${sourceFolder.prettyName} ,
+sourceFolder = ${(sourceFolder.prettyName || sourceFolder.localizedName)} ,
 messages = ${messageList} ,
-destinationFolder = ${targetFolder.prettyName} ,
+destinationFolder = ${(targetFolder.prettyName || targetFolder.localizedName)} ,
 isMove = ${isMove} 
 listener = ${QuickFolders.CopyListener} ,
 window = ${mw} ,
@@ -961,25 +970,26 @@ allowUndo = true)`
       
       // workaround to sync imap server: 
       // if (targetFolder.server.type == "imap") {..}
-      if (!isQuickMove || isQuickMove && isStatusQuickMove) try {
-        if (readStatus) {
-          let isRead;
-          switch (readStatus) {
-            case 1:
-              isRead = false;
-              util.logDebug(`Setting ${messageList.length} messages to Status [unread].`);
-              break;
-            case 2:
-              isRead = true;
-              util.logDebug(`Setting ${messageList.length} messages to Status [read].`);
-              break;
+      if (!isQuickMove || isQuickMove && isStatusQuickMove) {
+        try {
+          if (readStatus) {
+            let isRead;
+            switch (readStatus) {
+              case 1:
+                isRead = false;
+                util.logDebug(`Setting ${messageList.length} messages to Status [unread].`);
+                break;
+              case 2:
+                isRead = true;
+                util.logDebug(`Setting ${messageList.length} messages to Status [read].`);
+                break;
+            }
+            // Problem: in quickMove, array may contain mails from multiple source folders!
+            sourceFolder.markMessagesRead(messageList, isRead);
           }
-          // Problem: in quickMove, array may contain mails from multiple source folders!
-          sourceFolder.markMessagesRead(messageList, isRead);
+        } catch(ex) {
+          util.logException("sync Read status", ex);
         }
-      }
-      catch(ex) {
-        util.logException("sync Read status", ex);
       }
       
       // support move / copy to XXX again
@@ -1011,14 +1021,18 @@ allowUndo = true)`
   } ,
   
   // Set the MRU time for a folder to make it appear in recent folders list
-  touch: function touch(folder) {
+  touch: function (folder) {
     const util = QuickFolders.Util,
           FLAGS = util.FolderFlags;
     try {
+      if (!folder) {
+        util.logDebug("util.touch called with null folder");
+        return;
+      }
       // special folders we do not want / need in recent history:
       if (folder.flags & 
             (FLAGS.MSG_FOLDER_FLAG_TRASH | FLAGS.MSG_FOLDER_FLAG_SENTMAIL | FLAGS.MSG_FOLDER_FLAG_QUEUE | 
-             FLAGS.MSG_FOLDER_FLAG_JUNK  | FLAGS.MSG_FOLDER_FLAG_ARCHIVES | FLAGS.MSG_FOLDER_FLAG_DRAFTS)) return;
+             FLAGS.MSG_FOLDER_FLAG_JUNK  | FLAGS.MSG_FOLDER_FLAG_ARCHIVES | FLAGS.MSG_FOLDER_FLAG_DRAFTS)) {return;}
       if (folder.SetMRUTime) {
         folder.SetMRUTime();
       } else {
@@ -1026,10 +1040,9 @@ allowUndo = true)`
         folder.setStringProperty("MRUTime", ct);
       }
       let time = folder.getStringProperty("MRUTime");
-      util.logDebug("util.touch(" + folder.prettyName + ")\n" + time + '\n' + util.getMruTime(folder));
-    }
-    catch(ex) {
-      util.logException("util.touch failed on " + folder.prettyName, ex);
+      util.logDebug("util.touch(" + (folder.prettyName || folder.localizedName) + ")\n" + time + '\n' + util.getMruTime(folder));
+    } catch(ex) {
+      util.logException("util.touch failed on " + (folder.prettyName || folder.localizedName), ex);
     }
   } ,
   
@@ -1043,20 +1056,20 @@ allowUndo = true)`
           theDate = dt.getDate().toString() + '/' + (dt.getMonth()+1) + ' ' + dt.getHours() + ':' + dt.getMinutes() + ':' + dt.getSeconds();
         }
       }
-      catch(ex) {;}
+      catch {;}
     }
     return theDate;
   } ,
   
   getTabInfoLength: function getTabInfoLength(tabmail) {
-    if (tabmail.tabInfo)
-      return tabmail.tabInfo.length;
-    return 0;
+    if (!tabmail.tabInfo) { return 0; }
+    return tabmail.tabInfo.length;
   } ,
   
   getTabInfoByIndex: function getTabInfoByIndex(tabmail, idx) {
-    if (tabmail.tabInfo && tabmail.tabInfo.length)
+    if (tabmail?.tabInfo?.length) {
       return tabmail.tabInfo[idx];
+    }
     this.logDebug("getTabInfoByIndex("+ tabmail + ", " + idx +") fails: check tabInfo length! = " + tabmail.tabInfo);
     console.log(tabmail);
     return null;
@@ -1117,39 +1130,17 @@ allowUndo = true)`
         base = validateFileName(aIdentifier), // mail/base/content/utilityOverlay.js or mozilla/toolkit/content/contentAreaUtils.js
         suggestion = base + aType;
     while(true) {
-      if (!aExistingNames.has(suggestion))
-        break;
-
+      if (!aExistingNames.has(suggestion)) {break;}
       suggestion = base + suffix + aType;
       suffix++;
     }
 
     return suggestion;
   } ,
-  
-  suggestUniqueFileName_Old: function (aIdentifier, aType, aExistingNames) {
-    let suffix = 1,
-        suggestion,
-        base = identifier,
-        exists;
-    do {
-      exists = false;
-      suggestion = GenerateValidFilename(base, type);
-      for (let i = 0; i < existingNames.length; i++) {
-        if (existingNames[i] == suggestion) {
-          base = identifier + suffix;
-          suffix++;
-          exists = true;
-          break;
-        }
-      }
-    } while (exists);
-    return suggestion;
-  } ,
 
   // Fills the passed in array with the uris of all currently selected messages.
   getSelectedMessages: function(selectedMessageUris) {
-    if (!selectedMessageUris) selectedMessageUris = [];
+    if (!selectedMessageUris) {selectedMessageUris = [];}
     let selectedMessages = [];
     let contentWin = gTabmail.currentTabInfo.chromeBrowser.contentWindow;
     if (contentWin.gMessage) {
@@ -1177,32 +1168,32 @@ allowUndo = true)`
         date,
         maxLen = QuickFolders.Preferences.maxSubjectLength,
         subject = hdr.mime2DecodedSubject.substring(0, maxLen);
-    if (hdr.mime2DecodedSubject.length>maxLen)
+    if (hdr.mime2DecodedSubject.length>maxLen) {
       subject += ("\u2026".toString()); // ellipsis
+    }
     let matches = fromName.match(/([^<]+)\s<(.*)>/);
-    if (matches && matches.length>=2)
+    if (matches && matches.length>=2) {
       fromName = matches[1];
+    }
     try {
       date =(new Date(hdr.date/1000)).toLocaleString();
-    } catch(ex) {date = '';}
-    return fromName + ': ' + (subject ? (subject + ' - ') : '') + date;    
+    } catch { date = ""; }
+    return `${fromName}: ${subject ? subject + " - " : ""}${date}`;
   } ,
   
   threadPaneOnDragStart: function(aEvent) {
     QuickFolders.Util.logDebugOptional ("dnd","threadPaneOnDragStart(" + aEvent.originalTarget.localName
       + (aEvent.isThread ? ",thread=true" : "")
       + ")");
-    if (aEvent.originalTarget.localName != "toolbarbutton")
+    if (aEvent.originalTarget.localName != "toolbarbutton")  {
       return;
+    }      
     
     let messageUris = this.getSelectedMsgUris();
-    if (!messageUris) return;
-    let ios = Components.classes["@mozilla.org/network/io-service;1"]
-              .getService(Components.interfaces.nsIIOService),
-        newUF = (typeof Set !== 'undefined'),
-        fileNames = newUF ? new Set() : [],
-        uniqueFileName = '',
-        count = 0;
+    if (!messageUris) {return;}
+    let fileNames = new Set(),
+      uniqueFileName = '',
+      count = 0;
 
     // dragging multiple messages to desktop does not
     // currently work, pending core fixes for
@@ -1217,9 +1208,8 @@ allowUndo = true)`
       aEvent.dataTransfer.mozSetDataAt("text/x-moz-message", message, i);
       let header = MailServices.messageServiceFromURI(message).messageURIToMsgHdr(message),
           subject = header.mime2DecodedSubject;
-      uniqueFileName = newUF ?
-        this.suggestUniqueFileName(subject.substr(0,124), ".eml", fileNames) :
-        this.suggestUniqueFileName_Old(subject.substr(0,124), ".eml", fileNames);
+      uniqueFileName = 
+        this.suggestUniqueFileName(subject.substr(0,124), ".eml", fileNames) ;
       fileNames.add(uniqueFileName);
       try {
         aEvent.dataTransfer.mozSetDataAt("text/x-moz-url", spec, i);
@@ -1282,7 +1272,7 @@ allowUndo = true)`
       timePassed = '[' + elapsed + ' ms]   ';
       this.stopWatchtime.set(map,endTime); // remember last time
     }
-    catch(e) {;}
+    catch {;}
     if (cmd=="reset" || cmd=="all") {
       timePassed = "[" + this.stopWatchtime_Summed.get(map) + " ms]";
       this.stopWatchtime_Summed.set(map,0);
@@ -1303,19 +1293,19 @@ allowUndo = true)`
       timePassed = '[' + elapsed + ' ms]   ';
       this.lastTime = endTime; // remember last time
     }
-    catch(e) {;}
+    catch {;}
     return end.getHours() + ':' + end.getMinutes() + ':' + end.getSeconds() + '.' + end.getMilliseconds() + '  ' + timePassed;
   },
   
   // first argument is the option tag
-  logWithOption: function logWithOption(a) {
+  logWithOption: function (_a) {
     arguments[0] =  "QuickFolders "
       +  '{' + arguments[0].toUpperCase() + '} ' 
       + QuickFolders.Util.logTime() + "\n";
     console.log(...arguments);
   },
 
-  logToConsole: function logToConsole(a) {
+  logToConsole: function logToConsole(_a) {
     let msg = "QuickFolders " + QuickFolders.Util.logTime() + "\n";
     console.log(msg, ...arguments);
   },
@@ -1350,22 +1340,22 @@ allowUndo = true)`
       scriptError.init(aMessage, aSourceName, stack, aLineNumber, aColumnNumber, aFlags, aCategory);
       // Services.console.logMessage(scriptError);  => no output!!
       console.warn(aMessage, `aSourceName: ${aSourceName}, line: ${aLineNumber}, copl: ${aColumnNumber}, flg: ${aFlags}`, stack);
-    }
-    catch(ex) {
+    } catch {
       alert('logError failed: ' + aMessage);
     }
   } ,
 
   logException: function logException(aMessage, ex) {
     let stack = ''
-    if (typeof ex.stack!='undefined')
+    if (typeof ex.stack!='undefined') {
       stack= ex.stack.replace("@","\n  ");
+    }
     // let's display a caught exception as a warning.
     let fn = ex.fileName || "?";
     this.logError(aMessage + "\n" + ex.message + "\n", fn, stack, ex.lineNumber, 0, 0x1);
   } ,
 
-  logDebug: function (a) {
+  logDebug: function (_a) {
     if (QuickFolders.Preferences.isDebug) {
       this.logToConsole(...arguments);  /* ...msg */
     }
@@ -1381,7 +1371,7 @@ allowUndo = true)`
   * @optionString {string}: comma delimited options
   * @msg {string}: text to log 
   */   
-  logDebugOptional: function logDebugOptional(optionString, msg) {
+  logDebugOptional: function logDebugOptional(optionString, _msg) {
     let options = optionString.split(',');
     for (let i=0; i<options.length; i++) {
       let option = options[i];
@@ -1396,12 +1386,17 @@ allowUndo = true)`
     try {
       let el=document.commandDispatcher.focusedElement;
       this.logDebug(origin + "- logFocus");
-      if (el==null) {
-        el=document.commandDispatcher.focusedWindow;
-        this.logDebug ( "window focused: " + el.name);
+      if (el == null) {
+        el = document.commandDispatcher.focusedWindow;
+        this.logDebug("window focused: " + el.name);
+      } else {
+        QuickFolders.Util.logDebug(
+          `element focused\nid: ${el.id}\n` +
+          `tag: ${el.tag}\n` + 
+          `class: ${el.class}\n` +
+          `container: ${el.container}`
+        );
       }
-      else
-        QuickFolders.Util.logDebug ( "element focused\nid: " + el.id +" \ntag: " + el.tag +" \nclass: " + el.class + "\ncontainer: " + el.container);
     }
     catch(e) { this.logDebug("logFocus " + e);};
   },
@@ -1414,7 +1409,7 @@ allowUndo = true)`
   },
   
   logIdentity: function logIdentity(id) {  // debug a nsIMsgIdentity 
-    if (!id) return "EMPTY id!"
+    if (!id) {return "EMPTY id!"}
     let txt = '';
     try { // building this incremental in case of problems. I know this is bad for performance, because immutable strings.
       txt += "key: " + id.key + '\n';
@@ -1426,9 +1421,7 @@ allowUndo = true)`
     catch(ex) {
       this.logException('validateLicense (identity info:)\n' + txt, ex);
     }
-    finally {
-      return txt;
-    }
+    return txt;
   } ,
 
   getBaseURI: function baseURI(URL) {
@@ -1476,15 +1469,13 @@ allowUndo = true)`
   } , 
   
   // appends user=pro OR user=proRenew if user has a valid / expired license
-  makeUriPremium: function makeUriPremium(URL) {
+  makeUriPremium: function(URL) {
     const util = QuickFolders.Util;
-    let isPremiumLicense;
     try {
-      isPremiumLicense = true;  // util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
-    }
-    catch (ex) {
-      return URL;
-    }
+      // eslint-disable-next-line no-unused-vars
+      const isPremiumLicense = true; //util.hasValidLicense() || QuickFolders.Util.licenseInfo.isExpired;
+    } catch { return URL; }
+
     try {
       let uType = "pro";
       // if (QuickFolders.Util.licenseInfo.isExpired) 
@@ -1510,15 +1501,13 @@ allowUndo = true)`
         else { URL = URL + "&user=" + uType + anchor; }
       }
     }
-    catch(ex) {
-    }
-    finally {
-      return URL;
-    }
+    catch { ; }
+    return URL;
   } ,
 
   // use this to follow a href that did not trigger the browser to open (from a XUL file)
   openLinkInBrowser: function (evt, linkURI) {
+    // eslint-disable-next-line no-debugger
     if (QuickFolders.Preferences.isDebug) { debugger; }
     QuickFolders.Util.notifyTools.notifyBackground({
       func: "openBrowserLink",
@@ -1531,8 +1520,8 @@ allowUndo = true)`
 
   openURL: async function (URL, evt=null) { // workaround for a bug in TB3 that causes href's not be followed anymore.
     if (await QuickFolders.Util.openURLInTab.call(QuickFolders.Util, URL) && evt) {
-      if (evt.preventDefault)  evt.preventDefault();
-      if (evt.stopPropagation)  evt.stopPropagation();
+      if (evt.preventDefault)  {evt.preventDefault();}
+      if (evt.stopPropagation)  {evt.stopPropagation();}
     }
   },
 
@@ -1558,9 +1547,7 @@ allowUndo = true)`
 		}
 	} ,  
 
-
-
-  getBundleString: function getBundleString(id, substitions = []) { // moved from local copies in various modules.
+  getBundleString: function (id, substitions = []) { // moved from local copies in various modules.
     // [mx-l10n]
     var { ExtensionParent } = ChromeUtils.importESModule(
       "resource://gre/modules/ExtensionParent.sys.mjs"
@@ -1571,9 +1558,8 @@ allowUndo = true)`
     let s = "";
     if (localized) {
       s = localized;
-    }
-    else {
-      s = defaultText;
+    } else {
+      s = "n/a";
       this.logToConsole ("Could not retrieve bundle string: " + id + "");
     }
     return s;
@@ -1627,7 +1613,7 @@ allowUndo = true)`
         if (getPref('serverName')) {
           if (srv) {
             try {srvName = ' [' + srv.hostName + ']';}
-            catch(e) { };
+            catch { ; };
           }
         }
       }
@@ -1639,13 +1625,12 @@ allowUndo = true)`
         try {
           if (folder.rootFolder) {
             try {baseFolder = ' - ' + folder.rootFolder.name;}
-            catch(e) { };
+            catch {;}
           }
           else {
             this.logDebug('getFolderTooltip() - No rootFolder on: ' + folderName + '!');
           }
-        }
-        catch(e) { 
+        } catch { 
           this.logDebug('getFolderTooltip() - No rootFolder on: ' + folderName + '!');
         };
       }
@@ -1661,7 +1646,7 @@ allowUndo = true)`
         }
       }
     } // outer try for "foreign" objects, such as localfolders
-    catch(ex) {
+    catch {
       this.logDebug('could not retrieve tooltip data for a folder');
     }
     
@@ -1682,8 +1667,9 @@ allowUndo = true)`
       return callerThis.parentNode.triggerNode;
     } else {
       let theParent = callerThis.parentNode;
-      while (theParent!=null && theParent.tagName!="toolbarbutton")
+      while (theParent!=null && theParent.tagName!="toolbarbutton") {
         theParent = theParent.parentNode;
+      }
       return theParent;
     }
   },
@@ -1699,16 +1685,16 @@ allowUndo = true)`
   // helper function for css value entries - strips off rule part and semicolon (end)
   sanitizeCSSvalue: function sanitizeCSSvalue(val) {
     let colon = val.indexOf(':');
-    if (colon>=0) val = val.substr(colon+1);
+    if (colon>=0) {val = val.substr(colon+1);}
     let semicolon = val.indexOf(';');
-    if (semicolon>0) val = val.substr(0,semicolon);
+    if (semicolon>0) {val = val.substr(0,semicolon);}
     val = val.trim ? val.trim() : val;
     return val;
   } ,
   
   doesMailFolderExist: function checkExists(msgFolder) {
     const FLAGS = QuickFolders.Util.FolderFlags;
-    if (!msgFolder) return false;
+    if (!msgFolder) {return false;}
     if (!msgFolder.filePath)  {
       QuickFolders.Util.logDebug('doesMailFolderExist() msgFolder.filePath missing! - returning false');
       return false;
@@ -1728,13 +1714,16 @@ allowUndo = true)`
         return false;
       }
       if (p.flags & FLAGS.MSG_FOLDER_FLAG_TRASH) {
-        console.log(`Invalid tab: the folder ${msgFolder.prettyName} has been deleted and is currently in the Trash folder.`, msgFolder);
+        console.log(
+          `Invalid tab: the folder ${
+            msgFolder.prettyName || msgFolder.localizedName
+          } has been deleted and is currently in the Trash folder.`,
+          msgFolder
+        );
         return false; // empty folder, in trash
       }
       return true; // msgFolder.parent != null;
     }
-    console.log("Invalid folder? doesMailFolderExist() fall through to end.", msgFolder);
-    return false;
   },
   
   doesMailUriExist: function checkUriExists(URI) {
@@ -1762,7 +1751,7 @@ allowUndo = true)`
     return true;
   } ,
   
-  loadPlatformStylesheet: function loadPlatformStylesheet(win) {
+  loadPlatformStylesheet: function (_win) {
     const util = QuickFolders.Util;
     util.logDebug("Loading platform styles for " + util.HostSystem + "…");
     let path="";
@@ -1779,8 +1768,8 @@ allowUndo = true)`
     }
     
     setTimeout(function() {
-      // note - in a single message window  QuickFolders_globalWin == messageWindow.xhtml
-      let newCSS = QuickFolders_globalWin.QuickFolders.WL.injectCSS(path);
+      // note - in a single message window  - messageWindow.xhtml
+      let newCSS = Services.wm.getMostRecentWindow("mail:3pane").QuickFolders.WL.injectCSS(path);
       newCSS.setAttribute("title", "QuickFolderPlatformStyles");
     },150);
     
@@ -1794,15 +1783,15 @@ allowUndo = true)`
         detail = `QuickFolders Tab: [${el.name}]\n`
             + `account: ${el.account}\n`
             + `URI: ${el.uri}`;
-        let clipboardhelper = Components.classes["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper);
+        let clipboardhelper = Components.classes[
+          "@mozilla.org/widget/clipboardhelper;1"
+        ].getService(Components.interfaces.nsIClipboardHelper);
         clipboardhelper.copyString("Invalid Tab:\n" + detail);
         detail += "\nDebug information was copied to clipboard. If you have many invalid tabs, this information will be helpful to support.";
-      }
-      else {
+      } else {
         detail = "button.folderURI = " + button.getAttribute("folderURI");
       }
-    }
-    else {
+    } else {
       detail = button.toString();
     }
     alert("This tab points to an invalid folder.\n" + detail);
@@ -1812,15 +1801,16 @@ allowUndo = true)`
     let aN = [];
     for (let i = el.childNodes.length-1; i>0; i--) {
       let c = el.childNodes[i];
-      if (!c.getAttribute("id") && !c.getAttribute("name"))
+      if (!c.getAttribute("id") && !c.getAttribute("name")) {
         aN.push(c);
+      }
     }
     return aN;
   } ,
   
   // helper function to get a name from an uri that has no folder
   getNameFromURI: function getNameFromURI(uri) {
-    if (!uri) return "no uri";
+    if (!uri) {return "no uri";}
     const ellipsis = "\u2026".toString();
     let slash = uri.lastIndexOf("/");
     return slash>0 ? ellipsis  + uri.substr(slash) : ellipsis + uri.substr(-16);
@@ -1872,7 +1862,7 @@ allowUndo = true)`
           ssPrefs = Services.prefs.getBranch(prefBranchString); // nsIPrefService
 
       try { debugFirstRun = Boolean(ssPrefs.getBoolPref("debug.firstrun")); } 
-      catch (e) { debugFirstRun = false; }
+      catch { debugFirstRun = false; }
 
       util.logDebugOptional ("firstrun","QuickFolders.Util.FirstRun.init()");
       if (!ssPrefs) {
@@ -1885,17 +1875,17 @@ allowUndo = true)`
       try {
         util.logDebugOptional ("firstrun","try to get setting: getStringPref(version)");
         try { prev = ssPrefs.getStringPref("version"); }
-        catch (e) {
+        catch (ex) {
           prev = "?";
-          util.logDebugOptional ("firstrun","Could not determine previous version - " + e);
+          util.logDebugOptional ("firstrun","Could not determine previous version - " + ex);
         } ;
 
         util.logDebugOptional ("firstrun","try to get setting: getBoolPref(firstrun)");
-        try { firstrun = ssPrefs.getBoolPref("firstrun"); } catch (e) { firstrun = true; }
+        try { firstrun = ssPrefs.getBoolPref("firstrun"); } catch { firstrun = true; }
 
         // enablefirstruns=false - allows start pages to be turned off for partners
         util.logDebugOptional ("firstrun","try to get setting: getBoolPref(enablefirstruns)");
-        try { showFirsts = ssPrefs.getBoolPref("enablefirstruns"); } catch (e) { showFirsts = true; }
+        try { showFirsts = ssPrefs.getBoolPref("enablefirstruns"); } catch { showFirsts = true; }
 
         util.logDebugOptional ("firstrun", "Settings retrieved:"
             + "\nprevious version=" + prev
@@ -1993,7 +1983,11 @@ allowUndo = true)`
     for (let folder of folders) {
       if (folder == findItem) {
         found = true;
-        util.logDebugOptional('events','iterateFolders()\nfor..of - found the item and calling payload function(null, folder): ' + folder.prettyName);
+        util.logDebugOptional(
+          "events",
+          "iterateFolders()\nfor..of - found the item and calling payload function(null, folder): " +
+            (folder.prettyName || folder.localizedName)
+        );
         fnPayload(null, folder);
         break;
       }
@@ -2086,8 +2080,9 @@ allowUndo = true)`
           continue;
       }
       if (isQuickJumpOrMove) {
-        if (isLockedInAccount && aFolder.server && aFolder.server.key!=currentServer)
+        if (isLockedInAccount && aFolder.server && aFolder.server.key!=currentServer) {
           continue;
+        }
         if (quickMoveSettings.excludedIds.length) {
           // exclude account
           if (quickMoveSettings.excludedIds.includes(aFolder.server.key)) {
@@ -2123,19 +2118,20 @@ allowUndo = true)`
 
     function getServerUri(f) {
       // Extract the server part (e.g., "imap://example.com")
-      const match = f.URI.match(/^([a-zA-Z]+:\/\/[^\/]+)/);
+      const match = f.URI.match(/^([a-zA-Z]+:\/\/[^/]+)/);
       return match ? match[0] : "";
     }
 
     // Step 2: Recursive function to build the path based on prettyName
     function buildPath(folder) {
       // Base case: if the folder has no parent, return its own prettyName
+      const name = folder.prettyName || folder.localizedName;
       if (!folder.parent) {
-        return folder.prettyName;
+        return name;
       }
 
       // Recursively build the path from parent folder + / + prettyName
-      return buildPath(folder.parent) + "/" + folder.prettyName;
+      return buildPath(folder.parent) + "/" + name;
     }
 
     util.logDebug("iterating all folders");
@@ -2147,8 +2143,8 @@ allowUndo = true)`
       if (folder != currentFolder) {
         // we must always include current folder even if it is unread!
         // Only consider folders with unread mails
-        if (folder.flags & unwantedFolders) continue;
-        if (!folder.getNumUnread(false)) continue;
+        if (folder.flags & unwantedFolders) {continue;}
+        if (!folder.getNumUnread(false)) {continue;}
       }
       allFolders.push(folder);
 
@@ -2167,11 +2163,12 @@ allowUndo = true)`
           "Unread folders + account map",
           allFolders.map(
             (a) =>
-              a.parent.prettyName + "/" + a.prettyName + (a == currentFolder ? " [current]" : "")
+              (a.parent.prettyName || a.parent.localizedName) +
+              "/" +
+              (a.prettyName || a.localizedName) +
+              (a === currentFolder ? " [current]" : "")
           ),
-          Array.from(accountMap.entries()).map(
-            (a) => `${a[1]} : ${a[0]}`
-          )
+          Array.from(accountMap.entries()).map((a) => `${a[1]} : ${a[0]}`)
         );
       }
 
@@ -2222,7 +2219,7 @@ allowUndo = true)`
         // get first unread folder (before current folder)
         if (folder.getNumUnread(false) && !(folder.flags & unwantedFolders)) {
           firstUnread = folder; // remember the first unread folder before we hit current folder
-          util.logDebugOptional("navigation", "first unread folder: " + firstUnread.prettyName);
+          util.logDebugOptional("navigation", "first unread folder: " + (firstUnread.prettyName || firstUnread.localizedName));
         }
       }
       if (found) {
@@ -2231,7 +2228,7 @@ allowUndo = true)`
           isUnread = true;
           util.logDebugOptional(
             "navigation",
-            "Arrived in next unread after found current: " + folder.prettyName
+            "Arrived in next unread after found current: " + (folder.prettyName || folder.localizedName)
           );
           break; // if we have skipped the folder in the iterator and it has unread items we are in the next unread folder
         }
@@ -2317,7 +2314,7 @@ allowUndo = true)`
         );
         return; // Stop iteration if aborted
       }
-      if (!isParentMatch(folder, parentString, maxParentLevel, parents)) continue;
+      if (!isParentMatch(folder, parentString, maxParentLevel, parents)) {continue;}
       addMatchingFolder(matches, folder);
     }
   },
@@ -2383,9 +2380,10 @@ allowUndo = true)`
       if (needToCreate) {
         const deferred = new Promise((resolve, reject) => {
           const listener = {
-            OnStartRunningUrl(url) {},
-            OnStopRunningUrl(url, aExitCode) {
-              if (isDebug) debugger;
+            OnStartRunningUrl(_url) {},
+            OnStopRunningUrl(_url, aExitCode) {
+              // eslint-disable-next-line no-debugger
+              if (isDebug) {debugger;}
               if (aExitCode == Cr.NS_OK) {
                 resolve();
               } else {
@@ -2408,8 +2406,9 @@ allowUndo = true)`
           // reject.
           logDebug('folder.createStorageIfMissing()...'); 
           folder.createStorageIfMissing(isAsync ? listener : null);
-          if (!isAsync || !needToCreate)
+          if (!isAsync || !needToCreate) {
             resolve();
+          }
         });
         await deferred; 
       
@@ -2461,7 +2460,7 @@ allowUndo = true)`
       { flag: Ci.nsMsgFolderFlags.Junk, name: "Junk" },
       { flag: Ci.nsMsgFolderFlags.Trash, name: "Trash" }
     ]
-    if (!folderName) return null;
+    if (!folderName) {return null;}
     let folderType = folderTypes.find(el=>(el.name==folderName));
     return folderType ? folderType.flag : null;
   },
@@ -2475,7 +2474,7 @@ allowUndo = true)`
 
 	getFileInitArg: function(win) {
 		// [bug 1882701] nsIFilePicker.init() first parameter changed from Tb125
-		if (!win) return null;
+		if (!win) {return null;}
 		if (this.versionGreaterOrEqual(this.ApplicationVersion, "125")) {    
 			return win.browsingContext;
 		}

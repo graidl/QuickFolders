@@ -386,14 +386,37 @@
       }
     }
   },
+  "message.btn.accept": { "message": "OK" },
+  "message.btn.cancel": { "message": "Annulla" },
+  "message.btn.no": { "message": "No" },
+  "message.btn.yes": { "message": "Sì" },
+  "message.features": { "message": "Confronta funzionalità…" },
+  "message.placeholder": { "message": "Messaggio mancante." },
+  "message.licenseScreen": { "message": "Mostra opzioni di licenza…" },
+  "message.linkInTab": { "message": "(Collegamento aperto in una scheda)" },
   "mozillas-basic-platform": {
     "message": "Mozilla fornisce solo una piattaforma minimale per distribuire il nostro software agli utenti finali. Se vogliamo richiedere ai nostri utenti un pagamento o fornire loro supporto, non possiamo farlo tramite addons.thunderbird.net - questo infatti non è un \"App store\" che integra le funzioni di pagamento o di gestione delle licenze come iTunes o Google Play."
   },
   "newsHead": {
     "message": "Ultime notizie"
   },
+  "newsMsgEsr140": {
+    "message": "{P1}{boldStart} In arrivo nella prossima grande versione {boldEnd}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {ARelease}Scopri di più sul nuovo modello di rilascio{A2}.{U1} {L1}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{L2} {L1}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {AcompatCheck}Controllo compatibilità componenti aggiuntivi{A2}.{L2} {U2}{P2}{P1} Siamo lieti di annunciare che QuickFolders è completamente compatibile con Thunderbird 140, la prossima versione Extended Support Release (ESR). Questo significa affidabilità continua e tranquillità durante il prossimo ciclo di supporto principale.{P2}{P1} QuickFolders continuerà a supportare gli utenti su Thunderbird 115 e versioni successive per ora. Nel corso del prossimo anno, man mano che aggiungeremo nuove funzionalità, il supporto per Thunderbird 115 potrebbe essere eliminato a favore di Thunderbird 128 e versioni successive.{P2}{P1} Monitoriamo continuamente i cambiamenti di Thunderbird per garantire che QuickFolders rimanga compatibile e affidabile, indipendentemente dal percorso di aggiornamento scelto.{P2}"
+  },
+  "newsMsg.license.expired": {
+    "message": "{P1} Tutte le nuove funzionalità, correzioni di bug e compatibilità a lungo termine sono possibili grazie al tuo supporto.{P2}{P1 class=specialOffer} Per aiutare a sostenere lo sviluppo di QuickFolders, puoi rinnovare la tua licenza a prezzo scontato fino al {salesEnd}.{P2}{P1 class=bottomhint}🡇 Scegli una delle opzioni qui sotto per saperne di più 🡇 {P2}"
+  },
+  "newsMsg.license.none": {
+    "message": "{P1} Anche tu puoi ora supportare la compatibilità futura tramite una licenza.{P2}{P1}Tutte le nuove funzionalità, correzioni di bug e compatibilità a lungo termine sono possibili grazie al tuo supporto.{P2}{P1 class=specialOffer}Per aiutare a sostenere lo sviluppo di QuickFolders, puoi ottenere una licenza Standard o Pro a prezzo scontato fino al {salesEnd}.{P2}{P1 class=bottomhint} 🡇 Scegli una delle opzioni qui sotto per saperne di più 🡇 {P2}"
+  },
+  "newsMsg.license.standard": {
+    "message": "{P1} Grazie per aver supportato QuickFolders con una licenza Standard.{P2}{P1} Che la tua licenza sia scaduta o ancora attiva, puoi passare a Pro ora a un ottimo prezzo fino al {salesEnd}. L'aggiornamento dopo la scadenza ti garantisce un anno intero di utilizzo a partire dalla data di acquisto.{P2}{P1 class=bottomhint} 🡇 Scegli una delle opzioni qui sotto per saperne di più 🡇 {P2}"
+  },
+  "newsMsg.license.valid": {
+    "message": "{P1} Grazie per aver supportato QuickFolders tramite una licenza Pro — questo rende possibili tutte le nuove funzionalità, correzioni di bug e compatibilità a lungo termine.{P2}"
+  },
   "newsSection": {
-    "message": "{P1} L'ultima versione di $addonName$ è ora compatibile con Thunderbird v139 e ha iniziato il suo percorso verso un miglioramento dell'accessibilità per tastiere e lettori di schermo. {P2}{P1} Nella versione di manutenzione {boldStart}6.10.1{boldEnd} abbiamo anche aggiunto un miglior accesso tramite tastiera alla barra degli strumenti con i segnalibri e i relativi sottomenù, insieme a opzioni specifiche nella sezione di accessibilità nelle impostazioni avanzate. {P2}",
+    "message": "{P1}{boldStart} In arrivo nella prossima grande versione {boldEnd}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {ARelease}Scopri di più sul nuovo modello di rilascio{A2}.{U1} {L1}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{L2} {L1}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {AcompatCheck}Controllo compatibilità componenti aggiuntivi{A2}.{L2} {U2}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -537,9 +560,6 @@
   },
   "qf.checkbox.displaylabel": {
     "message": "Visualizza l'etichetta \"QuickFolders\" sulla barra degli strumenti"
-  },
-  "qf.checkbox.displaylabel.tooltip": {
-    "message": "Per modificare il testo di questa etichetta fare clic col pulsante dx del mouse"
   },
   "qf.checkbox.enableTransitions": {
     "message": "Abilita le transizioni dei CSS"
@@ -1376,6 +1396,7 @@
       }
     }
   },
+  "qf.premium.renew.hide": { "message": "Nascondi avviso di licenza fino al riavvio" },
   "qf.premium.renewLicense.tooltip": {
     "message": "La licenza è scaduta {1} giorni fa"
   },
@@ -1425,7 +1446,10 @@
     "message": "Chiudi automaticamente la casella di ricerca."
   },
   "qf.quickMove.escapeClears": {
-    "message": "Il tasto Esc svuota l'elenco dei messaggi."
+    "message": "Il tasto Escape rimuove tutti i messaggi dalla lista di spostamento."
+  },
+  "qf.quickMove.escapeClears.tip": {
+    "message": "Senza questa opzione, puoi usare Shift+Escape."
   },
   "qf.quickMove.excludeAccounts": {
     "message": "Seleziona gli account da escludere dai risultati della ricerca:"
@@ -1435,6 +1459,12 @@
   },
   "qf.quickMove.maxResults": {
     "message": "Numero massimo di risultati della ricerca"
+  },
+  "qf.quickMove.openInTab": {
+    "message": "Apri sempre la cartella in una scheda"
+  },
+  "qf.quickMove.openInTab.tip": {
+    "message": "Senza questa opzione, usa CTRL+Invio per forzare l'apertura in una nuova scheda."
   },
   "qf.quickMove.path.format": {
     "message": "Formato di visualizzazione:"
@@ -2000,9 +2030,7 @@
   "special-offer-upgrade-condition": {
     "message": "Quando si esegue l'aggiornamento dalla licenza Standard, si ottiene un anno intero di licenza a partire dalla data di acquisto, indipendentemente dalla data di scadenza della licenza precedente."
   },
-  "special-offer-expiry": {
-    "message": "30 marzo"
-  },
+  "special-offer-expiry": { "message": "8 luglio" },
   "special-offer-head": {
     "message": "Aiutaci a mantenere $addon$ compatibile",
     "placeholders": {
@@ -2107,7 +2135,7 @@
     "message": "Leggi qui (in inglese) l'elenco dettagliato delle modifiche:"
   },
   "whats-new-list": {
-    "message": "{P1}QuickFolders è ora compatibile con Thunderbird 139. D'ora in poi, mira a rimanere compatibile con il ciclo di rilascio mensile attuale.{P2}{L1}Migliorato lo scorrimento dell’albero delle cartelle di Thunderbird per raggiungere la cartella corrente. [issue 559]{L2}{L1}L’etichetta (Modalità Anteprima) viene ora sempre rimossa dalla barra degli strumenti di QuickFolders, tranne che nella scheda delle impostazioni. [issue 571]{L2}{L1}Rimosso (null) dietro la voce di menu della barra degli strumenti QuickFolders nel menu Visualizza di Thunderbird.{L2}"
+    "message": "{P1} QuickFolders è stato aggiornato per Thunderbird 141 e resta pienamente compatibile con il ciclo di rilascio mensile.{P2}{L1} Importante aggiornamento di compatibilità per Thunderbird 141.* {L2}{L1} Risolto un problema critico che ha rotto le schede delle cartelle e molte funzionalità chiave — causato da un cambiamento nel modo in cui i nomi delle cartelle sono accessibili internamente. [issue 595] {L2}{L1} quickMove e quickJump sono stati ripristinati dopo che Thunderbird ha modernizzato la sua interfaccia e sostituito elementi di ricerca obsoleti. [issue 596] {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

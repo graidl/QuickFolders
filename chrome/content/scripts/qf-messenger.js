@@ -1,3 +1,7 @@
+/*
+  globals
+    WL,
+*/
 var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
 var QuickFolders_ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
 var { MailServices } =
@@ -24,21 +28,24 @@ Services.scriptloader.loadSubScript("chrome://quickfolders/content/quickfolders-
 Services.scriptloader.loadSubScript("chrome://quickfolders/content/qf-scrollmenus.js", window, "UTF-8");
 
 var mylisteners = {};
-var toggleIcon, removeIcon;
+var toggleIcon, removeIcon, addCurrentFolderToQF;
 
+// eslint-disable-next-line no-unused-vars
 async function onLoad(activatedWhileWindowOpen) {
   window.QuickFolders.Util.logDebug(
     `============INJECT==========\nqf-messenger.js onLoad(${activatedWhileWindowOpen})`
   );
-  let layout = WL.injectCSS("chrome://quickfolders/content/quickfolders-layout.css");
-  let layout2 = WL.injectCSS("chrome://quickfolders/content/quickfolders-tools.css");
+  // eslint-disable-next-line no-unused-vars
+  let layout = WL.injectCSS("chrome://quickfolders/content/quickfolders-layout.css?v=2");
   // layout.setAttribute("title", "QuickFolderStyles");
+  // eslint-disable-next-line no-unused-vars
+  let layout2 = WL.injectCSS("chrome://quickfolders/content/quickfolders-tools.css");
+  WL.injectCSS("chrome://quickfolders/content/skin/quickfolders-quickMove.css");
 
   // version specific:
   WL.injectCSS("chrome://quickfolders-skins/content/qf-current.css");
 
-  let tb = WL.injectCSS("chrome://quickfolders/content/quickfolders-thunderbird.css");
-
+  WL.injectCSS("chrome://quickfolders/content/quickfolders-thunderbird.css");
   WL.injectCSS("chrome://quickfolders/content/skin/quickfolders-widgets.css");
   WL.injectCSS("chrome://quickfolders/content/quickfolders-filters.css");
   WL.injectCSS("chrome://quickfolders/content/quickfolders-mods.css");
@@ -108,6 +115,11 @@ async function onLoad(activatedWhileWindowOpen) {
               label="Debug"
               >
               <menupopup class="dbgMenu">
+
+                <menuitem id="QuickFolders-ToolbarPopup-dbga"
+                  label="QF News Message"
+                  class="menuitem-iconic"
+                  />
               
                 <menuitem id="QuickFolders-ToolbarPopup-dbg0"
                   label="Lift up Navigation bar"
@@ -173,6 +185,12 @@ async function onLoad(activatedWhileWindowOpen) {
               class="cmd menuitem-iconic"
               tagName="qfFindFolder"
               collapsed="true" hidden="true"
+              />
+            <menuitem id="QuickFolders-ToolbarPopup-hideRenew"
+              label="__MSG_qf.premium.renew.hide__"
+              class="cmd menuitem-iconic"
+              tagName="qfHideRenewal"
+              hidden="true"
               />
             <menuitem id="QuickFolders-ToolbarPopup-checkLicense"
               label="__MSG_qf.menuitem.quickfolders.checkLicense__"
@@ -314,13 +332,6 @@ async function onLoad(activatedWhileWindowOpen) {
           context="QuickFolders-quickMoveMenu"
           tabindex="0"
           />
-        <search-textbox id="QuickFolders-FindFolder" 
-          class="searchBox input-sizer"
-          type="search"
-          collapsed="true" hidden="true"
-          placeholder="__MSG_quickfolders.findFolder.placeHolder__"
-          tabindex="0"
-          />
         <toolbarbutton id="QuickFolders-FindFolder-Help"
           class="popupButton"
           label=""
@@ -359,6 +370,94 @@ async function onLoad(activatedWhileWindowOpen) {
       myToolbar.setAttribute("brighttext", true);
     }
 
+    // [issue 596] add quickMove search box
+    // const _targetMarkup = `<input
+    //   id="QuickFolders-FindFolder"
+    //   class="searchBox input-sizer"
+    //   type="search"
+    //   collapsed="true"
+    //   hidden="true"
+    //   placeholder="__MSG_quickfolders.findFolder.placeHolder__"
+    //   tabindex="0"
+    // />`;
+
+    // Create HTML namespaces
+    const htmlNS = "http://www.w3.org/1999/xhtml";
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    // Create wrapper
+    const wrapper = document.createElementNS(htmlNS, "span");
+    wrapper.id = "QuickFolders-FindFolder-wrapper";
+    // quickfix 2 styles that will be wrong due to cached styles
+    // (everything will look much better after Tb restarts)
+    wrapper.style.display = "inline-flex";
+    wrapper.style.alignItems = "center";
+
+    // Create SVG magnifier icon
+    const icon = document.createElementNS(svgNS, "svg");
+    icon.id = "QuickFolders-FindFolder-icon";
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("width", "16");
+    icon.setAttribute("height", "16");
+    icon.setAttribute("fill", "currentColor"); // will follow text color
+    icon.setAttribute("hidden", "true");
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute(
+      "d",
+      "M10 2a8 8 0 105.293 14.707l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"
+    );
+    icon.appendChild(path);
+
+    // Create clear button
+    const clearBtn = document.createElement("button");
+    clearBtn.id = "QuickFolders-FindFolder-clear";
+    clearBtn.className = "clear-button";
+    clearBtn.type = "button";
+    clearBtn.hidden = true;
+    clearBtn.textContent = "✕";
+
+    const findBox = document.createElementNS(htmlNS, "input");
+    findBox.id = "QuickFolders-FindFolder";
+    findBox.type = "search";
+    findBox.style.display = "none";
+    findBox.placeholder = QF.Util.getBundleString("quickfolders.findFolder.placeHolder");
+    findBox.classList.add("searchBox", "input-sizer");
+    findBox.tabIndex = 0;
+
+    // Assemble wrapper
+    wrapper.appendChild(icon);
+    wrapper.appendChild(findBox);
+    wrapper.appendChild(clearBtn);
+
+    // Update clear button visibility based on input content
+    function updateClearVisibility() {
+      clearBtn.hidden = (!findBox.value || findBox.value.length === 0);
+    }
+
+    findBox.addEventListener("input", () => {
+      // only visible with contents
+      clearBtn.hidden = !findBox.value;
+    });
+    clearBtn.addEventListener("click", (e) => {
+      e.preventDefault(); // Prevent default button behavior
+      e.stopPropagation(); // Prevent event from bubbling
+      findBox.value = ""; // Clear the input
+      // new Event throws in this context?
+      // findBox.dispatchEvent(new Event("input")); 
+      findBox.focus(); // Keep focus in the input
+      updateClearVisibility();
+    });
+
+    const panel = document.getElementById("QuickFolders-oneButtonPanel");
+    if (panel) {
+      const refNode = document.getElementById("QuickFolders-FindFolder-Help");
+      if (refNode) {
+        panel.insertBefore(wrapper, refNode);
+      } else {
+        panel.appendChild(wrapper);
+      }
+    }
+
     // toolbar event handlers
     myToolbar.querySelector("#QuickFolders-title-label").addEventListener("command", (e) => {
       QF.Interface.clickTitleLabel(e.target);
@@ -368,7 +467,7 @@ async function onLoad(activatedWhileWindowOpen) {
 
     const mainMenuHandlers = {
       // A. popupset#QuickFolders-QuickMovePopupSet
-      "QuickFolders-quickMove-suspend": () => QF.quickMove.toggleSuspendMove(e.target),
+      "QuickFolders-quickMove-suspend": (event) => QF.quickMove.toggleSuspendMove(event.target),
       "QuickFolders-quickMove-cancel": () => QF.quickMove.cancel(),
       "QuickFolders-quickMove-showSearch": () => QF.quickMove.showSearch(),
       "QuickFolders-quickMove-hideSearch": () => QF.quickMove.hideSearch(),
@@ -380,6 +479,16 @@ async function onLoad(activatedWhileWindowOpen) {
       // C. popupset#QuickFolders-MainPopupSet
       // C1. menupopup#QuickFolders-ToolbarPopup
       // C1x: menupopup#dbgMenu
+      "QuickFolders-ToolbarPopup-dbga": () => {
+        QF.Util.notifyTools.notifyBackground({
+          func: "showNewsMessage",
+          // msgIds: "newsMsgEsr140",
+          mode: "news",
+          // msg:  "This is a test message for QuickFolders ESR 140.",
+          addonfeatures: "RefFeature",
+          features: ["ok", "licensing", "featurecomp"],
+        });
+      },
       "QuickFolders-ToolbarPopup-dbg0": () =>
         QF.Interface.liftNavigationbar(
           window.gTabmail.currentTabInfo.chromeBrowser.contentDocument
@@ -401,6 +510,10 @@ async function onLoad(activatedWhileWindowOpen) {
 
       // main popup items:
       "QuickFolders-ToolbarPopup-find": () => QF.Interface.findFolder(true, "quickJump"),
+      "QuickFolders-ToolbarPopup-hideRenew": () => {
+        QF.Interface.hideRenewLabel = true;
+        QF.Interface.updateQuickFoldersLabel();
+      },
       "QuickFolders-ToolbarPopup-checkLicense": () => QF.Interface.viewLicense(),
       "QuickFolders-ToolbarPopup-options": () => QF.Interface.viewOptions(-1),
       "QuickFolders-ToolbarPopup-splash": () => QF.Interface.viewSplash(),
@@ -444,7 +557,9 @@ async function onLoad(activatedWhileWindowOpen) {
 
     for (const [id, handler] of Object.entries({ ...mainMenuHandlers, ...oneButtonHandlers })) {
       const element = document.getElementById(id);
-      if (!element) continue;
+      if (!element) {
+        continue;
+      }
       const eventType = eventExceptions[id] || "command"; // Default to "command"
       element.addEventListener(eventType, (e) => {
         e.stopPropagation(); // Prevent bubbling
@@ -477,7 +592,9 @@ async function onLoad(activatedWhileWindowOpen) {
     const qfCatBox = document.getElementById("QuickFolders-Category-Box");
     qfCatBox.addEventListener("dragenter", dragEnterHandler);
     qfCatBox.addEventListener("command", (e) => {
-      if (e.target != qfCatBox) return; // event bubbled!
+      if (e.target != qfCatBox) {
+        return;
+      } // event bubbled!
       QF.Interface.selectCategory(e.target.value, false, e.target, e);
     });
 
@@ -624,6 +741,7 @@ async function onLoad(activatedWhileWindowOpen) {
   window.QuickFolders.initDelayed(WL); // should call updateMainWindow!
 }
 
+// eslint-disable-next-line no-unused-vars
 function onUnload(isAddOnShutDown) {
   let isError = false;
   // Disable the global notify notifications from background.
