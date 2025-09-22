@@ -424,6 +424,12 @@
       }
     }
   },
+  "newsSection.intro": {
+    "message": "{P1}Nous continuons à suivre le cycle de publication mensuel de Thunderbird afin d’assurer la compatibilité et la stabilité. Comme toujours, ce travail est entièrement financé par la vente de licences.{P2}"
+  },
+  "newsSection.important": {
+    "message": "{P1}{boldStart}Important :{boldEnd} Thunderbird poursuit son cycle de publication mensuel. {P2}{P1} Certains utilisateurs ont peut-être vu un faux avertissement d’incompatibilité après la mise à jour vers Thunderbird v142. Cela était dû aux informations de compatibilité mises en cache dans Thunderbird, qui ne se rafraîchissent pas toujours correctement. La version précédente de QuickFolders était déjà entièrement compatible avec la 142. J’ai signalé ce problème à Thunderbird afin de le corriger : [Bugzilla 1986027]{P2}{P1} Soyez rassurés, QuickFolders prend pleinement en charge les canaux mensuels et ESR (140.*), et vous pouvez continuer à travailler sans interruption. {P2}"
+  },
   "newsSection.license": {
     "message": "Étant donné que tout le travail sur QuickFolders et le support gratuit sont financés exclusivement par les ventes de licences, veuillez envisager d'acheter une licence ou de renouveler la vôtre."
   },
@@ -2097,7 +2103,7 @@
     "message": "traductions fournies par Google"
   },
   "update.tooltip": {
-    "message": "Cliquez ici une fois pour lire les nouveautés de $addonName$.",
+    "message": "Cliquez ici pour lire les nouveautés de $addonName$. Cela supprimera également le badge Actualités 🟠",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -2124,7 +2130,7 @@
     "message": "Lisez le journal des modifications détaillé ici (en anglais uniquement):"
   },
   "whats-new-list": {
-    "message": "{P1} QuickFolders a été mis à jour pour Thunderbird 141 et reste pleinement compatible avec le cycle mensuel de mises à jour.{P2}{L1} Mise à jour majeure de compatibilité pour Thunderbird 141.* {L2}{L1} Correction d’un bug critique qui cassait les onglets de dossiers et de nombreuses fonctionnalités clés — dû à un changement dans la manière d’accéder aux noms des dossiers en interne. [issue 595] {L2}{L1} quickMove et quickJump ont été restaurés après que Thunderbird a modernisé son interface et remplacé d’anciens éléments de recherche. [issue 596] {L2}"
+    "message": "{P1} QuickFolders a été mis à jour pour Thunderbird 143 et reste entièrement compatible avec le cycle de publication mensuel actuel.{P2}{L1} Rendu compatible avec Thunderbird 143.* {L2}{L1} Icônes de menu manquantes/cassées corrigées dans tous les menus contextuels de Thunderbird 143 [issue 602] {L2}{L1} Impact de l’« Indicateur de nouveautés » minimisé — maintenant affiché comme une icône de badge 🟠 [issue 607] {L2}{L1} Parfois, la barre de dossier en cours ne s’affichait pas dans l’onglet principal à 3 volets (premier) [issue 608] {L2}{L1} Les icônes des boutons de la barre d’outils ne se mettaient pas toujours à jour immédiatement lors du changement de thème [issue 611] {L2}{L1} La barre d’outils QuickFolders est désormais correctement affichée au démarrage dans Thunderbird 143, avec le bouton de bascule fonctionnel [issue 609] {L2}{L1} Les boutons de navigation de dossiers peuvent maintenant être supprimés indépendamment des boutons de navigation de messages — ils étaient auparavant liés à tort [issue 610] {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

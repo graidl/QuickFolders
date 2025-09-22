@@ -143,6 +143,12 @@
       }
     }
   },
+  "newsSection.intro": {
+    "message": "{P1}Naďalej sledujeme mesačný cyklus vydávania Thunderbirdu, aby sme zabezpečili kompatibilitu a stabilitu. Ako vždy, táto práca je úplne financovaná predajom licencií.{P2}"
+  },
+  "newsSection.important": {
+    "message": "{P1}{boldStart}Dôležité:{boldEnd} Thunderbird pokračuje v mesačnom cykle vydávania. {P2}{P1} Niektorí používatelia mohli po aktualizácii na verziu 142 vidieť nesprávne varovanie o nekompatibilite. Spôsobilo to uložené informácie o kompatibilite v Thunderbirde, ktoré sa niekedy neaktualizujú správne. Predchádzajúca verzia QuickFolders bola už plne kompatibilná s 142. Podal som chybu na Thunderbird, aby sa to opravilo: [Bugzilla 1986027]{P2}{P1} Buďte si istí, QuickFolders plne podporuje oba kanály, mesačný aj ESR (140.*), a môžete pokračovať v práci bez prerušenia.{P2}"
+  },
   "newsSection.license": {
     "message": "Keďže všetka práca na QuickFolders a bezplatná podpora sú financované výhradne z predaja licencií, zvážte prosím zakúpenie licencie alebo obnovenie vašej aktuálnej."
   },
@@ -263,7 +269,7 @@
     }
   },
   "update.tooltip": {
-    "message": "Kliknite sem raz a prečítajte si, čo je nové v $addonName$.",
+    "message": "Kliknite sem a prečítajte si, čo je nové v $addonName$. Týmto sa tiež odstráni odznak Novinky 🟠",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -281,6 +287,6 @@
     "message": "Prečítajte si podrobný zoznam zmien tu (iba v angličtine):"
   },
   "whats-new-list": {
-    "message": "{P1} QuickFolders bol aktualizovaný pre Thunderbird 141 a zostáva plne kompatibilný s mesačným cyklom vydaní.{P2}{L1} Významná aktualizácia kompatibility pre Thunderbird 141.* {L2}{L1} Opravený kritický problém, ktorý rozbil záložky priečinkov a mnohé hlavné funkcie — kvôli zmene spôsobu interného prístupu k názvom priečinkov. [issue 595] {L2}{L1} quickMove a quickJump boli obnovené po tom, ako Thunderbird modernizoval používateľské rozhranie a nahradil staré vyhľadávacie prvky. [issue 596] {L2}"
+    "message": "{P1} QuickFolders bol aktualizovaný pre Thunderbird 143 a zostáva plne kompatibilný s aktuálnym mesačným cyklom vydaní.{P2}{L1} Spravená kompatibilita s Thunderbirdom 143.* {L2}{L1} Opravené chýbajúce/poškodené ikony menu vo všetkých kontextových ponukách Thunderbirdu 143 [issue 602] {L2}{L1} Minimalizovaný vplyv „Novinkovej vlajky“ — teraz sa zobrazuje ako ikona odznaku 🟠 [issue 607] {L2}{L1} Niekedy sa panel aktuálneho priečinka nezobrazil na hlavnej karte s 3 panelmi (prvej) [issue 608] {L2}{L1} Ikony tlačidiel na paneli nástrojov sa niekedy neaktualizovali okamžite pri zmene tém [issue 611] {L2}{L1} Panel nástrojov QuickFolders sa teraz správne zobrazuje pri štarte v Thunderbirde 143, prepínacie tlačidlo funguje [issue 609] {L2}{L1} Tlačidlá navigácie priečinkov je teraz možné odstrániť nezávisle od tlačidiel navigácie správ — predtým boli nesprávne prepojené [issue 610] {L2}"
   }
 }

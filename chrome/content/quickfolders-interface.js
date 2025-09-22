@@ -415,6 +415,7 @@ QuickFolders.Interface = {
       menuchildren.forEach(el => button.removeChild(el))
 
 			button.appendChild(menupopup);
+			QuickFolders.Interface.patchMenuIcons(menupopup);
 
 			if (!isDrag) {
 				// remove last popup menu (if button is reused and not created from fresh!)
@@ -1086,9 +1087,12 @@ QuickFolders.Interface = {
 		util.logDebugOptional("interface.currentFolderBar", "updateNavigationBar() - " + window.location, doc3pane);
 		try {
       // hide current folder bar if no folder => search results!
-      if (!doc3pane.defaultView.tabOrWindow.folder) {
-        return false;
-      }
+			let win = doc3pane?.defaultView;
+			let folder = win?.tabOrWindow?.folder;
+			if (!folder) {
+				// hide current folder bar if no folder => search results!
+				return false;
+			}
 
       let tabMode = tabInfo
         ? QuickFolders.Util.getTabMode(tabInfo)
@@ -1259,12 +1263,8 @@ QuickFolders.Interface = {
         util.logDebugOptional(
           "interface",
           "Current Folder Bar - Collapsing optional Navigation Elements:\n" +
-            "hideMsgNavigation=" +
-            hideMsgNavigation +
-            "\n" +
-            "hideFolderNavigation=" +
-            hideFolderNavigation +
-            "\n"
+            `hideMsgNavigation=${hideMsgNavigation}\n` +
+            `hideFolderNavigation=${hideFolderNavigation}\n`
         );
 
         for (let n = 0; n < toolbar2.children.length; n++) {
@@ -1274,7 +1274,7 @@ QuickFolders.Interface = {
 						QuickFolders.Interface.showElement(node, !hideMsgNavigation);
           } else if (node.id && node.id.startsWith("QuickFolders-Navigate")) {
             // hide QuickFolders-NavigateUp, QuickFolders-NavigateLeft, QuickFolders-NavigateRight
-						QuickFolders.Interface.showElement(node, !hideMsgNavigation);
+						QuickFolders.Interface.showElement(node, !hideFolderNavigation);
           }
         }
         const skippy = doc3pane.getElementById("quickFoldersSkipFolder");
@@ -1349,7 +1349,11 @@ QuickFolders.Interface = {
 		// let messagePane = document3pane.querySelector("#messagePane");
 		
 		// in "Vertical View" layout, we should inject the toolbar as first element of the threadPane instead:
-		this.updateNavigationBar(contentDoc, tabOrWindow ? tabOrWindow.tabNode : null);
+		try {
+			this.updateNavigationBar(contentDoc, tabOrWindow ? tabOrWindow.tabNode : null);
+		} catch(ex) {
+			console.warn("liftNavigationBar - updateNavigationBar() failed:", ex);
+		}
 		// let isSingleMsgWindow = false;
 		// try {
 		//   isSingleMsgWindow = (window.location.href.endsWith("messageWindow.xhtml"));
@@ -2442,7 +2446,11 @@ QuickFolders.Interface = {
 		} else {
 			makeVisible = toggleOptions.toggle ? !isVisible : isVisible;
 		}
-		toolbar.setAttribute("collapsed", !makeVisible);
+		if (makeVisible) {
+			toolbar.removeAttribute("collapsed"); // [issue 609]
+		} else {
+			toolbar.setAttribute("collapsed", true);
+		}
 		if (toggleOptions.button) {
       const theButton = toggleOptions.button.querySelector("button");
       theButton.classList.add("check-button");
@@ -4148,7 +4156,7 @@ QuickFolders.Interface = {
 	//   folder = related folder
 	//   button = parent button
 	//   menupopup = top level menu, passed in for "direct commands" such as mark folder read
-	appendMailFolderCommands: function appendMailFolderCommands(MailCommands, folder, isRootMenu, button, menupopup) {
+	appendMailFolderCommands: function (MailCommands, folder, isRootMenu, button, menupopup) {
 		const util = QuickFolders.Util,
 		      prefs = QuickFolders.Preferences,
 					QI = QuickFolders.Interface,
@@ -4757,6 +4765,40 @@ QuickFolders.Interface = {
     return menuitem;
   } ,
 
+	// inside QuickFolders.Interface
+	patchMenuIcons: function(menupopup) {
+		const emptyIcon = `data:image/svg+xml;base64,${btoa(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"></svg>'
+		)}`;
+
+		const applyImage = (item) => {
+			const listImg = window.getComputedStyle(item).getPropertyValue("list-style-image");
+			if (listImg && listImg !== "none") {
+				const match = listImg.match(/^url\(["']?(.*?)["']?\)$/);
+				if (match && match.length > 1) {
+					item.setAttribute("image", match[1]);
+				}
+			} else if (item.classList.contains("menu-iconic")) {
+				// preserve layout with empty SVG
+				item.setAttribute("image", emptyIcon);
+			}
+		};
+
+		menupopup.querySelectorAll("menuitem").forEach(applyImage);
+		menupopup.querySelectorAll("menu").forEach(applyImage);
+	},
+
+	attachPopupListener: function(menupopup) {
+		if (!menupopup) { return; }
+
+		menupopup.addEventListener("popupshowing", (_e) => {
+			QuickFolders.Interface.patchMenuIcons(menupopup);
+
+			// recursively attach to any nested menupopups
+			menupopup.querySelectorAll("menupopup").forEach((mp) => QuickFolders.Interface.attachPopupListener(mp));
+		});
+	},
+
 	// noCommands suppress all command menu items + submenus
 	addPopupSet: function (popupSetInfo) {
     let folder = popupSetInfo.folder,
@@ -4990,10 +5032,20 @@ QuickFolders.Interface = {
       console.log(`%cComplete FUNCTION addPopupSet(${pId}) took: %c${time}%c\n===============`, popupSetInfo,
                   "background: blue; color:yellow;", ""); 
     } 
+		
+		try {
+			const tbVer = QuickFolders.Util.ApplicationVersion;
+      if (QuickFolders.Util.versionGreaterOrEqual(tbVer, "143")) {
+				QuickFolders.Util.logDebugOptional("popupmenus", "addPopupSet()\nPatching icons...");
+        QuickFolders.Interface.attachPopupListener(menupopup);
+      }
+    } catch (ex) {
+      QuickFolders.Util.logException("Patching icons for Tb 143 failed:", ex);
+    }
 	} ,
 
 	// append a button with mail folder commands (onclick)
-	showCurrentFolderMailContextMenu: function showCurrentFolderMailContextMenu(button) {
+	showCurrentFolderMailContextMenu: function (button) {
 		let menupopup = this.createIconicElement("menupopup", "*", button.ownerDocument),
         util = QuickFolders.Util,
 				QI = QuickFolders.Interface,
@@ -5148,7 +5200,19 @@ QuickFolders.Interface = {
 		let el = doc.createXULElement(tagName);
 		el.setAttribute("xmlns", "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 		if (!cl) {
-			cl = "mailCmd menuitem-iconic";
+			let iconicType = ""
+			switch(tagName) {
+				case "menuitem":
+					iconicType = "menuitem-iconic";
+					break;
+				case "menu":
+					iconicType = "menu-iconic";
+					break;
+				case "menupopup":
+					iconicType = "";
+					break;
+			}
+			cl = `mailCmd ${iconicType}`.trim();
 		}
 		if (cl != "*") {
 			el.className = cl;
@@ -6183,6 +6247,7 @@ QuickFolders.Interface = {
           searchbutton.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
           searchbutton.dispatchEvent(new KeyboardEvent("keyup", { key: "ArrowDown" }));
           menupopup.childNodes[0].focus();
+					QuickFolders.Interface.patchMenuIcons(menupopup);
         }
         return;
       }
@@ -7861,7 +7926,7 @@ QuickFolders.Interface = {
    *                           "singleMailTab" - a single message (conversation) tab
    *                           "messageWindow" - a single mail window
    **/
-	displayNavigationToolbar: function(optionsOrEvent) {
+	displayNavigationToolbar: async function(optionsOrEvent) {
     const util = QuickFolders.Util;
     try {
       let win, 
@@ -7929,6 +7994,9 @@ QuickFolders.Interface = {
 			} else {
 				doc = optionsOrEvent.doc;
 			}
+
+			let contentWin = doc.defaultView; //  associated chromeWindow
+
       
       util.logDebugOptional("interface.currentFolderBar", "win=" + win.document.URL + "\ndocument=" + doc ? doc.URL : "n/a");
       if (!doc) {
@@ -7939,30 +8007,51 @@ QuickFolders.Interface = {
         return;
       }
 			// hide current folder bar if no folder => search results!
-			if (!doc.defaultView.tabOrWindow.folder) {
+			if (!contentWin.tabOrWindow.folder) {
         isVisible = false; // search results cannot use this
       }
 
 			let toolbarId = "QuickFolders-PreviewToolbarPanel"; // (selector=="messageWindow") ? "QuickFolders-PreviewToolbarPanel-Single" : 
       let currentFolderBar = doc.getElementById(toolbarId);
-      if (currentFolderBar) {
-        util.logDebugOptional("interface.currentFolderBar", 
-            "|===========================================================|" + "\n" 
-          + "| currentFolderBar.style.display = " + currentFolderBar.style.display  + "\n" 
-          + "|===========================================================|" + "\n" 
-          + "visible = " + isVisible);
-        if (["","singleMailTab","messageWindow"].includes(selector)) {          
-          currentFolderBar.collapsed = !isVisible;
-          currentFolderBar.style.display = isVisible ? "flex" : "none";
-          util.logDebugOptional("interface.currentFolderBar", "Effected display of current folder bar =" + currentFolderBar.style.display);
+
+			if (optionsOrEvent.display && !currentFolderBar) {
+        if (contentWin.QuickFolders_injectCurrentFolderBar) {
+          try {
+            currentFolderBar = await contentWin.QuickFolders_injectCurrentFolderBar(true, true); // activatedWhileWindowOpen=true, manual=true
+            util.logDebugOptional(
+              "interface.currentFolderBar",
+              "Re-injection attempted successfully."
+            );
+          } catch (ex) {
+            util.logException("displayNavigationToolbar reinject attempt failed", ex);
+          }
         }
       }
-      else {
-        util.logDebugOptional("interface.currentFolderBar", 
-            "|====================================================|" + "\n" 
-          + "|  currentFolderBar element could not be retrieved"     + "\n" 
-          + "|====================================================|" + "\n");
-      }
+
+			if (currentFolderBar) {
+				util.logDebugOptional(
+          "interface.currentFolderBar",
+          "|===========================================================|\n" +
+            `| currentFolderBar.style.display = ${currentFolderBar.style.display}\n` +
+            "|===========================================================|" +
+            `\nvisible = ${isVisible}`
+        );
+				if (["", "singleMailTab", "messageWindow"].includes(selector)) {
+					currentFolderBar.collapsed = !isVisible;
+					currentFolderBar.style.display = isVisible ? "flex" : "none";
+					util.logDebugOptional(
+						"interface.currentFolderBar",
+						"Effected display of current folder bar =" + currentFolderBar.style.display
+					);
+				}
+			} else {
+				util.logDebugOptional(
+					"interface.currentFolderBar",
+					"|====================================================|\n" +
+						"|  currentFolderBar element could not be retrieved\n" +
+						"|====================================================|\n"
+				);
+			}
     }
     catch(ex) {
       util.logException("displayNavigationToolbar(" + optionsOrEvent + ")", ex);
@@ -8144,7 +8233,7 @@ QuickFolders.Interface = {
 		await QuickFolders.FilterWorker.toggle_FilterMode(active);
 	} ,
 
-	moveFolders: function moveFolders(fromFolders, isCopy, targetFolder) {
+	moveFolders: function (fromFolders, isCopy, targetFolder) {
 		// [Bug 26517] support multiple folder moves - added "count" and transmitting URIs
 		const util = QuickFolders.Util;
     let arrCount = fromFolders.length;
@@ -8535,28 +8624,30 @@ QuickFolders.Interface = {
     ul.appendChild(l1);
     
     let l2 = document.createElement("li");
-    let txt = util.getBundleString("quickMove.help.l2a");
-    l2.insertAdjacentHTML("beforeend", txt.replace("{1}","<code>/</code>")); 
+    let txt = util.getBundleString("quickMove.help.l2a").replaceAll("{1}", "<code>/</code>");
+    //l2.insertAdjacentHTML("beforeend", txt); 
+		util.insertHtmlSafely(l2, txt);
     
     l2.appendChild(document.createElement("br"));
     l2.appendChild(document.createTextNode(util.getBundleString("quickMove.help.l2b")));
     ul.appendChild(l2);
     
     let l3 = document.createElement("li");
-    txt = util.getBundleString("quickMove.help.l3a");
-    l3.insertAdjacentHTML("beforeend", txt.replace("{1}","<code>&gt;</code>"));
+    txt = util.getBundleString("quickMove.help.l3a").replaceAll("{1}", "<code>&gt;</code>");
+    // l3.insertAdjacentHTML("beforeend", txt);
+		util.insertHtmlSafely(l3, txt);
     l3.appendChild(document.createElement("br"));
     l3.appendChild(document.createTextNode(util.getBundleString("quickMove.help.l3b")));
     ul.appendChild(l3);
     
     let l4 = document.createElement("li");
-    txt = util.getBundleString("quickMove.help.l4a");
-    l4.insertAdjacentHTML("beforeend", txt.replace("{1}","<code>=</code>"));
+    txt = util.getBundleString("quickMove.help.l4a").replaceAll("{1}", "<code>=</code>");
+		util.insertHtmlSafely(l4, txt);
+    // l4.insertAdjacentHTML("beforeend", txt.replace("{1}","<code>=</code>"));
     ul.appendChild(l4);
 
     box.appendChild(ul);
     
-    // 
     let h2 = document.createElement("h3");
     h2.textContent = util.getBundleString("quickMove.help.head.advanced");
     box.appendChild(h2);
@@ -8917,23 +9008,54 @@ QuickFolders.Interface = {
 
   patchToolbarTheme: function(event, toolbarObj) {
     const eventType = event?.type;
+		const THEME_DELAY = 500;
     if (!eventType) {return false;}
-		QuickFolders.Util.logDebugOptional("interface",`patchToolbarTheme(${eventType})`, toolbarObj, event);
+		let tabIndex = null;
+		const docTitle = toolbarObj.doc?.title || toolbarObj.doc?.documentURI || "unknown doc";
+		const tabmail = toolbarObj?.win?.document.getElementById("tabmail");
+		if (tabmail) {
+			tabIndex = Array.from(tabmail.tabInfo).findIndex(
+        (t) => t.chromeWindow === toolbarObj.win
+      );
+		}
 
+		QuickFolders.Util.logDebugOptional(
+      "interface",
+      `patchToolbarTheme(${eventType}) for tab ${tabIndex} - ${docTitle}`,
+      toolbarObj,
+      event
+    );
     switch (eventType) {
+			case "lightweightthemechange": // new experimental
       case "activate":
       case "windowlwthemeupdate":
-      case "toolbarvisibilitychange": { // this.inferFromText(event.type, event.visible);
+      case "toolbarvisibilitychange": {
+        // this.inferFromText(event.type, event.visible);
         const toolbar = toolbarObj.doc.getElementById(toolbarObj.toolbarId);
         if (!toolbar) {
-          QuickFolders.Util.logDebug(`patchToolbarTheme(${eventType})\nDid not find toolbar ${toolbarObj.toolbarId}`);
+          QuickFolders.Util.logDebug(
+            `patchToolbarTheme(${eventType})\nDid not find toolbar ${toolbarObj.toolbarId}`
+          );
           return false;
         }
-        if (toolbarObj.win.matchMedia && toolbarObj.win.matchMedia('(prefers-color-scheme: dark)').matches) {
-          toolbar.setAttribute("brighttext",true);
-        } else {
-          toolbar.removeAttribute("brighttext");
+        if (!toolbarObj.win.matchMedia) {
+          return false;
         }
+
+        // Slight delay to let matchMedia reflect the current theme
+        setTimeout(() => {
+          const isDarkMode = toolbarObj.win.matchMedia("(prefers-color-scheme: dark)").matches;
+          QuickFolders.Util.logDebugOptional(
+            "interface",
+            `patching toolbar ${toolbar.id} to ${isDarkMode ? "dark" : "bright"} mode.\n`
+          );
+          if (isDarkMode) {
+            toolbar.setAttribute("brighttext", true);
+          } else {
+            toolbar.removeAttribute("brighttext");
+          }
+        }, THEME_DELAY);
+
       } break;
       default:
         return false;

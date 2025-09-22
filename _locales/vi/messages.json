@@ -365,6 +365,12 @@
       }
     }
   },
+  "newsSection.intro": {
+    "message": "{P1}Chúng tôi tiếp tục theo dõi chu kỳ phát hành hàng tháng của Thunderbird để đảm bảo tính tương thích và ổn định. Như mọi khi, công việc này hoàn toàn được tài trợ bởi doanh số bán giấy phép.{P2}"
+  },
+  "newsSection.important": {
+    "message": "{P1}{boldStart}Quan trọng:{boldEnd} Thunderbird tiếp tục chu kỳ phát hành hàng tháng. {P2}{P1} Một số người dùng có thể đã thấy cảnh báo không tương thích giả sau khi nâng cấp lên Thunderbird v142. Điều này do thông tin tương thích được lưu trong bộ nhớ đệm của Thunderbird, đôi khi không được làm mới đúng cách. Phiên bản QuickFolders trước đó đã hoàn toàn tương thích với 142. Tôi đã báo lỗi này với Thunderbird để họ khắc phục: [Bugzilla 1986027]{P2}{P1} Hãy yên tâm rằng QuickFolders hoàn toàn hỗ trợ cả kênh hàng tháng và ESR (140.*), và bạn có thể tiếp tục làm việc mà không bị gián đoạn. {P2}"
+  },
   "newsSection.license": {
     "message": "Vì tất cả công việc trên QuickFolders và hỗ trợ miễn phí đều được tài trợ hoàn toàn từ việc bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép hiện tại của bạn."
   },
@@ -1731,7 +1737,7 @@
     "message": "bản dịch do google cung cấp"
   },
   "update.tooltip": {
-    "message": "Nhấp vào đây một lần để đọc có gì mới trong $addonName$.",
+    "message": "Nhấp vào đây để đọc những điểm mới trong $addonName$. Thao tác này cũng sẽ xóa huy hiệu Tin tức 🟠",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -1755,7 +1761,7 @@
     "message": "Đọc nhật ký thay đổi chi tiết tại đây (chỉ bằng tiếng Anh):"
   },
   "whats-new-list": {
-    "message": "{P1} QuickFolders đã được cập nhật cho Thunderbird 141 và vẫn hoàn toàn tương thích với chu kỳ phát hành hàng tháng.{P2}{L1} Cập nhật khả năng tương thích lớn cho Thunderbird 141.* {L2}{L1} Đã sửa lỗi nghiêm trọng làm hỏng các tab thư mục và nhiều tính năng chính — do Thunderbird thay đổi cách truy cập tên thư mục nội bộ. [issue 595] {L2}{L1} Đã khôi phục quickMove và quickJump sau khi Thunderbird hiện đại hóa giao diện và thay thế các thành phần tìm kiếm cũ. [issue 596] {L2}"
+    "message": "{P1} QuickFolders đã được cập nhật cho Thunderbird 143 và vẫn hoàn toàn tương thích với chu kỳ phát hành hàng tháng hiện tại.{P2}{L1} Đã làm tương thích với Thunderbird 143.* {L2}{L1} Sửa các biểu tượng menu bị thiếu/hỏng trong tất cả menu bật lên của Thunderbird 143 [issue 602] {L2}{L1} Giảm thiểu tác động của \"Cờ tin tức\" — giờ được hiển thị dưới dạng biểu tượng huy hiệu 🟠 [issue 607] {L2}{L1} Thỉnh thoảng, thanh thư mục hiện tại không được hiển thị trên tab chính 3 khung (đầu tiên) [issue 608] {L2}{L1} Biểu tượng nút thanh công cụ đôi khi không cập nhật ngay khi thay đổi chủ đề [issue 611] {L2}{L1} Thanh công cụ QuickFolders giờ được hiển thị chính xác khi khởi động Thunderbird 143, nút chuyển đổi hoạt động [issue 609] {L2}{L1} Các nút điều hướng thư mục giờ có thể được xóa độc lập với các nút điều hướng thư — trước đây bị liên kết sai với cài đặt điều hướng thư [issue 610] {L2}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
