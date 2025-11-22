@@ -252,7 +252,7 @@ END LICENSE BLOCK */
     ## [issue 598] QuickFolders toolbar not showing in new tab due 
     ##             to mailTabs.query not ready
 
-  6.13 QuickFolders Pro - WIP
+  6.13 QuickFolders Pro - 19/09/2025
     ## Make compatible with Thunderbird 143.
     ## [issue 602] Thunderbird 143: menu icons of all popup menus missing / broken
     ## [issue 609] Thunderbird 143: QuickFolders toolbar not displayed on startup, toggle button not working 
@@ -261,6 +261,21 @@ END LICENSE BLOCK */
     ## [issue 608] Intermittently, current folder bar is not displayed on main 3pane (1st) tab
     ## [issue 610] Bug: folder navigation buttons cannot be removed independently of Message Navigation buttons
     ## [issue 611] Toolbar button icons sometimes don’t update immediately when changing themes
+
+  6.13.1 QuickFolders Pro - 19/10/2025
+    ## Made compatible with Thunderbird 145
+    ## [issue 602] More icon compatibility fixes
+    ## [issue 617] Added Norwegian Locale
+
+  6.13.2 QuickFolders Pro - WIP
+    ## Made compatible with Thunderbird 146
+    ## [issue 623] Update of folder search text - cursor at wrong position
+    ## [issue 620] Fixed: Recent folders button missing on Current Folder Toolbar
+    ## fixed "rectangle" icons in current folder popups
+    ## fixed > chevron positions on all popup menus
+    ## fixed icons in mail commands popups
+    ## [issue 621] less debug logs polluting error console mostly related to 'loadDictionary'
+    ## [issue 624] Remove duplicate 🔎 and ✕ icons in quickMove search - Tb Release (142+)
 
   
 	TO DO next
@@ -483,7 +498,8 @@ var QuickFolders = {
       let findFolderBox = QI.FindFolderBox; // #QuickFolders-FindFolder
       if (findFolderBox) {
         // note, keypress events are hanler by QuickFolders.Interface.findFolderKeyDown
-        findFolderBox.addEventListener("input", function (event) {
+        findFolderBox.addEventListener("input", async (event) => {
+          const el = event.target;
           if (event && !event.data) {
             switch (event?.inputType) {
               case "deleteContentBackward": // [BACKSPACE] fallthrough
@@ -497,7 +513,10 @@ var QuickFolders = {
                 return;
             }
           }
-          QI.findFolderName(findFolderBox);
+          setTimeout(() => {
+            // [issue 623] use setTimeout to allow cursor position to update
+            QI.findFolderName(el);
+          }, 0);
         });
       } else {
         util.logDebug("element not found: QuickFolders-FindFolder");
@@ -2580,18 +2599,22 @@ QuickFolders.FolderListener = {
                 "unknown compactReportCommandType: [" + QuickFolders.compactReportCommandType + "]";
 							break;
 					}
-					let originalSize= util.getBundleString("qfCompactedOriginalFolderSize"),
-					    newSize = util.getBundleString("qfCompactedNewFolderSize"),
-					    expunged = util.getBundleString("qfCompactedBytesFreed"),
-					    out = message + " :: "
-						+ (size1 ? (originalSize + ": " + add1000Separators(size1.toString()) + " ::  "
-								   + expunged + ":" + add1000Separators((size1-size2).toString()) + " :: ")
-								 : " ")
-						+ newSize + ": " + add1000Separators(size2.toString()) ;
-					//make sure it displays straight away and overwrite the compacting done message as well.
+					const originalSize= util.getBundleString("qfCompactedOriginalFolderSize"),
+            newSize = util.getBundleString("qfCompactedNewFolderSize"),
+            expunged = util.getBundleString("qfCompactedBytesFreed"),
+            out = message + " :: "
+              + (size1 ? (originalSize + ": " + add1000Separators(size1.toString()) + " ::  "
+                    + expunged + ":" + add1000Separators((size1-size2).toString()) + " :: ")
+                  : " ")
+              + newSize + ": " + add1000Separators(size2.toString()) ;
+					// make sure it displays straight away and overwrite the compacting done message as well.
 
-					setTimeout(function() { 
-            QuickFolders.Util.slideAlert("QuickFolders",out); QuickFolders.Util.logDebug(out); 
+          const isNotification = true; // use this to disable message(s)
+					setTimeout(function() {
+            if (isNotification) {
+              QuickFolders.Util.slideAlert("QuickFolders", out); 
+            }
+            QuickFolders.Util.logDebug(out); 
           }, 250); // display "after compacting"
 
 					QuickFolders.compactLastFolderUri = null;

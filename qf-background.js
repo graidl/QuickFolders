@@ -11,6 +11,9 @@ var currentLicense;
 var startupFinished = false;
 var callbacks = [];
 
+// top-level global flag
+let _isDebug = false;
+
 
 
 // [issue 371] Remove console error “receiving end does not exist”
@@ -26,7 +29,8 @@ function legacyPrefPath(setting) {
   return LEGACY_SETTINGS_ROOT + setting;
 }
 async function isDebugOn() {
-  return (await messenger.LegacyPrefs.getPref(legacyPrefPath("debug"))) || false;
+  _isDebug = await messenger.LegacyPrefs.getPref(legacyPrefPath("debug"));
+  return _isDebug || false;
 }
 
 
@@ -77,7 +81,9 @@ function versionEqual(v1, v2) {
 let listenersReadyPromise = new Promise((resolve) => {
   const listenerFunction = (message) => {
     if (message.func === "listenersReady") {
-      console.log("Listeners are ready, resolving the promise...");
+      if (_isDebug) {
+        console.log("[QuickFolders] Listeners are ready, resolving the promise...");
+      } 
       resolve();
       // making sure this is only used once, in case we reinstall multiple times in a session.
       messenger.NotifyTools.onNotifyBackground.removeListener(listenerFunction);
@@ -141,7 +147,8 @@ messenger.runtime.onInstalled.addListener(async (data) => {
       const silentUpdateMap = new Map([
         ["6.8.1", ["6.8.*"]], // Silent updates for 6.8.1 to any 6.8.x (e.g., 6.8.2, 6.8.3, etc.)
         ["6.9.1", ["6.9.2"]], // Silent update minor fix for [issue 532]
-        ["6.10.1", ["6.10.2","6.10.3", "6.10.4"]],
+        ["6.10.1", ["6.10.2", "6.10.3", "6.10.4"]],
+        ["6.13", ["6.13.1"]],
       ]);
 
       // Helper function to check if a version matches a pattern
@@ -557,7 +564,9 @@ async function waitForMailTabsReady(timeoutMs = 5000) {
   } catch (ex) {
     console.warn("QuickFolders: mailTabs.getCurrent() failed or timed out", ex);
   }
-  console.log("QuickFolders: ready to start WindowListener.");
+  if (await isDebugOn()) {
+    console.log("QuickFolders: ready to start WindowListener.");
+  }
 }
 
 
@@ -1024,11 +1033,12 @@ async function main() {
   const to = await messenger.LegacyPrefs.getPref(legacyPrefPath("api.mailTabs.timeout"));
   // let [mailTab] = await browser.mailTabs.query({}); await browser.mailTabs.get(mailTab.id);
   if (to>0) {
-    console.log(`QuickFolders: Waiting ${to}ms for mailTabs to be ready...`);
+    if (await isDebug) {
+      console.log(`QuickFolders: Waiting ${to}ms for mailTabs to be ready...`);
+    }
     await waitForMailTabsReady(to);
   } else {
     // [issue 598] used to get stuck in Bb:
-    const isDebug = await isDebugOn();
     if (isDebug) { console.log("waiting for mailTabs.query()..."); }
     let [mailTab] = await browser.mailTabs.query({});
     if (isDebug) {
@@ -1078,6 +1088,10 @@ async function main() {
     const optionsPageURL = browser.runtime.getURL("html/options.html");
     return optionsPageURL;
   }
+  function getExtensionRootURL() {
+    const extensionRootURL = browser.runtime.getURL("");
+    return extensionRootURL;
+  }
   function onOptionsTabActivated() {
     // tell experiment to make QuickFolders toolbar visible
     if (isDebug) {
@@ -1111,8 +1125,13 @@ async function main() {
 
         // Reload tab details
         const updatedTab = await messenger.tabs.get(tabId);
+        const isRelevant = changeInfo?.url ? changeInfo.url.startsWith(getExtensionRootURL()) : false;
+
 
         if (changeInfo.url) {
+          if (!isRelevant) {
+            return;
+          }
           if (isDebug) {
             console.log(`🔄 Tab URL changed: ${updatedTab.url}`);
           }
@@ -1122,7 +1141,7 @@ async function main() {
         }
 
         if (changeInfo.status === "complete") {
-          if (isDebug) {
+          if (isDebug && isRelevant) {
             console.log(`✅ Tab status changed to complete`);
           }
           hasCompleted = true;

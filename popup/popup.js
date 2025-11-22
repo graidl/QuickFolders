@@ -9,7 +9,7 @@ END LICENSE BLOCK */
 /* shared module for installation popups */
 /*
   globals
-    SALES_DATE
+    SALE_END_DATE
 */
 
 
@@ -20,7 +20,7 @@ async function getSalesEnd() {
   if (overrideSale) {
     return new Date(overrideSale);
   }
-  let sales_end = new Date(SALES_DATE);
+  let sales_end = new Date(SALE_END_DATE);
   return new Date(sales_end.getTime() + 86400000);
 }	
 
@@ -43,7 +43,7 @@ function hideSelectorItems(cId) {
 function show(id) {
   let el = document.getElementById(id);
   if (!el) { return null; }
-  el.setAttribute("collapsed", false);
+  el.removeAttribute("collapsed");
   return el;
 }
 
@@ -76,6 +76,7 @@ function formatAll(txt) {
     .replace(/\{br\}/g, "<br>")
     .replace(/\{A-findRelated\}/g, "<a href='https://quickfolders.org/premium.html#findRelated'>")
     .replace(/\{A\}/g, "</a>")
+    .replace(/\[Bugzilla (\d*)\]/g, "<a class='bugzilla' no='$1' href='#'>[Bugzilla $1]</a>")
     .replace(/\[issue (\d*)\]/g, "<a class=issue no=$1 href='#'>[issue $1]</a>")
     .replace(/\[(.)\]/g, "<code class='keystroke'>$1</code>") // single keys
     .replace(/\[(F\d*)\]/g, "<code class='keystroke'>$1</code>") // F10
@@ -140,7 +141,7 @@ async function updateActions() {
   const overrideSale = await messenger.LegacyPrefs.getPref(
     "extensions.quickfolders.debug.saleDate"
   );
-  const endSale = new Date(overrideSale || SALES_DATE), // Next Sale End Date - see specialoffers.js
+  const endSale = new Date(overrideSale || SALE_END_DATE), // Next Sale End Date - see specialoffers.js
     currentTime = new Date();
   endSale.setDate(endSale.getDate() + 1); // add 1 day to include the last day?
   const isSale = currentTime < endSale;
@@ -194,16 +195,19 @@ async function updateActions() {
       // License Extension
       hide("renewLicenseListItem");
       hide("renew");
+      hide("news-license");
       let gpdays = licenseInfo.licensedDaysLeft;
       if (gpdays < 20) {
         // they may have seen this popup. Only show extend License section if it is < 20 days away
         show("extendLicenseListItem");
+        const renewLicenseText = document.getElementById("renewLicenseText");
+        renewLicenseText.innerText =
+          messenger.i18n.getMessage("qf.premium.renew", [gpdays]);
         show("extend");
         if (isStandard) {
           show("upgrade");
         }
       } else {
-        hide("news-license");
         show("licenseExtended");
         hide("time-and-effort");
         hide("purchaseHeader");

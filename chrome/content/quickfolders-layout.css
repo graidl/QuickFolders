@@ -1,13 +1,29 @@
 
 /* broke out palette piece for custom configurations - removed chrome://quickfolders/content/ */
-@import url('skin/quickfolders-widgets.css');
+@import url("skin/quickfolders-widgets.css");
 /* version specific styling - removed chrome://quickfolders/content/*/
-@import url('quickfolders-mods.css'); 
+@import url("quickfolders-mods.css"); 
 
 :root {
 	--qf-tabiconsize: 16px;
 	--qf-treeiconsize: 16px;
 } 
+
+/* fix chevron alignment Tb 140+ */
+.QuickFolders-folder-popup > menu::after,
+.QuickFolders-folder-popup menupopup > menu::after { 
+  line-height: 100%;
+  transform: translateY(-1px); /* shift arrow up 1px */
+}
+
+.QuickFolders-folder-popup > menu:hover::after,
+.QuickFolders-folder-popup menupopup > menu:hover::after {
+  /* temporary tests:
+	background-color: darkred !important;    
+	outline: whitesmoke dotted 1px;
+	*/
+	border-radius: 3px;
+}
 
 
 /* without standard license */
@@ -48,7 +64,7 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 
 #QuickFolders-quickMoveMenu .folderCopy {
   -moz-context-properties: fill, fill-opacity, stroke;
-  list-style-image: url('skin/ico/folder-add.svg') !important;
+  list-style-image: url("skin/ico/folder-add.svg") !important;
   fill: currentColor;
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
   stroke: var(--green-highlight);
@@ -286,6 +302,12 @@ menupopup.widerMenu menucaption {
 	list-style-image: url("skin/ico/newUnread.png") !important;
 }
 
+#QuickFolders-FoldersBox menu[biffState-NewMail].hasUnread,
+#QuickFolders-FoldersBox menuitem[biffState-NewMail].hasUnread
+{
+	--menuitem-icon: url("skin/ico/newUnread.png") !important;
+}
+
 
 #QuickFolders-FoldersBox menu[biffState-NewMail].hasUnread ,
 #QuickFolders-FoldersBox menuitem[biffState-NewMail].hasUnread
@@ -427,8 +449,9 @@ toolbarbutton#QuickFoldersCurrentFolder {
 }
 
 #QuickFolders-LabelBox {
-	display: flex; /* -moz-box; */
-	/* float: left; */
+	display: flex; 
+	flex: 1;
+	flex-direction: column;
 	border: 0 !important;
 	padding: 0 !important;
 	margin: 0 !important;
@@ -729,7 +752,7 @@ menupopup.QuickFolders-folder-popup menuitem.color {
 
 menupopup.QuickFolders-folder-popup menuitem.color,
 menupopup.QuickFolders-folder-popup menu.menu-iconic[tag="qfTabColorMenu"] {
-	list-style-image: url('chrome://mozapps/skin/extensions/category-themes.svg') !important;
+	list-style-image: url("chrome://mozapps/skin/extensions/category-themes.svg") !important;
 }
 
 menupopup.QuickFolders-folder-popup menuitem.color:hover,
@@ -760,37 +783,37 @@ menupopup.QuickFolders-folder-popup menuitem.color:focus
 
 /** MAIL COMMANDS + CONTEXT MENU ITEMS **/
 .mailCmd {
-    -moz-context-properties: fill, stroke;
-    fill: currentColor;
-    stroke: currentColor;
+	fill: currentColor;
+	stroke: currentColor;
 }
 
 menuitem.cmd[tag="qfRename"], menuitem.mailCmd[tag="qfRename"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/rename.gif') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/rename.gif") !important;
 }
 menuitem.cmd[tag="qfCompact"], menuitem.mailCmd[tag="qfCompact"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/compact.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/compact.svg") !important;
 }
 menuitem.cmd[tag="qfIconAdd"], menuitem.mailCmd[tag="qfIconAdd"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/image.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/image.svg") !important;
 }
 menuitem.cmd[tag="qfIconRemove"], menuitem.mailCmd[tag="qfIconRemove"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/picture-remove.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/picture-remove.svg") !important;
 }
 menupopup.QuickFolders-folder-popup menuitem[tag="qfCategory"],
 menuitem.cmd[tag="qfCategory"], menuitem.mailCmd[tag="qfCategory"] {
 	list-style-image: url("chrome://quickfolders/content/skin/ico/balloons.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/balloons.svg");
   -moz-context-properties: fill, stroke;
   stroke: var(--new-highlight);
 }
 menuitem.cmd[tag="qfRemoveCategory"], menuitem.mailCmd[tag="qfRemoveCategory"],
 menuitem.cmd[tag="qfRemove"], menuitem.mailCmd[tag="qfRemove"] {
-  list-style-image: url('skin/ico/delete.svg') !important;
+  list-style-image: url("skin/ico/delete.svg") !important;
 }
 
 menuitem.cmd[tag="qfBreak"],
 menuitem.cmd[tag="qfBreakDel"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/line-break.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/line-break.svg") !important;
     -moz-context-properties: fill, stroke, stroke-opacity;
     stroke: red;
     stroke-opacity: 0;
@@ -800,7 +823,7 @@ menuitem.cmd[tag="qfBreakDel"] {
 }
 menuitem.cmd[tag="qfSeparator"],
 menuitem.cmd[tag="qfSeparatorDel"] {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/separator.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/separator.svg") !important;
     -moz-context-properties: fill, stroke, stroke-opacity;
     stroke: red;
     stroke-opacity: 0;
@@ -809,9 +832,15 @@ menuitem.cmd[tag="qfSeparatorDel"] {
     stroke-opacity: 1;
 }
 menuitem.mailCmd[tag="qfFolderRepair"],
+
 #QuickFolders-RepairFolderBtn {
-    list-style-image: url('chrome://quickfolders/content/skin/ico/repairFolder.svg') !important;
+    list-style-image: url("chrome://quickfolders/content/skin/ico/repairFolder.svg") !important;
     stroke: var(--new-highlight) !important;
+}
+
+.QuickFolders-folder-popup menuitem#quickFolders-folderSearchMessages {
+	list-style-image: url('chrome://messenger/skin/icons/search-folder.svg');
+  --menuitem-icon: url('chrome://messenger/skin/icons/search-folder.svg');
 }
 
 #QuickFolders-FoldersBox toolbarseparator {
@@ -840,14 +869,14 @@ menuitem.mailCmd[tag="qfFolderRepair"],
 
 #quickFoldersCommands,
 #quickFoldersMailFolderCommands {
-	list-style-image : url('chrome://quickfolders/content/skin/ico/folderCommand.svg');
+	list-style-image : url("chrome://quickfolders/content/skin/ico/folderCommand.svg");
   -moz-context-properties: fill, fill-opacity, stroke !important;
   stroke: var(--new-highlight) !important;
   fill: currentColor;
 }
 
 #quickFoldersMailFolderCommands {
-	list-style-image : url('chrome://quickfolders/content/skin/ico/thunderbird-mini.svg') !important;	
+	list-style-image : url("chrome://quickfolders/content/skin/ico/thunderbird-mini.svg") !important;	
 }
 
 #QuickFolders-paintBucketActive menuitem,
@@ -868,7 +897,7 @@ menupopup.QuickFolders-folder-popup menu.dragover
 
 menupopup.QuickFolders-folder-popup menu.QuickFolders-folder-popup:-moz-drag-over,
 menupopup.QuickFolders-folder-popup menuitem:-moz-drag-over {
-	list-style-image : url('chrome://quickfolders/content/skin/ico/tb-anchor.png') !important;
+	list-style-image : url("chrome://quickfolders/content/skin/ico/tb-anchor.png") !important;
 }
 
 menupopup.QuickFolders-folder-popup menu.QuickFolders-folder-popup:-moz-drag-over > label,
@@ -879,25 +908,33 @@ menupopup.QuickFolders-folder-popup menuitem:-moz-drag-over > label
 
 
 #QuickFolders-currentFolderMailFolderCommands {
-	list-style-image : url('chrome://quickfolders/content/skin/ico/folderCommand.svg');
+	list-style-image: url("chrome://quickfolders/content/skin/ico/folderCommand.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/folderCommand.svg");
   -moz-context-properties: fill, fill-opacity, stroke !important;
   stroke: var(--new-highlight) !important;
 }
 
 #QF_folderPaneContext-downloadAll {
-  list-style-image: url('chrome://messenger/skin/icons/getmsg.svg');
+  list-style-image: url("chrome://messenger/skin/icons/getmsg.svg");
+  --menuitem-icon: url("chrome://messenger/skin/icons/getmsg.svg");
 }
 
 #QF_folderPaneContext-getMessages {
   list-style-image: var(--folder-pane-icon-download);
-  /* url('chrome://messenger/skin/icons/new/compact/cloud-download.svg'); */
+	--menuitem-icon: var(--folder-pane-icon-download);
+}
+
+#deleteJunk,
+#QF_folderPaneContext-markMailFolderAllRead { /* also works in Tb 143 */
+	list-style-image: url("chrome://quickfolders/content/skin/ico/blank.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/blank.svg");
 }
 
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new ,
 menuitem#QF_folderPaneContext-new.dragover,
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new.dragover {
-	list-style-image: url('chrome://quickfolders/content/skin/ico/folder-add.svg') !important;
+	list-style-image: url("chrome://quickfolders/content/skin/ico/folder-add.svg") !important;
   -moz-context-properties: fill, fill-opacity, stroke;
   fill: currentColor;
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
@@ -905,28 +942,38 @@ menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new.dragover {
 }
 
 .QuickFolders-folder-popup menuitem[tag="sub"] {
-  list-style-image: url("chrome://quickfolders/content/skin/ico/blank.svg");
+  /* list-style-image: url("chrome://quickfolders/content/skin/ico/blank.svg"); */
+  --menuitem-icon: url("chrome://quickfolders/content/skin/ico/blank.svg");
+}
+
+#QuickFolders-PreviewToolbarPanel menu.menu-iconic:not([--menuitem-icon]) {
+  --menuitem-icon: url("chrome://quickfolders/content/skin/ico/blank.svg") !important;
 }
 
 menupopup.QuickFolders-folder-popup menuitem.cmd[tag="openNewTab"] {
-  list-style-image: url('chrome://quickfolders/content/skin/ico/new-tab.svg');
+  list-style-image: url("chrome://quickfolders/content/skin/ico/new-tab.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/new-tab.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-remove {
-	list-style-image: url('chrome://messenger/skin/icons/delete.svg');
+	list-style-image: url("chrome://messenger/skin/icons/delete.svg");
+	--menuitem-icon: url("chrome://messenger/skin/icons/delete.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-rename {
   /* to do: convert to svg */
-	list-style-image: url('chrome://quickfolders/content/skin/ico/folder-rename.png');
+	list-style-image: url("chrome://quickfolders/content/skin/ico/folder-rename.png");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/folder-rename.png");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-properties {
-	list-style-image: url('chrome://quickfolders/content/skin/ico/settings-simple.svg');
+	list-style-image: url("chrome://quickfolders/content/skin/ico/settings-simple.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/settings-simple.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#quickFolders-openFolderLocation {
 	list-style-image: url("chrome://messenger/skin/icons/folder.svg");
+	--menuitem-icon: url("chrome://messenger/skin/icons/folder.svg");
 }
 
 .draggable:active {
@@ -942,6 +989,7 @@ menupopup.QuickFolders-folder-popup menuitem#quickFolders-openFolderLocation {
 
 #QuickFolders-Close {
 	list-style-image: url(chrome://global/skin/icons/close.svg);
+	--menuitem-icon: url(chrome://global/skin/icons/close.svg); 
 	fill-opacity: 0.5 !important;
 }
 
