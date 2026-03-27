@@ -386,7 +386,7 @@
     "message": "Últimes notícies"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} Pròximament a la propera gran versió {/b}: Thunderbird aviat us demanarà que trieu el vostre camí d’actualització preferit: la via anual ESR o les versions mensuals més ràpides. {ARelease}Més informació sobre el nou model de llançament{A2}.{U} {L}La versió ESR es mantindrà a la v140, augmentant només els números de versió menors i incloent només correccions de seguretat i errors, cosa que sovint és preferible per a entorns corporatius.{/L} {L}El cicle de llançament mensual oferirà noves funcions i actualitzacions d’interfície a mesura que es desenvolupin. Comproveu si els vostres complements actuals admeten aquest model de llançament. Per ajudar-vos, podeu instal·lar el {AcompatCheck}Comprovador de compatibilitat de complements{A2}.{/L} {/U}{/P}{P} Ens complau anunciar que QuickFolders és totalment compatible amb Thunderbird 140, la propera versió de Suport Estès (ESR). Això significa fiabilitat contínua i tranquil·litat durant el proper cicle de suport principal.{/P}{P} QuickFolders continuarà donant suport als usuaris de Thunderbird 115 i superiors per ara. Durant l’any vinent, a mesura que afegim noves funcions, el suport per a Thunderbird 115 pot ser eliminat a favor de Thunderbird 128 i versions més noves.{/P}{P} Supervisem contínuament els canvis de Thunderbird per garantir que QuickFolders segueixi sent compatible i fiable, independentment del camí d’actualització que trieu.{/P}"
+    "message": "{P}{b} Pròximament a la propera gran versió {/b}: Thunderbird aviat us demanarà que trieu el vostre camí d’actualització preferit: la via anual ESR o les versions mensuals més ràpides. {a release}Més informació sobre el nou model de llançament{/a}.{U} {L}La versió ESR es mantindrà a la v140, augmentant només els números de versió menors i incloent només correccions de seguretat i errors, cosa que sovint és preferible per a entorns corporatius.{/L} {L}El cicle de llançament mensual oferirà noves funcions i actualitzacions d’interfície a mesura que es desenvolupin. Comproveu si els vostres complements actuals admeten aquest model de llançament. Per ajudar-vos, podeu instal·lar el {a compatCheck}Comprovador de compatibilitat de complements{/a}.{/L} {/U}{/P}{P} Ens complau anunciar que QuickFolders és totalment compatible amb Thunderbird 140, la propera versió de Suport Estès (ESR). Això significa fiabilitat contínua i tranquil·litat durant el proper cicle de suport principal.{/P}{P} QuickFolders continuarà donant suport als usuaris de Thunderbird 115 i superiors per ara. Durant l’any vinent, a mesura que afegim noves funcions, el suport per a Thunderbird 115 pot ser eliminat a favor de Thunderbird 128 i versions més noves.{/P}{P} Supervisem contínuament els canvis de Thunderbird per garantir que QuickFolders segueixi sent compatible i fiable, independentment del camí d’actualització que trieu.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Totes les noves funcions, correccions d’errors i compatibilitat a llarg termini són possibles gràcies al vostre suport.{/P}{P class=specialOffer} Per ajudar a mantenir el desenvolupament de QuickFolders, podeu renovar la vostra llicència amb descompte fins a {salesEnd}.{/P}{P class=bottomhint}🡇 Trieu una de les opcions següents per obtenir més informació 🡇 {/P}"
@@ -401,7 +401,7 @@
     "message": "{P} Gràcies per donar suport a QuickFolders mitjançant una llicència Pro — això fa possibles totes les noves funcions, correccions d’errors i compatibilitat a llarg termini.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Pròximament a la propera gran versió {/b}: Thunderbird aviat us demanarà que trieu el vostre camí d’actualització preferit: la via anual ESR o les versions mensuals més ràpides. {ARelease}Més informació sobre el nou model de llançament{A2}.{U} {L}La versió ESR es mantindrà a la v140, augmentant només els números de versió menors i incloent només correccions de seguretat i errors, cosa que sovint és preferible per a entorns corporatius.{/L} {L}El cicle de llançament mensual oferirà noves funcions i actualitzacions d’interfície a mesura que es desenvolupin. Comproveu si els vostres complements actuals admeten aquest model de llançament. Per ajudar-vos, podeu instal·lar el {AcompatCheck}Comprovador de compatibilitat de complements{A2}.{/L} {/U}",
+    "message": "{P}{b} Pròximament a la propera gran versió {/b}: Thunderbird aviat us demanarà que trieu el vostre camí d’actualització preferit: la via anual ESR o les versions mensuals més ràpides. {a release}Més informació sobre el nou model de llançament{/a}.{U} {L}La versió ESR es mantindrà a la v140, augmentant només els números de versió menors i incloent només correccions de seguretat i errors, cosa que sovint és preferible per a entorns corporatius.{/L} {L}El cicle de llançament mensual oferirà noves funcions i actualitzacions d’interfície a mesura que es desenvolupin. Comproveu si els vostres complements actuals admeten aquest model de llançament. Per ajudar-vos, podeu instal·lar el {a compatCheck}Comprovador de compatibilitat de complements{/a}.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -413,8 +413,7 @@
     "message": "{P}{b}Important:{/b} Thunderbird continua el seu cicle de llançaments mensual. {/P}{P} Alguns usuaris poden haver vist un avís fals d'incompatibilitat després d'actualitzar Thunderbird a $appversion$. Això va ser causat per informació de compatibilitat en memòria cau a Thunderbird, que de vegades no es refresca correctament. He creat un bug a Thunderbird per solucionar-ho: [Bugzilla 1986027]{/P}{P} Tingueu la seguretat que QuickFolders suporta completament tant els canals mensuals com ESR (140.*), i podeu continuar treballant sense interrupcions. {/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Important:{/b} Thunderbird continua amb el seu cicle de llançament mensual. {/P}{P} Alguns usuaris poden haver vist un avís fals d'incompatibilitat després d'actualitzar Thunderbird a la v142. Això va ser causat per informació de compatibilitat emmagatzemada en memòria cau a Thunderbird, que de vegades no s'actualitza correctament. La versió anterior de QuickFolders ja era completament compatible amb la 142. He informat d'un error a Thunderbird perquè ho solucionin: [Bugzilla 1986027]{/P}{P} Tingueu la seguretat que QuickFolders és totalment compatible tant amb els canals mensuals com amb l'ESR (140.*), i podeu continuar treballant sense interrupcions. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders s'ha modernitzat completament per al 2026, amb una interfície d'usuari renovada, millor usabilitat i suport millorat de temes — fent que la gestió de carpetes sigui més ràpida, neta i intuïtiva que mai. Prova el nou tema {b}{+qf.themes.nativeTabs.label}{/b} per a una experiència fresca i minimalista. {/P}"
   },
   "newsSection.license": {
     "message": "Vzhledem k tomu, že veškerá práce na QuickFolders a bezplatná podpora jsou financovány výhradně z prodeje licencí, prosím zvažte koupi licence nebo prodloužení vaší stávající."
@@ -547,9 +546,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "Fes clic a la roda de configuració per a opcions avançades de depuració"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "Mostra 'QuickFolders' a la barra d'eines"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "Activa transicions CSS"
   },
@@ -567,6 +563,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "També ressalta el nom (millor amb fons foscos o de colors)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "Per a les pestanyes de color: substituir el color de la pestanya activa"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "Si una pestanya té el seu propi color, utilitza'l per a la pestanya activa en lloc del color global de la pestanya activa. Això afectarà el color de la línia inferior de la barra d'eines de QuickFolders."
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Arrosegar a nova Subcarpeta"
@@ -1095,8 +1097,26 @@
   "qf.label.versionhistory": {
     "message": "Historial de Versions…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Canviar a la versió bàsica?{br}La vostra clau de llicència es conservarà en aquest ordinador perquè la pugueu renovar més endavant al {b}preu de renovació amb descompte{/b}.{/P}{P}Gràcies per haver donat suport a QuickFolders — les llicències fan possible el desenvolupament de programari independent i ajuden a mantenir viu el projecte. Fins i tot quan ha caducat, podeu renovar la llicència o actualitzar des d’una llicència Estàndard en qualsevol moment per utilitzar les {a class=features}Funcions Pro{/a} durant un any complet.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Recuperar la clau de llicència"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Podeu restaurar la vostra llicència anterior per obtenir condicions de renovació més econòmiques."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "La vostra clau s’ha restaurat correctament. Tot i que havia caducat, podeu obtenir una clau nova amb descompte."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Canviar a la versió bàsica"
+  },
   "qf.licenseValidation.expired": {
-    "message": "La clau de llicència que heu entrat ja ha expirat. Polseu el següent botó per renovar-la."
+    "message": "La clau de llicència que heu introduït ha caducat. Premeu el botó següent per renovar la llicència."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Alternativament, podeu utilitzar la versió bàsica de moment — encara podreu restaurar la llicència més endavant."
   },
   "qf.licenseValidation.failed": {
     "message": "La clau de llicència que heu entrat no és vàlida. Comproveu el vostre email de FastSpring per obtenir més instruccions. Si continueu tenint problemes, contacteu amb mi des de la pestanya Suport."
@@ -1473,13 +1493,13 @@
     "message": "Estil Pla"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "Disseny semblant a les pestanyes del seu SO - menys opcions de colors, però es veu més integrat amb el tema del seu Client de Correu."
+    "message": "Redissenyat el 2026 per coincidir amb les pestanyes de Thunderbird — utilitza el mateix color de ressaltat, admet el mode fosc/clar, manté els teus colors personalitzats de pestanyes i afegeix un subtil accent de color de focus a la pestanya activa per a un toc elegant i discret."
   },
   "qf.themes.nativeTabs.label": {
-    "message": "Pestanyes Natives"
+    "message": "Pestanyes de Thunderbird"
   },
   "qf.themes.realButtons.description": {
-    "message": "Botons - són com els botons standard de les finestres de windows"
+    "message": "Botons minimalistes amb lleugera arrodoniment i contorns, ressaltant el botó actiu amb el color d’accent principal de Thunderbird — utilitzat de manera coherent als diàlegs i als botons principals de la interfície — per a un toc subtil i elegant."
   },
   "qf.themes.realButtons.label": {
     "message": "Botons"
@@ -1849,6 +1869,12 @@
   "quickMove.singleMessageTabs": {
     "message": "Pestanya Missatge únic"
   },
+  "quickfoldersLabel.customText": {
+    "message": "Text personalitzat de l’etiqueta"
+  },
+  "quickfoldersLabel.display": {
+    "message": "Mostra 'QuickFolders' a la barra d'eines"
+  },
   "quickfolders.findFolder.placeHolder": {
     "message": "nom de la carpeta"
   },
@@ -1878,6 +1904,12 @@
   },
   "quickfolders.toolbar.skip": {
     "message": "Ometre els correus electrònics no llegits"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "Mostra el servidor de correu de la carpeta actual"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "Delimitador de text"
   },
   "quickfoldersQuickCopiedMails": {
     "message": "Correu copiat a la carpeta {2};{1} correus copiats a la carpeta {2}"
@@ -2028,7 +2060,7 @@
   },
   "whats-new-list": {
     "description": "🇨🇦 change log",
-    "message": "{L} QuickFolders ara és compatible amb Thunderbird 148 {/L}{L} S'ha afegit una nova opció per invertir l'ordre alfabètic dels submenús de carpetes [issue 600] {/L}{L} quickMove: el cursor ara s'actualitza correctament mentre s'escriu al camp de cerca de carpetes [issue 623] {/L}{L} S'ha corregit: el botó de carpetes recents que faltava a la barra d'eines de la carpeta actual [issue 620] {/L}{L} S'han corregit diversos problemes visuals d'icones i menús emergents {/L}{L} S'han eliminat els símbols duplicats 🔎 i ✕ a la cerca quickMove (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Millora Flat Style: la carpeta activa ara es ressalta amb el color de pestanya assignat per l'usuari (si està configurat). Podeu tornar al comportament original a la configuració del tema [issue 646].{/L}{L}Temes redissenyats: Native Tabs i Pushbuttons renovats amb un nou disseny [issue 643].{/L}{L}Millora del maneig de temes: canviar els temes ara reinicia les regles de disseny per a una fidelitat completa [issue 650], i els icones de la barra d'eines ara segueixen els colors principals del tema per una aparença consistent [issue 655].{/L}{L}Nova funció Pro: mostrar el nom del compte de la carpeta actual en lloc de l'etiqueta de QuickFolders [issue 648].{/L}{L}Ara podeu utilitzar imatges grans com a icones personalitzades al arbre de carpetes sense que es retallin; s'ajustaran automàticament [issue 619].{/L}{L}S'han solucionat icones duplicades al arbre de carpetes a Thunderbird 148 [issue 633].{/L}{L}S'han solucionat elements de menú no funcionals al submenu de QuickFolders Commands [issue 639].{/L}{L}S'ha solucionat el diàleg XHTML trencat \"Change order of tabs\" [issue 647].{/L}{L}Després de l'expiració de la llicència, ara podeu canviar temporalment a la versió Bàsica sense perdre la llicència. La vostra clau es desa localment i es pot restaurar en qualsevol moment, permetent renovar amb un descompte més tard. Això també elimina el panell vermell {b}{+qf.notification.premium.btn.renewLicense}{/b} de la barra d'eines de QuickFolders fins que decidiu tornar a llicenciar-vos [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -282,6 +282,29 @@ END LICENSE BLOCK */
   6.14.1 QuickFolders Pro - 18/12/2025
     ## renamed to RESTRICT_UPDATEMSG
     ## Fixed an issue with setting the "has news" flag: these were omitted since 6.11.1.
+    
+  6.14.2 QuickFolders Pro - 21/12/2025
+    ## Made compatible with Thunderbird 149
+    ## Added missing translations and disabled a superflous update message. silent update for users of 6.14.1
+
+  6.15.1 QuickFolders Pro - WIP
+    ## [issue 652] Added “Switch to Free version” option and license backup / recovery after key expiry
+    ## [issue 655] Toolbar Icons should reflect the main theme color
+    ## [issue 619] automatically resize icons in folder tree to avoid cropping
+    ## [issue 639] 3 menu items from QuickFolders Commands submenu do not work
+    ## [issue 633] Duplicate custom icons in folder tree - Thunderbird 148
+    ## [issue 646] Flat Style Improvement: use the color of custom colored tab for active folder
+    ## [issue 647] Fixed broken xhtml dialog "Change order of tabs"
+    ## [issue 648] New Pro feature: show account name of current folder instead of QuickFolders label
+    ## [issue 643] Redesigned  the themes "Native Tabs" and "Pushbuttons" with a fresh layout
+    ## [issue 650] Improve selecting / changing QuickFolders themes by removing overwritten layout rules
+    ## [issue 651] Removed custom folder icon reappears after relaunch
+    ## [issue 653] Bug 1935334 - Remove usage of PluralForm.sys.mjs from Thunderbird code 
+    ## [issue 654] Changes in Advanced search setting ("quickMove Advanced Settings") are not stored
+
+    ## [issue 630] misc: removed unnecessary console errors from quickfolders-util.js
+
+  
   
 	TO DO next
 	==========
@@ -2177,10 +2200,11 @@ function QuickFolders_MySelectFolder(folderUri, highlightTabFirst = false) {
     );
   }
 
-  if (!msgFolder) {
-    util.logDebugOptional(
-      "folders.select",
-      "No valid folder found for this Uri - maybe caused by a pending rename on IMAP Server."
+  if (folderUri && !msgFolder) {
+    util.logHighlight(
+      "No valid folder found for this Uri\nThis maybe caused by a pending rename on IMAP Server",
+      { color: "yellow", background: "rgb(40,0,120)", isDebug: false },
+      `Uri= ${folderUri}`,
     );
     return false; // no valid folder (may be from rename)
   }
@@ -2676,12 +2700,20 @@ QuickFolders.FolderListener = {
 					try {
             log("events","event: " + eString + " item:" + (item.prettyName || item.localizedName));
 						if (!QI) { return; }
+            const isDisplayServer = QuickFolders.Preferences.getBoolPref("textQuickfoldersLabel.displayServer");
+            if (isDisplayServer) {
+              QI.updateQuickFoldersLabel();
+            }
+
             // make sure this event is not a "straggler"
             try {
               let folders = GetSelectedMsgFolders(),
-                  itemFound = util.iterateFolders(folders, item, QI.onTabSelected);
+                itemFound = util.iterateFolders(folders, item, QI.onTabSelected);
               if (!itemFound) {
-                log("events", `FolderLoaded - belated on folder ${(item.prettyName || item.localizedName)} - NOT shown in current folder bar!`);
+                log(
+                  "events",
+                  `FolderLoaded - belated on folder ${item.prettyName || item.localizedName} - NOT shown in current folder bar!`,
+                );
               }
             } catch {
               // cannot  get selected folders: new windows maybe?

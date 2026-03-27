@@ -393,7 +393,7 @@
     "message": "Laatste nieuws"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} Binnenkort in de volgende grote release {/b}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {ARelease}Lees meer over het nieuwe release-model{A2}.{U} {L}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{/L} {L}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {AcompatCheck}Add-on Compatibiliteitscontrole{A2} installeren.{/L} {/U}{/P}{P} We zijn verheugd aan te kondigen dat QuickFolders volledig compatibel is met Thunderbird 140, de volgende Extended Support Release (ESR). Dit betekent voortdurende betrouwbaarheid en gemoedsrust tijdens de volgende grote ondersteuningscyclus.{/P}{P} QuickFolders blijft voorlopig gebruikers van Thunderbird 115 en hoger ondersteunen. In de loop van het komende jaar, naarmate we nieuwe functies toevoegen, kan de ondersteuning voor Thunderbird 115 worden beëindigd ten gunste van Thunderbird 128 en nieuwer.{/P}{P} We volgen de wijzigingen in Thunderbird continu om ervoor te zorgen dat QuickFolders compatibel en betrouwbaar blijft, ongeacht het gekozen updatepad.{/P}"
+    "message": "{P}{b} Binnenkort in de volgende grote release {/b}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {a release}Lees meer over het nieuwe release-model{/a}.{U} {L}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{/L} {L}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {a compatCheck}Add-on Compatibiliteitscontrole{/a} installeren.{/L} {/U}{/P}{P} We zijn verheugd aan te kondigen dat QuickFolders volledig compatibel is met Thunderbird 140, de volgende Extended Support Release (ESR). Dit betekent voortdurende betrouwbaarheid en gemoedsrust tijdens de volgende grote ondersteuningscyclus.{/P}{P} QuickFolders blijft voorlopig gebruikers van Thunderbird 115 en hoger ondersteunen. In de loop van het komende jaar, naarmate we nieuwe functies toevoegen, kan de ondersteuning voor Thunderbird 115 worden beëindigd ten gunste van Thunderbird 128 en nieuwer.{/P}{P} We volgen de wijzigingen in Thunderbird continu om ervoor te zorgen dat QuickFolders compatibel en betrouwbaar blijft, ongeacht het gekozen updatepad.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Alle nieuwe functies, bugfixes en langdurige compatibiliteit zijn mogelijk dankzij uw steun.{/P}{P class=specialOffer} Om de ontwikkeling van QuickFolders te ondersteunen, kunt u uw licentie met korting verlengen tot {salesEnd}.{/P}{P class=bottomhint}🡇 Kies hieronder een van de opties voor meer informatie 🡇 {/P}"
@@ -408,7 +408,7 @@
     "message": "{P} Bedankt voor uw steun aan QuickFolders met een Pro-licentie — dit maakt alle nieuwe functies, bugfixes en langdurige compatibiliteit mogelijk.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Binnenkort in de volgende grote release {/b}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {ARelease}Lees meer over het nieuwe release-model{A2}.{U} {L}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{/L} {L}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {AcompatCheck}Add-on Compatibiliteitscontrole{A2} installeren.{/L} {/U}",
+    "message": "{P}{b} Binnenkort in de volgende grote release {/b}: Thunderbird zal u binnenkort vragen uw voorkeursupdatepad te kiezen — het jaarlijkse ESR-traject of de snellere maandelijkse releases. {a release}Lees meer over het nieuwe release-model{/a}.{U} {L}De ESR-versie blijft op v140, verhoogt alleen de subversienummers en bevat alleen beveiligings- en bugfixes, wat vaak de voorkeur heeft in zakelijke omgevingen.{/L} {L}De maandelijkse releasecyclus levert nieuwe functies en interface-updates zodra deze zijn ontwikkeld. Controleer of uw huidige add-ons dit release-model ondersteunen. Om u te helpen kunt u de {a compatCheck}Add-on Compatibiliteitscontrole{/a} installeren.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -420,8 +420,7 @@
     "message": "{P}Wij volgen nog steeds de maandelijkse uitgiftecyclus van Thunderbird om compatibiliteit en stabiliteit te garanderen. Zoals altijd wordt dit werk volledig gefinancierd door licentieverkoop.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Belangrijk:{/b} Thunderbird zet zijn maandelijkse releasecyclus voort. {/P}{P} Sommige gebruikers hebben mogelijk een valse incompatibiliteitswaarschuwing gezien na het updaten van Thunderbird naar $appversion$. Dit werd veroorzaakt door in Thunderbird gecachte compatibiliteitsinformatie die soms niet correct wordt ververst. Ik heb een bug gemeld bij Thunderbird om dit op te lossen: [Bugzilla 1986027]{/P}{P} Wees gerust, QuickFolders ondersteunt zowel het maandelijkse als het ESR (140.*) kanaal volledig, en u kunt zonder onderbreking blijven werken. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders is volledig gemoderniseerd voor 2026, met een vernieuwde gebruikersinterface, verbeterde gebruiksvriendelijkheid en uitgebreide themasteun — waardoor je mappenbeheer sneller, overzichtelijker en intuïtiever is dan ooit. Probeer het nieuwe {b}{+qf.themes.nativeTabs.label}{/b}-thema voor een frisse, minimalistische ervaring. {/P}"
   },
   "newsSection.license": {
     "message": "Aangezien al het werk aan QuickFolders en de gratis ondersteuning uitsluitend wordt gefinancierd door licentieverkopen, overweeg dan een licentie aan te schaffen of uw huidige licentie te verlengen."
@@ -551,9 +550,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "Klik op het instellingenwiel voor geavanceerde debugopties"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "Het label ‘QuickFolders’ in de werkbalk weergeven"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "CSS-overgangen inschakelen"
   },
@@ -571,6 +567,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "Omlijn ook de naam (het beste met donkere / gekleurde achtergronden)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "Voor gekleurde tabbladen: kleur van actief tabblad overschrijven"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "Als een tabblad een eigen kleur heeft, gebruik deze voor het actieve tabblad in plaats van de globale kleur voor actieve tabbladen. Dit beïnvloedt de kleur van de onderste lijn van de QuickFolders-werkbalk."
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Naar nieuwe submap slepen"
@@ -1093,8 +1095,26 @@
   "qf.label.versionhistory": {
     "message": "Versiegeschiedenis lezen…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Overschakelen naar de Basisversie?{br}Je licentiesleutel wordt op deze computer bewaard zodat je deze later kunt verlengen tegen het {b}gereduceerde verlengingstarief{/b}.{/P}{P}Dank je wel voor het ondersteunen van QuickFolders — licenties maken onafhankelijke softwareontwikkeling mogelijk en helpen het project draaiende te houden. Zelfs wanneer de licentie is verlopen, kun je deze op elk moment verlengen of upgraden vanaf een Standard-licentie om een volledig jaar gebruik te maken van de {a class=features}Pro-functies{/a}.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Licentiesleutel herstellen"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Je kunt je vorige licentie herstellen om van gunstigere verlengingsvoorwaarden te profiteren."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "Je sleutel is succesvol hersteld. Ook al was deze verlopen, je kunt een nieuwe sleutel met korting verkrijgen."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Overschakelen naar de Basisversie"
+  },
   "qf.licenseValidation.expired": {
-    "message": "De ingevoerde licentiesleutel is verlopen. Klik op de onderstaande knop om uw licentie te vernieuwen."
+    "message": "De ingevoerde licentiesleutel is verlopen. Druk op de knop hieronder om je licentie te verlengen."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Je kunt ook voorlopig de Basisversie gebruiken — je kunt je licentie later herstellen."
   },
   "qf.licenseValidation.failed": {
     "message": "De ingevoerde licentiesleutel is ongeldig. Lees uw e-mailbericht van FastSpring voor instructies. Als de problemen aanhouden, neem dan contact met mij op via het tabblad Ondersteuning."
@@ -1496,13 +1516,13 @@
     "message": "Vlakke stijl"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "De opmaak lijkt op de tabbladen van uw OS - minder kleuropties, maar kan meer geïntegreerd en synchroon lijken met de thema’s van uw e-mailprogramma."
+    "message": "In 2026 opnieuw ontworpen om aan te sluiten bij Thunderbird-tabbladen — gebruikt dezelfde markeringskleur, ondersteunt donker/licht-modus, behoudt je aangepaste tabbladkleuren en voegt een subtiel focuskleuraccent toe aan het actieve tabblad voor een elegante, onopvallende uitstraling."
   },
   "qf.themes.nativeTabs.label": {
-    "message": "Ingebouwde tabbladen"
+    "message": "Thunderbird-tabbladen"
   },
   "qf.themes.realButtons.description": {
-    "message": "Drukknoppen - deze lijken op standaardknoppen in dialoogvensters"
+    "message": "Minimalistische drukknoppen met lichte afronding en omlijning, waarbij de actieve knop wordt gemarkeerd met de primaire accentkleur van Thunderbird — consistent gebruikt in dialoogvensters en hoofd-UI-knoppen — voor een subtiele, elegante uitstraling."
   },
   "qf.themes.realButtons.label": {
     "message": "Drukknoppen"
@@ -1944,6 +1964,18 @@
   "quickfolders.toolbar.skip": {
     "message": "Ongelezen e-mails overslaan"
   },
+  "quickfoldersLabel.customText": {
+    "message": "Aangepaste labeltekst"
+  },
+  "quickfoldersLabel.display": {
+    "message": "Het label ‘QuickFolders’ in de werkbalk weergeven"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "Toon mailserver van de huidige map"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "Tekstscheidingsteken"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "Bericht gekopieerd naar map {2};{1} berichten gekopieerd naar map {2}"
   },
@@ -2099,7 +2131,7 @@
   },
   "whats-new-list": {
     "description": "🇳🇱 change log",
-    "message": "{L} QuickFolders is nu compatibel met Thunderbird 148 {/L}{L} Nieuwe optie toegevoegd om de alfabetische volgorde van submenu’s van mappen om te keren [issue 600] {/L}{L} quickMove: De cursor werkt nu correct tijdens het typen in het zoekveld van mappen [issue 623] {/L}{L} Opgelost: knop voor recente mappen ontbrak op de werkbalk van de huidige map [issue 620] {/L}{L} Diverse weergaveproblemen van iconen en pop-upmenu’s opgelost {/L}{L} Dubbele 🔎 en ✕-iconen verwijderd in quickMove-zoekfunctie (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Flat Style-verbetering: de actieve map wordt nu gemarkeerd met de door de gebruiker ingestelde tabkleur (indien ingesteld). U kunt het oorspronkelijke gedrag herstellen in de thema-instellingen [issue 646].{/L}{L}Opnieuw ontworpen thema's: Native Tabs en Pushbuttons met een nieuwe lay-out [issue 643].{/L}{L}Verbeterd thema beheer: het wisselen van thema's reset nu de lay-outregels voor volledige nauwkeurigheid [issue 650], en de werkbalkpictogrammen volgen nu de hoofdkleuren van het thema voor een consistente weergave [issue 655].{/L}{L}Nieuwe Pro-functie: toon de accountnaam van de huidige map in plaats van het QuickFolders-label [issue 648].{/L}{L}U kunt nu grote afbeeldingen gebruiken als aangepaste pictogrammen in de mappenboom zonder dat ze worden bijgesneden – ze worden automatisch aangepast [issue 619].{/L}{L}Dubbele pictogrammen in de mappenboom in Thunderbird 148 zijn opgelost [issue 633].{/L}{L}Niet-werkende menu-items in het QuickFolders Commands-submenu zijn opgelost [issue 639].{/L}{L}Kapotte XHTML-dialog \"Change order of tabs\" opgelost [issue 647].{/L}{L}Na het verlopen van de licentie kunt u nu tijdelijk overschakelen naar de Basic-versie zonder uw licentie te verliezen. Uw licentiesleutel wordt lokaal veilig opgeslagen en kan op elk moment worden hersteld, zodat u later met korting kunt verlengen. Dit verwijdert ook het rode {b}{+qf.notification.premium.btn.renewLicense}{/b}-paneel van de QuickFolders werkbalk totdat u besluit opnieuw te licenseren [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

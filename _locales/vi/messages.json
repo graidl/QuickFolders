@@ -342,7 +342,7 @@
     "message": "Tin mới nhất"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} Sắp ra mắt trong bản phát hành lớn tiếp theo {/b}: Thunderbird sẽ sớm yêu cầu bạn chọn đường cập nhật ưu tiên — hoặc theo chu kỳ ESR hàng năm hoặc các bản phát hành hàng tháng nhanh hơn. {ARelease}Tìm hiểu thêm về mô hình phát hành mới{A2}.{U} {L}Phiên bản ESR sẽ giữ ở v140, chỉ tăng số phiên bản phụ và chỉ bao gồm các bản vá bảo mật và sửa lỗi, điều này thường được ưa chuộng trong môi trường doanh nghiệp.{/L} {L}Chu kỳ phát hành hàng tháng sẽ cung cấp các tính năng mới và cập nhật giao diện khi chúng được phát triển. Vui lòng kiểm tra xem các tiện ích bổ sung hiện tại của bạn có hỗ trợ mô hình phát hành này không. Để hỗ trợ, bạn có thể cài đặt {AcompatCheck}Kiểm tra Tương thích Tiện ích bổ sung{A2}.{/L} {/U}{/P}{P} Chúng tôi vui mừng thông báo rằng QuickFolders hoàn toàn tương thích với Thunderbird 140, bản phát hành Extended Support Release (ESR) tiếp theo. Điều này có nghĩa là độ tin cậy liên tục và sự an tâm trong suốt chu kỳ hỗ trợ lớn tiếp theo.{/P}{P} QuickFolders sẽ tiếp tục hỗ trợ người dùng Thunderbird 115 trở lên trong thời gian tới. Trong năm tới, khi chúng tôi thêm các tính năng mới, hỗ trợ cho Thunderbird 115 có thể bị loại bỏ để ưu tiên cho Thunderbird 128 và các phiên bản mới hơn.{/P}{P} Chúng tôi liên tục theo dõi các thay đổi của Thunderbird để đảm bảo QuickFolders luôn tương thích và đáng tin cậy, bất kể bạn chọn đường cập nhật nào.{/P}"
+    "message": "{P}{b} Sắp ra mắt trong bản phát hành lớn tiếp theo {/b}: Thunderbird sẽ sớm yêu cầu bạn chọn đường cập nhật ưu tiên — hoặc theo chu kỳ ESR hàng năm hoặc các bản phát hành hàng tháng nhanh hơn. {a release}Tìm hiểu thêm về mô hình phát hành mới{/a}.{U} {L}Phiên bản ESR sẽ giữ ở v140, chỉ tăng số phiên bản phụ và chỉ bao gồm các bản vá bảo mật và sửa lỗi, điều này thường được ưa chuộng trong môi trường doanh nghiệp.{/L} {L}Chu kỳ phát hành hàng tháng sẽ cung cấp các tính năng mới và cập nhật giao diện khi chúng được phát triển. Vui lòng kiểm tra xem các tiện ích bổ sung hiện tại của bạn có hỗ trợ mô hình phát hành này không. Để hỗ trợ, bạn có thể cài đặt {a compatCheck}Kiểm tra Tương thích Tiện ích bổ sung{/a}.{/L} {/U}{/P}{P} Chúng tôi vui mừng thông báo rằng QuickFolders hoàn toàn tương thích với Thunderbird 140, bản phát hành Extended Support Release (ESR) tiếp theo. Điều này có nghĩa là độ tin cậy liên tục và sự an tâm trong suốt chu kỳ hỗ trợ lớn tiếp theo.{/P}{P} QuickFolders sẽ tiếp tục hỗ trợ người dùng Thunderbird 115 trở lên trong thời gian tới. Trong năm tới, khi chúng tôi thêm các tính năng mới, hỗ trợ cho Thunderbird 115 có thể bị loại bỏ để ưu tiên cho Thunderbird 128 và các phiên bản mới hơn.{/P}{P} Chúng tôi liên tục theo dõi các thay đổi của Thunderbird để đảm bảo QuickFolders luôn tương thích và đáng tin cậy, bất kể bạn chọn đường cập nhật nào.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Tất cả các tính năng mới, sửa lỗi và khả năng tương thích lâu dài đều có được nhờ sự hỗ trợ của bạn.{/P}{P class=specialOffer} Để hỗ trợ phát triển QuickFolders, bạn có thể gia hạn giấy phép với giá ưu đãi đến {salesEnd}.{/P}{P class=bottomhint}🡇 Chọn một trong các tùy chọn bên dưới để tìm hiểu thêm 🡇 {/P}"
@@ -357,7 +357,7 @@
     "message": "{P} Cảm ơn bạn đã hỗ trợ QuickFolders thông qua giấy phép Pro — điều này giúp tất cả các tính năng mới, sửa lỗi và khả năng tương thích lâu dài trở nên khả thi.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Sắp ra mắt trong bản phát hành lớn tiếp theo {/b}: Thunderbird sẽ sớm yêu cầu bạn chọn đường cập nhật ưu tiên — hoặc theo chu kỳ ESR hàng năm hoặc các bản phát hành hàng tháng nhanh hơn. {ARelease}Tìm hiểu thêm về mô hình phát hành mới{A2}.{U} {L}Phiên bản ESR sẽ giữ ở v140, chỉ tăng số phiên bản phụ và chỉ bao gồm các bản vá bảo mật và sửa lỗi, điều này thường được ưa chuộng trong môi trường doanh nghiệp.{/L} {L}Chu kỳ phát hành hàng tháng sẽ cung cấp các tính năng mới và cập nhật giao diện khi chúng được phát triển. Vui lòng kiểm tra xem các tiện ích bổ sung hiện tại của bạn có hỗ trợ mô hình phát hành này không. Để hỗ trợ, bạn có thể cài đặt {AcompatCheck}Kiểm tra Tương thích Tiện ích bổ sung{A2}.{/L} {/U}",
+    "message": "{P}{b} Sắp ra mắt trong bản phát hành lớn tiếp theo {/b}: Thunderbird sẽ sớm yêu cầu bạn chọn đường cập nhật ưu tiên — hoặc theo chu kỳ ESR hàng năm hoặc các bản phát hành hàng tháng nhanh hơn. {a release}Tìm hiểu thêm về mô hình phát hành mới{/a}.{U} {L}Phiên bản ESR sẽ giữ ở v140, chỉ tăng số phiên bản phụ và chỉ bao gồm các bản vá bảo mật và sửa lỗi, điều này thường được ưa chuộng trong môi trường doanh nghiệp.{/L} {L}Chu kỳ phát hành hàng tháng sẽ cung cấp các tính năng mới và cập nhật giao diện khi chúng được phát triển. Vui lòng kiểm tra xem các tiện ích bổ sung hiện tại của bạn có hỗ trợ mô hình phát hành này không. Để hỗ trợ, bạn có thể cài đặt {a compatCheck}Kiểm tra Tương thích Tiện ích bổ sung{/a}.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -369,8 +369,7 @@
     "message": "{P}Chúng tôi tiếp tục theo dõi chu kỳ phát hành hàng tháng của Thunderbird để đảm bảo tính tương thích và ổn định. Như mọi khi, công việc này hoàn toàn được tài trợ bởi doanh số bán giấy phép.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Quan trọng:{/b} Thunderbird tiếp tục chu kỳ phát hành hàng tháng. {/P}{P} Một số người dùng có thể đã thấy cảnh báo không tương thích sai sau khi cập nhật Thunderbird lên $appversion$. Nguyên nhân là do thông tin tương thích được lưu trong bộ nhớ đệm của Thunderbird, đôi khi không được làm mới đúng cách. Tôi đã gửi báo cáo lỗi tới Thunderbird để sửa vấn đề này: [Bugzilla 1986027]{/P}{P} Hãy yên tâm rằng QuickFolders hoàn toàn hỗ trợ cả kênh hàng tháng và ESR (140.*), và bạn có thể tiếp tục làm việc mà không bị gián đoạn. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders đã được hiện đại hóa hoàn toàn cho năm 2026, với giao diện người dùng được làm mới, khả năng sử dụng cải thiện và hỗ trợ theme nâng cao — giúp việc quản lý thư mục nhanh hơn, gọn gàng hơn và trực quan hơn bao giờ hết. Hãy thử theme mới {b}{+qf.themes.nativeTabs.label}{/b} để có trải nghiệm tươi mới và tối giản. {/P}"
   },
   "newsSection.license": {
     "message": "Vì tất cả công việc trên QuickFolders và hỗ trợ miễn phí đều được tài trợ hoàn toàn từ việc bán giấy phép, vui lòng cân nhắc mua giấy phép hoặc gia hạn giấy phép hiện tại của bạn."
@@ -470,9 +469,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "Nhấp vào bánh xe cài đặt để xem các tùy chọn gỡ lỗi nâng cao"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "Hiển thị 'QuickFolders' trên thanh công cụ"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "Cho phép chuyển tiếp CSS"
   },
@@ -484,6 +480,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "Cũng làm nổi bật tên (tốt nhất với nền tối / có màu)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "För färgade flikar: åsidosätt färgen för aktiv flik"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "Om en flik har sin egen färg används den för den aktiva fliken istället för den globala färgen för aktiv flik. Detta påverkar färgen på den nedre linjen i QuickFolders verktygsfält."
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Kéo vào một thư mục con mới"
@@ -931,8 +933,26 @@
   "qf.label.versionhistory": {
     "message": "Xem phiên bản cũ…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Chuyển sang Phiên bản Cơ bản?{br}Khóa giấy phép của bạn sẽ được lưu trên máy tính này để bạn có thể gia hạn sau với {b}giá gia hạn ưu đãi{/b}.{/P}{P}Cảm ơn bạn đã ủng hộ QuickFolders — giấy phép giúp phát triển phần mềm độc lập trở nên khả thi và giữ cho dự án tiếp tục hoạt động. Ngay cả khi đã hết hạn, bạn vẫn có thể gia hạn hoặc nâng cấp từ giấy phép Standard bất cứ lúc nào để sử dụng {a class=features}Tính năng Pro{/a} trong một năm đầy đủ.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Khôi phục khóa giấy phép"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Bạn có thể khôi phục giấy phép trước đó để có điều kiện gia hạn tốt hơn."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "Khóa của bạn đã được khôi phục an toàn. Ngay cả khi hết hạn, bạn vẫn có thể lấy khóa mới với giá ưu đãi."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Chuyển sang Phiên bản Cơ bản"
+  },
   "qf.licenseValidation.expired": {
-    "message": "Khóa cấp phép bạn nhập đã hết hạn. Vui lòng nhấn nút bên dưới để gia hạn giấy phép của bạn."
+    "message": "Khóa giấy phép bạn nhập đã hết hạn. Vui lòng nhấn nút bên dưới để gia hạn giấy phép."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Ngoài ra, bạn có thể tạm thời sử dụng Phiên bản Cơ bản — bạn vẫn có thể khôi phục giấy phép sau."
   },
   "qf.licenseValidation.failed": {
     "message": "Khóa cấp phép bạn đã nhập không hợp lệ. Kiểm tra email của bạn từ FastSpring để biết hướng dẫn. Nếu bạn vẫn gặp sự cố, vui lòng liên hệ với tôi từ tab Hỗ trợ."
@@ -1249,11 +1269,14 @@
   "qf.themes.flatTabs.label": {
     "message": "Phong cách phẳng"
   },
+  "qf.themes.nativeTabs.description": {
+    "message": "Được thiết kế lại vào năm 2026 để phù hợp với các thẻ của Thunderbird — sử dụng cùng màu làm nổi bật, hỗ trợ chế độ sáng/tối, giữ nguyên màu thẻ tùy chỉnh và thêm một điểm nhấn màu lấy nét tinh tế trên thẻ đang hoạt động để tạo cảm giác thanh lịch, kín đáo."
+  },
   "qf.themes.nativeTabs.label": {
-    "message": "Các thẻ gốc"
+    "message": "Thẻ Thunderbird"
   },
   "qf.themes.realButtons.description": {
-    "message": "Nút ấn - các nút có phong cách như trên các hộp thoại chuẩn"
+    "message": "Các nút bấm tối giản với bo tròn nhẹ và đường viền, làm nổi bật nút đang hoạt động bằng màu nhấn chính của Thunderbird — được sử dụng nhất quán trong các hộp thoại và nút giao diện chính — mang lại cảm giác tinh tế và thanh lịch."
   },
   "qf.themes.realButtons.label": {
     "message": "Nút ấn"
@@ -1617,6 +1640,18 @@
   "quickfolders.toolbar.skip": {
     "message": "Bỏ qua thư chưa đọc"
   },
+  "quickfoldersLabel.customText": {
+    "message": "Văn bản nhãn tùy chỉnh"
+  },
+  "quickfoldersLabel.display": {
+    "message": "Hiển thị 'QuickFolders' trên thanh công cụ"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "Hiển thị máy chủ thư của thư mục hiện tại"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "Dấu phân tách văn bản"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "Thư đã được sao chép vào thư mục {2}; {1} thư đã được sao chép vào thư mục {2}"
   },
@@ -1769,7 +1804,7 @@
   },
   "whats-new-list": {
     "description": "🇻🇳 change log",
-    "message": "{L} QuickFolders hiện tương thích với Thunderbird 148 {/L}{L} Thêm tùy chọn mới để đảo ngược sắp xếp chữ cái cho các menu thư mục con [issue 600] {/L}{L} quickMove: Con trỏ bây giờ cập nhật đúng khi gõ vào ô tìm kiếm thư mục [issue 623] {/L}{L} Đã sửa: nút Thư mục gần đây bị thiếu trên Thanh công cụ Thư mục hiện tại [issue 620] {/L}{L} Đã sửa nhiều vấn đề hiển thị biểu tượng và menu pop-up {/L}{L} Đã loại bỏ các biểu tượng 🔎 và ✕ trùng lặp trong tìm kiếm quickMove (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Cải tiến Flat Style: thư mục hiện tại giờ được đánh dấu bằng màu tab do người dùng đặt (nếu đã cài đặt). Bạn có thể khôi phục hành vi ban đầu trong cài đặt giao diện [issue 646].{/L}{L}Chủ đề được thiết kế lại: Native Tabs và Pushbuttons với bố cục mới [issue 643].{/L}{L}Cải thiện quản lý chủ đề: khi đổi chủ đề, các quy tắc bố cục giờ được đặt lại để đảm bảo đầy đủ độ chính xác [issue 650], và các biểu tượng thanh công cụ giờ theo màu chính của chủ đề để hiển thị nhất quán [issue 655].{/L}{L}Tính năng Pro mới: hiển thị tên tài khoản của thư mục hiện tại thay vì nhãn QuickFolders [issue 648].{/L}{L}Bạn có thể sử dụng các hình ảnh lớn làm biểu tượng tùy chỉnh trong cây thư mục mà không bị cắt – chúng sẽ tự động thay đổi kích thước [issue 619].{/L}{L}Sửa lỗi biểu tượng trùng lặp trong cây thư mục trên Thunderbird 148 [issue 633].{/L}{L}Sửa lỗi các mục menu không hoạt động trong menu con QuickFolders Commands [issue 639].{/L}{L}Sửa lỗi hộp thoại XHTML bị hỏng \"Change order of tabs\" [issue 647].{/L}{L}Sau khi hết hạn giấy phép, bạn có thể tạm thời chuyển sang phiên bản Basic mà không mất giấy phép. Khóa giấy phép của bạn được lưu trữ cục bộ an toàn và có thể khôi phục bất cứ lúc nào, cho phép bạn gia hạn với giá ưu đãi sau này. Điều này cũng loại bỏ bảng đỏ {b}{+qf.notification.premium.btn.renewLicense}{/b} trên thanh công cụ QuickFolders cho đến khi bạn quyết định cấp phép lại [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

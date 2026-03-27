@@ -271,6 +271,7 @@
               <span class="hasConfigEvent hbox">
                 <label class="findRelated proFeature themeable" title="__MSG_findRelated.btn.tooltip__"><input type="checkbox" 
                   id="chkFindRelated"
+                  disabled="true"
                   preference="qfpa-ShowFindRelatedButton"
                   data-pref-name="extensions.quickfolders.currentFolderBar.showFindRelated">__MSG_findRelated.btn.label__
                 </label>
@@ -344,10 +345,16 @@
                 <div class="vbox">
                   <label><input type="checkbox" id="qfHideQFcommandsUnlessCTRL"
                     preference="qfpa-CommandMenu-CTRL" data-pref-name="extensions.quickfolders.commandMenu.CTRL">__MSG_qf.label.menus.hideQFunlessCTRL__</label>
-                  <label class="proFeature noIcon"><input type="checkbox" id="qfInsertSeparator"
+                  <label class="proFeature noIcon"><input type="checkbox" 
+                    id="qfInsertSeparator"
+                    disabled="true"
                     preference="qfpa-CommandMenu-Separator" data-pref-name="extensions.quickfolders.commandMenu.separator">__MSG_qf.label.menus.separator__</label>
-                  <label class="proFeature noIcon"><input type="checkbox" id="qfInsertLineBreak"
-                    preference="qfpa-CommandMenu-LineBreak" data-pref-name="extensions.quickfolders.commandMenu.lineBreak">__MSG_qf.label.menus.lineBreak__</label>
+                  <label class="proFeature noIcon">
+                    <input type="checkbox" 
+                    id="qfInsertLineBreak"
+                    disabled="true"
+                    preference="qfpa-CommandMenu-LineBreak" 
+                    data-pref-name="extensions.quickfolders.commandMenu.lineBreak">__MSG_qf.label.menus.lineBreak__</label>
                   <label><input type="checkbox" id="qfCustomizeIcon"
                     preference="qfpa-CommandMenu-Icons" data-pref-name="extensions.quickfolders.commandMenu.icon">__MSG_qf.label.menus.customIcon__</label>
                   <label><input type="checkbox" id="qfMenuHelp" preference="qfpa-CommandMenu-Help" data-pref-name="extensions.quickfolders.commandMenu.help">__MSG_qf.label.menus.help__</label>
@@ -424,9 +431,45 @@
             <span class="hasConfigEvent hbox">
               <label><input type="checkbox" 
                 preference="qfpa-ShowQuickFoldersLabel"
-                data-pref-name="extensions.quickfolders.showQuickfoldersLabel">__MSG_qf.checkbox.displaylabel__
+                data-pref-name="extensions.quickfolders.showQuickfoldersLabel">__MSG_quickfoldersLabel.display__
               </label>
-              <button class="configSettings" aria-label="__MSG_aria.configSettings__"></button>
+              <span class="configSettingsAnchor">
+                <button class="configSettings configSettingsPopup"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-label="__MSG_aria.configSettings__">
+                </button>
+
+                <div class="config-panel" hidden>
+
+                  <label>
+                    __MSG_quickfoldersLabel.customText__:
+                    <input type="text"
+                      preference="qfpa-ShowQuickFoldersLabel-customText"
+                      data-pref-name="extensions.quickfolders.textQuickfoldersLabel">
+                  </label>
+                  
+
+                  <label class="proFeature noIcon">
+                    <input type="checkbox"
+                      class="proFeature"
+                      preference="qfpa-ShowQuickFoldersLabel-displayServer"
+                      data-pref-name="extensions.quickfolders.textQuickfoldersLabel.displayServer">
+                    __MSG_quickfoldersLabel.displayMailServer__
+                  </label>
+
+                  <label class="nobreak proFeature text">
+                    __MSG_quickfoldersLabel.textDelimiter__:
+                    <input type="text" 
+                      id="chkQFLabelDelimiter"
+                      class="delimiter proFeature"
+                      preference="qfpa-ShowQuickFoldersLabel-delimiter"
+                      data-pref-name="extensions.quickfolders.textQuickfoldersLabel.delimiter"
+                      value=": ">
+                  </label>
+                </div>
+              </span>
+
             </span>
             <label title="__MSG_qf.checkbox.hideCategoryBox.tooltip__"><input type="checkbox"
               preference="qfpa-CollapseCategory"
@@ -513,6 +556,7 @@
             <div class="hbox toowide align_center">
               <label id="button-font-size-label">__MSG_qf.label.buttonFontSizeNumeric__
                 <input id="button-font-size" type="number" class="num2digits" preference="qfpl-ButtonFontSize"
+                  data-min-positive-value="10"
                   data-pref-name="extensions.quickfolders.buttonFontSizeN" />
                </label>
               <label>px</label>
@@ -536,6 +580,7 @@
             <div class="hbox">
               <label id="menu-font-size-label">__MSG_qf.label.menuFontSizeNumeric__
                 <input id="menu-font-size" type="number" class="num2digits" preference="qfpl-MenuFontSize"
+                  data-min-positive-value="10"
                   data-pref-name="extensions.quickfolders.menuFontSize" />
                </label>
                <label>px</label>
@@ -704,6 +749,12 @@
                     <option value="3">__MSG_qf.palette.night__</option>
                   </select>
 
+                  <div style="grid-column: 1 / -1; padding-left: 6px;">
+                    <label title="__MSG_qf.checkbox.layout.activeCustomColor.tooltip__"><input type="checkbox"
+                      preference="qfpl-CustomColorActive"
+                      data-pref-name="extensions.quickfolders.style.activeTabCustomColor">__MSG_qf.checkbox.layout.activeCustomColor__</label>
+                  </div>
+
 
                   <label id="hoveredtabs-label" tabindex="0"
                     tooltiptext="__MSG_qf.label.setcolors__" class="qfTabPreview" stylePrefKey="HoveredTab"
@@ -740,9 +791,10 @@
                     <option value="3">__MSG_qf.palette.night__</option>
                   </select>
 
-
                 </div>
+                
                 <span class="separator thin"> </span>
+                
                 <div class="hbox" id="qf-stateColors-defaultButton" pack="end">
                   <button id="defaultColors">__MSG_qf.button.defaultcolors__</button>
                 </div>
@@ -909,6 +961,10 @@
             __MSG_qf.licenseValidation.failed__</div>
           <div id="validationExpired" class="niceFont description licenseWarning" collapsed="true">
             __MSG_qf.licenseValidation.expired__</div>
+          <div id="validationRestored" class="niceFont description" collapsed="true">
+            __MSG_qf.licenseBackup.restored__</div>
+          <div id="validationKeyBackedUp" class="niceFont description" collapsed="true">
+            __MSG_qf.licenseBackup.recoverable__</div>
           <div id="validationInvalidEmail" class="niceFont description licenseWarning" collapsed="true">
             __MSG_qf.licenseValidation.invalidMail__</div>
           <div id="validationEmailNoMatch" class="niceFont description licenseWarning" collapsed="true">
@@ -920,6 +976,8 @@
         <div class="vbox" height="40">
           <box class="btnLicenseContainer">
             <button class="register" id="btnLicense">Buy License</button>
+            <button class="register" id="btnSwitchToFree" hidden>__MSG_qf.licenseBackup.switch__</button>
+            <button class="register" id="btnRecoverLicense" hidden>__MSG_qf.licenseBackup.recover__</button>
           </box>
         </div>
         <span class="separator" flex="1" > </span>
@@ -1051,6 +1109,16 @@
     <hr class="thin spacer" flex="1">
   </div>
 
+  <dialog id="confirmationDialog">
+    <form method="dialog">
+      <div id="confirmMessage"></div>
+      <menu>
+        <button value="cancel">__MSG_message.btn.cancel__</button>
+        <button id="confirmOk" value="ok">__MSG_message.btn.accept__</button>
+      </menu>
+    </form>
+  </dialog>
+
 
   <script src="../chrome/content/i18n.js"></script>
   <script src="options-qf.js"></script>
@@ -1061,6 +1129,8 @@
   <script src="options-ui.js"></script>
   <script src="options-styles.js"></script>
   <script src="options.js"></script>
+  <script src="../popup/popup-util.js"></script>
+  
 
 </body>
 

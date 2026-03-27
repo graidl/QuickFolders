@@ -1,6 +1,6 @@
 import * as util from "./scripts/qf-util.mjs.js";
 import {Licenser} from "./scripts/Licenser.mjs.js";
-const RESTRICT_UPDATEMSG = "10.0"; // latest version forcing additional update message - use this to restrict noise one maintenance updates
+const RESTRICT_UPDATEMSG = "6.14.2"; // latest version forcing additional update message - use this to restrict noise one maintenance updates
 
 const QUICKFILTERS_APPNAME = "quickFilters@axelg.com";
 const ADDQUICKFOLDER_ID = "addQuickFolderTab";
@@ -611,9 +611,13 @@ async function main() {
     "updateUserStyles",
     "readCategories",
     "storeCategories",
+    "pluralForm",
     "readToolbarStatus",
     "storeToolbarStatus",
     "toggleNavigationBars",
+    "getLastLoadedTheme",
+    "storeLoadedTheme",
+    "stageThemeChange",
   ];
 
   async function notificationHandler(data) {
@@ -801,10 +805,10 @@ async function main() {
 
       case "updateLicense": {
         let forceSecondaryIdentity = await messenger.LegacyPrefs.getPref(
-            legacyPrefPath("licenser.forceSecondaryIdentity")
+            legacyPrefPath("licenser.forceSecondaryIdentity"),
           ),
           isDebugLicenser = await messenger.LegacyPrefs.getPref(
-            legacyPrefPath("debug.premium.licenser")
+            legacyPrefPath("debug.premium.licenser"),
           );
 
         // we create a new Licenser object for overwriting, this will also ensure that key_type can be changed.
@@ -817,7 +821,7 @@ async function main() {
         // Update background license.
         await messenger.LegacyPrefs.setPref(
           legacyPrefPath("LicenseKey"),
-          newLicense.info.licenseKey
+          newLicense.info.licenseKey,
         );
         currentLicense = newLicense;
 
@@ -890,7 +894,7 @@ async function main() {
         await messenger.sessions.setTabValue(
           data.tabId,
           "QuickFolders_Categories",
-          data.categories
+          data.categories,
         );
         break;
 
@@ -898,6 +902,15 @@ async function main() {
         // read category from tabsession
         let cats = await messenger.sessions.getTabValue(data.tabId, "QuickFolders_Categories");
         return cats;
+      }
+
+      case "pluralForm" : {
+        // Bug 1935334 - Remove usage of PluralForm.sys.mjs from Thunderbird code
+        const pluralForm = new Intl.PluralRules(navigator.language); // use current locale
+        const form = pluralForm.select(data.count); // "one" or "other"
+        let forms = data.msg.split(";");
+        let str = (form === "one") ? forms[0] : forms[1]; 
+        return str;
       }
 
       case "storeToolbarStatus": // store toolbar visibilities in tabsession
@@ -957,6 +970,17 @@ async function main() {
             return "unknown";
         }
       }
+      case "getLastLoadedTheme": {
+        const t = messenger.Utilities.getActiveThemeId();
+        console.log("QuickFolders: Active Theme ID = " + t);
+        return t;
+      }
+      case "storeLoadedTheme":
+        console.log(`QuickFolders: Storing Theme ID = ${data.themeId}`);
+        return await messenger.Utilities.commitActiveThemeId(data.themeId);
+      case "stageThemeChange":
+        console.log(`QuickFolders: Staging Theme Change for ID = ${data.themeId}`);
+        return await messenger.Utilities.stageThemeChange(data.themeId);
     }
   }
 

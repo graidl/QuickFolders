@@ -381,7 +381,7 @@
     "message": "最新ニュース"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} 次回の大型リリースで予定されています {/b}: Thunderbirdはまもなく、年次ESRトラックまたはより速い月次リリースのいずれかの更新パスを選択するよう求めます。 {ARelease}新しいリリースモデルについて詳しくはこちら{A2}.{U} {L}ESRバージョンはv140のままで、マイナーバージョン番号のみが増加し、セキュリティ修正とバグ修正のみが含まれます。これは企業環境で好まれることが多いです。{/L} {L}月次リリースサイクルでは、新機能やインターフェースの更新が開発され次第提供されます。現在のアドオンがこのリリースモデルに対応しているかご確認ください。これを支援するために、{AcompatCheck}アドオン互換性チェック{A2}をインストールできます。{/L} {/U}{/P}{P} QuickFoldersはThunderbird 140（次期Extended Support Release（ESR））に完全対応していることをお知らせします。これにより、次の主要なサポートサイクルを通じて継続的な信頼性と安心が得られます。{/P}{P} QuickFoldersは当面、Thunderbird 115以降のユーザーもサポートし続けます。今後1年の間に新機能を追加するにつれ、Thunderbird 115のサポートはThunderbird 128以降に移行する可能性があります。{/P}{P} QuickFoldersが選択したリリーストラックに関係なく、常に互換性と信頼性を維持できるようThunderbirdの変更を継続的に監視しています。{/P}"
+    "message": "{P}{b} 次回の大型リリースで予定されています {/b}: Thunderbirdはまもなく、年次ESRトラックまたはより速い月次リリースのいずれかの更新パスを選択するよう求めます。 {a release}新しいリリースモデルについて詳しくはこちら{/a}.{U} {L}ESRバージョンはv140のままで、マイナーバージョン番号のみが増加し、セキュリティ修正とバグ修正のみが含まれます。これは企業環境で好まれることが多いです。{/L} {L}月次リリースサイクルでは、新機能やインターフェースの更新が開発され次第提供されます。現在のアドオンがこのリリースモデルに対応しているかご確認ください。これを支援するために、{a compatCheck}アドオン互換性チェック{/a}をインストールできます。{/L} {/U}{/P}{P} QuickFoldersはThunderbird 140（次期Extended Support Release（ESR））に完全対応していることをお知らせします。これにより、次の主要なサポートサイクルを通じて継続的な信頼性と安心が得られます。{/P}{P} QuickFoldersは当面、Thunderbird 115以降のユーザーもサポートし続けます。今後1年の間に新機能を追加するにつれ、Thunderbird 115のサポートはThunderbird 128以降に移行する可能性があります。{/P}{P} QuickFoldersが選択したリリーストラックに関係なく、常に互換性と信頼性を維持できるようThunderbirdの変更を継続的に監視しています。{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} すべての新機能、バグ修正、長期的な互換性は、皆様のご支援によって実現しています。{/P}{P class=specialOffer} QuickFoldersの開発を支援するため、{salesEnd}まで割引価格でライセンスを更新できます。{/P}{P class=bottomhint}🡇 詳細は下記のいずれかのオプションを選択してください 🡇 {/P}"
@@ -396,7 +396,7 @@
     "message": "{P} ProライセンスでQuickFoldersをご支援いただきありがとうございます — これにより、すべての新機能、バグ修正、長期的な互換性が可能になります。{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} 次回の大型リリースで予定されています {/b}: Thunderbirdはまもなく、年次ESRトラックまたはより速い月次リリースのいずれかの更新パスを選択するよう求めます。 {ARelease}新しいリリースモデルについて詳しくはこちら{A2}.{U} {L}ESRバージョンはv140のままで、マイナーバージョン番号のみが増加し、セキュリティ修正とバグ修正のみが含まれます。これは企業環境で好まれることが多いです。{/L} {L}月次リリースサイクルでは、新機能やインターフェースの更新が開発され次第提供されます。現在のアドオンがこのリリースモデルに対応しているかご確認ください。これを支援するために、{AcompatCheck}アドオン互換性チェック{A2}をインストールできます。{/L} {/U}",
+    "message": "{P}{b} 次回の大型リリースで予定されています {/b}: Thunderbirdはまもなく、年次ESRトラックまたはより速い月次リリースのいずれかの更新パスを選択するよう求めます。 {a release}新しいリリースモデルについて詳しくはこちら{/a}.{U} {L}ESRバージョンはv140のままで、マイナーバージョン番号のみが増加し、セキュリティ修正とバグ修正のみが含まれます。これは企業環境で好まれることが多いです。{/L} {L}月次リリースサイクルでは、新機能やインターフェースの更新が開発され次第提供されます。現在のアドオンがこのリリースモデルに対応しているかご確認ください。これを支援するために、{a compatCheck}アドオン互換性チェック{/a}をインストールできます。{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -408,8 +408,7 @@
     "message": "{P}Thunderbird の月次リリース サイクルに引き続き対応し、互換性と安定性を確保しています。なお、この作業はすべてライセンスの販売によって賄われています。{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}重要:{/b} Thunderbird は毎月のリリースサイクルを継続しています。 {/P}{P} 一部のユーザーは Thunderbird を $appversion$ に更新した後に誤った互換性警告が表示されることがあります。これは Thunderbird のキャッシュされた互換性情報が正しく更新されない場合があるためです。この件について Thunderbird にバグを報告しました：[Bugzilla 1986027]{/P}{P} QuickFolders は月次および ESR (140.*) チャンネルの両方を完全にサポートしており、作業を中断することなく続行できます。 {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFoldersは2026年向けに完全にモダナイズされ、刷新されたユーザーインターフェース、使いやすさの向上、テーマサポートの強化を実現しました — フォルダ管理がこれまでよりも速く、わかりやすく、直感的になっています。新しい {b}{+qf.themes.nativeTabs.label}{/b} テーマを試して、フレッシュでミニマルな体験をお楽しみください。 {/P}"
   },
   "newsSection.license": {
     "message": "QuickFoldersのすべての作業と無料サポートはライセンス販売のみによって資金提供されていますので、ライセンスを購入するか、現在のライセンスを更新することを検討してください。"
@@ -539,9 +538,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "詳細なデバッグオプションを表示するには設定ホイールをクリックしてください"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "ツールバーに 'QuickFolders' ラベルを表示する"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "CSS トランジションを有効にする"
   },
@@ -559,6 +555,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "名前もアウトライン表示 (暗い背景や色付き背景に最適)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "色付きタブの場合: アクティブタブの色を上書き"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "タブに独自の色がある場合、グローバルなアクティブタブの色の代わりにそれを使用します。これは QuickFolders ツールバー下部のラインの色に影響します。"
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "新しいサブフォルダにドラッグする"
@@ -1075,8 +1077,26 @@
   "qf.label.versionhistory": {
     "message": "バージョン履歴を見る…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}ベーシック版に切り替えますか？{br}ライセンスキーはこのコンピューターに保存され、後から{b}割引された更新価格{/b}で更新できます。{/P}{P}QuickFolders をご支援いただきありがとうございます — ライセンスは独立したソフトウェア開発を可能にし、プロジェクトの継続を支えています。有効期限が切れていても、いつでもライセンスを更新するか、Standard ライセンスからアップグレードして、{a class=features}Pro 機能{/a}を1年間ご利用いただけます。{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "ライセンスキーを復元"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "以前のライセンスを復元して、より有利な更新条件を利用できます。"
+  },
+  "qf.licenseBackup.restored": {
+    "message": "キーは正常に復元されました。期限切れでも、割引価格で新しいキーを取得できます。"
+  },
+  "qf.licenseBackup.switch": {
+    "message": "ベーシック版に切り替え"
+  },
   "qf.licenseValidation.expired": {
-    "message": "入力されたライセンスキーが有効期限切れです。下のボタンをクリックしてライセンスを更新してください。"
+    "message": "入力されたライセンスキーは期限切れです。下のボタンを押してライセンスを更新してください。"
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "または、当面はベーシック版を使用できます — 後でライセンスを復元できます。"
   },
   "qf.licenseValidation.failed": {
     "message": "入力されたライセンスキーが正しくありません。FastSpring からのメールに書かれた手順を確認してください。何か問題がある場合は、サポートタブからお問い合わせください。"
@@ -1438,13 +1458,13 @@
     "message": "フラットスタイル"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "OS のタブに似せたレイアウト - 色オプションは少ないですが、メールクライアントのテーマと同じような外観にします。"
+    "message": "Thunderbird のタブに合わせて 2026 年に再設計 — 同じハイライトカラーを使用し、ダーク／ライトモードをサポートし、カスタムタブカラーを保持しつつ、アクティブなタブに控えめなフォーカスカラーのアクセントを追加して、上品で目立たない仕上がりにしています。"
   },
   "qf.themes.nativeTabs.label": {
-    "message": "ネイティブのタブ"
+    "message": "Thunderbird タブ"
   },
   "qf.themes.realButtons.description": {
-    "message": "Pushbuttons - ダイアログウィンドウの標準のボタンのような外観。"
+    "message": "わずかに角を丸めたアウトライン付きのミニマルなプッシュボタンで、アクティブなボタンを Thunderbird の主要アクセントカラーで強調表示します — ダイアログやメイン UI のボタン全体で一貫して使用され、控えめで洗練された印象を与えます。"
   },
   "qf.toolbar.quickfolders.toolbar": {
     "message": "QuickFolders ツールバー"
@@ -1838,6 +1858,18 @@
   "quickfolders.toolbar.skip": {
     "message": "未読メールをスキップ"
   },
+  "quickfoldersLabel.customText": {
+    "message": "カスタムラベルテキスト"
+  },
+  "quickfoldersLabel.display": {
+    "message": "ツールバーに 'QuickFolders' ラベルを表示する"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "現在のフォルダのメールサーバーを表示"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "テキスト区切り文字"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "{1} 通のメールを {2} フォルダへコピーしました"
   },
@@ -1993,7 +2025,7 @@
   },
   "whats-new-list": {
     "description": "🇯🇵 change log",
-    "message": "{L} QuickFolders は Thunderbird 148 と互換性があります {/L}{L} サブフォルダメニューのアルファベット順を逆にする新しいオプションを追加 [issue 600] {/L}{L} quickMove: フォルダ検索ボックスで入力中にカーソルが正しく更新されるようになりました [issue 623] {/L}{L} 修正: 現在のフォルダツールバーに最近使用したフォルダボタンがなかった [issue 620] {/L}{L} アイコンやポップアップメニューの表示に関する問題を修正 {/L}{L} quickMove 検索で重複する 🔎 と ✕ のアイコンを削除 (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Flat Style の改善: アクティブなフォルダがユーザー指定のタブ色でハイライトされるようになりました（設定されている場合）。元の動作はテーマ設定で復元可能です [issue 646]。{/L}{L}テーマの再設計: Native Tabs と Pushbuttons が新しいレイアウトになりました [issue 643]。{/L}{L}テーマ処理の改善: テーマを切り替えるとレイアウトルールがリセットされ、完全な忠実度が保たれるようになりました [issue 650]。また、ツールバーのアイコンはメインテーマの色に従い、一貫した外観を維持します [issue 655]。{/L}{L}新しい Pro 機能: 現在のフォルダのアカウント名を QuickFolders ラベルの代わりに表示 [issue 648]。{/L}{L}フォルダツリーで大きな画像をカスタムアイコンとして使用しても、切り抜かれず自動的にリサイズされます [issue 619]。{/L}{L}Thunderbird 148 での重複するカスタムアイコンを修正 [issue 633]。{/L}{L}QuickFolders コマンドサブメニューで機能しなかったメニュー項目を修正 [issue 639]。{/L}{L}壊れた XHTML ダイアログ \"Change order of tabs\" を修正 [issue 647]。{/L}{L}ライセンスの有効期限が切れた後、ライセンスを失うことなく一時的に Basic バージョンに切り替え可能になりました。ライセンスキーはローカルに安全に保存され、いつでも復元でき、後で割引価格で更新可能です。また、赤い {b}{+qf.notification.premium.btn.renewLicense}{/b} パネルも QuickFolders ツールバーから削除されます [issue 652]。{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

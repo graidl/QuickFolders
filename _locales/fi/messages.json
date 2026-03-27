@@ -197,7 +197,7 @@
     "message": "Uusimmat uutiset"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} Tulossa seuraavassa suuressa julkaisussa {/b}: Thunderbird pyytää sinua pian valitsemaan päivityspolun — joko vuosittaisen ESR-version tai nopeammat kuukausittaiset julkaisut. {ARelease}Lue lisää uudesta julkaisumallista{A2}.{U} {L}ESR-versio pysyy v140:ssä, kasvattaen vain pienempiä versionumeroita ja sisältäen vain tietoturvapäivityksiä ja virheenkorjauksia, mikä on usein suositeltavaa yritysympäristöissä.{/L} {L}Kuukausittainen julkaisusykli tuo uusia ominaisuuksia ja käyttöliittymäpäivityksiä kehityksen edetessä. Tarkista, tukevatko nykyiset lisäosasi tätä julkaisumallia. Voit asentaa {AcompatCheck}Lisäosan yhteensopivuustarkistuksen{A2} avuksi.{/L} {/U}{/P}{P} Iloksemme ilmoitamme, että QuickFolders on täysin yhteensopiva Thunderbird 140:n, seuraavan Extended Support Release (ESR) -version kanssa. Tämä tarkoittaa jatkuvaa luotettavuutta ja mielenrauhaa seuraavan suuren tukijakson ajan.{/P}{P} QuickFolders tukee edelleen Thunderbird 115:n ja uudempien käyttäjiä toistaiseksi. Tulevan vuoden aikana, kun lisäämme uusia ominaisuuksia, tuki Thunderbird 115:lle voidaan lopettaa Thunderbird 128:n ja uudempien hyväksi.{/P}{P} Seuraamme jatkuvasti Thunderbirdin muutoksia varmistaaksemme, että QuickFolders pysyy yhteensopivana ja luotettavana valitsemastasi päivityspolusta riippumatta.{/P}"
+    "message": "{P}{b} Tulossa seuraavassa suuressa julkaisussa {/b}: Thunderbird pyytää sinua pian valitsemaan päivityspolun — joko vuosittaisen ESR-version tai nopeammat kuukausittaiset julkaisut. {a release}Lue lisää uudesta julkaisumallista{/a}.{U} {L}ESR-versio pysyy v140:ssä, kasvattaen vain pienempiä versionumeroita ja sisältäen vain tietoturvapäivityksiä ja virheenkorjauksia, mikä on usein suositeltavaa yritysympäristöissä.{/L} {L}Kuukausittainen julkaisusykli tuo uusia ominaisuuksia ja käyttöliittymäpäivityksiä kehityksen edetessä. Tarkista, tukevatko nykyiset lisäosasi tätä julkaisumallia. Voit asentaa {a compatCheck}Lisäosan yhteensopivuustarkistuksen{/a} avuksi.{/L} {/U}{/P}{P} Iloksemme ilmoitamme, että QuickFolders on täysin yhteensopiva Thunderbird 140:n, seuraavan Extended Support Release (ESR) -version kanssa. Tämä tarkoittaa jatkuvaa luotettavuutta ja mielenrauhaa seuraavan suuren tukijakson ajan.{/P}{P} QuickFolders tukee edelleen Thunderbird 115:n ja uudempien käyttäjiä toistaiseksi. Tulevan vuoden aikana, kun lisäämme uusia ominaisuuksia, tuki Thunderbird 115:lle voidaan lopettaa Thunderbird 128:n ja uudempien hyväksi.{/P}{P} Seuraamme jatkuvasti Thunderbirdin muutoksia varmistaaksemme, että QuickFolders pysyy yhteensopivana ja luotettavana valitsemastasi päivityspolusta riippumatta.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Kaikki uudet ominaisuudet, virheenkorjaukset ja pitkäaikainen yhteensopivuus ovat mahdollisia tukesi ansiosta.{/P}{P class=specialOffer} QuickFoldersin kehityksen tukemiseksi voit uusia lisenssisi alennettuun hintaan {salesEnd} asti.{/P}{P class=bottomhint}🡇 Valitse alta yksi vaihtoehdoista saadaksesi lisätietoja 🡇 {/P}"
@@ -212,7 +212,7 @@
     "message": "{P} Kiitos, että tuet QuickFoldersia Pro-lisenssillä — tämä mahdollistaa kaikki uudet ominaisuudet, virheenkorjaukset ja pitkäaikaisen yhteensopivuuden.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Tulossa seuraavassa suuressa julkaisussa {/b}: Thunderbird pyytää sinua pian valitsemaan päivityspolun — joko vuosittaisen ESR-version tai nopeammat kuukausittaiset julkaisut. {ARelease}Lue lisää uudesta julkaisumallista{A2}.{U} {L}ESR-versio pysyy v140:ssä, kasvattaen vain pienempiä versionumeroita ja sisältäen vain tietoturvapäivityksiä ja virheenkorjauksia, mikä on usein suositeltavaa yritysympäristöissä.{/L} {L}Kuukausittainen julkaisusykli tuo uusia ominaisuuksia ja käyttöliittymäpäivityksiä kehityksen edetessä. Tarkista, tukevatko nykyiset lisäosasi tätä julkaisumallia. Voit asentaa {AcompatCheck}Lisäosan yhteensopivuustarkistuksen{A2} avuksi.{/L} {/U}",
+    "message": "{P}{b} Tulossa seuraavassa suuressa julkaisussa {/b}: Thunderbird pyytää sinua pian valitsemaan päivityspolun — joko vuosittaisen ESR-version tai nopeammat kuukausittaiset julkaisut. {a release}Lue lisää uudesta julkaisumallista{/a}.{U} {L}ESR-versio pysyy v140:ssä, kasvattaen vain pienempiä versionumeroita ja sisältäen vain tietoturvapäivityksiä ja virheenkorjauksia, mikä on usein suositeltavaa yritysympäristöissä.{/L} {L}Kuukausittainen julkaisusykli tuo uusia ominaisuuksia ja käyttöliittymäpäivityksiä kehityksen edetessä. Tarkista, tukevatko nykyiset lisäosasi tätä julkaisumallia. Voit asentaa {a compatCheck}Lisäosan yhteensopivuustarkistuksen{/a} avuksi.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -224,8 +224,7 @@
     "message": "{P}Seuraamme edelleen Thunderbirdin kuukausittaista julkaisusykliä varmistaaksemme yhteensopivuuden ja vakauden. Kuten aina, tämä työ rahoitetaan kokonaan lisenssimyynnillä.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Tärkeää:{/b} Thunderbird jatkaa kuukausittaista julkaisusykliään. {/P}{P} Jotkut käyttäjät ovat saattaneet nähdä väärän yhteensopimattomuusvaroituksen päivitettyään Thunderbirdin versioon $appversion$. Tämä johtui Thunderbirdin välimuistiin tallennetuista yhteensopivuustiedoista, jotka eivät aina päivity oikein. Olen ilmoittanut bugista Thunderbirdille: [Bugzilla 1986027]{/P}{P} Vakuutan, että QuickFolders tukee täysin sekä kuukausikanavaa että ESR (140.*), ja voit jatkaa työskentelyä keskeytyksettä. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders on täysin modernisoitu vuodelle 2026, uudistetulla käyttöliittymällä, parannetulla käytettävyydellä ja laajennetulla teematueksi — mikä tekee kansioiden hallinnasta nopeampaa, selkeämpää ja intuitiivisempaa kuin koskaan. Kokeile uutta {b}{+qf.themes.nativeTabs.label}{/b}-teemaa raikkaan, minimalistisen kokemuksen saamiseksi. {/P}"
   },
   "newsSection.license": {
     "message": "Koska kaikki työ QuickFoldersin parissa ja ilmainen tuki rahoitetaan yksinomaan lisenssimyynnillä, harkitse lisenssin ostamista tai nykyisen uusimista."
@@ -259,6 +258,27 @@
   },
   "purchase-heading": {
     "message": "Tukeminen lisenssillä"
+  },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Vaihdetaanko Perusversioon?{br}Lisenssiavaimesi säilytetään tällä tietokoneella, jotta voit uusia sen myöhemmin {b}alennettuun uusintahintaan{/b}.{/P}{P}Kiitos, että olet tukenut QuickFoldersia — lisenssit mahdollistavat riippumattoman ohjelmistokehityksen ja auttavat pitämään projektin käynnissä. Vaikka lisenssi olisi vanhentunut, voit uusia sen tai päivittää Standard-lisenssistä milloin tahansa käyttääksesi {a class=features}Pro-ominaisuuksia{/a} kokonaisen vuoden ajan.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Palauta lisenssiavain"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Voit palauttaa aiemman lisenssisi saadaksesi edullisemmat uusintaehtoja."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "Avaimesi palautettiin onnistuneesti. Vaikka se oli vanhentunut, voit hankkia uuden avaimen alennuksella."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Vaihda Perusversioon"
+  },
+  "qf.licenseValidation.expired": {
+    "message": "Syöttämäsi lisenssiavain on vanhentunut. Uusi lisenssisi painamalla alla olevaa painiketta."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Vaihtoehtoisesti voit toistaiseksi käyttää Perusversiota — voit palauttaa lisenssisi myöhemmin."
   },
   "qf.menuitem.quickfolders.splash": {
     "message": "Viimeisimmät päivitykset…"
@@ -406,7 +426,7 @@
   },
   "whats-new-list": {
     "description": "🇫🇮 change log",
-    "message": "{L} QuickFolders on nyt yhteensopiva Thunderbird 148 kanssa {/L}{L} Lisätty uusi vaihtoehto kansiovalikkojen aakkosjärjestyksen kääntämiseen [issue 600] {/L}{L} quickMove: Kohdistin päivittyy nyt oikein kirjoitettaessa kanssihakukenttään [issue 623] {/L}{L} Korjattu: Puuttuva viimeksi käytettyjen kansioiden painike nykyisen kansion työkalurivillä [issue 620] {/L}{L} Korjattu useita kuvake- ja ponnahdusvalikkovirheitä {/L}{L} Poistettu päällekkäiset 🔎 ja ✕ symbolit quickMove-haussa (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Flat Style -parannus: aktiivinen kansio korostetaan käyttäjän määrittämällä välilehden värillä (jos asetettu). Voit palauttaa alkuperäisen käyttäytymisen teeman asetuksista [issue 646].{/L}{L}Uudistetut teemat: Native Tabs ja Pushbuttons uudella ulkoasulla [issue 643].{/L}{L}Parannettu teemojen hallinta: teeman vaihtaminen nollaa nyt asettelusäännöt täydelliseen tarkkuuteen [issue 650], ja työkalupalkin kuvakkeet seuraavat nyt pääteeman värejä johdonmukaisen ulkoasun varmistamiseksi [issue 655].{/L}{L}Uusi Pro-ominaisuus: näytä nykyisen kansion tilin nimi QuickFolders-tunnisteen sijaan [issue 648].{/L}{L}Nyt voit käyttää suuria kuvia mukautettuina kuvakkeina kansiopuussa ilman, että niitä rajataan – ne skaalautuvat automaattisesti [issue 619].{/L}{L}Korjatut kaksoiskuvakkeet kansiopuussa Thunderbird 148:ssä [issue 633].{/L}{L}Korjatut ei-toimivat valikkokohteet QuickFolders Commands -alivalikossa [issue 639].{/L}{L}Korjattu rikki XHTML-valintaikkuna \"Change order of tabs\" [issue 647].{/L}{L}Lisenssin vanhennuttua voit nyt väliaikaisesti vaihtaa Basic-versioon menettämättä lisenssiä. Lisenssiavain tallennetaan turvallisesti paikallisesti ja voidaan palauttaa milloin tahansa, jolloin voit uusia sen alennettuun hintaan myöhemmin. Tämä poistaa myös punaisen {b}{+qf.notification.premium.btn.renewLicense}{/b}-paneelin QuickFolders-työkaluriviltä, kunnes päätät lisensoida uudelleen [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

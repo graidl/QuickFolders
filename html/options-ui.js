@@ -46,7 +46,7 @@ QuickFolders.Options = {
     }
   },
 
-  setDefaultButtonRadius: async function setDefaultButtonRadius() {
+  setDefaultButtonRadius: async function () {
     const prefs = QuickFolders.Preferences;
     document.getElementById("QuickFolders-Options-CustomTopRadius").value = "4";
     document.getElementById("QuickFolders-Options-CustomBottomRadius").value = "0";
@@ -55,7 +55,7 @@ QuickFolders.Options = {
     messenger.runtime.sendMessage({ command: "updateUserStyles" });
   },
 
-  setDefaultColors: function setDefaultColors() {
+  setDefaultColors: function () {
     let util = QuickFolders.Util,
       highlightColor = util.getSystemColor("Highlight"),
       highlightTextColor = util.getSystemColor("HighlightText"),
@@ -96,7 +96,7 @@ QuickFolders.Options = {
     return true;
   },
 
-  sendMail: async function sendMail(mailto = QuickFolders.Util.ADDON_SUPPORT_MAIL) {
+  sendMail: async function (mailto = QuickFolders.Util.ADDON_SUPPORT_MAIL) {
     let // obsolete: title = messenger.i18n.getMessage("qf.prompt.contact.title"),
       text = messenger.i18n.getMessage("qf.prompt.contact.subject"),
       result = window.prompt(text, "");
@@ -195,11 +195,11 @@ QuickFolders.Options = {
     this.styleUpdate("InactiveTab", "background-color", picker.value);
   },
 
-  getTransparent: function getTransparent(color, transparent) {
+  getTransparent: function (color, transparent) {
     return QuickFolders.Util.getRGBA(color, transparent ? 0.25 : 1.0);
   },
 
-  styleUpdate: async function styleUpdate(elementName, elementStyle, styleValue, label) {
+  styleUpdate: async function (elementName, elementStyle, styleValue, label) {
     let util = QuickFolders.Util;
     util.logDebug("styleUpdate(" + elementName + ")...");
     util.logDebugOptional(
@@ -222,7 +222,7 @@ QuickFolders.Options = {
     return true; // return updateResult;
   },
 
-  toggleColorTranslucent: async function toggleColorTranslucent(cb, pickerId, label, userStyle) {
+  toggleColorTranslucent: async function (cb, pickerId, label, userStyle) {
     let picker = document.getElementById(pickerId);
     document.getElementById(label).style.backgroundColor = QuickFolders.Options.getTransparent(
       picker.value,
@@ -241,7 +241,7 @@ QuickFolders.Options = {
     return true;
   },
 
-  showButtonShadow: function showButtonShadow(chk) {
+  showButtonShadow: function (chk) {
     let isShadow = chk.checked;
     let el = document.getElementById("inactivetabs-label"),
       myStyle = isShadow ? "1px -1px 3px -1px rgba(0,0,0,0.7)" : "none";
@@ -251,7 +251,7 @@ QuickFolders.Options = {
     return true;
   },
 
-  initPreviewTabStyles: function initPreviewTabStyles() {
+  initPreviewTabStyles: function () {
     this.preparePreviewTab("inactive-colorpicker", "style.InactiveTab.", "inactivetabs-label");
     this.preparePreviewTab("activetab-colorpicker", "style.ActiveTab.", "activetabs-label");
     this.preparePreviewTab("hover-colorpicker", "style.HoveredTab.", "hoveredtabs-label");
@@ -265,7 +265,7 @@ QuickFolders.Options = {
    *  @buttonState        'standard', 'active', 'hovered', 'dragOver'
    *  {paletteMenuId}     'menuStandardPalette', 'menuActivePalette', 'menuHoverPalette', 'menuDragOverPalette'
    */
-  showPalette: async function showPalette(label, buttonState) {
+  showPalette: async function (label, buttonState) {
     let id = label ? label.id : label.toString(),
       paletteMenuId = this.getButtonMenuId(buttonState),
       paletteMenu = document.getElementById(paletteMenuId);
@@ -354,7 +354,7 @@ QuickFolders.Options = {
 
   // change background color for current folder bar
   // 5 choices [string]: default, dark, custom, translucent, lightweight
-  setCurrentToolbarBackground: async function setCurrentToolbarBackground(choice, withUpdate) {
+  setCurrentToolbarBackground: async function (choice, withUpdate) {
     const util = QuickFolders.Util,
       prefs = QuickFolders.Preferences;
     let isCustomStyle = false;
@@ -432,7 +432,7 @@ QuickFolders.Options = {
     }
   },
 
-  getButtonStatePrefId: function getButtonStatePrefId(buttonState) {
+  getButtonStatePrefId: function (buttonState) {
     switch (buttonState) {
       case "colored":
         return "ColoredTab";
@@ -449,7 +449,7 @@ QuickFolders.Options = {
     }
   },
 
-  getButtonMenuId: function getButtonMenuId(buttonState) {
+  getButtonMenuId: function (buttonState) {
     switch (buttonState) {
       case "colored":
         return "menuColoredPalette";
@@ -474,7 +474,7 @@ QuickFolders.Options = {
    * @paletteType:   0 none, 1 plastic, 2 pastel, 3 night ....
    * @isUpdatePanelColor:  when switching palette type from dropdown, update color on button -> UI
    */
-  toggleUsePalette: async function toggleUsePalette(buttonState, paletteType, isUpdatePanelColor) {
+  toggleUsePalette: async function (buttonState, paletteType, isUpdatePanelColor) {
     //let isChecked = checkbox.checked;
     const prefs = QuickFolders.Preferences,
       QI = QuickFolders.Interface;
@@ -658,11 +658,11 @@ QuickFolders.Options = {
     }
   },
 
-  updateNavigationBar: function updateNavigationBar() {
+  updateNavigationBar: function () {
     messenger.runtime.sendMessage({ command: "updateNavigationBar" });
   },
 
-  updateMainWindow: function updateMainWindow(minimal = false) {
+  updateMainWindow: function (minimal = false) {
     messenger.runtime.sendMessage({ command: "updateMainWindow", minimal });
   },
 
@@ -678,7 +678,7 @@ QuickFolders.Options = {
     }
   } ,
 
-  selectTheme: function (wd, themeId, isUpdateUI = false) {
+  selectTheme: async function (wd, themeId, dataPrefName=null, isUpdateUI = false) {
     const util = QuickFolders.Util;
     let myTheme = QuickFolders.Themes.Theme(themeId),
       getElement = wd.getElementById.bind(wd);
@@ -686,6 +686,22 @@ QuickFolders.Options = {
       try {
         getElement("QuickFolders-Theme-Selector").value = themeId;
         getElement("Quickfolders-Theme-Author").textContent = myTheme.author;
+;
+        const lastTheme = await messenger.runtime.sendMessage({ command: "getLastLoadedTheme" });
+        const themeChanged = lastTheme !== themeId;
+
+        // reset previously modified styles to their default values from the style sheet.
+        if (themeChanged) {
+          await messenger.runtime.sendMessage({
+            command: "stageThemeChange",
+            themeId,
+          });
+        } else {
+          util.logDebug(`selectTheme(): '${themeId}' already active – skipping reset only`);
+        }
+        if (dataPrefName){
+          await browser.LegacyPrefs.setPref(dataPrefName, themeId);
+        }
 
         // textContent wraps, value doesnt
         let themeDescription =
@@ -695,33 +711,18 @@ QuickFolders.Options = {
         getElement("qf-options-shadow").disabled = !myTheme.supportsFeatures.buttonShadows;
         getElement("button-font-size").disabled = !myTheme.supportsFeatures.supportsFontSize;
         getElement("button-font-size-label").disabled = !myTheme.supportsFeatures.supportsFontSize;
-        this.collapseElement("btnHeightTweaks",
-          !myTheme.supportsFeatures.supportsHeightTweaks
+        this.collapseElement("btnHeightTweaks", !myTheme.supportsFeatures.supportsHeightTweaks);
+        this.collapseElement("qf-tweakRadius", !myTheme.supportsFeatures.cornerRadius);
+        this.collapseElement("qf-tweakToolbarBorder", !myTheme.supportsFeatures.toolbarBorder);
+        this.collapseElement(
+          "qf-tweakColors",
+          !(myTheme.supportsFeatures.stateColors || myTheme.supportsFeatures.individualColors),
         );
-        this.collapseElement("qf-tweakRadius",
-          !myTheme.supportsFeatures.cornerRadius
-        );
-        this.collapseElement("qf-tweakToolbarBorder",
-          !myTheme.supportsFeatures.toolbarBorder
-        );
-        this.collapseElement("qf-tweakColors",
-          !(myTheme.supportsFeatures.stateColors || myTheme.supportsFeatures.individualColors)
-        );
-        this.collapseElement("qf-individualColors",
-          !myTheme.supportsFeatures.individualColors
-        );
-        this.collapseElement("qf-StandardColors",
-          !myTheme.supportsFeatures.standardTabColor
-        );
-        this.collapseElement("buttonTransparency",
-          !myTheme.supportsFeatures.tabTransparency
-        );
-        this.collapseElement("qf-stateColors",
-          !myTheme.supportsFeatures.stateColors
-        );
-        this.collapseElement("qf-stateColors-defaultButton",
-          !myTheme.supportsFeatures.stateColors
-        );
+        this.collapseElement("qf-individualColors", !myTheme.supportsFeatures.individualColors);
+        this.collapseElement("qf-StandardColors", !myTheme.supportsFeatures.standardTabColor);
+        this.collapseElement("buttonTransparency", !myTheme.supportsFeatures.tabTransparency);
+        this.collapseElement("qf-stateColors", !myTheme.supportsFeatures.stateColors);
+        this.collapseElement("qf-stateColors-defaultButton", !myTheme.supportsFeatures.stateColors);
       } catch (ex) {
         util.logException("Exception during QuickFolders.Options.selectTheme: ", ex);
       }
@@ -737,6 +738,10 @@ QuickFolders.Options = {
           command: "updateNavigationBar",
         }); /* update style of current folder tab! */
       }
+      await messenger.runtime.sendMessage({ 
+        command: "storeLoadedTheme", themeId: themeId 
+      });
+
     }
     return myTheme;
   },
@@ -759,6 +764,7 @@ QuickFolders.Options = {
         el.setAttribute("disabled", true);
       }
     }
+    // use enablePremiumConfig() to explicitely toggle input access by id
   },
 
   initStandardFeatureLabels: function (hasLicense) {
@@ -774,7 +780,7 @@ QuickFolders.Options = {
   enablePremiumConfig: function (isEnabled) {
     const elements = [
       "premiumConfig",
-      "chkQuickJumpHotkey",
+      "chkQFLabelDelimiter",
       "chkQuickJumpHotkey",
       "chkQuickMoveHotkey",
       "chkQuickCopyHotkey",
@@ -790,6 +796,9 @@ QuickFolders.Options = {
       "chkCategories",
       "moveMailOptions",
       "moveMailOptions-quickMove",
+      "chkFindRelated",
+      "qfInsertSeparator",
+      "qfInsertLineBreak",
       "chkFindRelated",
     ];
     // 1. disabled input element
@@ -842,6 +851,9 @@ QuickFolders.Options = {
       validationEmailNoMatch = getElement("validationEmailNoMatch"),
       validationDate = getElement("validationDate"),
       validationDateSpace = getElement("validationDateSpace"),
+      validationKeyBackedUp = getElement("validationKeyBackedUp"),
+      btnSwitchToFree = getElement("btnSwitchToFree"),
+      btnRecover = getElement("btnRecoverLicense"),
       licenseDate = getElement("licenseDate"),
       licenseDateLabel = getElement("licenseDateLabel"),
       decryptedMail = licenseInfo.email,
@@ -855,8 +867,11 @@ QuickFolders.Options = {
     validationInvalidAddon.setAttribute("collapsed", true);
     validationInvalidEmail.setAttribute("collapsed", true);
     validationEmailNoMatch.setAttribute("collapsed", true);
+    validationKeyBackedUp.setAttribute("collapsed", true);
     validationDate.removeAttribute("collapsed");
     validationDateSpace.removeAttribute("collapsed");
+    btnRecover.hidden = true;
+    btnSwitchToFree.hidden = true;
     QuickFolders.Options.enablePremiumConfig(false);
     try {
       let niceDate = decryptedDate;
@@ -916,10 +931,23 @@ QuickFolders.Options = {
             QuickFolders.Options.showValidationMessage(validationInvalidAddon, silent);
           }
         } break;
-        case "Expired":
-          licenseDateLabel.value = messenger.i18n.getMessage("qf.licenseValidation.expired");
+        case "Expired": {
+          let expiredMsg = messenger.i18n.getMessage("qf.licenseValidation.expired");
           licenseDate.value = niceDate;
+          const expiryDate = new Date(licenseInfo.expiryDate);
+          // add 28 days
+          const graceThreshold = new Date(expiryDate.getTime() + 28 * 24 * 60 * 60 * 1000);
+
+          // Show Switch to Free button only if 28+ days after expiry
+          if (Date.now() >= graceThreshold.getTime()) {
+            const freeHint = messenger.i18n.getMessage("qf.licenseValidation.expired.freeHint");
+            expiredMsg += "\n" + freeHint;
+            btnSwitchToFree.hidden = false;
+          }
+          validationExpired.textContent = expiredMsg;
+
           QuickFolders.Options.showValidationMessage(validationExpired, false); // always show
+        }
           break;
         case "MailNotConfigured":
           validationDate.setAttribute("collapsed", true);
@@ -936,7 +964,7 @@ QuickFolders.Options = {
           QuickFolders.Options.showValidationMessage(validationFailed, true);
           QuickFolders.Options.showValidationMessage(validationEmailNoMatch, silent);
           break;
-        case "Empty":
+        case "Empty": 
           validationDate.setAttribute("collapsed", true);
           validationDateSpace.setAttribute("collapsed", true);
           break;
@@ -944,6 +972,10 @@ QuickFolders.Options = {
           Services.prompt.alert(null, "QuickFolders", "Unknown license status: " + result);
           break;
       }
+      if (result=="Empty") {
+        QuickFolders.Options.initLicenseBackupUI();
+      }
+
     } catch (ex) {
       QuickFolders.Util.logException(
         "Error in QuickFolders.Options.updateLicenseOptionsUI():\n",
@@ -951,6 +983,24 @@ QuickFolders.Options = {
       );
     }
     return result;
+  },
+
+  initLicenseBackupUI: async function () {
+    const getElement = document.getElementById.bind(document),
+      validationKeyBackedUp = getElement("validationKeyBackedUp"),
+      btnRecover = getElement("btnRecoverLicense"),
+      txtLicense = getElement("txtLicenseKey");
+
+    btnRecover.hidden = true;
+    validationKeyBackedUp.setAttribute("collapsed", true);
+
+    const lastKey = await browser.LegacyPrefs.getPref(
+      "extensions.quickfolders.LicenseKey.backup"
+    );
+    if (lastKey?.length > 3 && !txtLicense.value) {
+      validationKeyBackedUp.removeAttribute("collapsed");
+      btnRecover.hidden = false;
+    }
   },
 
   // make a validation message visible but also repeat a notification for screen readers.

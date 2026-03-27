@@ -33,7 +33,6 @@ QuickFolders.Interface = {
 	RecentPopupId: "QuickFolders-folder-popup-Recent",
 	RecentPopupIdCurrentFolderTool: "QuickFolders-folder-popup-Recent-CurrentFolderTool",
 	_paletteStyleSheet: null,
-	_paletteStyleSheetOfOptions: null,
 	isCommandListeners: QuickFolders.Preferences.getBoolPref("debug.popupmenus.isCommandListeners"), // [false] remove these later
 	isOncommandAttributes: QuickFolders.Preferences.getBoolPref("debug.popupmenus.isOnCommandAttr"), // [false] remove these later
 	_verticalMenuOffset: QuickFolders.Preferences.getIntPref("debug.popupmenus.verticalOffset"),
@@ -87,7 +86,7 @@ QuickFolders.Interface = {
 		return window.document.querySelector("[item-id='ext-quickfolders@curious.be']");
 	},
 
-  getPreviewButtonId: function getPreviewButtonId(previewId) {
+  getPreviewButtonId: function (previewId) {
 		switch(previewId) {
 			case "standard":
         return "inactivetabs-label";
@@ -133,47 +132,26 @@ QuickFolders.Interface = {
 
 	get PaletteStyleSheet() {
 		const util = QuickFolders.Util;
-	  let isOptionsScreen = (document.location.href.toString() == "chrome://quickfolders/content/options.xhtml");
-
-		if (isOptionsScreen) {
-			if (this._paletteStyleSheetOfOptions) {
-				return this._paletteStyleSheetOfOptions;
-			}
-		}
-		else {
-			if (this._paletteStyleSheet) {
-				return this._paletteStyleSheet;
-			}
+		if (this._paletteStyleSheet) {
+			return this._paletteStyleSheet;
 		}
 		let ss = "content/skin/quickfolders-palettes.css";
-
 		this._paletteStyleSheet = "chrome://quickfolders/" + ss;
-		if (!this._paletteStyleSheetOfOptions)  {
-      this._paletteStyleSheetOfOptions = this._paletteStyleSheet; // "chrome://quickfolders/content/skin/quickfolders-options.css";  // this._paletteStyleSheet;
-    }
 		util.logDebugOptional("css,css.Detail","My Palette Stylesheet = " + ss);
-
-		// now let's return the correct thing.
-		if (isOptionsScreen) {
-			if (this._paletteStyleSheetOfOptions) {
-				return this._paletteStyleSheetOfOptions;
-			}
-		}
 		return this._paletteStyleSheet;
-
 	} ,
 
-	getUIstring: function getUIstring(id, substitions) {
+	getUIstring: function (id, substitions) {
     return QuickFolders.Util.getBundleString(id, substitions);
 	},
 
-	setBoundKeyListener: function setBoundKeyListener(b) {
+	setBoundKeyListener: function (b) {
 		this.boundKeyListener = b;
 	},
 
   // tabSelectUpdate - when a QuickFolders Tab is selected
 	// PROBABLY OBSOLETE
-	tabSelectUpdate: function tabSelectUpdate() {
+	tabSelectUpdate: function () {
     const util = QuickFolders.Util;
 		try {
 			let folder;
@@ -197,7 +175,7 @@ QuickFolders.Interface = {
 		} catch(e) { util.logToConsole("tabSelectUpdate failed: " + e); }
 	} ,
 
-	setTabSelectTimer: function setTabSelectTimer() {
+	setTabSelectTimer: function () {
 			try {
 				let nDelay = 250,
 				    tID=setTimeout(function() { QuickFolders.Interface.tabSelectUpdate(); }, nDelay);
@@ -482,7 +460,7 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-	onClickRecentCurrentFolderTools: function onClickRecentCurrentFolderTools(button, evt, forceDisplay) {
+	onClickRecentCurrentFolderTools: function (button, evt, forceDisplay) {
 		// refresh the recent menu on right click
 		this.createRecentTab(null, false, button);
 
@@ -494,7 +472,7 @@ QuickFolders.Interface = {
 
   // make sure current folder is shown after hitting next (unread) msg
   // in single folder view!
-  ensureCurrentFolder: function ensureCurrentFolder() {
+  ensureCurrentFolder: function () {
     let util = QuickFolders.Util,
         currentFolderTab = QuickFolders.Interface.CurrentFolderTab , 
         existsMsgDisplay = (typeof gMessageDisplay != "undefined") ,
@@ -535,7 +513,7 @@ QuickFolders.Interface = {
     this.ensureCurrentFolder();
 	} ,
 
-	onGoPreviousMsg: function onGoPreviousMsg(button, isSingleMessage) {
+	onGoPreviousMsg: function (button, isSingleMessage) {
 		if (button.nextSibling.checked) {
 			goDoCommand("cmd_previousMsg");
 		} else {
@@ -693,7 +671,23 @@ QuickFolders.Interface = {
 				qfLabelBox = this.TitleLabelBox,
 				isLicenseNotChecked = !wasLicenseViewedInSession();
 
-      quickFoldersLabel.label = prefs.TextQuickfoldersLabel;
+      const isDisplayServer = prefs.getBoolPref("textQuickfoldersLabel.displayServer");
+      const displayedServerDelimiter = prefs.getStringPref("textQuickfoldersLabel.delimiter");
+
+      let displayedLabelText = prefs.TextQuickfoldersLabel || "";
+
+      if (isDisplayServer) {
+        const f = util.CurrentFolder;
+        if (displayedLabelText?.length && f?.server) {
+          displayedLabelText += displayedServerDelimiter;
+        }
+        if (f?.server) {
+          displayedLabelText += f.server.prettyName;
+        }
+      }
+
+
+      quickFoldersLabel.label = displayedLabelText;
       // force Renew QuickFolders to be visible!
       QuickFolders.Interface.showElement(quickFoldersLabel, showLabelBox);
       // if (QuickFolders.Util.licenseInfo.isExpired) {
@@ -1522,21 +1516,16 @@ QuickFolders.Interface = {
     const util = QuickFolders.Util,
           prefs = QuickFolders.Preferences;
 
-    util.logDebug("updateMainWindow()...");
+    util.logDebug(`updateMainWindow()... Theme: ${prefs.CurrentThemeId}`);
 		// eslint-disable-next-line no-debugger
 		if (prefs.isDebugOption("interface.update")) { debugger; }
 		logCSS("============================\n" + "updateMainWindow…");
-		let themeSelector = document.getElementById("QuickFolders-Theme-Selector");
-
-		// update the theme type - based on theme selection in options window, if this is open, else use the id from preferences
-		prefs.CurrentThemeId = themeSelector ? themeSelector.value : prefs.CurrentThemeId;
     
     // refresh main windows
     if (!minimal || "false" == minimal) {
       logCSS("updateMainWindow: update Folders UI…");
       QuickFolders.Util.notifyTools.notifyBackground({ func: "updateFoldersUI" }); // updates both folders - updateFolders(true, false) - and user styles
-    }
-    else {
+    } else {
       logCSS("updateMainWindow: update User Styles…");
       QuickFolders.Util.notifyTools.notifyBackground({ func: "updateUserStyles" }); // updates only user styles
     }
@@ -1548,7 +1537,7 @@ QuickFolders.Interface = {
 		return true;
 	} ,
 
-	deleteFolderPrompt: function deleteFolderPrompt(folderEntry, withCancel, check, remaining) {
+	deleteFolderPrompt: function (folderEntry, withCancel, check, remaining) {
 		let flags = Services.prompt.BUTTON_POS_0 * Services.prompt.BUTTON_TITLE_YES +
 								Services.prompt.BUTTON_POS_1 * Services.prompt.BUTTON_TITLE_NO;
 		if (withCancel) {
@@ -2013,7 +2002,7 @@ QuickFolders.Interface = {
 	} ,
 
   // is the Tab currently visible, based on current Category selection?
-	shouldDisplayFolder: function shouldDisplayFolder(folderEntry) {
+	shouldDisplayFolder: function (folderEntry) {
     const FCat = QuickFolders.FolderCategory;
 		let currentCat = this.currentActiveCategories,
         folderCat = folderEntry.category;
@@ -2152,31 +2141,39 @@ QuickFolders.Interface = {
     }
 
     // shortcuts should only work in thread tree, folder tree and email preview (exclude conversations as it might be in edit mode)
-    let tag = eventTarget.tagName ? eventTarget.tagName.toLowerCase() : "";
+    const tag = eventTarget?.tagName?.toLowerCase() || "";
     if (
-			!["threadTree","folderTree","accountTree"].includes(eventTarget.id) &&
-      ((tag &&
-        [
+      !["threadTree", "folderTree", "accountTree"].includes(eventTarget.id) &&
+      (([
+          "browser",
+          "imconversation",
           "textarea", // Postbox quick reply
           "textbox", // any textbox
           "input", // Thunderbird 68 textboxes.
           "html:input", // Thunderbird 78 textboxes.
+          "html:textarea",
           "search-textbox", // Thunderbird 78 search boxes
           "xul:search-textbox", // Thunderbird 115 search boxes  [issue ]
           "global-search-bar", // Thunderbird 115 global search [issue ]
           "search-bar", // Thunderbird 128 quick search
+          "select",
           "findbar", // [Bug 26654] in-mail search
+          "moz-input-search",
+          "account-hub-container",
         ].includes(tag)) ||
-        (eventTarget.baseURI &&
-          eventTarget.baseURI.toString().lastIndexOf("chrome://conversations", 0) === 0)) // Bug 26202. replaced startswith
+        (eventTarget?.baseURI?.toString().lastIndexOf("chrome://conversations", 0) === 0)) // Bug 26202. replaced startswith
     ) {
-      logEvent(eventTarget);
+      // logEvent(eventTarget); // disabled for privacy reasons
       return;
     }
 		// QNote and other web extensions.
-		if (eventTarget.classList && eventTarget.classList.contains("webextension-popup-browser")) {
+		if (eventTarget?.classList.contains("webextension-popup-browser")) {
 			return;
     }
+		if (eventTarget?.contentEditable == "true") {
+      return;
+    }
+
 		// tag = body for CTRL+F (in mail search)
 		tabmode = tabmode || QuickFolders.Interface.CurrentTabMode;
     if (["mailMessageTab", "mail3PaneTab", "folder", "3pane", "glodaList"].includes(tabmode)) {
@@ -2485,10 +2482,20 @@ QuickFolders.Interface = {
     }
 		QuickFolders.Util.logDebugOptional("interface", `showElement(PreviewLabel, ${isPreviewMode})`);
 		QuickFolders.Interface.showElement(this.PreviewLabel, isPreviewMode);
-		return makeVisible;
+    if (isPreviewMode) {
+      toolbar.setAttribute("preview", true);
+      toolbar.setAttribute("data-preview-mode", "true");
+      // find the currently selected folder to cache it:
+      let currentTab = toolbar.querySelector("toolbarbutton.selected-folder");
+      let selectedFolder = currentTab?.folder;
+      if (selectedFolder) {
+        toolbar.setAttribute("data-last-selected-uri", selectedFolder.URI);
+      }
+    }
+    return makeVisible;
 	} ,
 
-	endsWith: function endsWith(sURI, sFolder) {
+	endsWith: function (sURI, sFolder) {
 		if (sFolder.length == sURI.length - sURI.indexOf(sFolder)) {
 			return true;
 		}
@@ -2819,7 +2826,7 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-  makePopupId: function makePopupId(folder, buttonId) {
+  makePopupId: function (folder, buttonId) {
 		this.IdUnique++;
     return "QuickFolders-folder-popup-" + (buttonId || (folder ? folder.URI : this.IdUnique)); // + "-" + this.IdUnique;
   },
@@ -3047,7 +3054,7 @@ QuickFolders.Interface = {
   * @element: QuickFolder Tab, current Folder Tab
   * @filePath: the entry from the model array - use for advanced (tab specific) properties
  	*/
-	applyIcon: function applyIcon(element, filePath) {
+	applyIcon: function (element, filePath) {
 	  try {
 			let cssUri = "";
 			if (filePath) {
@@ -3176,7 +3183,6 @@ QuickFolders.Interface = {
 			if (l) {
 				l.style.removeProperty("color");
 			}
-				
 		}
   },
 
@@ -3191,7 +3197,7 @@ QuickFolders.Interface = {
     );
 		// this may happen when we right-click the menu with CTRL
 		try {
-			let tag = button.tagName || null;
+			const tag = button.tagName || null;
 			if (tag == "menuitem" && button.parentElement.getAttribute("tag") == "quickFoldersCommands") {
 				QuickFolders.Interface.clickHandler(evt, button); // [issue 459]
 				return;
@@ -3350,7 +3356,7 @@ QuickFolders.Interface = {
 	} ,
 
 
-	onRemoveBookmark: function onRemoveBookmark(element) {
+	onRemoveBookmark: function (element) {
 		let util = QuickFolders.Util,
 		    tab = util.getPopupNode(element),
         folder = tab.folder,
@@ -3549,13 +3555,13 @@ QuickFolders.Interface = {
 		fp.open(fpCallback);
 	} ,
 
-	onBreakToggle: function onBreakToggle(element) {
+	onBreakToggle: function (element) {
 		let folderButton = QuickFolders.Util.getPopupNode(element),
 		    entry = QuickFolders.Model.getButtonEntry(folderButton);
     QuickFolders.Model.setFolderLineBreak	(entry, !entry.breakBefore);
 	} ,
 
-	onSeparatorToggle: function onSeparatorToggle(element) {
+	onSeparatorToggle: function (element) {
 		let folderButton = QuickFolders.Util.getPopupNode(element),
 		    entry = QuickFolders.Model.getButtonEntry(folderButton);
     QuickFolders.Model.setTabSeparator (entry, !entry.separatorBefore);
@@ -3735,7 +3741,7 @@ QuickFolders.Interface = {
 		}				
 	} ,
 
-	onDeleteFolder: function onDeleteFolder(element) {
+	onDeleteFolder: function (element) {
 		const util = QuickFolders.Util;
     let folderButton = util.getPopupNode(element),
 				parent = folderButton.folder.parent;
@@ -3817,14 +3823,14 @@ QuickFolders.Interface = {
 		}		
 	} ,
 
-	onEditVirtualFolder: function onEditVirtualFolder(element) {
+	onEditVirtualFolder: function (element) {
 		let util = QuickFolders.Util,
         folder = util.getPopupNode(element).folder;
     util.logDebugOptional("interface", "QuickFolders.Interface.onEditVirtualFolder()");
 		util.folderPane.editVirtualFolder(folder);
 	} ,
 
-	onFolderProperties: function onFolderProperties(element) {
+	onFolderProperties: function (element) {
 		let util = QuickFolders.Util,
 				btn = util.getPopupNode(element),
         folder = btn.folder;
@@ -3837,7 +3843,7 @@ QuickFolders.Interface = {
 		util.folderPane.editFolder(folder);
 	} ,
 
-	openExternal: function openExternal(aFile) {
+	openExternal: function (aFile) {
 		const Ci = Components.interfaces,
       Cc = Components.classes,
 		  util = QuickFolders.Util;
@@ -3884,7 +3890,7 @@ QuickFolders.Interface = {
 		return null;
 	}	,
 
-	onFolderOpenLocation: function onFolderOpenLocation(element) {
+	onFolderOpenLocation: function (element) {
 		const Ci = Components.interfaces,
       util = QuickFolders.Util;
     let folder = util.getPopupNode(element).folder;
@@ -3938,7 +3944,7 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-  onDownloadAll: function onDownloadAll(element) {
+  onDownloadAll: function onDwnloadAll(element) {
     // IMAP / non-nntp folders only - forces a download of all messages (important for non-synced folders)
     // we need to create a progress window and pass that in as the second parameter here.
     let util = QuickFolders.Util,
@@ -3949,7 +3955,7 @@ QuickFolders.Interface = {
     folder.downloadAllForOffline(null, mw); // nsIUrlListener, nsIMsgWindow
   } ,
 
-	rebuildSummary: async function rebuildSummary(folder) {
+	rebuildSummary: async function (folder) {
     // global objects: msgWindow
     QuickFolders.Util.logDebug(`rebuildSummary(${(folder.prettyName || folder.localizedName)}) started... `);
     
@@ -3986,7 +3992,7 @@ QuickFolders.Interface = {
 		QuickFolders.Util.slideAlert("QuickFolders", this.getUIstring("qfFolderRepairedMsg") + " " + (folder.prettyName || folder.localizedName));
 	} ,
 
-	onRepairFolder: function onRepairFolder(element) {
+	onRepairFolder: function (element) {
 		let util = QuickFolders.Util,
         folder = element ? util.getPopupNode(element).folder : this.getCurrentTabMailFolder();
     util.logDebugOptional("interface", "QuickFolders.Interface.onRepairFolder()");
@@ -4384,177 +4390,189 @@ QuickFolders.Interface = {
 	} ,
 
 	buildQuickFoldersCommands: function(vars) {
-		const { util, prefs, entry, folder, button } = vars,
-		      doc = button.ownerDocument;
-		/***  QUICKFOLDERS COMMANDS   ***/
-		let QFcommandPopup = this.createIconicElement("menupopup", "*", doc);
-		QFcommandPopup.className = "QuickFolders-folder-popup";
+    const { util, prefs, entry, folder, button } = vars,
+      doc = button.ownerDocument;
+    /***  QUICKFOLDERS COMMANDS   ***/
+    let QFcommandPopup = this.createIconicElement("menupopup", "*", doc);
+    QFcommandPopup.className = "QuickFolders-folder-popup";
 
-		// tab colors menu
-		// we should clone this!
-		let colorMenu = this.createIconicElement("menu", "*", doc);
-		colorMenu.setAttribute("tag","qfTabColorMenu");
-		colorMenu.setAttribute("label", this.getUIstring("qfMenuTabColorPopup"));
-		colorMenu.className = 'QuickFolders-folder-popup';
-		colorMenu.setAttribute("class","menu-iconic");
+    // tab colors menu
+    // we should clone this!
+    let colorMenu = this.createIconicElement("menu", "*", doc);
+    colorMenu.setAttribute("tag", "qfTabColorMenu");
+    colorMenu.setAttribute("label", this.getUIstring("qfMenuTabColorPopup"));
+    colorMenu.className = "QuickFolders-folder-popup";
+    colorMenu.setAttribute("class", "menu-iconic");
 
-		util.logDebugOptional("popupmenus","Popup set created..\n-------------------------");
+    util.logDebugOptional("popupmenus", "Popup set created..\n-------------------------");
 
-		if (entry) {
-			// SelectColor
-			if (folder) {
-				util.logDebugOptional("popupmenus","Creating Colors Menu for " + folder.name + "…");
-			}
-			let menuColorPopup = this.buildPaletteMenu(entry.tabColor ? entry.tabColor : 0);
-			colorMenu.appendChild(menuColorPopup);
-		}
-		this.initElementPaletteClass(QFcommandPopup, button);
+    if (entry) {
+      // SelectColor
+      if (folder) {
+        util.logDebugOptional("popupmenus", "Creating Colors Menu for " + folder.name + "…");
+      }
+      let menuColorPopup = this.buildPaletteMenu(entry.tabColor ? entry.tabColor : 0);
+      colorMenu.appendChild(menuColorPopup);
+    }
+    this.initElementPaletteClass(QFcommandPopup, button);
 
-		if (!entry) { return null; }
+    if (!entry) {
+      return null;
+    }
 
-		// append color menu to QFcommandPopup
-		QFcommandPopup.appendChild(colorMenu);
+    // append color menu to QFcommandPopup
+    QFcommandPopup.appendChild(colorMenu);
 
-		// SelectCategory
+    // SelectCategory
     let menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-		menuitem.setAttribute("tag","qfCategory");
-		menuitem.setAttribute("label",this.getUIstring("qfSetCategory"));
-		menuitem.setAttribute("accesskey",this.getUIstring("qfSetCategoryA"));
+    menuitem.setAttribute("tag", "qfCategory");
+    menuitem.setAttribute("label", this.getUIstring("qfSetCategory"));
+    menuitem.setAttribute("accesskey", this.getUIstring("qfSetCategoryA"));
 
-		QFcommandPopup.appendChild(menuitem);
-
-		if (entry.category) {
-			// RemoveFromCategory
-      menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-			menuitem.setAttribute("tag","qfRemoveCategory");
-			menuitem.setAttribute("label",this.getUIstring("qfRemoveCategory"));
-
-      QFcommandPopup.appendChild(menuitem);
-		}
-
-		// DeleteQuickFolder
-    menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-		menuitem.setAttribute("tag","qfRemove");
-
-		menuitem.setAttribute("label",this.getUIstring("qfRemoveBookmark"));
-		menuitem.setAttribute("accesskey",this.getUIstring("qfRemoveBookmarkAccess"));
-		QFcommandPopup.appendChild(menuitem);
-
-		// RenameQuickFolder
-    menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-		menuitem.setAttribute("tag","qfRename");
-		menuitem.setAttribute("label",this.getUIstring("qfRenameBookmark"));
-		menuitem.setAttribute("accesskey",this.getUIstring("qfRenameBookmarkAccess"));
     QFcommandPopup.appendChild(menuitem);
 
-		if (prefs.getBoolPref("commandMenu.lineBreak")) {
-			let tag = entry.breakBefore ? "qfBreakDel" : "qfBreak";
-			menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-			menuitem.setAttribute("tag", tag);
-			let brString = entry.breakBefore ? this.getUIstring("qfRemoveLineBreak") : this.getUIstring("qfInsertLineBreak");
-			menuitem.setAttribute("label", brString);
-      QFcommandPopup.appendChild(menuitem);
-		}
-
-		if (prefs.getBoolPref("commandMenu.separator")) {
-			let tag = entry.separatorBefore ? "qfSeparatorDel" : "qfSeparator";
-			menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-			menuitem.setAttribute("tag", tag);
-			let lbString = entry.separatorBefore ? this.getUIstring("qfRemoveSeparator") : this.getUIstring("qfInsertSeparator");
-			menuitem.setAttribute("label", lbString);
-      QFcommandPopup.appendChild(menuitem);
-		}
-
-		let menuItemToClone;
-
-      QFcommandPopup.appendChild(this.createIconicElement("menuseparator", "*", doc));
-
-		// moved icon stuff down to bottom
-		if (prefs.getBoolPref("commandMenu.icon")) {
+    if (entry.category) {
+      // RemoveFromCategory
       menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-			menuitem.setAttribute("tag", "qfIconAdd");
-			menuitem.setAttribute("label",this.getUIstring("qfSelectIcon"));
+      menuitem.setAttribute("tag", "qfRemoveCategory");
+      menuitem.setAttribute("label", this.getUIstring("qfRemoveCategory"));
+
       QFcommandPopup.appendChild(menuitem);
+    }
 
-			if (entry.icon || QuickFolders.FolderTree.hasFolderCustomIcon(folder)) {
-				menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-				menuitem.setAttribute("tag", "qfIconRemove");
-				menuitem.setAttribute("label",this.getUIstring("qfRemoveIcon"));
-	
-				QFcommandPopup.appendChild(menuitem);
-			}
-		}
-
+    // DeleteQuickFolder
     menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
-		menuitem.setAttribute("tag", "qfTabAdvanced");
-		menuitem.setAttribute("type", "checkbox"); // some themes need this to display a checkmark
-		menuitem.setAttribute("label",this.getUIstring("qfTabAdvancedOptions"));
-		menuitem.type = "checkbox";
-		if (entry.flags || entry.toAddress || entry.fromIdentity) {
-			menuitem.setAttribute("checked", "true");
-		}
-		else {
-			menuitem.setAttribute("checked", "false");
-		}
+    menuitem.setAttribute("tag", "qfRemove");
 
-		// we want the coordinates, therefore using click event:
+    menuitem.setAttribute("label", this.getUIstring("qfRemoveBookmark"));
+    menuitem.setAttribute("accesskey", this.getUIstring("qfRemoveBookmarkAccess"));
     QFcommandPopup.appendChild(menuitem);
 
-		// Options, Support and Help
-		if (prefs.getBoolPref("commandMenu.options")
-			 ||
-			 prefs.getBoolPref("commandMenu.support")
-			 ||
-			 prefs.getBoolPref("commandMenu.help")
-			 ) {
-			// --------------------
-			QFcommandPopup.appendChild(document.createXULElement ? document.createXULElement("menuseparator") : document.createElement("menuseparator"));
-		}
+    // RenameQuickFolder
+    menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+    menuitem.setAttribute("tag", "qfRename");
+    menuitem.setAttribute("label", this.getUIstring("qfRenameBookmark"));
+    menuitem.setAttribute("accesskey", this.getUIstring("qfRenameBookmarkAccess"));
+    QFcommandPopup.appendChild(menuitem);
 
-		if (prefs.getBoolPref("commandMenu.options")) {
-			// Options
-			menuItemToClone= document.getElementById("QuickFolders-ToolbarPopup-options");
-			if (menuItemToClone) {
-				menuitem = menuItemToClone.cloneNode(true);
-				QFcommandPopup.appendChild(menuitem);
-			}
-		}
+    if (prefs.getBoolPref("commandMenu.lineBreak")) {
+      let tag = entry.breakBefore ? "qfBreakDel" : "qfBreak";
+      menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+      menuitem.setAttribute("tag", tag);
+      let brString = entry.breakBefore
+        ? this.getUIstring("qfRemoveLineBreak")
+        : this.getUIstring("qfInsertLineBreak");
+      menuitem.setAttribute("label", brString);
+      QFcommandPopup.appendChild(menuitem);
+    }
 
-		// Support
-		if (prefs.getBoolPref("commandMenu.support")) {
-			menuItemToClone = document.getElementById("QuickFolders-ToolbarPopup-support");
-			if (menuItemToClone) {
-				menuitem = menuItemToClone.cloneNode(true);
-				QFcommandPopup.appendChild(menuitem);
-			}
-		}
+    if (prefs.getBoolPref("commandMenu.separator")) {
+      let tag = entry.separatorBefore ? "qfSeparatorDel" : "qfSeparator";
+      menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+      menuitem.setAttribute("tag", tag);
+      let lbString = entry.separatorBefore
+        ? this.getUIstring("qfRemoveSeparator")
+        : this.getUIstring("qfInsertSeparator");
+      menuitem.setAttribute("label", lbString);
+      QFcommandPopup.appendChild(menuitem);
+    }
 
-		// Help
-		if (prefs.getBoolPref("commandMenu.help")) {
-			menuItemToClone= document.getElementById("QuickFolders-ToolbarPopup-help");
-			if (menuItemToClone) {
-				menuitem = menuItemToClone.cloneNode(true);
-				QFcommandPopup.appendChild(menuitem);
-			}
-		}
+    QFcommandPopup.appendChild(this.createIconicElement("menuseparator", "*", doc));
+
+    // moved icon stuff down to bottom
+    if (prefs.getBoolPref("commandMenu.icon")) {
+      menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+      menuitem.setAttribute("tag", "qfIconAdd");
+      menuitem.setAttribute("label", this.getUIstring("qfSelectIcon"));
+      QFcommandPopup.appendChild(menuitem);
+
+      if (entry.icon || QuickFolders.FolderTree.hasFolderCustomIcon(folder)) {
+        menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+        menuitem.setAttribute("tag", "qfIconRemove");
+        menuitem.setAttribute("label", this.getUIstring("qfRemoveIcon"));
+
+        QFcommandPopup.appendChild(menuitem);
+      }
+    }
+
+    menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+    menuitem.setAttribute("tag", "qfTabAdvanced");
+    menuitem.setAttribute("type", "checkbox"); // some themes need this to display a checkmark
+    menuitem.setAttribute("label", this.getUIstring("qfTabAdvancedOptions"));
+    menuitem.type = "checkbox";
+    if (entry.flags || entry.toAddress || entry.fromIdentity) {
+      menuitem.setAttribute("checked", "true");
+    } else {
+      menuitem.setAttribute("checked", "false");
+    }
+
+    // we want the coordinates, therefore using click event:
+    QFcommandPopup.appendChild(menuitem);
+
+    // Options, Support and Help
+    if (
+      prefs.getBoolPref("commandMenu.options") ||
+      prefs.getBoolPref("commandMenu.support") ||
+      prefs.getBoolPref("commandMenu.help")
+    ) {
+      // --------------------
+      QFcommandPopup.appendChild(
+        document.createXULElement
+          ? document.createXULElement("menuseparator")
+          : document.createElement("menuseparator"),
+      );
+    }
+
+    const cloneItem = (id, callback) => {
+      const orig = document.getElementById(id);
+      if (!orig) {
+        return;
+      }
+      const clone = orig.cloneNode(true);
+			// [issue 639]
+      clone.addEventListener("command", (e) => {
+        e.stopPropagation();
+        callback(e);
+      });
+      QFcommandPopup.appendChild(clone);
+    };
+
+    // Options
+    if (prefs.getBoolPref("commandMenu.options")) {
+      cloneItem("QuickFolders-ToolbarPopup-options", () =>
+        QuickFolders.Interface.viewOptions(-1),
+      );
+    }
+
+    // Support
+    if (prefs.getBoolPref("commandMenu.support")) {
+      cloneItem("QuickFolders-ToolbarPopup-support", () =>
+        QuickFolders.Interface.viewSupport(),
+      );
+    }
+
+    // Help
+    if (prefs.getBoolPref("commandMenu.help")) {
+      cloneItem("QuickFolders-ToolbarPopup-help", () => QuickFolders.Interface.viewHelp());
+    }
 
     let QuickFolderCmdMenu = this.createIconicElement("menu", "cmd menu-iconic", doc);
-		QuickFolderCmdMenu.setAttribute("id","quickFoldersCommands");
-		QuickFolderCmdMenu.setAttribute("label",this.getUIstring("qfCommandPopup"));
-		QuickFolderCmdMenu.setAttribute("accesskey",this.getUIstring("qfCommandAccess"));
-		QuickFolderCmdMenu.className="cmd menu-iconic";
-		QuickFolderCmdMenu.appendChild(QFcommandPopup);
-		// [Bug 26571] Add Option to hide QF command submenu
-		if (prefs.getBoolPref("commandMenu.CTRL")) {
-			// hide the popup menu item (we can still use the contained menu items when hitting CTRL)
-			QuickFolderCmdMenu.style.display = "none";
-		}
+    QuickFolderCmdMenu.setAttribute("id", "quickFoldersCommands");
+    QuickFolderCmdMenu.setAttribute("label", this.getUIstring("qfCommandPopup"));
+    QuickFolderCmdMenu.setAttribute("accesskey", this.getUIstring("qfCommandAccess"));
+    QuickFolderCmdMenu.className = "cmd menu-iconic";
+    QuickFolderCmdMenu.appendChild(QFcommandPopup);
+    // [Bug 26571] Add Option to hide QF command submenu
+    if (prefs.getBoolPref("commandMenu.CTRL")) {
+      // hide the popup menu item (we can still use the contained menu items when hitting CTRL)
+      QuickFolderCmdMenu.style.display = "none";
+    }
 
     return QuickFolderCmdMenu;
-	} ,
+  } ,
 
 	// discard duplicate click / command events
-	checkIsDuplicateEvent : function checkIsDuplicateEvent(o) {
+	checkIsDuplicateEvent : function (o) {
 		const util = QuickFolders.Util,
 					QI = QuickFolders.Interface;
 		try {
@@ -4731,7 +4749,7 @@ QuickFolders.Interface = {
 	} ,
 
 	// against duplication of events, log time in ms
-	setLastHandledEvent: function setLastHandledEvent(o) {
+	setLastHandledEvent: function (o) {
 		QuickFolders.Interface.LastHandledEvent = {
 			id: "",
 			tag: "",
@@ -4745,7 +4763,7 @@ QuickFolders.Interface = {
 		}
 	},
 
-	tearDownMenu: function tearDownMenu(menu) {
+	tearDownMenu: function (menu) {
 		while (menu.hasChildNodes()) {
 			this.tearDownMenu(menu.lastChild);
 		}
@@ -5341,16 +5359,16 @@ QuickFolders.Interface = {
   // 2 - account - folder path
   // 3 - folder path
   // 4 - folder.URI  [for debugging]
-  folderPathLabel : function folderPathLabel(detailType, folder, maxPathItems, isUnified = false) {
+  folderPathLabel : function (detailType, folder, maxPathItems, isUnified = false) {
     function folderPath(folder, maxAtoms, includeServer) {
-      let pathComponents = "",
-          chevron = " " + "\u00BB".toString() + " ";
+      let pathComponents = "";
+      const SEPARATOR = " » ";
       while (folder && maxAtoms) {
         if (folder.isServer && !includeServer) {
           return pathComponents;
 				}
         pathComponents = (folder.prettyName || folder.localizedName)
-					+ (pathComponents ? chevron  : "")
+					+ (pathComponents ? SEPARATOR  : "")
 					+ pathComponents;
         if (folder.isServer) {
           break;
@@ -5747,7 +5765,7 @@ QuickFolders.Interface = {
 	} ,
 
 	// collapse all parent menus from (drop or clicked) target upwards
-	collapseParentMenus: function collapseParentMenus(Target) {
+	collapseParentMenus: function (Target) {
 		let p = Target,
         util = QuickFolders.Util;
 		util.logDebugOptional ("popupmenus.collapse", "Close menus for node=" + p.nodeName
@@ -5788,7 +5806,7 @@ QuickFolders.Interface = {
 	} ,
 
 	// special function for menu item that is both a popup (has child folders) and represents a clickable folder
-	onSelectParentFolder: function onSelectParentFolder(folderUri, evt) {
+	onSelectParentFolder: function (folderUri, evt) {
 		QuickFolders.Util.logDebugOptional ("interface,popupmenus", "onSelectParentFolder: " + folderUri);
 		// eslint-disable-next-line no-debugger
 		if (QuickFolders.Preferences.isDebugOption("folders.select")) { debugger; }
@@ -6217,7 +6235,7 @@ QuickFolders.Interface = {
     const util = QuickFolders.Util,
       model = QuickFolders.Model,
       prefs = QuickFolders.Preferences,
-      CHEVRON = "\u00BB".toString(),
+      SEPARATOR = " » ",
       maxResults = prefs.getIntPref("quickMove.maxResults"),
       isFiling = QuickFolders.quickMove.isActive;
 
@@ -6478,7 +6496,7 @@ QuickFolders.Interface = {
                 parFld = aName;
                 parentString = aName;
               } else {
-                parFld = aName + " " + CHEVRON + " " + parFld; // prepend ancestor
+                parFld = aName + SEPARATOR  + parFld; // prepend ancestor
                 parentString = aName + "/" + parentString;
               }
               pc--;
@@ -6615,12 +6633,12 @@ QuickFolders.Interface = {
 
   // when typing while search results popup is displayed
 	// should be passed on to the (parent) search box
-	foundInput: function foundInput(element, event) {
+	foundInput: function (element, event) {
 		QuickFolders.Util.logDebug("foundInput - " + event);
 		element.setAttribute("ignorekeys", "true");
 	} ,
 
-	findPopupBlur: function findPopupBlur(el, event) {
+	findPopupBlur: function (el, event) {
 		QuickFolders.Util.logDebug("findPopupBlur - " + event);
 		el.setAttribute("ignorekeys", "true");
 	} ,
@@ -6859,15 +6877,15 @@ QuickFolders.Interface = {
   
 	// selectedTab   - force a certain tab panel to be selected
 	// updateMessage - display this message when opening the dialog
-	viewOptions: function viewOptions(selectedTab, mode="") {
+	viewOptions: function (selectedTab, mode="") {
     QuickFolders.Util.notifyTools.notifyBackground({ func: "openPrefs", selectedTab, mode });  
 	} ,
 
-	viewHelp: function viewHelp() {
+	viewHelp: function () {
     QuickFolders.Util.notifyTools.notifyBackground({ func: "openPrefs", mode:"helpOnly" }); 
 	} ,
 
-	viewSupport: function viewSupport() {
+	viewSupport: function () {
     QuickFolders.Util.notifyTools.notifyBackground({ func: "openPrefs", mode:"supportOnly" }); 
 	} ,
 
@@ -6883,10 +6901,14 @@ QuickFolders.Interface = {
     }); 
   } ,
 
-	viewChangeOrder: function viewChangeOrder() {
-		window.openDialog("chrome://quickfolders/content/change-order.xhtml","quickfolders-change-order",
-						  "chrome,titlebar,centerscreen,resizable,dependent", QuickFolders); // dependent = modeless
-	} ,
+	viewChangeOrder: function () {
+    window.openDialog(
+      "chrome://quickfolders/content/change-order.xhtml",
+      "quickfolders-change-order",
+      "chrome,titlebar,centerscreen,resizable,dependent",
+      QuickFolders,
+    ); // dependent = modeless
+  } ,
   
   // use msg for displaying license restrictions 
   viewSplash: function(msg="") {
@@ -6898,10 +6920,76 @@ QuickFolders.Interface = {
 	} ,
 
   lastTabSelected: null,
-  styleSelectedTab: function styleSelectedTab(selectedButton) {
-		if(!(selectedButton))  {return;}
-    if (selectedButton.classList.contains("selected-folder")) {return;}
-    selectedButton.classList.add("selected-folder");
+  styleSelectedTab: function (selectedButton) {
+		if(!(selectedButton))  {
+      // no visible button - reset bottom bar color
+      const folderPane = document.querySelector("#QuickFolders-Folders-Pane");
+      if (folderPane) {
+        folderPane.style.removeProperty("border-bottom-color");
+      }
+      return;
+    }
+	  // already selected, no changes needed
+		if (selectedButton.classList.contains("selected-folder")) {
+			return;
+		}
+		const isActiveCustomColor = QuickFolders.Preferences.getBoolPref("style.activeTabCustomColor");
+		// can we see if the tab has a custom color, and in this case avoid styling it with the active tab rules?
+		let isCustomColor = false;
+		// const buttonStyle = selectedButton.ownerDocument?.defaultView.getComputedStyle(selectedButton);
+		const classes = [...selectedButton.classList];
+		const customColor = classes.find((c) => /^col[1-9]\d*/.test(c)) || null;
+		if (isActiveCustomColor) {
+			if (customColor) {
+        QuickFolders.Util.logDebugOptional(
+          "css",
+          `Tab ${selectedButton.querySelector("label").value} has custom color: ${customColor}`,
+        );
+        isCustomColor = true;
+      }
+		}
+		const folderPane = selectedButton.closest("#QuickFolders-Folders-Pane");
+		if (isCustomColor) {
+      /*
+			build a rule name in the format of ".themename .effectivePalette.paletteIndex"
+			e.g: .quickfolders-flat .plastic.col5
+			*/
+      const ThemeNames = Object.values(QuickFolders.Themes.themes).map(
+        (theme) => theme.cssToolbarClassName,
+      );
+      const theme = [...selectedButton.parentElement.classList].find((n) => ThemeNames.includes(n));
+      // {plastic, pastel, night}
+      const effectivePalette = classes.find((n) => QuickFolders.Themes.palettes.includes(n));
+      // paletteIndex ={col1..20, col0}
+      const paletteIndex = customColor?.replace(/striped$/, "") || "col0";
+      // retrieve the matching filled color gradient
+      const ruleName = `.${theme} .${effectivePalette}.${paletteIndex}`;
+      const ssPalettes = QuickFolders.Interface.getStyleSheet(
+        selectedButton.ownerDocument,
+        QuickFolders.Interface.PaletteStyleSheet,
+        "QuickFolderPalettes",
+      );
+      const bgImage = QuickFolders.Styles.getElementStyle(ssPalettes, ruleName, "background-image");
+      const forcedBackgroundColor = QuickFolders.Util.getGradientsLastColor(bgImage);
+      // const forcedBackgroundColor = QuickFolders.Util.getGradientsLastColor(buttonStyle, "");
+      selectedButton.classList.add("forceCustomColor");
+			if (customColor && paletteIndex && paletteIndex !== "col0") {
+        selectedButton.classList.replace(customColor, paletteIndex);
+      }
+      if (folderPane && forcedBackgroundColor) {
+        folderPane.style.setProperty("border-bottom-color", forcedBackgroundColor, "important");
+        QuickFolders.Util.logDebugOptional(
+          "css",
+          `Forcing color ${forcedBackgroundColor} to folder pane bottom`,
+        );
+      } else {
+        folderPane.style.removeProperty("border-bottom-color");
+      }
+    } else {
+			folderPane.style.removeProperty("border-bottom-color");
+		}
+
+		selectedButton.classList.add("selected-folder");
     selectedButton.checked = true;
     selectedButton.setAttribute("selected", true); // real tabs
   } ,
@@ -6958,7 +7046,21 @@ QuickFolders.Interface = {
       } else if (forceFolder) {
         folder = forceFolder;
       } else {
-        folder = QI.getCurrentTabMailFolder();
+        let toolbar = QI.Toolbar;
+        if (toolbar?.getAttribute("data-preview-mode") === "true") {
+          const cachedUri = toolbar.getAttribute("data-last-selected-uri");
+          if (cachedUri) {
+            const btns = Array.from(toolbar.querySelectorAll("toolbarbutton"));
+            const target = btns.find((b) => b.folder?.URI === cachedUri);
+            if (target) {
+              folder = target.folder; // override with cached folder
+              target.classList.add("selected-folder"); // apply visual highlight
+            }
+          }
+        } else {
+          folder = QI.getCurrentTabMailFolder();
+        }
+        QI.updateQuickFoldersLabel();
       }
 
       util.logDebugOptional("interface", "onTabSelected("
@@ -6990,6 +7092,9 @@ QuickFolders.Interface = {
 		    newItalic = prefs.isItalicsNewMail,
 				tabStyle = prefs.ColoredTabStyle; // filled or striped
 
+    const allowStripes =
+      QuickFolders.Preferences.CurrentTheme?.supportsFeatures?.supportStripedTabs || false;
+
 		for (let i = 0; i < QI.buttonsByOffset.length; i++) {
 			let button = QI.buttonsByOffset[i];
 			// filled style, remove striped style
@@ -6998,11 +7103,11 @@ QuickFolders.Interface = {
 			}
 
 			// striped style: make sure everyting is striped
-			if ((tabStyle == prefs.TABS_STRIPED) && (button.className.indexOf("striped")<0)) {
-				button.className = button.className.replace(/(col[0-9]+)/,"$1striped");
-			}
+			if (allowStripes && (tabStyle == prefs.TABS_STRIPED) && button.className.indexOf("striped") < 0) {
+        button.className = button.className.replace(/(col[0-9]+)/, "$1striped");
+      }
 
-			button.className = button.className.replace(/\s*selected-folder/,"");
+			button.classList.remove("selected-folder", "forceCustomColor");
 			// button.className = button.className.replace(/(cActive[0-9]+)/,""); // remove active coloring
 			// remove "selected" attribute of tab look
 			if (button.hasAttribute("selected")) { button.removeAttribute("selected"); }
@@ -7036,7 +7141,10 @@ QuickFolders.Interface = {
 		/* ACTIVE TAB STYLING */
     QuickFolders.Interface.styleSelectedTab(selectedButton);
 
-		QI.initCurrentFolderTab(QI.CurrentFolderTab, folder, selectedButton);
+		const currentTab = QI.CurrentFolderTab;
+		if (currentTab) {
+			QI.initCurrentFolderTab(QI.CurrentFolderTab, folder, selectedButton);
+		}
     if (!prefs.supportsCustomIcon) {
       let ic = util.$("context-quickFoldersIcon");
       if (ic) {ic.collapsed = true;}
@@ -7199,7 +7307,7 @@ QuickFolders.Interface = {
 
 	} ,
 
-  configureCategory: function configureCategory(folder, quickfoldersPointer) {
+  configureCategory: function (folder, quickfoldersPointer) {
 		let retval = {btnClicked:null};
 		window.openDialog("chrome://quickfolders/content/set-folder-category.xhtml",
 			"quickfolders-set-folder-category","chrome,titlebar,toolbar,centerscreen,modal=no,resizable,alwaysRaised", quickfoldersPointer, folder,retval);
@@ -7208,7 +7316,7 @@ QuickFolders.Interface = {
 		}
   } ,
 
-	configureCategory_FromMenu: function configureCategory_FromMenu(element) {
+	configureCategory_FromMenu: function (element) {
 		let folder = QuickFolders.Util.getPopupNode(element).folder;
     this.configureCategory(folder, QuickFolders);
 	} ,
@@ -7238,12 +7346,17 @@ QuickFolders.Interface = {
     QuickFolders.Model.update();
   },
 
-	getButtonColorClass: function (col, noStripe) {
+	getButtonColorClass: function (col, disableStriped) {
 		//let sColFolder = (tabStyle == 0) ? "chrome://quickfolders/content/skin/striped" : "chrome://quickfolders/content/skin/cols";
-		let tabStyle = QuickFolders.Preferences.ColoredTabStyle;
+		const tabStyle = QuickFolders.Preferences.ColoredTabStyle;
+    const theme = QuickFolders.Preferences.CurrentTheme;
+    const currentThemeSupportsStriped = theme?.supportsFeatures?.supportStripedTabs || false;
+    if (!currentThemeSupportsStriped) {
+      disableStriped = true;
+    }
 
-		return "col"+col+
-				((tabStyle == QuickFolders.Preferences.TABS_STRIPED && !noStripe) ? "striped" : "");
+		return "col" + col +
+				((tabStyle == QuickFolders.Preferences.TABS_STRIPED && !disableStriped) ? "striped" : "");
 	} ,
 
 	getButtonColor: function (button) {
@@ -7259,7 +7372,7 @@ QuickFolders.Interface = {
 		return 0; // no color
 	} ,
 
-	setButtonColor: function setButtonColor(button, col, dontStripe) {
+	setButtonColor: function (button, col, dontStripe) {
     // no more style sheet modification for settings colors.
     if (!button) { return false; }
     button.getAttribute("label"); // fixes disappearing colors on startup bug
@@ -7279,7 +7392,7 @@ QuickFolders.Interface = {
     return true;
   } ,
 
-	initElementPaletteClass: function initElementPaletteClass(element, targetElement, isUncolored) {
+	initElementPaletteClass: function (element, targetElement, isUncolored) {
 		if (!element) {
 			return;
 		}
@@ -7377,7 +7490,7 @@ QuickFolders.Interface = {
 		QuickFolders.Model.setFolderColor(
       theFolder?.URI || button.getAttribute("folderURI"), // support invalid folders.
       col,
-      false
+      true
     ); // store color in folder string
 	} ,
 
@@ -7479,8 +7592,7 @@ QuickFolders.Interface = {
 			//hoverColor = hc ? hc : hoverColor;
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton:hover","color", hoverColor, true);
 			engine.setElementStyle(ss, '.quickfolders-flat toolbarbutton[buttonover="true"]',"color", hoverColor, true);
-		}
-		else { // two color mode
+		} else { // two color mode
 			QuickFolders.Util.logDebugOptional("interface.buttonStyles", "Configure Plain backgrounds…");
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass + ":hover", "background-image", "none", true);
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass + "." + noColorClass + ":hover", "background-image", "none", true);
@@ -7495,7 +7607,7 @@ QuickFolders.Interface = {
 	} ,
 
 	// DRAGOVER STATE
-	initDragOverStyle: function initDragOverStyle(ss, ssPalettes) {
+	initDragOverStyle: function (ss, ssPalettes) {
 	  if (ssPalettes == null) {
 		  ssPalettes = ss;
 		}
@@ -7517,8 +7629,7 @@ QuickFolders.Interface = {
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton.dragover", "background-image", dragOverGradient, true);
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass + ".dragover","color", dragOverColor, true);
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass + '[buttonover="true"]',"color", dragOverColor, true);
-		}
-		else {
+		} else {
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton.dragover", "background-image", "none", true);
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton.dragover","color", dragOverColor,true);
 		}
@@ -7556,7 +7667,7 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-	getPaletteClassToken: function getPaletteClassToken(paletteType) {
+	getPaletteClassToken: function (paletteType) {
 		switch (parseInt(paletteType, 10)) {
       case -1:
         return this.getPaletteClassToken(this.getPaletteClass("InactiveTab")); // default
@@ -7573,7 +7684,7 @@ QuickFolders.Interface = {
 	} ,
 
 	// SELECTED FOLDER STATE (.selected-folder)
-	initSelectedFolderStyle: function initSelectedFolderStyle(ss, ssPalettes, _tabStyle) {
+	initSelectedFolderStyle: function (ss, ssPalettes, _tabStyle) {
 	  if (ssPalettes == null) {ssPalettes = ss;}
 		QuickFolders.Util.logDebugOptional("interface.buttonStyles", "initSelectedFolderStyle()");
 		const engine = QuickFolders.Styles,
@@ -7584,21 +7695,53 @@ QuickFolders.Interface = {
 		if (QuickFolders.Preferences.getIntPref("style.ActiveTab.paletteType")) {
 			const paletteEntry =  QuickFolders.Preferences.getIntPref("style.ActiveTab.paletteEntry"),
 				ruleName = ".quickfolders-flat " + paletteClass + ".col" + paletteEntry,
-				selectedGradient = engine.getElementStyle(ssPalettes, ruleName, "background-image");
+				selectedGradient = engine.getElementStyle(ssPalettes, ruleName, "background-image"),
+				colorScheme = engine.getElementStyle(ssPalettes, ruleName, "color-scheme"); 
 			// selectedColor = engine.getElementStyle(ssPalettes, ruleName, "color"); // make this overridable!
 			// we do not want the rule to containg the paletteClass because it has to always work!
-			engine.setElementStyle(ss, ".quickfolders-flat " + ".selected-folder", "background-image", selectedGradient, true);
+			engine.setElementStyle(
+        ss,
+        ".quickfolders-flat .selected-folder:not(.forceCustomColor)",
+        "background-image",
+        selectedGradient,
+        true,
+      );
+			if (colorScheme) {
+        engine.setElementStyle(
+          ss,
+          ".quickfolders-flat .selected-folder:not(.forceCustomColor)",
+          "color-scheme",
+          colorScheme,
+          true,
+        );
+			}
 		} else { // two colors mode
-			engine.setElementStyle(ss, ".quickfolders-flat " + ".selected-folder", "background-image", "none", true);
+			engine.setElementStyle(
+        ss,
+        ".quickfolders-flat .selected-folder:not(.forceCustomColor)",
+        "background-image",
+        "none",
+        true,
+      );
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton.selected-folder","background-color", colActiveBG, true);
 		}
     // style label and image (to also overwrite theme color for svg icons)
-    engine.removeElementStyle(ss, ".quickfolders-flat .selected-folder > *:not(menupopup)", "color");  
-    engine.setElementStyle(ss, ".quickfolders-flat .selected-folder > *:not(menupopup)", "color", selectedColor,true);
+    engine.removeElementStyle(
+      ss,
+      ".quickfolders-flat .selected-folder:not(.forceCustomColor) > *:not(menupopup)",
+      "color",
+    );  
+    engine.setElementStyle(
+      ss,
+      ".quickfolders-flat .selected-folder:not(.forceCustomColor) > *:not(menupopup)",
+      "color",
+      selectedColor,
+      true,
+    );
 	} ,
 
 	// INACTIVE STATE (DEFAULT)
-	initDefaultStyle: function initDefaultStyle(ss, ssPalettes, tabStyle) {
+	initDefaultStyle: function (ss, ssPalettes, tabStyle) {
 		const util = QuickFolders.Util;
 	  if (ssPalettes == null) {
 		  ssPalettes = ss;
@@ -7609,10 +7752,19 @@ QuickFolders.Interface = {
         inactiveGradientColor = null,
 		    inactiveBackground = util.getSystemColor(prefs.getUserStyle("InactiveTab","background-color","ButtonFace")),
 		    inactiveColor = util.getSystemColor(prefs.getUserStyle("InactiveTab","color","black")),
-		    paletteClass = this.getPaletteClassCss("InactiveTab"),
+		    paletteClass = this.getPaletteClassCss("InactiveTab");
+
     // only plastic & pastel support striped style:
-        isTabsStriped = (tabStyle == prefs.TABS_STRIPED) && prefs.getIntPref("style.InactiveTab.paletteType")<3,
-		    noColorClass = (isTabsStriped) ? "col0striped" : "col0";
+    const theme = QuickFolders.Preferences.CurrentTheme;
+    const currentThemeSupportsStriped = theme?.supportsFeatures?.supportStripedTabs || false;
+    const areTabsStriped =
+      currentThemeSupportsStriped &&
+      tabStyle == prefs.TABS_STRIPED &&
+      prefs.getIntPref("style.InactiveTab.paletteType") < 3;
+		const noColorClass = (areTabsStriped) ? "col0striped" : "col0";
+    const tabLine = document.querySelector(".tabmail-tab[selected=true] .tab-line");
+    const activeTabLineColor = tabLine ? getComputedStyle(tabLine).backgroundColor : "var(--tabline-color)";
+    engine.setElementStyle(ss, ":root", "--qf-tabline-color", activeTabLineColor);
 
 		// transparent buttons: means translucent background! :))
 		if (prefs.getBoolPref("transparentButtons")) {
@@ -7627,7 +7779,7 @@ QuickFolders.Interface = {
 		if (prefs.getIntPref("style.InactiveTab.paletteType")>0) {
 			let paletteEntry = prefs.getIntPref("style.InactiveTab.paletteEntry");
 			if (tabStyle === prefs.TABS_STRIPED) {paletteEntry += "striped";}
-			const ruleName = (!isTabsStriped ? ".quickfolders-flat " : "") + paletteClass + ".col" + paletteEntry;
+			const ruleName = (!areTabsStriped ? ".quickfolders-flat " : "") + paletteClass + ".col" + paletteEntry;
 			// force bright icons on dark backgrounds
 			let colorScheme = engine.getElementStyle(ssPalettes, ruleName, "color-scheme") || "inherit";
       engine.setElementStyle(
@@ -7644,8 +7796,7 @@ QuickFolders.Interface = {
 			engine.setElementStyle(ss, ".quickfolders-flat ." + noColorClass + ":not(.dragover)#QuickFoldersCurrentFolder", "background-image", inactiveGradient, false);
 
 			inactiveGradientColor = (inactiveColor=="black") ? engine.getElementStyle(ssPalettes, ruleName, "color") : inactiveColor;
-		}
-		else {
+		} else {
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton." + noColorClass + ":not(.dragover)", "background-image", "none", false);
 		}
 
@@ -7665,159 +7816,357 @@ QuickFolders.Interface = {
 
 		// Coloring all striped tabbed buttons that have individual colors
     let coloredPaletteClass = this.getPaletteClassCss("ColoredTab");
-		if (isTabsStriped) { // paletteClass = plastic, pastel, "", apple
+
+		if (areTabsStriped) { // paletteClass = plastic + pastel only
 			// fallback for uncolored current folder (striped style)
+      const inactiveButtonSelector =
+        ".quickfolders-flat toolbarbutton:not(#QuickFoldersCurrentFolder,#QuickFolders-title-label," +
+        ".forceCustomColor)";
 			engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton#QuickFoldersCurrentFolder.col0" + paletteClass,"color", inactiveColor, false);
       // avoid for current folder button as it always will be completely colored
       // #issue 7 these rules didn't work due to a syntax error
-      engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton:not(#QuickFoldersCurrentFolder):not(#QuickFolders-title-label)" + coloredPaletteClass,"color", inactiveColor, false);
-      engine.setElementStyle(ss, ".quickfolders-flat toolbarbutton:not(#QuickFoldersCurrentFolder):not(#QuickFolders-title-label)" + paletteClass,"color", inactiveColor, false);
-		}
-		else {
-			engine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass,"color");
-			engine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton" + coloredPaletteClass,"color");
+      engine.setElementStyle(
+        ss,
+        inactiveButtonSelector + coloredPaletteClass,
+        "color",
+        inactiveColor,
+        false,
+      );
+      engine.setElementStyle(
+        ss,
+        inactiveButtonSelector + paletteClass,
+        "color",
+        inactiveColor,
+        false,
+      );
+		} else {
+			engine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton" + paletteClass, "color");
+			engine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton" + coloredPaletteClass, "color");
 		}
 	} ,
 
 	// Get all blingable elements and make them look user defined.
-	updateUserStyles: function updateUserStyles() {
+	updateUserStyles: function () {
+		function getResolvedVar(element, varName) {
+			if (!element){
+				return null;
+			}
+			const val = window.getComputedStyle(element).getPropertyValue(varName).trim();
+			return val || null;
+		}
+
     const util = QuickFolders.Util,
 		      prefs = QuickFolders.Preferences,
 					styleEngine = QuickFolders.Styles;
 		try {
-			util.logDebugOptional ("interface","updateUserStyles() " + window.location);
-			// get MAIN STYLE SHEET
-			let ss = this.getStyleSheet(document, "quickfolders-layout.css", "QuickFolderStyles");
+      util.logDebugOptional("interface", `updateUserStyles() ${window.location}\nTheme: ${prefs.CurrentThemeId}`);
+      // get MAIN STYLE SHEET
+      let ss = this.getStyleSheet(document, "quickfolders-layout.css", "QuickFolderStyles");
 
-			if (!ss) {return false;}
+      if (!ss) {
+        return false;
+      }
 
-			// get PALETTE STYLE SHEET
-			let ssPalettes = this.getStyleSheet(document, QuickFolders.Interface.PaletteStyleSheet, "QuickFolderPalettes");
+      // get PALETTE STYLE SHEET
+      let ssPalettes = this.getStyleSheet(
+        document,
+        QuickFolders.Interface.PaletteStyleSheet,
+        "QuickFolderPalettes",
+      );
       ssPalettes = ssPalettes ? ssPalettes : ss; // if this fails, use main style sheet.
-			let theme = prefs.CurrentTheme,
-			    tabStyle = prefs.ColoredTabStyle;
+      let theme = prefs.CurrentTheme,
+        tabStyle = prefs.ColoredTabStyle;
 
-			if (prefs.isCssTransitions) {
-				styleEngine.setElementStyle(ss, ".quickfolders-flat toolbarbutton", "transition-duration", "1s, 1s, 2s, 1s");
-				styleEngine.setElementStyle(ss, ".quickfolders-flat toolbarbutton", "transition-property", "color, background-color, border-radius, box-shadow");
-			}
-			else {
-				styleEngine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton", "transition-duration");
-				styleEngine.removeElementStyle(ss, ".quickfolders-flat toolbarbutton", "transition-property");
-			}
+      if (prefs.isCssTransitions) {
+        styleEngine.setElementStyle(
+          ss,
+          ".quickfolders-flat toolbarbutton",
+          "transition-duration",
+          "1s, 1s, 2s, 1s",
+        );
+        styleEngine.setElementStyle(
+          ss,
+          ".quickfolders-flat toolbarbutton",
+          "transition-property",
+          "color, background-color, border-radius, box-shadow",
+        );
+      } else {
+        styleEngine.removeElementStyle(
+          ss,
+          ".quickfolders-flat toolbarbutton",
+          "transition-duration",
+        );
+        styleEngine.removeElementStyle(
+          ss,
+          ".quickfolders-flat toolbarbutton",
+          "transition-property",
+        );
+      }
 
-			// =================
-			// FONT COLORS
-			let theColorString = prefs.getUserStyle("InactiveTab","color","black"),
-			    colActiveBG = prefs.getUserStyle("ActiveTab","background-color","Highlight"),
-					btnSelector = ".quickfolders-flat toolbarbutton";
+      // =================
+      // FONT COLORS
+      let theColorString = prefs.getUserStyle("InactiveTab", "color", "black"),
+        colActiveBG = prefs.getUserStyle("ActiveTab", "background-color", "Highlight"),
+        btnSelector = ".quickfolders-flat toolbarbutton";
 
-			if (tabStyle != prefs.TABS_STRIPED)  {
-				styleEngine.setElementStyle(ss, btnSelector
-				  + "[background-image].selected-folder","border-bottom-color", colActiveBG, true);
-			}
-			QuickFolders.Interface.updateSharedToolbarStyles(ss);
+      if (tabStyle != prefs.TABS_STRIPED) {
+        styleEngine.setElementStyle(
+          ss,
+          btnSelector + "[background-image].selected-folder",
+          "border-bottom-color",
+          colActiveBG,
+          true,
+        );
+      }
+      QuickFolders.Interface.updateSharedToolbarStyles(ss);
 
-			// =================
-			// CUSTOM RADIUS
-			let topRadius = "4px",
-			    bottomRadius = "0px";
-			if (prefs.getBoolPref("style.corners.customizedRadius")) {
-				topRadius =  prefs.getIntPref("style.corners.customizedTopRadiusN") + "px";
-				bottomRadius = prefs.getIntPref("style.corners.customizedBottomRadiusN") + "px";
-			}
+      // =================
+      // CUSTOM RADIUS
+      let topRadius = "4px",
+        bottomRadius = "0px";
+      if (prefs.getBoolPref("style.corners.customizedRadius")) {
+        topRadius = prefs.getIntPref("style.corners.customizedTopRadiusN") + "px";
+        bottomRadius = prefs.getIntPref("style.corners.customizedBottomRadiusN") + "px";
+      }
 
-			styleEngine.setElementStyle(ss, btnSelector, "border-top-left-radius", topRadius, true);
-			styleEngine.setElementStyle(ss, btnSelector, "border-top-right-radius", topRadius, true);
-			styleEngine.setElementStyle(ss, btnSelector, "border-bottom-left-radius", bottomRadius, true);
-			styleEngine.setElementStyle(ss, btnSelector, "border-bottom-right-radius", bottomRadius, true);
+      styleEngine.setElementStyle(ss, btnSelector, "border-top-left-radius", topRadius, true);
+      styleEngine.setElementStyle(ss, btnSelector, "border-top-right-radius", topRadius, true);
+      styleEngine.setElementStyle(ss, btnSelector, "border-bottom-left-radius", bottomRadius, true);
+      styleEngine.setElementStyle(
+        ss,
+        btnSelector,
+        "border-bottom-right-radius",
+        bottomRadius,
+        true,
+      );
 
-			// QuickFolders Toolbar only
-			let btnInToolbarSelector = ".quickfolders-flat .folderBarContainer toolbarbutton",
-			    buttonHeight = prefs.getIntPref("style.button.minHeight") + "px",
-			    topPadding =  prefs.getIntPref("style.button.paddingTop") + "px";
-			styleEngine.setElementStyle(ss, btnInToolbarSelector, "min-height", buttonHeight, true);
-			styleEngine.setElementStyle(ss, btnInToolbarSelector, "padding-top", topPadding, true);
+      // QuickFolders Toolbar only
+      let btnInToolbarSelector = ".quickfolders-flat .folderBarContainer toolbarbutton",
+        buttonHeight = prefs.getIntPref("style.button.minHeight") + "px",
+        topPadding = prefs.getIntPref("style.button.paddingTop") + "px";
+      styleEngine.setElementStyle(ss, btnInToolbarSelector, "min-height", buttonHeight, true);
+      styleEngine.setElementStyle(ss, btnInToolbarSelector, "padding-top", topPadding, true);
 
+      // ==================
+      // BORDERS & SHADOWS
+      // for full colored tabs color the border as well!
+      // but should only apply if background image is set!!
+      let SHADOW = "box-shadow";
+      if (prefs.getBoolPref("buttonShadows")) {
+        styleEngine.setElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton",
+          SHADOW,
+          "1px -1px 3px -1px rgba(0,0,0,0.3)",
+          true,
+        );
+        styleEngine.setElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton.selected-folder",
+          SHADOW,
+          "0px 0px 2px -1px rgba(0,0,0,0.9)",
+          true,
+        );
+        styleEngine.setElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton:hover",
+          SHADOW,
+          "0px 0px 2px -1px rgba(0,0,0,0.9)",
+          true,
+        );
+      } else {
+        styleEngine.removeElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton",
+          SHADOW,
+        );
+        styleEngine.removeElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton.selected-folder",
+          SHADOW,
+        );
+        styleEngine.removeElementStyle(
+          ss,
+          ".quickfolders-flat .folderBarContainer toolbarbutton:hover",
+          SHADOW,
+        );
+      }
 
-			// ==================
-			// BORDERS & SHADOWS
-			// for full colored tabs color the border as well!
-			// but should only apply if background image is set!!
-			let SHADOW = "box-shadow";
-			if (prefs.getBoolPref("buttonShadows")) {
-				styleEngine.setElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton", SHADOW, "1px -1px 3px -1px rgba(0,0,0,0.3)", true);
-				styleEngine.setElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton.selected-folder", SHADOW, "0px 0px 2px -1px rgba(0,0,0,0.9)", true);
-				styleEngine.setElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton:hover", SHADOW, "0px 0px 2px -1px rgba(0,0,0,0.9)", true);
-			}
-			else {
-				styleEngine.removeElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton", SHADOW);
-				styleEngine.removeElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton.selected-folder", SHADOW);
-				styleEngine.removeElementStyle(ss, ".quickfolders-flat .folderBarContainer toolbarbutton:hover", SHADOW);
-			}
+      styleEngine.setElementStyle(
+        ss,
+        ".quickfolders-flat toolbarbutton[background-image].selected-folder",
+        "border-bottom-color",
+        colActiveBG,
+        true,
+      );
+      styleEngine.setElementStyle(
+        ss,
+        "#QuickFolders-Toolbar.quickfolders-flat #QuickFolders-Folders-Pane",
+        "border-bottom-color",
+        colActiveBG,
+        true,
+      ); // only in main toolbar!
 
-			styleEngine.setElementStyle(ss, ".quickfolders-flat toolbarbutton[background-image].selected-folder","border-bottom-color", colActiveBG, true);
-			styleEngine.setElementStyle(ss, "#QuickFolders-Toolbar.quickfolders-flat #QuickFolders-Folders-Pane","border-bottom-color", colActiveBG, true); // only in main toolbar!
+      let theInit = "";
+      try {
+        theInit = "SelectedFolderStyle";
+        this.initSelectedFolderStyle(ss, ssPalettes, tabStyle);
+        theInit = "DefaultStyle";
+        this.initDefaultStyle(ss, ssPalettes, tabStyle);
+        theInit = "HoverStyle";
+        this.initHoverStyle(ss, ssPalettes, this.PaintModeActive);
+        theInit = "DragOverStyle";
+        this.initDragOverStyle(ss, ssPalettes);
+      } catch (ex) {
+        util.logException("Quickfolders.updateUserStyles - init" + theInit + " failed.", ex);
+      }
 
-			let theInit = "";
-			try {
-			  theInit = "SelectedFolderStyle";
-				this.initSelectedFolderStyle(ss, ssPalettes, tabStyle);
-			  theInit = "DefaultStyle";
-				this.initDefaultStyle(ss, ssPalettes, tabStyle);
-			  theInit = "HoverStyle";
-				this.initHoverStyle(ss, ssPalettes, this.PaintModeActive);
-			  theInit = "DragOverStyle";
-				this.initDragOverStyle(ss, ssPalettes);
-			}
-			catch (ex) {
-			  util.logException("Quickfolders.updateUserStyles - init" + theInit + " failed.", ex);
-			}
-
-			// TOOLBAR
-			theColorString = prefs.getUserStyle("Toolbar","background-color","ButtonFace");
-			if (prefs.getBoolPref("transparentToolbar")) {
-				theColorString = "transparent";
-			}
-			styleEngine.setElementStyle(ss, ".toolbar","background-color", theColorString,true);
+      // TOOLBAR
+      theColorString = prefs.getUserStyle("Toolbar", "background-color", "ButtonFace");
+      if (prefs.getBoolPref("transparentToolbar")) {
+        theColorString = "transparent";
+      }
+      styleEngine.setElementStyle(ss, ".toolbar", "background-color", theColorString, true);
 
       // restrict to toolbar only (so as not to affect the panel in currentFolder bar!)
-			styleEngine.setElementStyle(ss, "toolbar." + theme.cssToolbarClassName, "background-color", theColorString,true);
-      let tbBottom = prefs.getUserStyle("Toolbar","bottomLineWidth", 3) + "px";
-      styleEngine.setElementStyle(ss, "#QuickFolders-Toolbar.quickfolders-flat #QuickFolders-Folders-Pane", "border-bottom-width", tbBottom, true);
+      styleEngine.setElementStyle(
+        ss,
+        "toolbar." + theme.cssToolbarClassName,
+        "background-color",
+        theColorString,
+        true,
+      );
+      let tbBottom = prefs.getUserStyle("Toolbar", "bottomLineWidth", 3) + "px";
+      styleEngine.setElementStyle(
+        ss,
+        "#QuickFolders-Toolbar.quickfolders-flat #QuickFolders-Folders-Pane",
+        "border-bottom-width",
+        tbBottom,
+        true,
+      );
 
-			// this.updateNavigationBar(); // not working here in Tb 115!
+      // this.updateNavigationBar(); // not working here in Tb 115!
 
       // change to numeric
-			let minToolbarHeight = prefs.getStringPref("toolbar.minHeight");
+      let minToolbarHeight = prefs.getStringPref("toolbar.minHeight");
       if (minToolbarHeight) {
         let mT = parseInt(minToolbarHeight);
-        styleEngine.setElementStyle(ss, "#QuickFolders-Toolbar", "min-height", mT.toString()+"px", false);
+        styleEngine.setElementStyle(
+          ss,
+          "#QuickFolders-Toolbar",
+          "min-height",
+          mT.toString() + "px",
+          false,
+        );
       }
 
       // main toolbar position
       // let ordinalGroup = prefs.getIntPref("toolbar.ordinalPosition") || 0;
       // styleEngine.setElementStyle(ss,"#QuickFolders-Toolbar", "-moz-box-ordinal-group", ordinalGroup.toString());
 
-			util.logDebugOptional ("css","updateUserStyles(): success");
-      
-      util.$("QuickFolders-Tools-Pane").setAttribute("iconsize", prefs.getBoolPref("toolbar.largeIcons") ? "large" : "small"); // [issue 191]
-			util.$("QuickFolders-Toolbar").setAttribute("iconsize", prefs.getBoolPref("toolbar.largeIcons") ? "large" : "small"); // [issue 407]
+      util.logDebugOptional("css", "updateUserStyles(): success");
 
-			util.$("QuickFolders-Category-Selection").style.fontSize= `${prefs.ButtonFontSize || 12}px`; // [issue 461]
-			util.$("QuickFolders-FindFolder").style.fontSize= `${prefs.ButtonFontSize || 12}px`; // [issue 461]
-			
-			let customIconSize = QuickFolders.Preferences.getIntPref("toolbar.customIconSize");
-			styleEngine.setElementStyle(ss,":root", "--qf-tabiconsize", `${customIconSize}px`);
-			return true;
-		}
+      util
+        .$("QuickFolders-Tools-Pane")
+        .setAttribute("iconsize", prefs.getBoolPref("toolbar.largeIcons") ? "large" : "small"); // [issue 191]
+      util
+        .$("QuickFolders-Toolbar")
+        .setAttribute("iconsize", prefs.getBoolPref("toolbar.largeIcons") ? "large" : "small"); // [issue 407]
+
+      util.$("QuickFolders-Category-Selection").style.fontSize = `${prefs.ButtonFontSize || 12}px`; // [issue 461]
+      util.$("QuickFolders-FindFolder").style.fontSize = `${prefs.ButtonFontSize || 12}px`; // [issue 461]
+
+      let customIconSize = QuickFolders.Preferences.getIntPref("toolbar.customIconSize");
+      styleEngine.setElementStyle(ss, ":root", "--qf-tabiconsize", `${customIconSize}px`);
+
+      // 2. Read resolved values
+			const toolbox = document.querySelector("toolbox#navigation-toolbox");
+
+			if (prefs.CurrentThemeId == QuickFolders.Themes.themes.Buttons.Id) {
+        const accentBG =
+          getResolvedVar(toolbox, "--button-primary-background-color") ||
+          getResolvedVar(toolbox, "--selected-item-color");
+
+        if (accentBG) {
+          styleEngine.setElementStyle(ss, ":root", "--qf-primary-background-color", `${accentBG}`);
+        }
+        const accentFG = getResolvedVar(toolbox, "--button-primary-text-color") || "#ffffff";
+        if (accentFG) {
+          styleEngine.setElementStyle(ss, ":root", "--qf-primary-text-color", accentFG);
+        }
+        const accentHover = getResolvedVar(toolbox, "--button-primary-hover-background-color");
+        if (accentHover) {
+          styleEngine.setElementStyle(
+            ss,
+            ":root",
+            "--qf-primary-hover-background-color",
+            accentHover,
+          );
+        }
+      }
+			if (prefs.CurrentThemeId == QuickFolders.Themes.themes.NativeTabs.Id) {
+        const selectedTab = document.querySelector("#tabs-toolbar tab[selected]");
+        const selectedTabStyle = window.getComputedStyle(selectedTab);
+				/*
+				const selectedTabBackground = document.querySelector(
+          "#tabs-toolbar tab .tab-background[selected='true']",
+        );
+				if (selectedTabBackground) {
+					const accentBG = window.getComputedStyle(selectedTabBackground).backgroundImage;
+					if (accentBG) {
+						styleEngine.setElementStyle(ss, ":root", "--qf-selected-tab-background-color", accentBG);
+					}
+        }
+				const selectedTabLine = selectedTab.querySelector(".tab-line[selected=true]");
+				if (selectedTabLine) {
+					let overstrokeColor = window.getComputedStyle(selectedTabLine).backgroundColor;
+          styleEngine.setElementStyle(ss, ":root", "--qf-selected-tab-gradient", overstrokeColor);
+				}
+					*/
+				const accentCol = selectedTabStyle.color;
+				if (accentCol) {
+					styleEngine.setElementStyle(ss, ":root", "--qf-selected-tab-color", accentCol);
+				}
+      }
+
+
+      return true;
+    }
 		catch(e) {
 			util.logException("Quickfolders.updateUserStyles failed ", e);
 			return false;
 		};
 	} ,
 
-	goUpFolder: function goUpFolder() {
+  prepareThemeChange: async function(newThemeId) {
+    const util = QuickFolders.Util;
+    try {
+      util.logDebugOptional("interface", "prepareThemeChange() - start");
+      if (newThemeId === QuickFolders.Styles.loadedTheme) {
+        return true;
+      }
+      // remove all styles to avoid conflicts with new theme
+      let ss = QuickFolders.Styles.getMyStyleSheet(
+        document,
+        "quickfolders-layout.css",
+        "QuickFolderStyles",
+      );
+      if (ss) {
+        QuickFolders.Styles.resetTheme(ss);
+        // once we are done, the client is safe to
+        // load the new theme and call updateUserStyles() to apply it.
+        // it will then also set a new QuickFolders.Styles.loadedTheme
+        // and store the new theme id in preferences. (QuickFolders.Preferences.CurrentThemeId setter)
+        return true;
+      }   
+      return false;
+    } catch (e) {
+      util.logException("QuickFolders.Interface.prepareThemeChange failed: ", e);
+      return false;
+    }
+  } ,
+
+	goUpFolder: function () {
 		let aFolder = QuickFolders.Util.CurrentFolder;
 		if (aFolder && aFolder.parent) {
 			let parentFolder = aFolder.parent;

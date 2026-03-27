@@ -222,6 +222,10 @@ label.proFeature[disabled] {
 label.proFeature[disabled].noIcon input[type="checkbox"] {
   margin-left: 22px;
 }
+label.proFeature[disabled].text {
+  padding-left: 22px;
+}
+
 
 /* show that this feature needs at least a standard license
    without that we display a sliding notification */
@@ -327,6 +331,7 @@ label.stdFeature[restricted]:focus {
   stroke-opacity: 1;
 }
 .newTab {
+  -moz-context-properties: fill, fill-opacity, stroke;
   background: url("ico/new-tab.svg") no-repeat;
 	padding-left: 18px;  
 }
@@ -418,7 +423,8 @@ input[type=color] {
 
 /* where can we get these system colors from? */
 #qf-flat-toolbar {
-  background-color: var(--toolbar-bgcolor);
+  background-color: var(--layout-background-1,--toolbar-bgcolor);
+  color: var(--lwt-text-color,--toolbar-color);
 }
 
 /* replacement for the popup menu showing color choices */
@@ -429,7 +435,7 @@ input[type=color] {
   box-shadow: 5px 5px 5px rgba(40,40,40,0.4);
   top: 300px;
   /* not sure what var is correct for dialog backgrounds in themed dialogs.. */  
-  background-color: var(--in-content-table-background);
+  background-color: var(--background-color-canvas, --in-content-table-background);
   padding: 5px;
 }
 
@@ -442,7 +448,6 @@ input[type=color] {
 	grid-template-rows: repeat(6, auto);    
   grid-gap: 2px;
   /* justify-content: space-between; */
-  color: #444;
 }
 
 #paletteGrid div {
@@ -499,4 +504,64 @@ button.helpLink {
 /* fix dropdown chevron of select dropdowns */
 select:not([size], [multiple]) {
   --logical-padding: 4px;
+}
+
+.configSettingsAnchor {
+  position: relative;
+  display: inline-block;
+}
+
+.config-panel {
+  background-color: var(--background-color-canvas);
+  border: 1px solid var(--field-border-color,light-dark(#f0f0f0, #18181b));
+  border-radius:  calc(var(--button-border-radius, 3px) * 2);
+  box-shadow: 0 4px 10px light-dark(rgba(0, 0, 0, 0.25), rgba(255, 135, 120, 0.25));
+  position: absolute;
+  margin-bottom: 0.4em;
+
+  padding: 0.8em;
+
+  width: fit-content; 
+  min-width: max-content; 
+  white-space: nowrap;
+
+  z-index: 1000;
+  
+  
+  /* Transition for smooth horizontal movement */  
+  left: 0;          
+  bottom: 100%;     
+  right: auto;                
+  transform: translateX(0);
+  transition: transform 0.25s ease-in-out;  
+}
+
+@media (max-width: 60em) {
+  .config-panel {
+    transform: translateX(-50%); /* center relative to button */
+  }
+}
+
+
+@media (max-width: 40em) {
+  .config-panel {
+    transform: translateX(-60%); /* shift to stay inside column */
+  }
+}
+
+.nobreak {
+  text-wrap: nowrap;
+}
+
+.delimiter {
+  max-width: 3em;
+}
+
+.config-panel[hidden] {
+  display: none;
+}
+
+button.configSettingsPopup {
+  /* empty for now — future-safe hook */
+  fill: yellowgreen; /* NOP */
 }

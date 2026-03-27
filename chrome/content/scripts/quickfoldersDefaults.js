@@ -12,6 +12,8 @@ pref("extensions.quickfolders.lastUpdateMessage", "0");
 pref("extensions.quickfolders.showShortcutNumber", false);
 pref("extensions.quickfolders.showUnreadOnButtons", true);
 pref("extensions.quickfolders.showQuickfoldersLabel", true);
+pref("extensions.quickfolders.textQuickfoldersLabel.displayServer", false);
+pref("extensions.quickfolders.textQuickfoldersLabel.delimiter", ": "); 
 pref("extensions.quickfolders.textQuickfoldersLabel","QuickFolders");
 pref("extensions.quickfolders.showUnreadFoldersBold", true);
 pref("extensions.quickfolders.useNavigateShortcuts", true);
@@ -167,7 +169,7 @@ pref("extensions.quickfolders.style.InactiveTab.background-color", "buttonface")
 pref("extensions.quickfolders.style.InactiveTab.paletteEntry", 20);
 pref("extensions.quickfolders.style.InactiveTab.paletteType", 0); // InactiveTab = "uncolored tab" default to none, but is set on upgradePalette
 pref("extensions.quickfolders.style.ColoredTab.paletteType", 1); // default to none, but is set on upgradePalette
-
+pref("extensions.quickfolders.style.activeTabCustomColor", true); // [issue 646]
 
 // pref("extensions.quickfolders.accounts", "[]"); //  json string with accounts matching with folders array
 // Debugging Options
@@ -180,6 +182,7 @@ pref("extensions.quickfolders.debug.composer", false);
 pref("extensions.quickfolders.debug.css", false);
 pref("extensions.quickfolders.debug.css.Detail", false);
 pref("extensions.quickfolders.debug.css.AddRule", false);
+pref("extensions.quickfolders.debug.css.styles.restoreRules", false);
 pref("extensions.quickfolders.debug.css.styleSheets", false);
 pref("extensions.quickfolders.debug.css.palette.styleSheets", false);
 pref("extensions.quickfolders.debug.css.palette", false);
@@ -319,6 +322,7 @@ pref("extensions.quickfolders.premium.tabSeparator.usage", 0);
 pref("extensions.quickfolders.licenser.forceSecondaryIdentity",false);
 pref("extensions.quickfolders.license.gracePeriodDate",""); // for future use.
 pref("extensions.quickfolders.LicenseKey", "");
+pref("extensions.quickfolders.LicenseKey.backup", "");
 pref("extensions.quickfolders.menuMessageList.maxSubjectLength", 40);
 /** obsolete **/
 

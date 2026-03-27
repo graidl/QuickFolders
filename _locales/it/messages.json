@@ -401,7 +401,7 @@
     "message": "Ultime notizie"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} In arrivo nella prossima grande versione {/b}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {ARelease}Scopri di più sul nuovo modello di rilascio{A2}.{U} {L}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{/L} {L}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {AcompatCheck}Controllo compatibilità componenti aggiuntivi{A2}.{/L} {/U}{/P}{P} Siamo lieti di annunciare che QuickFolders è completamente compatibile con Thunderbird 140, la prossima versione Extended Support Release (ESR). Questo significa affidabilità continua e tranquillità durante il prossimo ciclo di supporto principale.{/P}{P} QuickFolders continuerà a supportare gli utenti su Thunderbird 115 e versioni successive per ora. Nel corso del prossimo anno, man mano che aggiungeremo nuove funzionalità, il supporto per Thunderbird 115 potrebbe essere eliminato a favore di Thunderbird 128 e versioni successive.{/P}{P} Monitoriamo continuamente i cambiamenti di Thunderbird per garantire che QuickFolders rimanga compatibile e affidabile, indipendentemente dal percorso di aggiornamento scelto.{/P}"
+    "message": "{P}{b} In arrivo nella prossima grande versione {/b}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {a release}Scopri di più sul nuovo modello di rilascio{/a}.{U} {L}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{/L} {L}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {a compatCheck}Controllo compatibilità componenti aggiuntivi{/a}.{/L} {/U}{/P}{P} Siamo lieti di annunciare che QuickFolders è completamente compatibile con Thunderbird 140, la prossima versione Extended Support Release (ESR). Questo significa affidabilità continua e tranquillità durante il prossimo ciclo di supporto principale.{/P}{P} QuickFolders continuerà a supportare gli utenti su Thunderbird 115 e versioni successive per ora. Nel corso del prossimo anno, man mano che aggiungeremo nuove funzionalità, il supporto per Thunderbird 115 potrebbe essere eliminato a favore di Thunderbird 128 e versioni successive.{/P}{P} Monitoriamo continuamente i cambiamenti di Thunderbird per garantire che QuickFolders rimanga compatibile e affidabile, indipendentemente dal percorso di aggiornamento scelto.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Tutte le nuove funzionalità, correzioni di bug e compatibilità a lungo termine sono possibili grazie al tuo supporto.{/P}{P class=specialOffer} Per aiutare a sostenere lo sviluppo di QuickFolders, puoi rinnovare la tua licenza a prezzo scontato fino al {salesEnd}.{/P}{P class=bottomhint}🡇 Scegli una delle opzioni qui sotto per saperne di più 🡇 {/P}"
@@ -416,7 +416,7 @@
     "message": "{P} Grazie per aver supportato QuickFolders tramite una licenza Pro — questo rende possibili tutte le nuove funzionalità, correzioni di bug e compatibilità a lungo termine.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} In arrivo nella prossima grande versione {/b}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {ARelease}Scopri di più sul nuovo modello di rilascio{A2}.{U} {L}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{/L} {L}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {AcompatCheck}Controllo compatibilità componenti aggiuntivi{A2}.{/L} {/U}",
+    "message": "{P}{b} In arrivo nella prossima grande versione {/b}: Thunderbird presto ti chiederà di scegliere il percorso di aggiornamento preferito — la versione annuale ESR o le versioni mensili più rapide. {a release}Scopri di più sul nuovo modello di rilascio{/a}.{U} {L}La versione ESR rimarrà sulla v140, aumentando solo i numeri di versione minori e includendo solo correzioni di sicurezza e bug, spesso preferibile per ambienti aziendali.{/L} {L}Il ciclo di rilascio mensile offrirà nuove funzionalità e aggiornamenti dell'interfaccia man mano che vengono sviluppati. Controlla se i tuoi componenti aggiuntivi attuali supportano questo modello di rilascio. Per aiutarti, puoi installare il {a compatCheck}Controllo compatibilità componenti aggiuntivi{/a}.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -428,8 +428,7 @@
     "message": "{P}Continuiamo a seguire il ciclo di rilascio mensile di Thunderbird per garantire compatibilità e stabilità. Come sempre, questo lavoro è interamente finanziato dalle vendite delle licenze.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Importante:{/b} Thunderbird continua il suo ciclo di rilascio mensile. {/P}{P} Alcuni utenti potrebbero aver visto un falso avviso di incompatibilità dopo aver aggiornato Thunderbird a $appversion$. Ciò è stato causato da informazioni di compatibilità memorizzate nella cache in Thunderbird, che a volte non si aggiornano correttamente. Ho aperto un bug su Thunderbird per risolvere questo problema: [Bugzilla 1986027]{/P}{P} State tranquilli: QuickFolders supporta completamente sia i canali mensili sia ESR (140.*), e potete continuare a lavorare senza interruzioni. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders è stato completamente modernizzato per il 2026, con un’interfaccia utente rinnovata, migliore usabilità e supporto tematico avanzato — rendendo la gestione delle cartelle più veloce, pulita e intuitiva che mai. Prova il nuovo tema {b}{+qf.themes.nativeTabs.label}{/b} per un’esperienza fresca e minimalista. {/P}"
   },
   "newsSection.license": {
     "message": "Poiché tutto il lavoro su QuickFolders e il supporto gratuito sono finanziati esclusivamente dalle vendite di licenze, si prega di considerare l'acquisto di una licenza o il rinnovo della licenza attuale."
@@ -565,9 +564,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "Fai clic sulla ruota delle impostazioni per opzioni di debug avanzate"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "Visualizza l'etichetta \"QuickFolders\" sulla barra degli strumenti"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "Abilita le transizioni dei CSS"
   },
@@ -585,6 +581,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "Evidenzia anche il nome (meglio con sfondi scuri / colorati)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "Per le schede colorate: sovrascrivi il colore della scheda attiva"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "Se una scheda ha un proprio colore, usalo per la scheda attiva invece del colore globale della scheda attiva. Questo influirà sul colore della linea inferiore della barra degli strumenti di QuickFolders."
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Trascina nella nuova sottocartella"
@@ -1128,8 +1130,26 @@
   "qf.label.versionhistory": {
     "message": "Leggi la cronologia delle versioni…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Passare alla versione Base?{br}La chiave di licenza verrà conservata su questo computer così potrai rinnovarla in seguito al {b}prezzo di rinnovo scontato{/b}.{/P}{P}Grazie per aver supportato QuickFolders — le licenze rendono possibile lo sviluppo software indipendente e aiutano a mantenere vivo il progetto. Anche se scaduta, puoi rinnovare la licenza o effettuare l’upgrade da una licenza Standard in qualsiasi momento per utilizzare le {a class=features}Funzionalità Pro{/a} per un anno intero.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Recupera chiave di licenza"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Puoi ripristinare la licenza precedente per ottenere condizioni di rinnovo più vantaggiose."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "La chiave è stata ripristinata correttamente. Anche se era scaduta, puoi ottenere una nuova chiave con uno sconto."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Passa alla versione Base"
+  },
   "qf.licenseValidation.expired": {
-    "message": "La chiave di licenza inserita è scaduta. Premere il pulsante sottostante per rinnovare la licenza."
+    "message": "La chiave di licenza inserita è scaduta. Premi il pulsante qui sotto per rinnovare la licenza."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "In alternativa, puoi usare temporaneamente la versione Base — potrai ripristinare la licenza in seguito."
   },
   "qf.licenseValidation.failed": {
     "message": "La chiave di licenza inserita non è valida. Controllare il messaggio proveniente da FastSpring per avere istruzioni al riguardo. Se permanessero dei problemi, contattatemi tramite la scheda \"Supporto\"."
@@ -1543,13 +1563,13 @@
     "message": "Stile uniforme"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "Layout simile a quello delle schede del proprio OS - Meno opzioni di colorazione ma l'aspetto è più integrato e in sintonia con i temi del programma di posta elettronica."
+    "message": "Ridisegnato nel 2026 per adattarsi alle schede di Thunderbird — utilizza lo stesso colore di evidenziazione, supporta la modalità chiara/scura, mantiene i colori personalizzati delle schede e aggiunge un sottile accento di colore di messa a fuoco sulla scheda attiva per un tocco elegante e discreto."
   },
   "qf.themes.nativeTabs.label": {
-    "message": "Schede native"
+    "message": "Schede di Thunderbird"
   },
   "qf.themes.realButtons.description": {
-    "message": "Pulsanti - Stesso aspetto dei pulsanti presenti nelle finestre di dialogo"
+    "message": "Pulsanti minimalisti con una leggera arrotondatura e contorni, che evidenziano il pulsante attivo con il colore di accento principale di Thunderbird — utilizzato in modo coerente nelle finestre di dialogo e nei pulsanti principali dell’interfaccia — per un tocco sottile ed elegante."
   },
   "qf.themes.realButtons.label": {
     "message": "Pulsanti"
@@ -1997,6 +2017,18 @@
   "quickfolders.toolbar.skip": {
     "message": "Salta le email non lette"
   },
+  "quickfoldersLabel.customText": {
+    "message": "Testo personalizzato dell’etichetta"
+  },
+  "quickfoldersLabel.display": {
+    "message": "Visualizza l'etichetta \"QuickFolders\" sulla barra degli strumenti"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "Mostra il server di posta della cartella corrente"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "Delimitatore di testo"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "Messaggio copiato nella cartella {2}; {1} messaggi copiati nella cartella {2}"
   },
@@ -2151,7 +2183,7 @@
   },
   "whats-new-list": {
     "description": "🇮🇹 change log",
-    "message": "{L} QuickFolders è ora compatibile con Thunderbird 148 {/L}{L} Aggiunta nuova opzione per invertire l'ordine alfabetico dei sottomenu delle cartelle [issue 600] {/L}{L} quickMove: Il cursore si aggiorna correttamente durante la digitazione nel campo di ricerca cartelle [issue 623] {/L}{L} Risolto: pulsante delle cartelle recenti mancante sulla barra degli strumenti della cartella corrente [issue 620] {/L}{L} Risolti vari problemi di visualizzazione di icone e menu a comparsa {/L}{L} Rimosse icone duplicate 🔎 e ✕ nella ricerca quickMove (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Miglioramento Flat Style: la cartella attiva ora viene evidenziata con il colore della scheda assegnato dall’utente (se impostato). È possibile tornare al comportamento originale nelle impostazioni del tema [issue 646].{/L}{L}Temi ridisegnati: Native Tabs e Pushbuttons con un nuovo layout [issue 643].{/L}{L}Gestione dei temi migliorata: il cambio tema ora reimposta le regole di layout per una fedeltà completa [issue 650], e le icone della barra degli strumenti seguono ora i colori principali del tema per un aspetto coerente [issue 655].{/L}{L}Nuova funzione Pro: mostrare il nome dell’account della cartella corrente invece dell’etichetta QuickFolders [issue 648].{/L}{L}Ora puoi utilizzare immagini grandi come icone personalizzate nell’albero delle cartelle senza che vengano ritagliate – verranno ridimensionate automaticamente [issue 619].{/L}{L}Corrette le icone duplicate nell’albero delle cartelle in Thunderbird 148 [issue 633].{/L}{L}Corrette le voci di menu non funzionanti nel sottomenu QuickFolders Commands [issue 639].{/L}{L}Corretto il dialogo XHTML non funzionante \"Change order of tabs\" [issue 647].{/L}{L}Dopo la scadenza della licenza, puoi passare temporaneamente alla versione Basic senza perdere la licenza. La chiave di licenza è salvata localmente e può essere ripristinata in qualsiasi momento, consentendo di rinnovarla in seguito con uno sconto. Questo rimuove anche il pannello rosso {b}{+qf.notification.premium.btn.renewLicense}{/b} dalla barra degli strumenti di QuickFolders fino a quando decidi di rinnovare la licenza [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

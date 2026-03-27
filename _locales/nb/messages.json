@@ -398,7 +398,7 @@
   },
   "newsHead": { "message": "Siste nytt" },
   "newsMsgEsr140": {
-    "message": "{P}{b} Kommende i neste store utgivelse {/b}: Thunderbird vil snart be deg velge foretrukket oppdateringsvei — enten den årlige ESR-sporet eller de raskere månedlige utgivelsene. {ARelease}Les mer om den nye utgivelsesmodellen{A2}.{U} {L}ESR-versjonen forblir på v140, øker mindre versjonsnummer og inkluderer kun sikkerhetsoppdateringer og feilrettinger, noe som ofte er å foretrekke for bedriftsmiljøer.{/L} {L}Den månedlige utgivelsessyklusen vil levere nye funksjoner og grensesnittoppdateringer etter hvert som de utvikles. Sjekk om dine nåværende tillegg støtter denne utgivelsesmodellen. For å hjelpe med dette kan du installere {AcompatCheck}Add-on Compatibility Check{A2}.{/L} {/U}{/P}{P} Vi er glade for å kunngjøre at QuickFolders er fullt kompatibel med Thunderbird 140, neste Extended Support Release (ESR). Dette sikrer pålitelighet og ro i sinnet gjennom neste store støttesyklus.{/P}{P} QuickFolders fortsetter å støtte brukere på Thunderbird 115 og nyere foreløpig. I løpet av det kommende året, etter hvert som vi legger til nye funksjoner, kan støtten for Thunderbird 115 fases ut til fordel for Thunderbird 128 og nyere.{/P}{P} Vi overvåker kontinuerlig endringer i Thunderbird for å sikre at QuickFolders forblir kompatibel og pålitelig, uavhengig av hvilket utgivelsesspor du velger.{/P}"
+    "message": "{P}{b} Kommende i neste store utgivelse {/b}: Thunderbird vil snart be deg velge foretrukket oppdateringsvei — enten den årlige ESR-sporet eller de raskere månedlige utgivelsene. {a release}Les mer om den nye utgivelsesmodellen{/a}.{U} {L}ESR-versjonen forblir på v140, øker mindre versjonsnummer og inkluderer kun sikkerhetsoppdateringer og feilrettinger, noe som ofte er å foretrekke for bedriftsmiljøer.{/L} {L}Den månedlige utgivelsessyklusen vil levere nye funksjoner og grensesnittoppdateringer etter hvert som de utvikles. Sjekk om dine nåværende tillegg støtter denne utgivelsesmodellen. For å hjelpe med dette kan du installere {a compatCheck}Add-on Compatibility Check{/a}.{/L} {/U}{/P}{P} Vi er glade for å kunngjøre at QuickFolders er fullt kompatibel med Thunderbird 140, neste Extended Support Release (ESR). Dette sikrer pålitelighet og ro i sinnet gjennom neste store støttesyklus.{/P}{P} QuickFolders fortsetter å støtte brukere på Thunderbird 115 og nyere foreløpig. I løpet av det kommende året, etter hvert som vi legger til nye funksjoner, kan støtten for Thunderbird 115 fases ut til fordel for Thunderbird 128 og nyere.{/P}{P} Vi overvåker kontinuerlig endringer i Thunderbird for å sikre at QuickFolders forblir kompatibel og pålitelig, uavhengig av hvilket utgivelsesspor du velger.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Alle nye funksjoner, feilrettinger og langsiktig kompatibilitet gjøres mulig gjennom din støtte.{/P}{P class=specialOffer} For å opprettholde utviklingen av QuickFolders, kan du fornye lisensen din med rabatt til {salesEnd}.{/P}{P class=bottomhint}🡇 Velg et av alternativene nedenfor for å lære mer 🡇 {/P}"
@@ -413,7 +413,7 @@
     "message": "{P} Takk for at du støtter QuickFolders med en Pro-lisens — dette gjør alle nye funksjoner, feilrettinger og langsiktig kompatibilitet mulig.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Kommende i neste store utgivelse {/b}: Thunderbird vil snart be deg velge foretrukket oppdateringsvei — enten den årlige ESR-sporet eller de raskere månedlige utgivelsene. {ARelease}Les mer om den nye utgivelsesmodellen{A2}.{U} {L}ESR-versjonen forblir på v140, øker mindre versjonsnummer og inkluderer kun sikkerhetsoppdateringer og feilrettinger, noe som ofte er å foretrekke for bedriftsmiljøer.{/L} {L}Den månedlige utgivelsessyklusen vil levere nye funksjoner og grensesnittoppdateringer etter hvert som de utvikles. Sjekk om dine nåværende tillegg støtter denne utgivelsesmodellen. For å hjelpe med dette kan du installere {AcompatCheck}Add-on Compatibility Check{A2}.{/L} {/U}",
+    "message": "{P}{b} Kommende i neste store utgivelse {/b}: Thunderbird vil snart be deg velge foretrukket oppdateringsvei — enten den årlige ESR-sporet eller de raskere månedlige utgivelsene. {a release}Les mer om den nye utgivelsesmodellen{/a}.{U} {L}ESR-versjonen forblir på v140, øker mindre versjonsnummer og inkluderer kun sikkerhetsoppdateringer og feilrettinger, noe som ofte er å foretrekke for bedriftsmiljøer.{/L} {L}Den månedlige utgivelsessyklusen vil levere nye funksjoner og grensesnittoppdateringer etter hvert som de utvikles. Sjekk om dine nåværende tillegg støtter denne utgivelsesmodellen. For å hjelpe med dette kan du installere {a compatCheck}Add-on Compatibility Check{/a}.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -425,8 +425,7 @@
     "message": "{P}Vi fortsetter å følge Thunderbirds månedlige utgivelsessyklus for å sikre kompatibilitet og stabilitet. Som alltid finansieres dette arbeidet fullt ut av lisenssalg.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Viktig:{/b} Thunderbird fortsetter sin månedlige utgivelsessyklus. {/P}{P} Noen brukere kan ha sett en falsk inkompatibilitetsadvarsel etter oppdatering til Thunderbird $appversion$. Dette skyldtes bufrede kompatibilitetsdata i Thunderbird som noen ganger ikke oppdateres riktig. Jeg har meldt en feil til Thunderbird for å fikse dette: [Bugzilla 1986027]{/P}{P} Vær trygg på at QuickFolders fullt ut støtter både månedlige og ESR (140.*) kanaler, og du kan fortsette å jobbe uten avbrudd. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders er fullstendig modernisert for 2026, med et oppdatert brukergrensesnitt, forbedret brukervennlighet og utvidet temastøtte — slik at mappehåndtering blir raskere, ryddigere og mer intuitiv enn noensinne. Prøv det nye {b}{+qf.themes.nativeTabs.label}{/b}-temaet for en frisk, minimalistisk opplevelse. {/P}"
   },
   "newsSection.license": {
     "message": "Siden alt arbeid med QuickFolders og gratis støtte finansieres utelukkende gjennom lisenssalg, vurder å kjøpe eller fornye lisensen din."
@@ -562,9 +561,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "Klikk på innstillingshjulet for avanserte feilsøkingsalternativer"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "Vis 'QuickFolders'-etikett i verktøylinjen"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "Aktiver CSS-overganger"
   },
@@ -582,6 +578,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "Også marker navnet (best med mørk/farget bakgrunn)"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "For fargede faner: overstyr fargen på aktiv fane"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "Hvis en fane har sin egen farge, bruk den for den aktive fanen i stedet for den globale fargen for aktiv fane. Dette vil påvirke fargen på den nederste linjen i QuickFolders-verktøylinjen."
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "Dra til ny undermappe"
@@ -1125,8 +1127,26 @@
   "qf.label.versionhistory": {
     "message": "Les versjonshistorikk…"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Bytte til Basisversjon?{br}Lisensnøkkelen vil bli lagret på denne datamaskinen slik at du kan fornye den senere til {b}rabattert fornyelsespris{/b}.{/P}{P}Takk for at du har støttet QuickFolders — lisenser muliggjør uavhengig programvareutvikling og bidrar til å holde prosjektet i gang. Selv etter utløp kan du når som helst fornye lisensen eller oppgradere fra en Standard-lisens for å bruke {a class=features}Pro-funksjonene{/a} i et helt år.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Gjenopprett lisensnøkkel"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Du kan gjenopprette den tidligere lisensen for bedre fornyelsesvilkår."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "Nøkkelen ble gjenopprettet. Selv om den var utløpt, kan du få en ny nøkkel med rabatt."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Bytt til Basisversjon"
+  },
   "qf.licenseValidation.expired": {
-    "message": "Lisensnøkkelen du skrev inn er utløpt. Trykk knappen nedenfor for å fornye lisensen."
+    "message": "Lisensnøkkelen du skrev inn er utløpt. Trykk på knappen nedenfor for å fornye lisensen."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Alternativt kan du bruke Basisversjonen foreløpig — du kan gjenopprette lisensen senere."
   },
   "qf.licenseValidation.failed": {
     "message": "Lisensnøkkelen du skrev inn er ugyldig. Sjekk e-posten fra FastSpring for instruksjoner. Hvis du fortsatt har problemer, kontakt meg fra Support-fanen."
@@ -1540,13 +1560,13 @@
     "message": "Flat stil"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "Utseendet ligner OS-fanene dine - færre fargevalg, men kan se mer integrert ut med Mail Client-temaene."
+    "message": "Omstrukturert i 2026 for å samsvare med Thunderbird-faner — bruker samme uthevingsfarge, støtter mørk/lys modus, beholder dine egendefinerte fargefaner og legger til en subtil fokusfarge-aksent på den aktive fanen for et elegant og diskret uttrykk."
   },
   "qf.themes.nativeTabs.label": {
-    "message": "Native faner"
+    "message": "Thunderbird-faner"
   },
   "qf.themes.realButtons.description": {
-    "message": "Trykknapper - ser ut som standard knapper i dialogvinduer"
+    "message": "Minimalistiske trykknapper med lett avrunding og konturer, som fremhever den aktive knappen med Thunderbirds primære aksentfarge — brukt konsekvent i dialoger og hovedknapper i brukergrensesnittet — for et subtilt og elegant preg."
   },
   "qf.themes.realButtons.label": {
     "message": "Trykknapper"
@@ -1997,6 +2017,18 @@
   "quickfolders.toolbar.skip": {
     "message": "Hopp over uleste e-poster"
   },
+  "quickfoldersLabel.customText": {
+    "message": "Aangepaste labeltekst"
+  },
+  "quickfoldersLabel.display": {
+    "message": "Vis 'QuickFolders'-etikett i verktøylinjen"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "Vis e-postserveren for gjeldende mappe"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "Tekstavgrenser"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "E-post kopiert til mappe {2};{1} e-poster kopiert til mappe {2}"
   },
@@ -2095,7 +2127,7 @@
   },
   "whats-new-list": {
     "description": "🇳🇴 change log",
-    "message": "{L} QuickFolders er nå kompatibel med Thunderbird 148 {/L}{L} Ny valgmulighet for å reversere alfabetisk sortering av undermappe-menyene [issue 600] {/L}{L} quickMove: Markøren oppdateres nå korrekt mens man skriver i mappesøkefeltet [issue 623] {/L}{L} Fikset: Manglende knapp for nylige mapper på verktøylinjen for gjeldende mappe [issue 620] {/L}{L} Fikset diverse visuelle problemer med ikoner og popup-menyer {/L}{L} Fjernet doble 🔎 og ✕ ikoner i quickMove-søk (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Flat Style-forbedring: den aktive mappen utheves nå med brukerens valgte farge på fanen (hvis satt). Du kan gjenopprette originalatferden i temainnstillingene [issue 646].{/L}{L}Omdesignede temaer: Native Tabs og Pushbuttons med nytt layout [issue 643].{/L}{L}Forbedret tema-håndtering: bytting av temaer nullstiller nå layoutregler for full nøyaktighet [issue 650], og verktøylinjeikonene følger nå hovedtemaets farger for et konsekvent utseende [issue 655].{/L}{L}Ny Pro-funksjon: vis kontonavnet til gjeldende mappe i stedet for QuickFolders-etiketten [issue 648].{/L}{L}Du kan nå bruke store bilder som egendefinerte ikoner i mappetreet uten at de blir beskjært – de tilpasses automatisk [issue 619].{/L}{L}Fikset doble ikoner i mappetreet i Thunderbird 148 [issue 633].{/L}{L}Fikset ikke-fungerende menyelementer i QuickFolders Commands-undermenyen [issue 639].{/L}{L}Fikset ødelagt XHTML-dialog \"Change order of tabs\" [issue 647].{/L}{L}Etter lisensutløp kan du midlertidig bytte til Basic-versjonen uten å miste lisensen. Lisensnøkkelen lagres trygt lokalt og kan gjenopprettes når som helst, slik at du kan fornye med rabatt senere. Dette fjerner også det røde {b}{+qf.notification.premium.btn.renewLicense}{/b}-panelet fra QuickFolders-verktøylinjen til du eventuelt velger å fornye lisensen [issue 652].{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

@@ -120,7 +120,7 @@
     "message": "Najnovšie novinky"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} Už čoskoro v ďalšom veľkom vydaní {/b}: Thunderbird vás čoskoro požiada, aby ste si vybrali preferovanú cestu aktualizácie — buď ročnú ESR vetvu, alebo rýchlejšie mesačné vydania. {ARelease}Zistite viac o novom modeli vydávania{A2}.{U} {L}Verzia ESR zostane na v140, zvyšuje iba vedľajšie čísla verzií a obsahuje iba bezpečnostné opravy a opravy chýb, čo je často vhodnejšie pre firemné prostredie.{/L} {L}Mesačný cyklus vydávania prinesie nové funkcie a aktualizácie rozhrania, ako budú vyvíjané. Skontrolujte, či vaše aktuálne doplnky podporujú tento model vydávania. Na pomoc si môžete nainštalovať {AcompatCheck}Kontrolu kompatibility doplnkov{A2}.{/L} {/U}{/P}{P} S potešením oznamujeme, že QuickFolders je plne kompatibilný s Thunderbirdom 140, ďalším vydaním Extended Support Release (ESR). To znamená neustálu spoľahlivosť a pokoj počas ďalšieho hlavného cyklu podpory.{/P}{P} QuickFolders bude zatiaľ naďalej podporovať používateľov Thunderbirdu 115 a novších. Počas nasledujúceho roka, ako pridáme nové funkcie, môže byť podpora pre Thunderbird 115 ukončená v prospech Thunderbirdu 128 a novších.{/P}{P} Neustále sledujeme zmeny v Thunderbirde, aby sme zaistili, že QuickFolders zostane kompatibilný a spoľahlivý bez ohľadu na zvolenú cestu aktualizácie.{/P}"
+    "message": "{P}{b} Už čoskoro v ďalšom veľkom vydaní {/b}: Thunderbird vás čoskoro požiada, aby ste si vybrali preferovanú cestu aktualizácie — buď ročnú ESR vetvu, alebo rýchlejšie mesačné vydania. {a release}Zistite viac o novom modeli vydávania{/a}.{U} {L}Verzia ESR zostane na v140, zvyšuje iba vedľajšie čísla verzií a obsahuje iba bezpečnostné opravy a opravy chýb, čo je často vhodnejšie pre firemné prostredie.{/L} {L}Mesačný cyklus vydávania prinesie nové funkcie a aktualizácie rozhrania, ako budú vyvíjané. Skontrolujte, či vaše aktuálne doplnky podporujú tento model vydávania. Na pomoc si môžete nainštalovať {a compatCheck}Kontrolu kompatibility doplnkov{/a}.{/L} {/U}{/P}{P} S potešením oznamujeme, že QuickFolders je plne kompatibilný s Thunderbirdom 140, ďalším vydaním Extended Support Release (ESR). To znamená neustálu spoľahlivosť a pokoj počas ďalšieho hlavného cyklu podpory.{/P}{P} QuickFolders bude zatiaľ naďalej podporovať používateľov Thunderbirdu 115 a novších. Počas nasledujúceho roka, ako pridáme nové funkcie, môže byť podpora pre Thunderbird 115 ukončená v prospech Thunderbirdu 128 a novších.{/P}{P} Neustále sledujeme zmeny v Thunderbirde, aby sme zaistili, že QuickFolders zostane kompatibilný a spoľahlivý bez ohľadu na zvolenú cestu aktualizácie.{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} Všetky nové funkcie, opravy chýb a dlhodobá kompatibilita sú možné vďaka vašej podpore.{/P}{P class=specialOffer} Na podporu vývoja QuickFolders môžete obnoviť svoju licenciu so zľavou do {salesEnd}.{/P}{P class=bottomhint}🡇 Vyberte jednu z možností nižšie pre viac informácií 🡇 {/P}"
@@ -135,7 +135,7 @@
     "message": "{P} Ďakujeme, že podporujete QuickFolders prostredníctvom Pro licencie — to umožňuje všetky nové funkcie, opravy chýb a dlhodobú kompatibilitu.{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} Už čoskoro v ďalšom veľkom vydaní {/b}: Thunderbird vás čoskoro požiada, aby ste si vybrali preferovanú cestu aktualizácie — buď ročnú ESR vetvu, alebo rýchlejšie mesačné vydania. {ARelease}Zistite viac o novom modeli vydávania{A2}.{U} {L}Verzia ESR zostane na v140, zvyšuje iba vedľajšie čísla verzií a obsahuje iba bezpečnostné opravy a opravy chýb, čo je často vhodnejšie pre firemné prostredie.{/L} {L}Mesačný cyklus vydávania prinesie nové funkcie a aktualizácie rozhrania, ako budú vyvíjané. Skontrolujte, či vaše aktuálne doplnky podporujú tento model vydávania. Na pomoc si môžete nainštalovať {AcompatCheck}Kontrolu kompatibility doplnkov{A2}.{/L} {/U}",
+    "message": "{P}{b} Už čoskoro v ďalšom veľkom vydaní {/b}: Thunderbird vás čoskoro požiada, aby ste si vybrali preferovanú cestu aktualizácie — buď ročnú ESR vetvu, alebo rýchlejšie mesačné vydania. {a release}Zistite viac o novom modeli vydávania{/a}.{U} {L}Verzia ESR zostane na v140, zvyšuje iba vedľajšie čísla verzií a obsahuje iba bezpečnostné opravy a opravy chýb, čo je často vhodnejšie pre firemné prostredie.{/L} {L}Mesačný cyklus vydávania prinesie nové funkcie a aktualizácie rozhrania, ako budú vyvíjané. Skontrolujte, či vaše aktuálne doplnky podporujú tento model vydávania. Na pomoc si môžete nainštalovať {a compatCheck}Kontrolu kompatibility doplnkov{/a}.{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -147,8 +147,7 @@
     "message": "{P}Naďalej sledujeme mesačný cyklus vydávania Thunderbirdu, aby sme zabezpečili kompatibilitu a stabilitu. Ako vždy, táto práca je úplne financovaná predajom licencií.{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}Dôležité:{/b} Thunderbird pokračuje vo svojom mesačnom vydavateľskom cykle. {/P}{P} Niektorí používatelia mohli po aktualizácii Thunderbirdu na $appversion$ vidieť falošné upozornenie o nekompatibilite. Toto bolo spôsobené uloženými informáciami o kompatibilite, ktoré sa niekedy nepodarí správne obnoviť. Nahlásil som to ako bug do Thunderbirdu: [Bugzilla 1986027]{/P}{P} Buďte si istí, že QuickFolders plne podporuje mesačné aj ESR (140.*) kanály a môžete pokračovať v práci bez prerušenia. {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders bol kompletne modernizovaný pre rok 2026, s prepracovaným používateľským rozhraním, lepšou použiteľnosťou a rozšírenou podporou tém — správa priečinkov je teraz rýchlejšia, prehľadnejšia a intuitívnejšia ako kedykoľvek predtým. Vyskúšajte nový motív {b}{+qf.themes.nativeTabs.label}{/b} pre svieži, minimalistický zážitok. {/P}"
   },
   "newsSection.license": {
     "message": "Keďže všetka práca na QuickFolders a bezplatná podpora sú financované výhradne z predaja licencií, zvážte prosím zakúpenie licencie alebo obnovenie vašej aktuálnej."
@@ -167,6 +166,27 @@
   },
   "purchase-heading": {
     "message": "Podpora prostredníctvom licencie"
+  },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}Prepnúť na Základnú verziu?{br}Licenčný kľúč zostane uložený v tomto počítači, takže ho môžete neskôr obnoviť za {b}zvýhodnenú cenu obnovenia{/b}.{/P}{P}Ďakujeme za podporu QuickFolders — licencie umožňujú nezávislý vývoj softvéru a pomáhajú udržať projekt v chode. Aj po vypršaní platnosti môžete licenciu kedykoľvek obnoviť alebo inovovať zo štandardnej licencie a používať {a class=features}Pro funkcie{/a} počas celého roka.{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "Obnoviť licenčný kľúč"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "Môžete obnoviť predchádzajúcu licenciu a získať výhodnejšie podmienky obnovenia."
+  },
+  "qf.licenseBackup.restored": {
+    "message": "Kľúč bol úspešne obnovený. Aj keď vypršal, môžete získať nový kľúč so zľavou."
+  },
+  "qf.licenseBackup.switch": {
+    "message": "Prepnúť na Základnú verziu"
+  },
+  "qf.licenseValidation.expired": {
+    "message": "Zadaný licenčný kľúč vypršal. Stlačte tlačidlo nižšie na obnovenie licencie."
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "Prípadne môžete dočasne používať Základnú verziu — licenciu môžete obnoviť neskôr."
   },
   "renew-your-license": {
     "message": "Obnovte svoju licenciu."
@@ -287,7 +307,7 @@
     "message": "Prečítajte si podrobný zoznam zmien tu (iba v angličtine):"
   },
   "whats-new-list": {
-    "description": "🇸🇮 change log",
-    "message": "{L} QuickFolders je zdaj združljiv s Thunderbird 148 {/L}{L} Dodana nova možnost za obratno abecedno razvrščanje podmenijev map [issue 600] {/L}{L} quickMove: kazalec se zdaj pravilno posodobi med tipkanjem v iskalno polje map [issue 623] {/L}{L} Popravljeno: gumb za nedavne mape, ki je manjkal na orodni vrstici trenutne mape [issue 620] {/L}{L} Popravljene različne vizualne težave ikon in pojavnimi meniji {/L}{L} Odstranjene podvojene ikone 🔎 in ✕ v iskanju quickMove (Thunderbird 142+) [issue 624] {/L}"
+    "description": "🇸🇰 change log",
+    "message": "{L}Vylepšenie Flat Style: aktívna zložka je teraz zvýraznená farbou karty nastavenou používateľom (ak je nastavená). Môžete vrátiť pôvodné správanie v nastaveniach témy [issue 646].{/L}{L}Redizajnované témy: Native Tabs a Pushbuttons s novým rozložením [issue 643].{/L}{L}Vylepšená správa tém: prepínanie tém teraz resetuje pravidlá rozloženia pre plnú vernosť [issue 650], a ikony na paneli nástrojov teraz sledujú hlavné farby témy pre konzistentný vzhľad [issue 655].{/L}{L}Nová funkcia Pro: zobraziť názov účtu aktuálnej zložky namiesto štítku QuickFolders [issue 648].{/L}{L}Teraz môžete používať veľké obrázky ako vlastné ikony v stromčeku zložiek bez ich orezania – budú automaticky zmenšené [issue 619].{/L}{L}Opravené duplicitné vlastné ikony v stromčeku zložiek v Thunderbird 148 [issue 633].{/L}{L}Opravené nefunkčné položky ponuky v podponuke QuickFolders Commands [issue 639].{/L}{L}Opravený rozbitý XHTML dialóg \"Change order of tabs\" [issue 647].{/L}{L}Po vypršaní licencie je teraz možné dočasne prepnúť na verziu Basic bez straty licencie. Vaša licenčná kľúč je bezpečne uložený lokálne a môže byť obnovený kedykoľvek, čo umožňuje obnoviť licenciu s zľavou neskôr. Toto tiež odstráni červený panel {b}{+qf.notification.premium.btn.renewLicense}{/b} z panela QuickFolders, kým sa nerozhodnete licenciu obnoviť [issue 652].{/L}"
   }
 }

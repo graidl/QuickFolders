@@ -7,6 +7,12 @@ For details, please refer to license.txt in the root folder of this extension
 
 END LICENSE BLOCK */
 
+/*
+  globals
+    formatAll,
+    insertHtmlSafely
+*/
+
 
 
 // add event listeners for tabs
@@ -426,7 +432,15 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
   if (filterConfig) {
     // add click event to associated config button
     let eventNode = chk.parentNode.parentElement.querySelector(".configSettings");
-    let eventType;
+    let usePopupPanel = false;
+    let eventType = "click";
+    const popupBtn = chk.parentNode.parentElement.querySelector(".configSettingsPopup");
+
+    if (popupBtn) {
+      eventNode = popupBtn;
+      usePopupPanel = true;
+    }
+
     if (eventNode) {
       eventType = "click";
     } else {
@@ -437,6 +451,16 @@ for (let chk of document.querySelectorAll("input[type=checkbox]")) {
     eventNode.addEventListener(eventType, async(event) =>  {
       event.preventDefault();
       event.stopPropagation();
+
+      if (usePopupPanel) {
+        const anchor = eventNode.closest(".configSettingsAnchor");
+        const panel = anchor?.querySelector(".config-panel");
+
+        if (panel) {
+          panel.hidden = !panel.hidden;
+        }
+        return;
+      }      
       // 
       switch(filterConfig) {
         case "quickfolders.findRelated": {
@@ -547,6 +571,87 @@ document.getElementById("btnSaveConfig").addEventListener("click", async () => {
   
   return await messenger.Utilities.storeConfig(storedObj);  
 });
+
+function setMinPositiveListeners() {
+  function updateLastValue(input) {
+    input.dataset.lastValue = input.value;
+  }
+
+  document.querySelectorAll('input[type="number"][data-min-positive-value]').forEach((input) => {
+    const minPositive = parseInt(input.dataset.minPositiveValue, 10);
+    input.dataset.lastValue = input.value;
+
+
+    /**
+     * delta = +1 increment, -1 decrement, 0 for manual typing/change
+     */
+    function fixValue(delta = 0) {
+      let val = parseInt(input.value, 10) || 0;
+      let last = parseInt(input.dataset.lastValue, 10) || 0;
+
+      if (delta !== 0) {
+        val += delta;
+
+        // Correct toxic range after stepping
+        if (val > 0 && val < minPositive) {
+          val = delta > 0 ? minPositive : 0;
+        }
+      } else {
+        // Manual input / blur
+        if (val > 0 && val < minPositive) {
+          // Decide direction based on lastValue
+            if (last < val) {
+              // user was trying to go up
+              val = minPositive;
+            } else {
+              // user was trying to go down
+              val = 0;
+            }
+        }
+      }
+
+      if (val < 0) {
+        val = 0;
+      }
+
+      input.value = val;
+      input.dataset.lastValue = val; // always update cache
+    }
+
+    // Typing / manual typing or spin button clicks
+    input.addEventListener("change", () => {
+      fixValue(0);
+      updateLastValue(input);
+    });
+
+
+    input.addEventListener("blur", () => {
+      fixValue(0); // clamp invalid values
+      updateLastValue(input); // update cache
+    });
+
+    // Keyboard arrows
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        fixValue(1);
+        updateLastValue(input);
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        fixValue(-1);
+        updateLastValue(input);
+      }
+    });
+
+    // Mouse wheel
+    input.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      fixValue(e.deltaY < 0 ? 1 : -1);
+      updateLastValue(input);
+    });
+  });
+}
      
 document.getElementById("btnLoadConfig").addEventListener("click", async () => {
   // legacy code - moved to experiment api (utilities)
@@ -589,7 +694,10 @@ document.getElementById("btnConfigureTooltips").addEventListener("click", () => 
 let themeSelector = document.getElementById("QuickFolders-Theme-Selector");
 themeSelector.addEventListener("change", async (event) => {
   let themeId = event.target.value;
-  QuickFolders.Options.selectTheme(window.document, themeId, true); //.bind(QuickFolders.Options);
+  // 1️⃣ Update UI and reset styles in privileged context:
+  // 2️⃣ persist the new theme ID in legacy prefs within selectTheme, before notifying the 
+  //    main window to update the theme.
+  QuickFolders.Options.selectTheme(window.document, themeId, event.target.dataset.prefName, true);
   // QuickFolders.Options.updateMainWindow();
 });
 
@@ -695,6 +803,10 @@ async function loadPrefs() {
 		}
     
     // Wire up individual event handlers
+    if (prefName === "extensions.quickfolders.style.theme") {
+      // we handle "QuickFolders-Theme-Selector" separately, so skip adding a generic change listener here
+      continue;
+    }
     element.addEventListener("change", savePref);
     
 	}  
@@ -758,45 +870,47 @@ async function configureBuyButton() {
     if (addedClass!="free") {el.classList.remove("free");}
   }
 
-  let wd = window.document,
-      getElement = wd.getElementById.bind(wd),
-      btnLicense = getElement("btnLicense"),
-      proTab = getElement("QuickFolders-Pro");
+  const wd = window.document,
+    getElement = wd.getElementById.bind(wd),
+    btnLicense = getElement("btnLicense"),
+    proTab = getElement("QuickFolders-Pro");
   let result = licenseInfo.status;
   
-  switch(result) {
+  
+  switch (result) {
     case "Valid": {
       let today = new Date(),
         later = new Date(today.setDate(today.getDate() + 30)), // pretend it's a month later:
-        dateString = later.toISOString().substr(0, 10),
+        dateString = later.toISOString().substring(0, 10),
         forceExtend = await messenger.LegacyPrefs.getPref(
-          "extensions.quickfolders.debug.premium.forceShowExtend"
+          "extensions.quickfolders.debug.premium.forceShowExtend",
         );
       // if we were a month ahead would this be expired?
       if (licenseInfo.expiryDate < dateString || forceExtend) {
         QuickFolders.Options.labelLicenseBtn(btnLicense, "extend");
       } else {
-        if (licenseInfo.keyType==2) { // standard license
+        if (licenseInfo.keyType == 2) {
+          // standard license
           btnLicense.classList.add("upgrade"); // removes "pulsing" animation
-          btnLicense.setAttribute("collapsed",false);
+          btnLicense.setAttribute("collapsed", false);
           QuickFolders.Options.labelLicenseBtn(btnLicense, "upgrade");
         } else {
-          btnLicense.setAttribute("collapsed",true);
+          btnLicense.setAttribute("collapsed", true);
         }
       }
       replaceCssClass(proTab, "paid");
       replaceCssClass(btnLicense, "paid");
       break;
     }
-    case "Expired":
+    case "Expired": 
       QuickFolders.Options.labelLicenseBtn(btnLicense, "renew");
       replaceCssClass(proTab, "expired");
       replaceCssClass(btnLicense, "expired");
-      btnLicense.setAttribute("collapsed",false);
+      btnLicense.setAttribute("collapsed", false);
       break;
     default:
       QuickFolders.Options.labelLicenseBtn(btnLicense, "buy");
-      btnLicense.setAttribute("collapsed",false);
+      btnLicense.setAttribute("collapsed", false);
       replaceCssClass(btnLicense, "register");
       replaceCssClass(proTab, "free");
   }
@@ -911,6 +1025,65 @@ async function initButtons() {
     QuickFolders.Util.openLinkInTab(targetUrl);
   });
 
+  const btnSwitchToFree = document.querySelector("#btnSwitchToFree");
+  btnSwitchToFree.addEventListener("click", async () => {
+    const dialog = document.getElementById("confirmationDialog");
+    const message = document.getElementById("confirmMessage");
+
+    function awaitDialogClose(dialog) {
+      return new Promise((resolve) => {
+        dialog.addEventListener("close", () => resolve(dialog.returnValue), { once: true });
+      });
+    }
+
+    // set your localized message
+    const html = formatAll(messenger.i18n.getMessage("qf.licenseBackup.confirmation"));
+    if (insertHtmlSafely(message, html, true)) {
+      message.querySelector(".features").addEventListener("click", () => {
+        messenger.windows.openDefaultBrowser(
+          "https://quickfolders.org/premium.html#featureComparison",
+        );
+      });
+    }
+
+    // show modal and wait for user choice
+    dialog.showModal();
+    const choice = await awaitDialogClose(dialog);
+    if (choice !== "ok") {
+      return;
+    }
+
+    // 1. Hide the button
+    btnSwitchToFree.hidden = true;
+
+    // 2. Backup the expired license
+    await messenger.LegacyPrefs.setPref(
+      "extensions.quickfolders.LicenseKey.backup",
+      licenseInfo.licenseKey,
+    );
+
+    document.getElementById("txtLicenseKey").value = "";
+
+    // 3. Remove current license
+    await QuickFolders.Options.validateNewKey();
+
+    // 4. Refresh any dependent UI (buttons / toolbar labels)
+    configureBuyButton();
+
+    // 5. Update UI - Shows message: "You can restore your previous license to get cheaper renewal conditions."
+    QuickFolders.Options.updateLicenseOptionsUI();
+  });
+
+  const btnRecover = document.getElementById("btnRecoverLicense");
+  btnRecover.addEventListener("click", async () => {
+    const lastKey = await browser.LegacyPrefs.getPref(
+      "extensions.quickfolders.LicenseKey.backup",
+    );
+    document.getElementById("txtLicenseKey").value = lastKey;
+    await QuickFolders.Options.validateNewKey();
+    QuickFolders.Options.updateLicenseOptionsUI();
+  });
+
 
 }
 
@@ -1021,6 +1194,7 @@ const startup = async () => {
 
   try {
     await initLicenseInfo();
+    await QuickFolders.Options.initLicenseBackupUI();
   } catch (ex) {
     console.log(ex);
     setTimeout(
@@ -1032,6 +1206,7 @@ const startup = async () => {
     );
   } finally {
     initButtons();
+    setMinPositiveListeners();
     initToolbarBackground();
     initBling();
   }

@@ -3,11 +3,63 @@
 @import url("skin/quickfolders-widgets.css");
 /* version specific styling - removed chrome://quickfolders/content/*/
 @import url("quickfolders-mods.css"); 
+@import url("chrome://messenger/skin/shared/variables.css");
 
 :root {
 	--qf-tabiconsize: 16px;
 	--qf-treeiconsize: 16px;
-} 
+  --qf-primary-background-color: var(--button-primary-background-color, #006EB7);
+  --qf-primary-text-color: var(--button-primary-text-color, white);
+  --qf-primary-hover-background-color: var(--button-primary-hover-background-color, #006EB7);
+	/* test colors: */
+	--qf-selected-tab-color: rgba(0,0,0,0.9);
+	--qf-translucent-background: rgba(255, 255, 255, 0.7);
+	--qf-selected-tab-background-color: var(--lwt-selected-tab-background-color, var(--qf-translucent-background));
+	/* use the modern tabline (windows accent) color of Tb 147 */
+	--qf-tabline-color: var(--tabline-color, var(--lwt-text-color)); 
+	/* in Tb148: 
+	--selected-item-color: var(--sidebar-highlight-background-color, AccentColor);
+  --tabline-color: var(--selected-item-color);
+	I guess we need to get computed style are runtime from the active Thunderbird Tab to be compatible with older and later versions!
+	*/
+	--qf-selected-tab-gradient: linear-gradient(to bottom, 
+			rgba(0,0,0,0) 0%,
+			rgba(0,0,0,0) 8%,
+			var(--qf-tabline-color,--qf-selected-tab-color) 8%, 
+			var(--qf-tabline-color,--qf-selected-tab-color) 21%, 
+			rgba(0,0,0,0) 21%, 
+			rgba(0,0,0,0) 100%
+	);
+	/* from .tabmail-tab:hover .tabline:not([selected=true]) in tabmail.css */
+	--qf-realtabline-hover-gradient: 
+		linear-gradient(to bottom, 
+			rgba(0,0,0,0) 0%,
+			rgba(0,0,0,0) 8%,
+			light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.15)) 8%,
+			light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.15)) 21%,
+			rgba(0,0,0,0) 21%, 
+			rgba(0,0,0,0) 100%
+	);
+		
+	--qf-unselected-tab-gradient: linear-gradient(
+    to bottom,
+    rgba(219, 219, 220, 1) 0%,
+    rgba(219, 219, 220, 0.8) 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+		--qf-selected-tab-color: rgba(255,255,255,0.85);
+    --qf-selected-tab-background-color: rgba(0, 0, 0, 0.8);
+		--qf-translucent-background: rgba(0, 0, 0, 0.7);
+		--qf-unselected-tab-gradient: linear-gradient(
+      to bottom,
+			rgba(59, 59, 61, 0.8) 0%,
+			rgba(59, 59, 61, 1) 100%
+		);
+  }
+}
 
 /* fix chevron alignment Tb 140+ */
 .QuickFolders-folder-popup > menu::after,
@@ -116,10 +168,10 @@ toolbar .folderBarContainer toolbarbutton[disabled="true"] > label {
 /* tools menu button */
 #QuickFolders-Toolbar toolbarbutton#QuickFolders-mainPopupBtn {
 	list-style-image: url("skin/ico/settings.svg");
-  /* fill: var(--toolbarbutton-icon-fill, currentColor);
-  fill-opacity: var(--toolbarbutton-icon-fill-opacity); */
 	stroke: var(--new-highlight, yellow); /* the tab in front of the wheel */
+	-moz-context-properties: fill; /* make sure currentColor from the theme goes into settings button! */
 }
+
 #QuickFolders-mainPopupBtn image, #QuickFolders-quickMove image, #filterActive image { 
 	height:16px !important; 
 }
@@ -501,6 +553,8 @@ toolbarbutton#QuickFoldersCurrentFolder {
 
 .quickfolders-toolbarbuttons toolbarbutton {
 	appearance: toolbarbutton !important;
+	border-radius: var(--button-border-radius, 3px);
+
 }
 
 .quickfolders-pills toolbarbutton {
@@ -533,16 +587,162 @@ toolbar.quickFoldersToolbar toolbarbutton.icon .toolbarbutton-icon {
 *********************************/
 
 /* NATIVE TABS */
-.quickfolders-realTabs toolbarbutton
-{
-	appearance: tab;
+.quickfolders-realTabs toolbarbutton {
+	appearance: none;
+	background-image: none; 
+	background-color: var(--button-background-color);
+	color: var(--button-text-color);
 }
 
-/* NATIVE BUTTONS */
-.quickfolders-realbuttons toolbarbutton
-{
-	appearance: button !important;
+.quickfolders-realTabs #QuickFolders-FoldersBox > toolbarbutton {
 	height: auto !important;
+	padding-block: 0.1em;
+	padding-inline: 0.3em;
+	margin: 1px;
+	border-top-left-radius: 0.4em;
+	border-top-right-radius: 0.4em;
+	background-clip: padding-box !important; /* XUL ignores this for my gradient stripe :( */
+}
+
+.quickfolders-realTabs toolbarbutton:not(.selected-folder) {
+	background-color: rgba(0,0,0,0);
+	/* remove coloring */
+  background-image: var(--qf-unselected-tab-gradient); 
+}
+
+.quickfolders-realTabs toolbarbutton:not(.selected-folder):hover {
+	background-image: var(--qf-realtabline-hover-gradient) !important;
+}
+
+
+.quickfolders-realTabs toolbarbutton.selected-folder {
+	background-color: var(--qf-selected-tab-background-color) !important;
+	color: var(--qf-selected-tab-color) !important;
+	box-shadow: 0 2px 8px -5px var(--color-black);
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder.col0,
+.quickfolders-realTabs toolbarbutton.selected-folder.col0striped {
+	/* default overstroke */
+	background-image: var(--qf-selected-tab-gradient) !important;
+}
+/* individual colors */
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col1, .col1striped) {
+  background-image: var(--QF-col1-flatstripe) !important;
+}
+
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col2, .col2striped) {
+  background-image: var(--QF-col2-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col3, .col3striped) {
+  background-image: var(--QF-col3-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col4, .col4striped) {
+  background-image: var(--QF-col4-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col5, .col5striped) {
+  background-image: var(--QF-col5-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col6, .col6striped) {
+  background-image: var(--QF-col6-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col7, .col7striped) {
+  background-image: var(--QF-col7-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col8, .col8striped) {
+  background-image: var(--QF-col8-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col9, .col9striped) {
+  background-image: var(--QF-col9-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col10, .col10striped) {
+  background-image: var(--QF-col10-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col11, .col11striped) {
+  background-image: var(--QF-col11-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col12, .col12striped) {
+  background-image: var(--QF-col12-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col13, .col13striped) {
+  background-image: var(--QF-col13-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col14, .col14striped) {
+  background-image: var(--QF-col14-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col15, .col15striped) {
+  background-image: var(--QF-col15-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col16, .col16striped) {
+  background-image: var(--QF-col16-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col17, .col17striped) {
+  background-image: var(--QF-col17-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col18, .col18striped) {
+  background-image: var(--QF-col18-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col19, .col19striped) {
+  background-image: var(--QF-col19-flatstripe) !important;
+}
+
+.quickfolders-realTabs toolbarbutton.selected-folder:is(.col20, .col20striped) {
+  background-image: var(--QF-col20-flatstripe) !important;
+}
+
+
+/* squeeze the background gradient */
+.quickfolders-realTabs toolbarbutton.selected-folder[class^="col"]:not([class*="striped"]) {
+	background-repeat: repeat-x;
+  background-position: top 2px 1px 1px;
+  background-size: 100% 22%;
+}
+
+
+/* NATIVE BUTTONS */
+.quickfolders-realbuttons toolbarbutton { /* WAS	appearance: button !important; */
+	appearance: none;
+	height: auto !important;
+	background-color: var(--button-background-color);
+	color: var(--button-text-color);
+}
+
+.quickfolders-realbuttons toolbarbutton.selected-folder {
+	background-color: var(--qf-primary-background-color);
+	border-color: var(--button-primary-border-color);
+  color: var(--qf-primary-text-color) !important;
+	color-scheme: dark; /* force bright icons on colored background */
+}
+
+.quickfolders-realbuttons toolbarbutton.selected-folder:hover {
+	background-color: var(--qf-primary-hover-background-color) !important;
+}
+
+.quickfolders-realbuttons  #QuickFolders-FoldersBox > toolbarbutton {
+	background-image: none; /* no stripes */
+	border: 1px solid rgba(80,80,80,0.5) !important;
+	border-radius: 0.2em;
+  margin: 1px;
+	padding-block: 0.1em;
+	padding-inline: 0.3em;
 }
 
 /* main toolbar */
@@ -588,7 +788,7 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
 }
 
 .quickfolders-flat toolbarbutton.dragover {
-	background-image: none !important;
+	background-image: none;
 }
 
 .quickfolders-flat .folderBarContainer toolbarbutton:hover
@@ -613,18 +813,38 @@ toolbar.quickfolders-flat #QuickFolders-Folders-Pane {
 
 /** DRAG TOOLBARBUTTONS **/
 
-#QuickFolders-FoldersBox.folderBarContainer toolbarbutton.dragRIGHT.dragover,
-#QuickFolders-FoldersBox.folderBarContainer toolbarbutton.dragRIGHT.pastel.dragover,
-#QuickFolders-FoldersBox.folderBarContainer toolbarbutton[label].dragRIGHT.dragover,
-#QuickFolders-FoldersBox.folderBarContainer toolbarbutton[label].dragRIGHT.pastel.dragover
-{
-	background-image: url("skin/ico/dropRight.gif") !important;
-	background-position: right center !important;
-	background-repeat: no-repeat !important;
+toolbarbutton.dragover {
+  position:relative;
 }
 
-#QuickFolders-FoldersBox toolbarbutton.dragLEFT.dragover {
-	list-style-image: url("skin/ico/dropLeft.gif") !important;
+toolbarbutton.dragRIGHT.dragover::after,
+toolbarbutton.dragLEFT.dragover::after {
+		color: black; 
+    position: absolute;
+	  font-weight: bold;
+	  font-size: 1.2em;
+    width: 16px; /* icon width */
+    height: 16px; /* icon height */
+		text-shadow: 
+			1px 1px 0 white,
+			-1px 1px 0 white,
+			1px -1px 0 white,
+			-1px -1px 0 white;
+		text-align: right;
+}
+
+toolbarbutton.dragRIGHT.dragover::after {
+	  content: "▶";
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+toolbarbutton.dragLEFT.dragover::after {
+	  content: "◀";
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 
@@ -881,8 +1101,7 @@ menuitem.mailCmd[tag="qfFolderRepair"],
 
 #QuickFolders-paintBucketActive menuitem,
 #QuickFolders-paintBucketActive menu,
-menuitem.color
-{
+menuitem.color {
 	appearance: none !important;
 }
 
@@ -915,17 +1134,20 @@ menupopup.QuickFolders-folder-popup menuitem:-moz-drag-over > label
 }
 
 #QF_folderPaneContext-downloadAll {
+	-moz-context-properties: fill, fill-opacity;
   list-style-image: url("chrome://messenger/skin/icons/getmsg.svg");
   --menuitem-icon: url("chrome://messenger/skin/icons/getmsg.svg");
 }
 
 #QF_folderPaneContext-getMessages {
-  list-style-image: var(--folder-pane-icon-download);
-	--menuitem-icon: var(--folder-pane-icon-download);
+	-moz-context-properties: fill, fill-opacity, stroke, stroke-opacity;
+  list-style-image: url("chrome://quickfolders/content/skin/ico/cloud-download.svg");
+	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/cloud-download.svg");
 }
 
 #deleteJunk,
 #QF_folderPaneContext-markMailFolderAllRead { /* also works in Tb 143 */
+	-moz-context-properties: fill, fill-opacity;
 	list-style-image: url("chrome://quickfolders/content/skin/ico/blank.svg");
 	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/blank.svg");
 }
@@ -934,15 +1156,14 @@ menupopup.QuickFolders-folder-popup menuitem:-moz-drag-over > label
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new ,
 menuitem#QF_folderPaneContext-new.dragover,
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new.dragover {
-	list-style-image: url("chrome://quickfolders/content/skin/ico/folder-add.svg") !important;
   -moz-context-properties: fill, fill-opacity, stroke;
+	list-style-image: url("chrome://quickfolders/content/skin/ico/folder-add.svg") !important;
   fill: currentColor;
   fill-opacity: var(--toolbarbutton-icon-fill-opacity);
   stroke: var(--green-highlight);
 }
 
 .QuickFolders-folder-popup menuitem[tag="sub"] {
-  /* list-style-image: url("chrome://quickfolders/content/skin/ico/blank.svg"); */
   --menuitem-icon: url("chrome://quickfolders/content/skin/ico/blank.svg");
 }
 
@@ -951,27 +1172,33 @@ menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-new.dragover {
 }
 
 menupopup.QuickFolders-folder-popup menuitem.cmd[tag="openNewTab"] {
+	-moz-context-properties: fill, fill-opacity, stroke;
+	fill: currentColor;
   list-style-image: url("chrome://quickfolders/content/skin/ico/new-tab.svg");
 	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/new-tab.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-remove {
+	-moz-context-properties: fill, fill-opacity, stroke;
 	list-style-image: url("chrome://messenger/skin/icons/delete.svg");
 	--menuitem-icon: url("chrome://messenger/skin/icons/delete.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-rename {
+	-moz-context-properties: fill, fill-opacity, stroke;
   /* to do: convert to svg */
 	list-style-image: url("chrome://quickfolders/content/skin/ico/folder-rename.png");
 	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/folder-rename.png");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#QF_folderPaneContext-properties {
+	-moz-context-properties: fill, fill-opacity, stroke;
 	list-style-image: url("chrome://quickfolders/content/skin/ico/settings-simple.svg");
 	--menuitem-icon: url("chrome://quickfolders/content/skin/ico/settings-simple.svg");
 }
 
 menupopup.QuickFolders-folder-popup menuitem#quickFolders-openFolderLocation {
+	-moz-context-properties: fill, fill-opacity, stroke;
 	list-style-image: url("chrome://messenger/skin/icons/folder.svg");
 	--menuitem-icon: url("chrome://messenger/skin/icons/folder.svg");
 }
@@ -995,11 +1222,11 @@ menupopup.QuickFolders-folder-popup menuitem#quickFolders-openFolderLocation {
 
 #QuickFolders-Close:hover {
   fill: currentColor !important;
-	fill-opacity: 0.7 !important;
+	fill-opacity: 0.9 !important;
 }
 
 #QuickFolders-Close:hover:active {
-  fill-opacity: 0.9 !important;
+  fill-opacity: 1.0 !important;
 }
 
 #QuickFolders-NavigateUp {

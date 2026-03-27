@@ -393,7 +393,7 @@
     "message": "最新消息"
   },
   "newsMsgEsr140": {
-    "message": "{P}{b} 即將在下一個重大版本中推出 {/b}：Thunderbird 很快會要求您選擇偏好的更新路徑——年度 ESR 軌道或更快的每月發行。{ARelease}了解新發行模型的更多資訊{A2}.{U} {L}ESR 版本將維持在 v140，只增加次要版本號，僅包含安全修正和錯誤修正，這通常較適合企業環境。{/L} {L}每月發行週期會在開發完成後提供新功能和介面更新。請檢查您目前的附加元件是否支援此發行模型。為此，您可以安裝 {AcompatCheck}附加元件相容性檢查{A2}。{/L} {/U}{/P}{P} 我們很高興宣布，QuickFolders 完全相容於 Thunderbird 140，下一個延伸支援版本（ESR）。這代表在下一個主要支援週期中持續的可靠性與安心。{/P}{P} QuickFolders 目前仍支援 Thunderbird 115 及以上版本的使用者。在接下來的一年中，隨著我們新增新功能，對 Thunderbird 115 的支援可能會逐步淘汰，轉而支援 Thunderbird 128 及更新版本。{/P}{P} 我們會持續監控 Thunderbird 的變化，以確保 QuickFolders 無論您選擇哪種更新路徑都能保持相容與可靠。{/P}"
+    "message": "{P}{b} 即將在下一個重大版本中推出 {/b}：Thunderbird 很快會要求您選擇偏好的更新路徑——年度 ESR 軌道或更快的每月發行。{a release}了解新發行模型的更多資訊{/a}.{U} {L}ESR 版本將維持在 v140，只增加次要版本號，僅包含安全修正和錯誤修正，這通常較適合企業環境。{/L} {L}每月發行週期會在開發完成後提供新功能和介面更新。請檢查您目前的附加元件是否支援此發行模型。為此，您可以安裝 {a compatCheck}附加元件相容性檢查{/a}。{/L} {/U}{/P}{P} 我們很高興宣布，QuickFolders 完全相容於 Thunderbird 140，下一個延伸支援版本（ESR）。這代表在下一個主要支援週期中持續的可靠性與安心。{/P}{P} QuickFolders 目前仍支援 Thunderbird 115 及以上版本的使用者。在接下來的一年中，隨著我們新增新功能，對 Thunderbird 115 的支援可能會逐步淘汰，轉而支援 Thunderbird 128 及更新版本。{/P}{P} 我們會持續監控 Thunderbird 的變化，以確保 QuickFolders 無論您選擇哪種更新路徑都能保持相容與可靠。{/P}"
   },
   "newsMsg.license.expired": {
     "message": "{P} 所有新功能、錯誤修正和長期相容性都要感謝您的支持。{/P}{P class=specialOffer} 為了支持 QuickFolders 的開發，您可以在 {salesEnd} 前以折扣價續訂您的授權。{/P}{P class=bottomhint}🡇 請選擇下方的選項以了解更多 🡇 {/P}"
@@ -408,7 +408,7 @@
     "message": "{P} 感謝您以專業版授權支持 QuickFolders——這讓所有新功能、錯誤修正和長期相容性成為可能。{/P}"
   },
   "newsSection": {
-    "message": "{P}{b} 即將在下一個重大版本中推出 {/b}：Thunderbird 很快會要求您選擇偏好的更新路徑——年度 ESR 軌道或更快的每月發行。{ARelease}了解新發行模型的更多資訊{A2}.{U} {L}ESR 版本將維持在 v140，只增加次要版本號，僅包含安全修正和錯誤修正，這通常較適合企業環境。{/L} {L}每月發行週期會在開發完成後提供新功能和介面更新。請檢查您目前的附加元件是否支援此發行模型。為此，您可以安裝 {AcompatCheck}附加元件相容性檢查{A2}。{/L} {/U}",
+    "message": "{P}{b} 即將在下一個重大版本中推出 {/b}：Thunderbird 很快會要求您選擇偏好的更新路徑——年度 ESR 軌道或更快的每月發行。{a release}了解新發行模型的更多資訊{/a}.{U} {L}ESR 版本將維持在 v140，只增加次要版本號，僅包含安全修正和錯誤修正，這通常較適合企業環境。{/L} {L}每月發行週期會在開發完成後提供新功能和介面更新。請檢查您目前的附加元件是否支援此發行模型。為此，您可以安裝 {a compatCheck}附加元件相容性檢查{/a}。{/L} {/U}",
     "placeholders": {
       "addonName": {
         "content": "$1",
@@ -420,8 +420,7 @@
     "message": "{P}我們持續配合 Thunderbird 的每月發行週期，以確保相容性與穩定性。如同以往，這項工作完全由授權銷售所得資助。{/P}"
   },
   "newsSection.important": {
-    "message": "{P}{b}重要:{/b} Thunderbird 繼續其每月發布週期。 {/P}{P} 部分使用者在將 Thunderbird 更新至 $appversion$ 後可能會看到錯誤的相容性警告。這是因 Thunderbird 中的快取相容性資訊有時未能正確更新所造成。我已向 Thunderbird 提交 Bug 報告以修復此問題：[Bugzilla 1986027]{/P}{P} 請放心，QuickFolders 完全支援每月及 ESR（140.*）通道，您可以繼續工作而不受干擾。 {/P}",
-    "placeholders": { "appversion": { "content": "$1", "example": "145.0.1" } }
+    "message": "{P}QuickFolders 已全面現代化至 2026 年，介面更新，使用性改善，並增強了主題支援 — 讓您的資料夾管理比以往更快、更清楚、更直覺。試試新的 {b}{+qf.themes.nativeTabs.label}{/b} 主題，享受清爽、極簡的體驗。 {/P}"
   },
   "newsSection.license": {
     "message": "由於QuickFolders的所有工作和免費支援完全通過許可證銷售資助，請考慮購買許可證或續訂當前許可證。"
@@ -554,9 +553,6 @@
   "qf.checkbox.debug.tooltip": {
     "message": "點擊設定齒輪以獲取高級除錯選項"
   },
-  "qf.checkbox.displaylabel": {
-    "message": "在工具列顯示「Quick Folders」的標籤"
-  },
   "qf.checkbox.enableTransitions": {
     "message": "開啟CSS transitions"
   },
@@ -574,6 +570,12 @@
   },
   "qf.checkbox.highlightNewMail.outline": {
     "message": "同時勾勒名稱（最適合深色/彩色背景）"
+  },
+  "qf.checkbox.layout.activeCustomColor": {
+    "message": "对于彩色标签：覆盖活动标签颜色"
+  },
+  "qf.checkbox.layout.activeCustomColor.tooltip": {
+    "message": "如果标签有自己的颜色，则使用该颜色作为活动标签颜色，而不是全局活动标签颜色。这将影响 QuickFolders 工具栏底部线条的颜色。"
   },
   "qf.checkbox.menus.dragToNewFolder": {
     "message": "拖曳到新的子資料夾"
@@ -1111,8 +1113,26 @@
   "qf.label.versionhistory": {
     "message": "閱讀版本歷史"
   },
+  "qf.licenseBackup.confirmation": {
+    "message": "{P}切換到基礎版本？{br}您的授權金鑰將保存在此電腦上，以便稍後以{b}折扣續費{/b}。{/P}{P}感謝您支持 QuickFolders — 授權讓獨立軟體開發成為可能，並幫助專案持續運作。即使授權已過期，您仍可隨時續訂或從標準授權升級，以使用 {a class=features}專業功能{/a} 一整年。{/P}"
+  },
+  "qf.licenseBackup.recover": {
+    "message": "恢復授權金鑰"
+  },
+  "qf.licenseBackup.recoverable": {
+    "message": "您可以恢復先前的授權以取得更優惠的續費條件。"
+  },
+  "qf.licenseBackup.restored": {
+    "message": "您的金鑰已安全恢復。即使已過期，您仍可獲得折扣新金鑰。"
+  },
+  "qf.licenseBackup.switch": {
+    "message": "切換到基礎版本"
+  },
   "qf.licenseValidation.expired": {
-    "message": "您輸入的購買證明金鑰過期了。請按下面的按鈕來更新您的購買證明。"
+    "message": "您輸入的授權金鑰已過期。請按下面的按鈕續訂授權。"
+  },
+  "qf.licenseValidation.expired.freeHint": {
+    "message": "或者，您現在可以使用基礎版本 — 之後仍可恢復授權。"
   },
   "qf.licenseValidation.failed": {
     "message": "您輸入無效的購買證明金鑰。請確認您從FastSpring收到的E-mail內容。如果您還有問題，請從支援分頁中跟我聯繫。"
@@ -1487,13 +1507,13 @@
     "message": "平面風格"
   },
   "qf.themes.nativeTabs.description": {
-    "message": "跟您系統的分頁佈置相似 - 較少顏色的選項，但是看起來較為整體並且跟您的郵件程式佈景主題同步。"
+    "message": "於 2026 年重新設計以符合 Thunderbird 分頁——使用相同的醒目顏色，支援深色／淺色模式，保留自訂分頁顏色，並在作用中分頁上加入細緻的焦點顏色點綴，呈現優雅而不干擾的效果。"
   },
   "qf.themes.nativeTabs.label": {
-    "message": "原始分頁"
+    "message": "Thunderbird 分頁"
   },
   "qf.themes.realButtons.description": {
-    "message": "推按鈕 - 看起來像是在對話視窗中的標準按鈕"
+    "message": "極簡風格的按鈕，具備輕微圓角與外框，使用 Thunderbird 的主要強調色標示作用中的按鈕——在對話框與主介面按鈕中一致使用——帶來細膩而優雅的質感。"
   },
   "qf.themes.realButtons.label": {
     "message": "推按鈕"
@@ -1897,6 +1917,18 @@
   "quickfolders.toolbar.skip": {
     "message": "跳過未讀郵件"
   },
+  "quickfoldersLabel.customText": {
+    "message": "自定义标签文本"
+  },
+  "quickfoldersLabel.display": {
+    "message": "在工具列顯示「Quick Folders」的標籤"
+  },
+  "quickfoldersLabel.displayMailServer": {
+    "message": "顯示目前資料夾的郵件伺服器"
+  },
+  "quickfoldersLabel.textDelimiter": {
+    "message": "文字分隔符"
+  },
   "quickfoldersQuickCopiedMails": {
     "message": "信件複製到資料夾{2};{1}信件複製到資料夾{2}"
   },
@@ -2052,7 +2084,7 @@
   },
   "whats-new-list": {
     "description": "🇹🇼 change log",
-    "message": "{L} QuickFolders 現已相容 Thunderbird 148 {/L}{L} 新增選項以反轉子資料夾選單的字母順序 [issue 600] {/L}{L} quickMove：在資料夾搜尋框中輸入時，游標現在可正確更新 [issue 623] {/L}{L} 修復：目前資料夾工具列上缺少最近使用的資料夾按鈕 [issue 620] {/L}{L} 修復各種圖示及彈出選單顯示問題 {/L}{L} 移除 quickMove 搜尋中重複的 🔎 與 ✕ 圖示 (Thunderbird 142+) [issue 624] {/L}"
+    "message": "{L}Flat Style 改進：如果設置了用戶指定的標籤顏色，當前資料夾現在會以該顏色高亮顯示。您可以在主題設置中恢復原始行為 [issue 646]。{/L}{L}重新設計的主題：Native Tabs 和 Pushbuttons 具有新佈局 [issue 643]。{/L}{L}改進主題處理：切換主題現在會重置佈局規則以確保完整顯示 [issue 650]，並且工具欄圖示現在遵循主題的主要顏色以保持一致外觀 [issue 655]。{/L}{L}新的 Pro 功能：顯示當前資料夾的帳戶名稱，而不是 QuickFolders 標籤 [issue 648]。{/L}{L}現在可以在資料夾樹中使用大圖片作為自訂圖示而不被裁剪，它們將自動調整大小 [issue 619]。{/L}{L}修復 Thunderbird 148 中資料夾樹的重複自訂圖示 [issue 633]。{/L}{L}修復 QuickFolders Commands 子選單中無法使用的功能表項目 [issue 639]。{/L}{L}修復損壞的 XHTML 對話框 \"Change order of tabs\" [issue 647]。{/L}{L}授權到期後，現在可以暫時切換到 Basic 版本而不會丟失授權。您的授權金鑰已安全地在本地備份，可隨時還原，讓您稍後以折扣價續訂。這也會移除 QuickFolders 工具列上的紅色面板 {b}{+qf.notification.premium.btn.renewLicense}{/b}，直到您決定重新授權 [issue 652]。{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",
