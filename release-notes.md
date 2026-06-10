@@ -1,26 +1,24 @@
-**Release 6.15**
+**Release 6.16.1**
 
-QuickFolders has been fully modernized for 2026, with a refreshed user interface, improved usability, and enhanced theme support — making your folder management faster, cleaner, and more intuitive than ever. Try the new **Thunderbird Tabs** theme for a fresh, minimalist experience.
+This release updates QuickFolders to reflect recent changes in Thunderbird’s add-on platform planning. A previously announced restriction affecting Experiment APIs on the Release channel has been postponed to a future ESR cycle (currently targeted for 2027).
+
+No action is required at this time. QuickFolders continues to work on both Release and ESR versions of Thunderbird where supported.
+
+Users who rely on advanced or experimental functionality may prefer the ESR channel for a more stable environment with fewer platform changes. The best point in time to migrate your existing profile from Release to ESR is when Thunderbird 153 will be published in July 2026.
+
 
 **Improvements**
 
-* Flat Style improvement: the active folder now highlights with the user-assigned tab color (if set). You can revert to the original behavior in theme settings [issue #646]  
-* Redesigned themes: Native Tabs and Pushbuttons refreshed with a new layout [issue #643]  
-* Toolbar icons now reflect the main theme colors instead of using hard-coded values, improving consistency especially in custom themes [issue #655]  
-* Improved theme handling: switching themes now resets layout rules for full fidelity [issue #650]  
-* New Pro feature: show the account name of the current folder instead of the QuickFolders label [issue #648]  
-* Custom icons in the folder tree are now automatically resized and no longer cropped when too large [issue #619]  
-* Added an option to temporarily switch to the Basic version after license expiry without losing your license. The license key is backed up locally and can be restored later [issue #652]  
+* Set minimum version to Thunderbird 140 to avoid problems with deprecated APIs and to focus on modern Thunderbird versions [issue #664].
+* Added compatibility for Thunderbird 152.
 
 **Bug Fixes**
 
-* Fixed duplicate custom icons in the folder tree on Thunderbird 148 [issue #633]  
-* Fixed non-working menu items in the QuickFolders Commands submenu [issue #639]  
-* Fixed broken XHTML dialog "Change order of tabs" [issue #647]  
-* Fixed: Removed custom folder icon reappeared after restarting Thunderbird [issue #651]  
-* Fixed: Changes in Advanced search settings ("quickMove Advanced Settings") were not stored [issue #654]  
+* quickJump search box could lose focus on macOS Tahoe 26.4 [issue #658].
+* Drag & Drop in subfolders menu broken on macOS Tahoe 26.4 [issue #659].
+* Settings window could leave current folder label in a stuck state [issue #666].
+* Unstyled buttons in v6.15 registration dialog (Extend / Renew license) [issue #660].
 
 **Miscellaneous**
 
-* Removed usage of PluralForm.sys.mjs to align with Thunderbird code changes [issue #653]  
-* Removed unnecessary console errors from quickfolders-util.js  
+* Created new GitHub default branch aligned with ESR140 for upcoming Thunderbird 140+ development track.

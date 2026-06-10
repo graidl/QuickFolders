@@ -399,6 +399,16 @@
   "newsMsgEsr140": {
     "message": "{P}{b} 即将在下一个重大版本中推出 {/b}：Thunderbird 很快会要求您选择首选的更新路径——年度 ESR 版本或更快的每月发布。{a release}了解有关新发布模型的更多信息{/a}.{U} {L}ESR 版本将保持在 v140，仅增加次要版本号，并仅包含安全修复和错误修复，这通常更适合企业环境。{/L} {L}每月发布周期会在开发完成后提供新功能和界面更新。请检查您当前的附加组件是否支持此发布模型。为此，您可以安装 {a compatCheck}附加组件兼容性检查{/a}。{/L} {/U}{/P}{P} 我们很高兴地宣布，QuickFolders 完全兼容 Thunderbird 140，即下一个扩展支持版本（ESR）。这意味着在下一个主要支持周期中持续的可靠性和安心。{/P}{P} QuickFolders 目前仍支持 Thunderbird 115 及以上版本的用户。在接下来的一年中，随着我们添加新功能，对 Thunderbird 115 的支持可能会被淘汰，转而支持 Thunderbird 128 及更新版本。{/P}{P} 我们会持续监控 Thunderbird 的变化，以确保 QuickFolders 无论您选择哪种更新路径都能保持兼容和可靠。{/P}"
   },
+  "newsMsgEsrFuture": {
+    "message": "{P}{b} Sắp có một thay đổi quan trọng trong Thunderbird {/b}: Từ Thunderbird 153, các tiện ích mở rộng thử nghiệm như {+extensionName} sẽ không còn được hỗ trợ trong các phiên bản Release. Thunderbird đang {a apiwork}tích cực mở rộng các API WebExtension{/a} để giảm sự phụ thuộc vào các cơ chế tiện ích mở rộng thử nghiệm. Từ {emph}phiên bản 153{/emph}, các tiện ích cũ yêu cầu sử dụng {+newsMsgEsr153.ESR} (ESR).<ul><li>Kênh ESR vẫn là lựa chọn được khuyến nghị cho người dùng cần các tiện ích nâng cao hoặc thử nghiệm.</li><li>Kênh Release tập trung vào các tiện ích WebExtension ổn định và được hỗ trợ đầy đủ.</li><li>Kênh Beta vẫn có thể được sử dụng để kiểm thử và kiểm tra tương thích trước các bản ESR.</li></ul></P>{P}{+extensionName} vẫn được hỗ trợ đầy đủ trên Thunderbird ESR và được duy trì tích cực trong các phiên bản Release khi có thể về mặt kỹ thuật.{/P}{P}Chúng tôi tiếp tục theo dõi chặt chẽ các thay đổi trong Thunderbird để đảm bảo khả năng tương thích và trải nghiệm ổn định trên tất cả các phiên bản được hỗ trợ.{/P}"
+  },
+  "newsMsgEsr153.ESR": {
+    "description": "the following entity has an English term followed by a translation of the term in parentheses. Please translate only the part within the parentheses.",
+    "message": "Thunderbird Extended Support Release (phiên bản hỗ trợ mở rộng của Thunderbird)"
+  },
+  "newsMsgEsr2026": {
+    "message": "{P}{b}Thunderbird附加组件支持的即将变化{/b}: 之前宣布的一项涉及Release渠道实验性附加组件的变更已被推迟到下一个ESR周期（ESR 2027）。这段额外时间将用于改进API覆盖范围，并与附加组件社区一起完善过渡方案。{/P}{P}目前无需任何操作。{+extensionName}在支持的情况下，仍可在Release和ESR版本的Thunderbird中正常运行。{/P}{P}我们将继续关注平台变化，并在未来需要迁移时提供指导。{/P}{P}虽然不强制切换到ESR频道，但一些高度依赖实验性功能的用户可能会更偏好该环境，因为其变更较少且API更稳定，而实验性接口更容易受到平台内部变化的影响。{/P}"
+  },
   "newsMsg.license.expired": {
     "message": "{P} 所有新功能、错误修复和长期兼容性都得益于您的支持。{/P}{P class=specialOffer} 为了支持 QuickFolders 的开发，您可以在 {salesEnd} 前以折扣价续订您的许可证。{/P}{P class=bottomhint}🡇 请选择下方的选项以了解更多 🡇 {/P}"
   },
@@ -424,7 +434,7 @@
     "message": "{P}我们持续跟进 Thunderbird 的每月更新周期，以确保兼容性和稳定性。与往常一样，这项工作完全依赖于许可证销售资助。{/P}"
   },
   "newsSection.important": {
-    "message": "{P}QuickFolders 已经为 2026 年进行了全面现代化，界面焕然一新，可用性提升，并增强了主题支持 — 让您的文件夹管理比以往更快、更清晰、更直观。试试新的 {b}{+qf.themes.nativeTabs.label}{/b} 主题，获得清爽、极简的体验。 {/P}"
+    "message": "{P}一项旨在限制Release渠道中Experiment API使用的计划性变更已被推迟到下一个ESR周期（目前预计为2027年）。{/P}{P}目前无需任何操作。{+extensionName}在支持的情况下，仍可在Release和ESR版本的Thunderbird中正常运行，尽管随着平台发展，实验性接口可能会发生变化。{/P}"
   },
   "newsSection.license": {
     "message": "由于QuickFolders的所有工作和免费支持完全通过许可证销售资助，请考虑购买许可证或续订当前许可证。"
@@ -2072,7 +2082,7 @@
   },
   "whats-new-list": {
     "description": "🇨🇳 change log",
-    "message": "{L}Flat Style 改进：如果设置了用户指定的标签颜色，当前文件夹现在会以该颜色高亮显示。您可以在主题设置中恢复原始行为 [issue 646]。{/L}{L}重新设计的主题：Native Tabs 和 Pushbuttons 具有新布局 [issue 643]。{/L}{L}改进主题处理：切换主题现在会重置布局规则以确保完整显示 [issue 650]，并且工具栏图标现在遵循主题的主要颜色以保持一致外观 [issue 655]。{/L}{L}新的 Pro 功能：显示当前文件夹的帐户名称，而不是 QuickFolders 标签 [issue 648]。{/L}{L}现在可以在文件夹树中使用大图片作为自定义图标而不被裁剪，它们将自动调整大小 [issue 619]。{/L}{L}修复 Thunderbird 148 中文件夹树中重复的自定义图标 [issue 633]。{/L}{L}修复 QuickFolders Commands 子菜单中不起作用的菜单项 [issue 639]。{/L}{L}修复损坏的 XHTML 对话框 \"Change order of tabs\" [issue 647]。{/L}{L}许可证到期后，现在可以临时切换到 Basic 版本而不会丢失许可证。您的许可证密钥已安全地本地备份，并可随时恢复，从而允许您以后以折扣价格续订。这也会移除 QuickFolders 工具栏上的红色面板 {b}{+qf.notification.premium.btn.renewLicense}{/b}，直到您决定重新购买许可 [issue 652]。{/L}"
+    "message": "{L}新增对 Thunderbird 152 的兼容性支持。{/L}{L}将最低支持的 Thunderbird 版本设为 140，以避免过时 API 的问题。{/L}{L}修复：quickJump 搜索框在 macOS Tahoe 26.4 中可能失去焦点 [issue 658]。{/L}{L}修复：macOS Tahoe 26.4 中子文件夹菜单的拖放功能问题 [issue 659]。{/L}{L}修复：设置窗口可能导致当前文件夹标签卡住 [issue 666]。{/L}{L}修复：v6.15 注册对话框中未样式化按钮（扩展 / 续订许可证）[issue 660]。{/L}{L}创建了与 ESR140 对齐的新的 GitHub 默认分支。{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

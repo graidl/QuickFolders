@@ -395,6 +395,16 @@
   "newsMsgEsr140": {
     "message": "{P}{b} 即將在下一個重大版本中推出 {/b}：Thunderbird 很快會要求您選擇偏好的更新路徑——年度 ESR 軌道或更快的每月發行。{a release}了解新發行模型的更多資訊{/a}.{U} {L}ESR 版本將維持在 v140，只增加次要版本號，僅包含安全修正和錯誤修正，這通常較適合企業環境。{/L} {L}每月發行週期會在開發完成後提供新功能和介面更新。請檢查您目前的附加元件是否支援此發行模型。為此，您可以安裝 {a compatCheck}附加元件相容性檢查{/a}。{/L} {/U}{/P}{P} 我們很高興宣布，QuickFolders 完全相容於 Thunderbird 140，下一個延伸支援版本（ESR）。這代表在下一個主要支援週期中持續的可靠性與安心。{/P}{P} QuickFolders 目前仍支援 Thunderbird 115 及以上版本的使用者。在接下來的一年中，隨著我們新增新功能，對 Thunderbird 115 的支援可能會逐步淘汰，轉而支援 Thunderbird 128 及更新版本。{/P}{P} 我們會持續監控 Thunderbird 的變化，以確保 QuickFolders 無論您選擇哪種更新路徑都能保持相容與可靠。{/P}"
   },
+  "newsMsgEsrFuture": {
+    "message": "{P}{b} Thunderbird 即將發生一項重要變更 {/b}: 自 Thunderbird 153 起，像 {+extensionName} 這類實驗性附加元件將不再在 Release 版本中受到支援。Thunderbird 正在積極{a apiwork}擴展 WebExtension API{/a}，以減少對實驗性擴充機制的依賴。自{emph}153 版本{/emph}起，舊式附加元件需要使用 {+newsMsgEsr153.ESR}（ESR）。<ul><li>ESR 版本仍然是依賴進階或實驗性附加元件使用者的建議選擇。</li><li>Release 版本專注於穩定、完整支援的 WebExtension 附加元件。</li><li>Beta 版本仍可用於在 ESR 發佈前進行測試與相容性驗證。</li></ul></P>{P}{+extensionName} 在 Thunderbird ESR 中仍然完全受到支援，並在技術可行的情況下持續維護 Release 版本支援。</P>{P}我們將持續密切關注 Thunderbird 的變更，以確保在所有受支援版本中維持相容性與穩定體驗。</P>"
+  },
+  "newsMsgEsr153.ESR": {
+    "description": "the following entity has an English term followed by a translation of the term in parentheses. Please translate only the part within the parentheses.",
+    "message": "Thunderbird Extended Support Release (Thunderbird 延長支援版本)"
+  },
+  "newsMsgEsr2026": {
+    "message": "{P}{b}Thunderbird附加元件支援的即將變更{/b}: 先前公告的Release頻道實驗性附加元件相關變更已延後至下一個ESR週期（ESR 2027）。這段額外時間將用於改善API覆蓋範圍，並與附加元件社群共同完善過渡流程。{/P}{P}目前不需要任何操作。{+extensionName}在支援的情況下，仍可於Release與ESR版本的Thunderbird中正常運作。{/P}{P}我們將持續關注平台變更，並在未來需要遷移時提供指引。{/P}{P}雖然不強制切換至ESR頻道，但部分高度依賴實驗性功能的使用者可能會偏好該環境，因其變更較少且API較穩定，而實驗性介面更容易受到平台內部變動影響。{/P}"
+  },
   "newsMsg.license.expired": {
     "message": "{P} 所有新功能、錯誤修正和長期相容性都要感謝您的支持。{/P}{P class=specialOffer} 為了支持 QuickFolders 的開發，您可以在 {salesEnd} 前以折扣價續訂您的授權。{/P}{P class=bottomhint}🡇 請選擇下方的選項以了解更多 🡇 {/P}"
   },
@@ -420,7 +430,7 @@
     "message": "{P}我們持續配合 Thunderbird 的每月發行週期，以確保相容性與穩定性。如同以往，這項工作完全由授權銷售所得資助。{/P}"
   },
   "newsSection.important": {
-    "message": "{P}QuickFolders 已全面現代化至 2026 年，介面更新，使用性改善，並增強了主題支援 — 讓您的資料夾管理比以往更快、更清楚、更直覺。試試新的 {b}{+qf.themes.nativeTabs.label}{/b} 主題，享受清爽、極簡的體驗。 {/P}"
+    "message": "{P}一項旨在限制Release頻道中Experiment API使用的計畫性變更已延後至下一個ESR週期（目前預計為2027年）。{/P}{P}目前不需要任何操作。{+extensionName}在支援的情況下，仍可於Release與ESR版本的Thunderbird中正常運作，儘管隨著平台發展，實驗性介面可能會有所變動。{/P}"
   },
   "newsSection.license": {
     "message": "由於QuickFolders的所有工作和免費支援完全通過許可證銷售資助，請考慮購買許可證或續訂當前許可證。"
@@ -2084,7 +2094,7 @@
   },
   "whats-new-list": {
     "description": "🇹🇼 change log",
-    "message": "{L}Flat Style 改進：如果設置了用戶指定的標籤顏色，當前資料夾現在會以該顏色高亮顯示。您可以在主題設置中恢復原始行為 [issue 646]。{/L}{L}重新設計的主題：Native Tabs 和 Pushbuttons 具有新佈局 [issue 643]。{/L}{L}改進主題處理：切換主題現在會重置佈局規則以確保完整顯示 [issue 650]，並且工具欄圖示現在遵循主題的主要顏色以保持一致外觀 [issue 655]。{/L}{L}新的 Pro 功能：顯示當前資料夾的帳戶名稱，而不是 QuickFolders 標籤 [issue 648]。{/L}{L}現在可以在資料夾樹中使用大圖片作為自訂圖示而不被裁剪，它們將自動調整大小 [issue 619]。{/L}{L}修復 Thunderbird 148 中資料夾樹的重複自訂圖示 [issue 633]。{/L}{L}修復 QuickFolders Commands 子選單中無法使用的功能表項目 [issue 639]。{/L}{L}修復損壞的 XHTML 對話框 \"Change order of tabs\" [issue 647]。{/L}{L}授權到期後，現在可以暫時切換到 Basic 版本而不會丟失授權。您的授權金鑰已安全地在本地備份，可隨時還原，讓您稍後以折扣價續訂。這也會移除 QuickFolders 工具列上的紅色面板 {b}{+qf.notification.premium.btn.renewLicense}{/b}，直到您決定重新授權 [issue 652]。{/L}"
+    "message": "{L}新增支援 Thunderbird 152 相容性。{/L}{L}將最低支援的 Thunderbird 版本設為 140，以避免過時 API 問題。{/L}{L}修正：quickJump 搜尋框在 macOS Tahoe 26.4 可能失去焦點 [issue 658]。{/L}{L}修正：macOS Tahoe 26.4 子資料夾選單的拖放功能問題 [issue 659]。{/L}{L}修正：設定視窗可能使目前資料夾標籤卡住 [issue 666]。{/L}{L}修正：v6.15 註冊對話框中的未樣式按鈕（擴充 / 更新授權）[issue 660]。{/L}{L}建立了與 ESR140 對齊的 GitHub 預設分支。{/L}"
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

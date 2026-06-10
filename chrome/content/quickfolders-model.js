@@ -7,20 +7,8 @@
 
   END LICENSE BLOCK */
 
-var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
-var QuickFolders_ESM = parseInt(AppConstants.MOZ_APP_VERSION, 10) >= 128;
-var { MailServices } =
-  QuickFolders_ESM
-    ? ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs")
-    : ChromeUtils.import("resource:///modules/MailServices.jsm");
-var { MailUtils } =
-  QuickFolders_ESM
-    ? ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs")
-    : ChromeUtils.import("resource:///modules/MailUtils.jsm"); 
-
-
-
-
+var { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
+var { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs"); 
 
 QuickFolders.Model = {
   MAX_UNPAID_TABS: 10,
@@ -525,6 +513,7 @@ QuickFolders.Model = {
           e.uri = newUri;
           delete e.invalid;
         } catch (ex) {
+          e.invalid = true;
           console.log(`QuickFolders\n%c${ex.message}`, "background: rgb(120,0,0); color:white;");
         }
       } else {
