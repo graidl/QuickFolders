@@ -1573,6 +1573,14 @@
   "qf.youtube.tbdaily": {
     "message": "Obiščite kanal na Youtubu Thunderbird Daily glede nasvetov in vodnikov za uporabo dodatka QuickFolders"
   },
+  "qfAdjustSeparator": {
+    "message": "Prilagodite širino ločila ($currentWidth$)",
+    "placeholders": {
+      "currentWidth": {
+        "content": "$1"
+      }
+    }
+  },
   "qfAlertCopyString": {
     "message": "Niz mape kopiran na odložišče!"
   },
@@ -2084,7 +2092,13 @@
   },
   "whats-new-list": {
     "description": "🇸🇮 change log",
-    "message": "{L}Dodana združljivost s Thunderbirdom 152.{/L}{L}Nastavljena minimalno podprta različica Thunderbirda na 140, da se preprečijo težave z zastarelimi API-ji.{/L}{L}Popravljeno: iskalno polje quickJump je lahko izgubilo fokus v macOS Tahoe 26.4 [issue 658].{/L}{L}Popravljeno: Drag & Drop v meniju podmap v macOS Tahoe 26.4 [issue 659].{/L}{L}Popravljeno: okno z nastavitvami je lahko pustilo oznako trenutne mape v zataknjenem stanju [issue 666].{/L}{L}Popravljeno: nestilizirani gumbi v registracijskem dialogu v6.15 (Razširi / Podaljšaj licenco) [issue 660].{/L}{L}Ustvarjena nova privzeta GitHub veja, usklajena z ESR140.{/L}"
+    "message": "{L} {+extensionName} je sedaj kompatibilen s Thunderbird 154.{/L}{L} Shramba pretvorjena iz starejših nastavitev ({code}about:config{/code}) v lokalni API shrambe [issue 677]. To ščiti pred prihodnjim odstranjevanjem starega dostopa do nastavitev za dodatke. {br}{emph}Opomba:{/emph} nastavitve je mogoče zdaj ponastaviti na privzete vrednosti z odstranitvijo dodatka — najprej naredi varnostno kopijo nastavitev s pomočjo {b}{+qf.storeConfig}{/b} pod {italic}{+qf.backupAndRestore}{/italic} na strani {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Širina ločilnikov zavihkov je sedaj nastavljiva. [issue 686]{/L}{L} Izboljšana skladnost s prihodnjimi različicami Thunderbirda z odstranitvijo neposrednega dostopa do predmeta dodatka quickFilters [issue 680].{/L}{L} Popravljeno: področje vsebine okna sporočil odrezano na vrhu [issue 673] — povzročeno, ko je quickFilters vstavil svoje gumbe v trenutno vrstico map. {emph}Zahteva quickFilters 6.13.1 ali novejši.{/emph}{/L}{L} Popravljeno: bližnjica quickMove [=] za odprtje menija nedavnih map [issue 687].{/L}"
+  },
+  "whats-new-maintenance": {
+    "message": "Vzdrževalna posodobitev $ver$. Ta specifičen popravek je bil dodan od prejšnje izdaje.",
+    "placeholders": {
+      "ver": { "content": "$1", "example": "6.12.3" }
+    }
   },
   "yearlyLicense.premiumFeatures": {
     "message": "QuickFolders Pro vam omogoča poln neomejen dostop do značilnosti Premium."

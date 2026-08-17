@@ -27,6 +27,9 @@ QuickFolders.Interface = {
 	RecentPopupId: "QuickFolders-folder-popup-Recent",
 	RecentPopupIdCurrentFolderTool: "QuickFolders-folder-popup-Recent-CurrentFolderTool",
 	_paletteStyleSheet: null,
+	get separatorWidthUnit() {
+		return QuickFolders.Preferences.separatorWidthUnit;
+	},
 	isCommandListeners: QuickFolders.Preferences.getBoolPref("debug.popupmenus.isCommandListeners"), // [false] remove these later
 	isOncommandAttributes: QuickFolders.Preferences.getBoolPref("debug.popupmenus.isOnCommandAttr"), // [false] remove these later
 	_verticalMenuOffset: QuickFolders.Preferences.getIntPref("debug.popupmenus.verticalOffset"),
@@ -340,8 +343,11 @@ QuickFolders.Interface = {
       isUnifiedFolder : false
     };
 		this.addSubFoldersPopupFromList(FoldersArray, menupopup, options, doc);
-		util.logDebugOptional("recentFolders","=============================\n"
-			+ "createRecentPopup Finished!");
+		util.logDebugOptional(
+      "recentFolders,popupmenus",
+      "=============================\n" +
+        `createRecentPopup Finished! folders=${FoldersArray.length}, child nodes=${menupopup.children.length}, popupId=${popupId}`
+    );
       
     if (isProfiling) {
       let time = util.stopWatch("all","createRecentPopup");
@@ -423,7 +429,7 @@ QuickFolders.Interface = {
 
 	},
 
-	onClickRecent: function (button, evt, forceDisplay) {
+	onClickRecent: async function (button, evt, forceDisplay) {
 		const QI = QuickFolders.Interface,
 		      prefs = QuickFolders.Preferences;
 		// refresh the recent menu on right click
@@ -436,7 +442,7 @@ QuickFolders.Interface = {
 			if (!color) {color = 0;}
 			this.setButtonColor(button, color);
 			this.initElementPaletteClass(button);
-			QuickFolders.Preferences.setIntPref( "recentfolders.color",  color)
+			await QuickFolders.Preferences.setIntPref( "recentfolders.color",  color)
 			return;
 		}
 		// Thunderbird 52 fix for [Bug 26592] - recent folder clicks not working
@@ -524,27 +530,30 @@ QuickFolders.Interface = {
     }
 	} ,
 
-	resetQuickFilter: function() {
+	resetQuickFilter:async function() {
 		// [issue 494] check if quickFilterBar needs to be reset?
-		const doc3 = QuickFolders.Util.document3pane;
-		if (!doc3) {return;}
-
-		const quickFilterBar = doc3?.ownerGlobal?.quickFilterBar;
+		const win3 = QuickFolders.Util.window3pane;
+    QuickFolders.Util.logDebug("resetQuickFilter() for 3pane window:", win3);
+		if (!win3) {return;}
+    const quickFilterBar = win3?.quickFilterBar;
 		const filterer = quickFilterBar?._filterer;
 		
 		if (filterer && filterer.visible && filterer?.filterValues?.text) {
 			// compare to last findRelated value
 			const currentSearchText = filterer?.filterValues.text;
 			const lastSearchString = QuickFolders.Preferences.getStringPref("findRelated.lastSearchVal");
-			if (currentSearchText?.text == lastSearchString) {
-				// reset search (and consume last searchval?)
-				if (filterer.userHitEscape()) {
-					quickFilterBar.updateSearch();
-					quickFilterBar.reflectFiltererState();
-				}
-				QuickFolders.Preferences.setStringPref("findRelated.lastSearchVal");
-			}
-		}
+			if (currentSearchText?.text != lastSearchString) {
+        QuickFolders.Util.logDebug("search text edited manually - no reset!");
+        return;
+      }
+      if (filterer.userHitEscape()) {
+        quickFilterBar.updateSearch();
+        quickFilterBar.reflectFiltererState();
+      }
+      await QuickFolders.Preferences.setStringPref("findRelated.lastSearchVal");
+		} else {
+      QuickFolders.Util.logDebug("no QuickFilter reset necessary");
+    }
 	},
 
 	onGoNextMsg: async function (button) {
@@ -565,7 +574,7 @@ QuickFolders.Interface = {
 		}
 		const isResetSearch = QuickFolders.Preferences.getBoolPref("findRelated.behavior.goNextResetsSearch");
 		if (isResetSearch) {
-			QuickFolders.Interface.resetQuickFilter();
+			await QuickFolders.Interface.resetQuickFilter();
 		}
 		if (button.previousSibling.checked) {
 			goDoCommand("cmd_nextMsg");
@@ -796,7 +805,7 @@ QuickFolders.Interface = {
     );
 		this.TimeoutID=0;
 
-		const showToolIcon = prefs.isShowToolIcon && !QuickFolders.FilterWorker.FilterMode;
+    const showToolIcon = prefs.isShowToolIcon && !QuickFolders.FilterWorker.AssistantActive;
 
 		this.showElement(this.CogWheelPopupButton, showToolIcon && !this.PaintModeActive);
 		this.showElement(this.ReadingListButton, prefs.isShowReadingList);
@@ -1320,7 +1329,18 @@ QuickFolders.Interface = {
 		let containerSelector;
 		let threadPane;
 		let viewMode;
+    const debug3pane = QuickFolders.Preferences.isDebugOption("3pane");
 
+		if (debug3pane) {
+      console.log(
+        `[QF liftNavBar] navigationContainer: ${
+          navigationContainer
+            ? `FOUND, parent: #${navigationContainer.parentElement?.id || "?"}`
+            : "NULL — panel missing from DOM"
+        }`,
+        `content URL: ${contentDoc.URL}`
+      );
+    }
 
 		switch(contentDoc.URL) {
 			case "about:3pane": {
@@ -1333,6 +1353,13 @@ QuickFolders.Interface = {
 				} else if (clist.contains("layout-wide")) {
 					viewMode="wide";
 				}
+				if (debug3pane) {
+          const paneCount = contentDoc.querySelectorAll("#threadPane").length;
+          console.log(
+            `[QF liftNavBar] about:3pane — viewMode=${viewMode}, #threadPane count=${paneCount}, querySelector→parent=#${threadPane.parentElement?.id || threadPane.parentElement?.tagName || "?"}`
+          );
+        }
+        QuickFolders.Util.logDebugOptional("3pane", `liftNavigationbar() - viewMode=${viewMode}`, threadPane);
 				// interestingly layout is global, and not per tab.
 				// we need to create an event when this is switched.
 				switch (viewMode) {
@@ -1345,6 +1372,9 @@ QuickFolders.Interface = {
 						// BREAKS its functionality!
 						threadPane.prepend(navigationContainer);
 						break;
+				}
+				if (QuickFolders.Preferences.isDebug) {
+					console.log(`[QF liftNavBar] after move — panel parent: #${navigationContainer?.parentElement?.id || '?'}, panel===in threadPane: ${navigationContainer?.parentElement === threadPane}`);
 				}
 			} break;
 			case "about:message":
@@ -1381,7 +1411,7 @@ QuickFolders.Interface = {
 			FCat = QuickFolders.FolderCategory,
 			model = QuickFolders.Model,
 			cat = this.CategoryMenu,
-			showToolIcon = prefs.isShowToolIcon && !QuickFolders.FilterWorker.FilterMode;
+      showToolIcon = prefs.isShowToolIcon && !QuickFolders.FilterWorker.AssistantActive;
 		if (!cat) {return;}
 
 		// don't show if ALWAYS and NEVER are the only ones that are references by tabs
@@ -1686,18 +1716,19 @@ QuickFolders.Interface = {
 		}
 	} ,
 
-	testTreeIcons: function() {
+	testTreeIcons: async function() {
     const util = QuickFolders.Util,
 					prefs = QuickFolders.Preferences;
 		util.logDebug("testTreeIcons()…");
 		try {
 			const winType = "global:console";
-			prefs.setBoolPref("debug.folderTree.icons",true);
+			await prefs.setBoolPref("debug.folderTree.icons",true);
 			toOpenWindowByType(winType, "chrome://console2/content/console2.xhtml");  //TODO chrome://console2/content/console2.xhtml does not exist??
 			// let win = Services.wm.getMostRecentWindow(winType);
 			// win.clearConsole();
-		}
-		catch(e) {util.logException("testTreeIcons - ", e);}
+		} catch(e) {
+      util.logException("testTreeIcons - ", e);
+    }
 
 		setTimeout( async () => {
 			const separator = "==============================\n";
@@ -1862,7 +1893,7 @@ QuickFolders.Interface = {
 			}
 			util.logDebugOptional("categories",`set currentActiveCategories()\n${txtDebug}`);
 			if (v!=null) {
-				QuickFolders.Preferences.lastActiveCats = v; // store in pref
+				QuickFolders.Preferences.setLastActiveCats(v); // store in pref - ASYNC!
       }
 		}
 		catch (ex) {
@@ -2706,7 +2737,35 @@ QuickFolders.Interface = {
 			p.targetNode = button;
 
 			let verticalOffset = QI.verticalMenuOffset; 
+      const debugFormat = { color: "rgb(245, 255, 167)", background: "rgb(9, 107, 19)" };
+      const isDebug = QuickFolders.Preferences.isDebugOption("popupmenus");
+      if (isDebug) {
+        const r = button.getBoundingClientRect();
+        const win = button?.ownerDocument?.defaultView;
+        const w = win?.innerWidth ?? "?";
+        const h = win?.innerHeight ?? "?";
+
+        util.logHighlight(
+          "popupmenus",
+          debugFormat,
+          " ==== POPUP GEOMETRY ====\n" +
+            `anchor ${button.id}: x=${r.x}, y=${r.y}, w=${r.width}, h=${r.height}\n` +
+            `right=${r.right}, bottom=${r.bottom}, window=${w}x${h}\n` +
+            `hidden=${button.hidden}, collapsed=${button.collapsed}\n` +
+            `vertical offset=${verticalOffset}`
+        );
+      }
 			p.openPopup(button, "after_start", 0, verticalOffset, true, false, evt);
+      if (isDebug) {
+        setTimeout(() => {
+          let pr = p.getBoundingClientRect();
+          util.logHighlight(
+            "popupmenus",
+            debugFormat,
+            `POPUP AFTER OPEN: x=${pr.x}, y=${pr.y}, w=${pr.width}, h=${pr.height}, state=${p.state}`
+          );
+        }, 50);
+      }
 		}
 
     // Alt+Down highlight the first folder
@@ -3050,20 +3109,32 @@ QuickFolders.Interface = {
     }
 
 		if (!theButton) {
-		  // line break?
-			if (entry && entry.breakBefore && !isFirst) { // no line break if this is the first button on a line
-			  // without explicitely adding this namespace, the break doesnt show up!
-			  let LF = doc.createElement("div");
-				LF.classList.add("break");
-			  this.FoldersBox.appendChild(LF);
-			}
+      // line break?
+      if (entry && entry.breakBefore && !isFirst) {
+        // no line break if this is the first button on a line
+        // without explicitely adding this namespace, the break doesnt show up!
+        let LF = doc.createElement("div");
+        LF.classList.add("break");
+        this.FoldersBox.appendChild(LF);
+      }
 
-			if (entry && entry.separatorBefore  && !isFirst) {  // no separator if this is the first button on a line
-			  let sep = this.createIconicElement("toolbarseparator","*");
-			  this.FoldersBox.appendChild(sep);
-			}
-			this.FoldersBox.appendChild(button);
-			if (folder || entry.uri) {
+      // no separator if this is the first button on a line
+      if (entry && Number(entry.separatorBefore) > 0 && !isFirst) {
+        // [issue 686] wider adjustable separators
+        let sepWidth = Number(entry.separatorBefore) || 1;
+        let separator = this.createIconicElement("toolbarseparator", "*");
+        // the subtract is to compensate for the default padding of 1px on each side of the separator
+        const DefaultCorrection = 0.0625; // 1/16th of an em
+        // the 0.5 is because the separator is half the width of the button. this should center any vertical line.
+        let sepMargin = Math.max(
+          0,
+          0.5 * sepWidth * QuickFolders.Interface.separatorWidthUnit - DefaultCorrection
+        );
+        separator.style.setProperty("margin-inline", `${sepMargin}em`, "important");
+        this.FoldersBox.appendChild(separator);
+      }
+      this.FoldersBox.appendChild(button);
+      if (folder || entry.uri) {
         // these are defined in mail/base/content/folderPane.js
         const observer = QuickFolders.buttonDragObserver;
         QI.addUniqueEventListener(button, "dragenter", (event) => observer.dragEnter(event));
@@ -3071,8 +3142,8 @@ QuickFolders.Interface = {
         QI.addUniqueEventListener(button, "drop", (event) => observer.drop(event));
         QI.addUniqueEventListener(button, "dragleave", (event) => observer.dragLeave(event));
       }
-			// button.setAttribute("flex",100);
-		}
+      // button.setAttribute("flex",100);
+    }
     // we do this after appendChild, because labelElement needs to be generated in DOM
     this.addCustomStyles(button, entry);
 
@@ -3539,7 +3610,7 @@ QuickFolders.Interface = {
     const fp = Cc["@mozilla.org/filepicker;1"].createInstance(nsIFilePicker);
 
 		// callback, careful, no "this"
-    let fpCallback = function fpCallback_done(aResult) {
+    let fpCallback = async function fpCallback_done(aResult) {
       if (aResult !== nsIFilePicker.returnOK) {
 				return;
 			}
@@ -3549,7 +3620,7 @@ QuickFolders.Interface = {
 				}
 				const file = fp.file.parent.QueryInterface(Ci.nsIFile);
 				try {
-					QuickFolders.Preferences.setStringPref("tabIcons.defaultPath", file.path);
+					await QuickFolders.Preferences.setStringPref("tabIcons.defaultPath", file.path);
 					let iconURL = fp.fileURL;
 					if (folders) {
 						for (let i=0; i<folders.length; i++) {
@@ -3614,8 +3685,31 @@ QuickFolders.Interface = {
 
 	onSeparatorToggle: function (element) {
 		let folderButton = QuickFolders.Util.getPopupNode(element),
+		    entry = QuickFolders.Model.getButtonEntry(folderButton),
+		    hasSeparator = Number(entry?.separatorBefore) > 0;
+    QuickFolders.Model.setTabSeparator(entry, hasSeparator ? 0 : 1);
+	} ,
+
+	onAdjustSeparator: function (element) {
+		let folderButton = QuickFolders.Util.getPopupNode(element),
 		    entry = QuickFolders.Model.getButtonEntry(folderButton);
-    QuickFolders.Model.setTabSeparator (entry, !entry.separatorBefore);
+		if (!entry) {
+			return;
+		}
+		let currentWidth = Number(entry.separatorBefore) > 0 ? Number(entry.separatorBefore) : 1;
+		let input = window.prompt(
+			QuickFolders.Interface.getUIstring("qfAdjustSeparator", String(currentWidth)),
+			String(currentWidth)
+		);
+		if (input === null) {
+			return;
+		}
+		let parsed = parseFloat(input);
+		if (Number.isNaN(parsed) || parsed <= 0) {
+			QuickFolders.Model.setTabSeparator(entry, 0);
+			return;
+		}
+		QuickFolders.Model.setTabSeparator(entry, parsed);
 	} ,
 
 	onRenameBookmark: function(element) {
@@ -4517,14 +4611,23 @@ QuickFolders.Interface = {
     }
 
     if (prefs.getBoolPref("commandMenu.separator")) {
-      let tag = entry.separatorBefore ? "qfSeparatorDel" : "qfSeparator";
+      let hasSeparator = Number(entry.separatorBefore) > 0;
+      let currentWidth = hasSeparator ? String(entry.separatorBefore) : "1";
+      let tag = hasSeparator ? "qfSeparatorDel" : "qfSeparator";
       menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
       menuitem.setAttribute("tag", tag);
-      let lbString = entry.separatorBefore
+      let lbString = hasSeparator
         ? this.getUIstring("qfRemoveSeparator")
         : this.getUIstring("qfInsertSeparator");
       menuitem.setAttribute("label", lbString);
       QFcommandPopup.appendChild(menuitem);
+
+      if (hasSeparator) {
+        menuitem = this.createIconicElement("menuitem", "cmd menuitem-iconic", doc);
+        menuitem.setAttribute("tag", "qfAdjustSeparator");
+        menuitem.setAttribute("label", this.getUIstring("qfAdjustSeparator", currentWidth));
+        QFcommandPopup.appendChild(menuitem);
+      }
     }
 
     QFcommandPopup.appendChild(this.createIconicElement("menuseparator", "*", doc));
@@ -4706,6 +4809,9 @@ QuickFolders.Interface = {
 					  break;
 					case "qfSeparatorDel": case "qfSeparator":
 						QI.onSeparatorToggle(menuitem);
+						break;
+					case "qfAdjustSeparator":
+						QI.onAdjustSeparator(menuitem);
 						break;
 					case "qfIconAdd":
 						QI.onSelectIcon(menuitem, evt);
@@ -7374,7 +7480,7 @@ QuickFolders.Interface = {
         tabMode = tabInfo ? util.getTabMode(tabInfo) : this.CurrentTabMode,
         rect0 = currentFolderTab.getBoundingClientRect();
     // move current folder BAR up if necessary!
-    util.logDebugOptional("interface.currentFolderBar", `hoistCurrentFolderBar(tabMode: ${tabMode})`);
+    util.logDebugOptional("interface.currentFolderBar,3pane", `hoistCurrentFolderBar(tabMode: ${tabMode})`);
 
     if (!rect0.width && ["message", "folder", "3pane", "mail3PaneTab"].includes(tabMode))
     {
@@ -7967,7 +8073,7 @@ QuickFolders.Interface = {
         prefs = QuickFolders.Preferences,
         inactiveGradientColor = null,
 		    inactiveBackground = util.getSystemColor(prefs.getUserStyle("InactiveTab","background-color","ButtonFace")),
-		    inactiveColor = util.getSystemColor(prefs.getUserStyle("InactiveTab","color","black")),
+		    inactiveColor = util.getSystemColor(prefs.getUserStyle("InactiveTab","color","buttontext")),
 		    paletteClass = this.getPaletteClassCss("InactiveTab");
 
     // only plastic & pastel support striped style:
@@ -8121,7 +8227,7 @@ QuickFolders.Interface = {
 
       // =================
       // FONT COLORS
-      let theColorString = prefs.getUserStyle("InactiveTab", "color", "black"),
+      let theColorString = prefs.getUserStyle("InactiveTab", "color", "buttontext"),
         colActiveBG = prefs.getUserStyle("ActiveTab", "background-color", "Highlight"),
         btnSelector = ".quickfolders-flat toolbarbutton";
 
@@ -8522,7 +8628,7 @@ QuickFolders.Interface = {
         if (win?.WL?.loadScript) {
           return win.WL.loadScript(url);
         }
-      } catch {;}
+      } catch { ; }
 
       const chromeUrl = QuickFolders.Util.extension.rootURI.resolve(url);
       util.logHighlight(
@@ -8531,10 +8637,14 @@ QuickFolders.Interface = {
           color: "lightyellow",
           background: "#AF3C00",
         },
-        `\n No WindowListener - loading script: ${chromeUrl}\n Into window doc URL: ${win.document.URL}`,
-      );      
+        `\n No WindowListener - loading script: ${chromeUrl}\n Into window doc URL: ${win.document.URL}`
+      );
 
-      return Services.scriptloader.loadSubScript(chromeUrl, win);
+      // return Services.scriptloader.loadSubScript(chromeUrl, win);
+      return Services.scriptloader.loadSubScriptWithOptions(chromeUrl, {
+        target: win,
+        allowUnsafeURL: true,
+      });
     }
 
 
@@ -9145,10 +9255,10 @@ QuickFolders.Interface = {
     goDoCommand("cmd_toggleFolderPane");
   } ,
 
-	clickTitleLabel: function(btn) {
+	clickTitleLabel: async function(btn) {
     if (QuickFolders.Preferences.getBoolPref("hasNews")) {
       QuickFolders.Interface.viewSplash();
-      QuickFolders.Preferences.setBoolPref("hasNews", false); // reset
+      await QuickFolders.Preferences.setBoolPref("hasNews", false); // reset
       // send a notification to update all windows!
       QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFoldersLabel" }); 
 			return;
@@ -9311,9 +9421,7 @@ QuickFolders.Interface = {
     
     let w = mediator.getMostRecentWindow(name), win;
     if (clickedElement) {
-      win = (clickedElement && clickedElement.ownerDocument && clickedElement.ownerDocument.defaultView)
-          ? clickedElement.ownerDocument.defaultView 
-          : window; // parent window
+      win = clickedElement?.ownerDocument?.defaultView || window; // parent window
     }
     else {
       // how to get last options.html window?
@@ -9553,24 +9661,14 @@ QuickFolders.Interface = {
 				for (let m of choices) {
           m.checked = parseInt(m.getAttribute("idx"), 10) == currentIndex;
         }
-				QuickFolders.Preferences.setIntPref("findRelated.lastIdx", currentIndex);
-
-				QuickFolders.Preferences.setStringPref(
-          "findRelated.pattern",
-          findRelItem.getAttribute("pattern")
-        );
-				QuickFolders.Preferences.setStringPref(
-          "findRelated.searchSelected",
-          findRelItem.getAttribute("searchSelected")
-        );
-				QuickFolders.Preferences.setStringPref(
-          "findRelated.searchCriteria",
-          findRelItem.getAttribute("searchCriteria")
-        );
-				QuickFolders.Preferences.setIntPref(
-          "findRelated.group",
-          parseInt(findRelItem.getAttribute("group"))
-        );
+        // persist a batch of changes
+        await QuickFolders.Preferences.setPrefsGroup({
+          "findRelated.lastIdx": currentIndex,
+          "findRelated.pattern": findRelItem.getAttribute("pattern"),
+          "findRelated.searchSelected": findRelItem.getAttribute("searchSelected"),
+          "findRelated.searchCriteria": findRelItem.getAttribute("searchCriteria"),
+          "findRelated.group": parseInt(findRelItem.getAttribute("group")),
+        });        
       }
       regexOption.pattern = QuickFolders.Preferences.getStringPref("findRelated.pattern");
 			if (!regexOption.pattern) {

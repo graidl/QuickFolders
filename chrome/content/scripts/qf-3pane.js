@@ -1,5 +1,6 @@
 /* 
-  globals
+  globals  
+    WL
 */
 
 const QFInjector = {
@@ -25,37 +26,198 @@ const QFInjector = {
     function localize(entity) {
       let msg = entity.slice("__MSG_".length, -2);
       return extension.localeData.localizeMessage(msg);
-    }    
-    const WL = window.WL;
-    const debug = false;
+    }
+    // const WL = window.WL;
+    const prefs = window.parent?.QuickFolders?.Preferences;
+    const util = window.parent?.QuickFolders?.Util;
+    const debug = prefs?.isDebug;
+    const debug3pane = prefs?.isDebugOption?.("3pane");
+
+    const logDebug = (...args) => {
+      if (!debug3pane) {
+        return;
+      }
+      if (!debug) {
+        return;
+      }
+      const format = {
+        color: "white",
+        background: "#05588b",
+        fontWeight: "bold",
+      };
+      util.logHighlight("[QuickFolders Navigation Bar]", format, ...args);
+    };
+
+    if (debug) {
+      console.log("QuickFolders injector path:", {
+        hasWL: !!WL,
+        globalThis: globalThis.WL,
+        hasInject: !!WL?.injectElements,
+        url: window.location.href,
+      });
+    }
+
     var { ExtensionParent } = ChromeUtils.importESModule(
-      "resource://gre/modules/ExtensionParent.sys.mjs",
-    );    
+      "resource://gre/modules/ExtensionParent.sys.mjs"
+    );
+    logDebug("WL after ExtensionParent import", typeof WL);
     const extension = ExtensionParent.GlobalManager.getExtension("quickfolders@curious.be");
+    logDebug("WL after getExtension", typeof WL);
 
     // Primary: real WL path
     if (WL?.injectElements) {
-      return WL.injectElements(xulString, [], debug);
+      if (debug) {
+        console.log("Using WindowListener:injectElements");
+      }
+      if (debug || debug3pane) {
+        logDebug("Injection path: WindowListener (WL)");
+      }
+      WL.injectElements(xulString, [], debug); // always returns undefined by design
+      if (debug) {
+        const panel = window.document.getElementById("QuickFolders-PreviewToolbarPanel");
+        logDebug(
+          `WL.injectElements done - panel in DOM: ${!!panel}, panel parent: ${panel?.parentElement?.id || "(none)"}`
+        );
+      }
+
+      return true; // WL path does not return the injected element, so we return true to indicate success
     }
 
     // Fallback: minimal safe DOM injection
+    logDebug("Injection path: QFInjector fallback (no WL)");
+
     const doc = window.document;
     try {
       let localizedXulString = xulString.replace(/__MSG_(.*?)__/g, localize);
       const frag = window.MozXULElement.parseXULToFragment(localizedXulString);
-
-      const node = frag.firstElementChild;
-      if (!node) {
+      const root = frag.firstElementChild;
+      if (!root) {
         console.warn("injectElements: empty XUL fragment");
-        return null;
+        return false;
+      }
+      logDebug(
+        `QFInjector.injectElements (fallback): root id=${root.id}, children=${root.childElementCount}`
+      );
+      const after = root.getAttribute("insertafter");
+      const before = root.getAttribute("insertbefore");
+      const children = [...root.children]; // .filter((n) => n.nodeType !== 3); // avoid Node.TEXT_NODE
+      if (debug) {
+        for (const child of children) {
+          console.log({
+            type: child?.nodeType,
+            name: child?.nodeName,
+            isNode: child?.nodeType,
+          });
+        }
       }
 
-      doc.documentElement.appendChild(node);
-      return node;
+      if (after || before) {
+        const refId = after || before;
+        const ref = doc.getElementById(refId);
+
+        if (ref && ref.parentNode) {
+          const frag = doc.createDocumentFragment();
+          for (const c of children) {
+            if (c.id) {
+              // make sure to remove previously added because we make an update.
+              const existing = doc.getElementById(c.id);
+              if (existing) {
+                existing.remove();
+              }
+            }
+
+            frag.appendChild(c);
+          }
+
+          if (after) {
+            ref.parentNode.insertBefore(frag, ref.nextSibling);
+          } else {
+            ref.parentNode.insertBefore(frag, ref);
+          }
+          return true;
+        }
+      }
+
+      // find the target element to inject into (if specified by id), otherwise inject into document root
+      const target = root.id && doc.getElementById(root.id);
+      logDebug(
+        `QFInjector.injectElements: target lookup id="${root.id}" → ${target ? `FOUND (${target.tagName}, childCount=${target.childElementCount})` : "NOT FOUND → will create new element"}`
+      );
+
+      // CASE 2: insert at the end of the document
+      if (!target) {
+        logDebug(
+          `QFInjector.injectElements: CASE 2 - appending new <${root.tagName} id="${root.id}"> to documentElement`
+        );
+        doc.documentElement.appendChild(root);
+        return true;
+      }
+      // CASE 1: WL-style injection (existing node → recurse only)
+      logDebug(
+        `QFInjector.injectElements: CASE 1 - merging ${children.length} child(ren) into existing #${target.id}`
+      );
+
+      [...children].forEach((c) => {
+        const id = c.id;
+        if (id) {
+          // make sure to remove previously added because we make an update.
+          const existing = doc.getElementById(id);
+          if (existing) {
+            logDebug(`QFInjector.injectElements: replacing existing #${id} inside #${target.id}`);
+            existing.replaceWith(c);
+            return; // skips append for this iteration
+          }
+        }
+
+        logDebug(
+          `QFInjector.injectElements: appending <${c.tagName} id="${c.id || "(no id)"}"> to #${target.id}`
+        );
+        target.append(c);
+      });
+
+      return true;
     } catch (e) {
       console.error("injectElements: XUL parse failed", e);
-      return null;
+      return false;
     }
+  },
+
+  async waitForElement(doc, selector, timeout = 10000, log = console.log) {
+    const existing = doc.querySelector(selector);
+    if (existing) {
+      return existing;
+    }
+    let time = new Date().getTime();
+    log(`waitForElement: waiting for ${selector}...`);
+
+    return new Promise((resolve, reject) => {
+      let timer;
+
+      const observer = new doc.defaultView.MutationObserver(() => {
+        const element = doc.querySelector(selector);
+        if (element) {
+          log(`waitForElement: found ${selector} after ${new Date().getTime() - time}ms`);
+          observer.disconnect();
+          clearTimeout(timer);
+          resolve(element);
+        }
+      });
+
+      observer.observe(doc.documentElement, {
+        childList: true,
+        subtree: true,
+      });
+
+      if (timeout) {
+        timer = setTimeout(() => {
+          observer.disconnect();
+          log(
+            `waitForElement: timeout waiting for ${selector} after ${new Date().getTime() - time}ms`
+          );
+          reject(new Error(`Timeout waiting for ${selector}`));
+        }, timeout);
+      }
+    });
   },
 };
 
@@ -108,7 +270,66 @@ async function notificationHandler(data) {
         }
       );
     } break;
+
+    case "setCurrentFolderFilterButton":
+      return setCurrentFolderButtonState(data.active, command);
+
+    case "setCurrentFolderFilterActive":
+      return setCurrentFolderButtonState(data.active, command);
   }
+}
+
+function externalResult(ok, extra = {}) {
+  return { ok, ...extra };
+}
+
+async function setCurrentFolderButtonState(active, commandName) {
+  const prefs = window.parent?.QuickFolders?.Preferences;
+  const normalizedActive = !!active;
+  const button = window.QuickFolders?.Interface?.CurrentFolderFilterToggleButton;
+
+  if (prefs?.isDebug) {
+    console.log("QuickFolders external command received:", {
+      command: commandName,
+      active: normalizedActive,
+      buttonPresent: !!button,
+    });
+  }
+
+  if (!button) {
+    return externalResult(false, {
+      unavailable: true,
+      error: "QuickFolders current-folder filter button unavailable.",
+    });
+  }
+
+  const currentMode = button.getAttribute("mode") === "filter";
+  if (currentMode === normalizedActive) {
+    if (prefs?.isDebug) {
+      console.log("QuickFolders external command applied:", {
+        command: commandName,
+        active: normalizedActive,
+        changed: false,
+      });
+    }
+    return externalResult(true, { active: normalizedActive, changed: false });
+  }
+
+  if (normalizedActive) {
+    button.setAttribute("mode", "filter");
+  } else {
+    button.removeAttribute("mode");
+  }
+
+  if (prefs?.isDebug) {
+    console.log("QuickFolders external command applied:", {
+      command: commandName,
+      active: normalizedActive,
+      changed: true,
+    });
+  }
+
+  return externalResult(true, { active: normalizedActive, changed: true });
 }
 
 
@@ -148,6 +369,28 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
   window.setTimeout(async (win = window) => {
     util.logDebug("QuickFolders: injecting current folder");
     const contentDoc = win.document;
+    const prefs = win.QuickFolders.Preferences;
+    await prefs.ensureReady();
+    const debug = prefs?.isDebug;
+    const isDebug3pane = prefs.isDebugOption("3pane");
+
+    const logDebugNavBar = (...args) => {
+      if (!isDebug3pane) { return; }
+      if (!debug) { return;}
+      const format = {
+        color: "#fcd80f",
+        background: "#05588b",
+        fontWeight: "bold",
+      };
+      util.logHighlight("[QuickFolders Navigation Bar]", format, ...args);
+    };
+    const checkDuplicateThreadPanes = (label) => {
+      const panes = contentDoc.querySelectorAll("#threadPane");
+      if (panes.length !== 1) {
+        logDebugNavBar(`${label}: unexpected number of #threadPane elements: ${panes.length}`);
+      }
+    }
+    
     win.QuickFolders.Util.logDebug(
       `============INJECT==========\nqf-3pane.js onLoad(${activatedWhileWindowOpen})`
     );
@@ -260,7 +503,7 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
     <toolbarbutton id="QuickFolders-currentFolderFilterActive"
       class="icon"
       tooltiptext="__MSG_qf.tooltip.filterStart__"
-      oncommand="QuickFolders.Interface.toggle_FilterMode(!QuickFolders.FilterWorker.FilterMode);" />
+      oncommand="QuickFolders.Interface.toggle_FilterMode(!QuickFolders.FilterWorker.AssistantActive);" />
     <toolbarbutton id="QuickFolders-Options"
       class="icon"
       tooltiptext="__MSG_qf.menuitem.quickfolders.options__"
@@ -276,35 +519,62 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
   <span flex="5" id="QF-CurrentRightSpacer"> </span>
 </hbox>`;
 
+
     switch (contentDoc.URL) {
       case "about:3pane": // inject into thread pane (bottom)
-        { 
-          const el = QFInjector.injectElements(`<div id="threadPane">${INJECTED_ELEMENTS}</div>`);
+        {
+          const existingPane = await QFInjector.waitForElement(
+            contentDoc,
+            "#threadPane",
+            15000,
+            logDebugNavBar
+          );
+          logDebugNavBar(
+            `[QuickFolders 3pane] about:3pane PRE-inject: threadPane ${existingPane ? `EXISTS (childCount=${existingPane.childElementCount})` : "NOT FOUND"}`
+          );
+          if (existingPane) {
+            logDebugNavBar(
+              "[QuickFolders 3pane] about:3pane threadPane children:",
+              [...existingPane.children]
+                .map((c) => `${c.tagName}#${c.id || "(no id)"}`)
+                .join(", ")
+            );
+          }
+          const result = QFInjector.injectElements(`<div id="threadPane">${INJECTED_ELEMENTS}</div>`);
           windowMode = "";
-          util.logDebug("about:3pane - injected", el);
+          logDebugNavBar(`about:3pane - injection result: ${result}`, result);
+          checkDuplicateThreadPanes("POST-inject");
         }
         break;
       case "about:message": // inject into messagepane (on top)
-        QFInjector.injectElements(`<vbox id="messagepanebox">${INJECTED_ELEMENTS}</vbox>`);
-        if (window.parent.document.URL.endsWith("messageWindow.xhtml")) {
-          // single message windows get a reduced set of commands:
-          windowMode = "messageWindow";
-          let ft = contentDoc.getElementById("QuickFolders-CurrentFolderTools");
-          if (ft) {
-            // remove obsolete navigation elements!
-            let navs = ft.querySelectorAll(".qf_navigation");
-            for (let navElement of navs) {
-              navElement.remove();
+        {
+          const msgPane = await QFInjector.waitForElement(contentDoc,"#messagepanebox", 1500, logDebugNavBar);
+          if (!msgPane) {
+            logDebugNavBar("[QuickFolders about:message] before injecting Current Folder Toolbar: #messagepanebox not found");
+          }
+          const result = QFInjector.injectElements(
+            `<vbox id="messagepanebox">${INJECTED_ELEMENTS}</vbox>`
+          );
+          logDebugNavBar(`about:message - injection result: ${result}`, result);
+          if (window.parent.document.URL.endsWith("messageWindow.xhtml")) {
+            // single message windows get a reduced set of commands:
+            windowMode = "messageWindow";
+            let ft = contentDoc.getElementById("QuickFolders-CurrentFolderTools");
+            if (ft) {
+              // remove obsolete navigation elements!
+              let navs = ft.querySelectorAll(".qf_navigation");
+              for (let navElement of navs) {
+                navElement.remove();
+              }
             }
+            let fa = contentDoc.getElementById("QuickFolders-currentFolderFilterActive");
+            if (fa) {
+              fa.remove();
+            }
+          } else {
+            windowMode = "singleMailTab";
           }
-          let fa = contentDoc.getElementById("QuickFolders-currentFolderFilterActive");
-          if (fa) {
-            fa.remove();
-          }
-        } else {
-          windowMode = "singleMailTab";
         }
-
         break;
     }
     // when to set windowMode = "messageWindow" ??
@@ -357,14 +627,17 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
 
     // remember whether toolbar was shown, and make invisible or initialize if necessary
     // default to folder view
-    const prefs = win.QuickFolders.Preferences;
     // avoid circular calling:
 
     if (!isManual) {
       // this parameter is set when we want to force display and the element was not already injected onLoad:
+      const willDisplay = prefs.isShowCurrentFolderToolbar(windowMode);
+      if (prefs.isDebug) {
+        console.log(`[QuickFolders 3pane] displayNavigationToolbar: isShowCurrentFolderToolbar(windowMode="${windowMode}") = ${willDisplay} — bar will be ${willDisplay ? 'SHOWN' : 'HIDDEN'}`);
+      }
       await win.QuickFolders.Interface.displayNavigationToolbar({
         isFromWindow: true,
-        display: prefs.isShowCurrentFolderToolbar(windowMode),
+        display: willDisplay,
         doc: contentDoc,
         selector: windowMode,
       });
@@ -375,7 +648,10 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
     } catch {;}
     win.QuickFolders.Interface.updateNavigationBar(contentDoc, tabInfo);
     // -- now we have the current folder toolbar, tell quickFilters to inject its buttons:
-    window.QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFilters" });
+    // small delay to allow quickFilters to finish registering its external message listener
+    window.setTimeout(() => {
+      window.QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFilters" });
+    }, 500);
 
     // initialise custom icons in folder tree (only 3pane tabs)
     if (windowMode == "" && win.QuickFolders.FolderTree) {
@@ -393,14 +669,17 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
       "resource://gre/modules/ExtensionParent.sys.mjs"
     );
     let ext = ExtensionParent.GlobalManager.getExtension("quickfolders@curious.be");
-    Services.scriptloader.loadSubScript(
-      ext.rootURI.resolve("chrome/content/scripts/notifyTools.js"),
-      this,
-      "UTF-8"
+    const chromeURI = ext.rootURI.resolve("chrome/content/scripts/notifyTools.js");
+    Services.scriptloader.loadSubScriptWithOptions(
+      chromeURI,
+      {
+        target: this,
+        allowUnsafeURL: true,
+      }
     );
 
     this.notifyTools.setAddOnId("quickfolders@curious.be");
-    this.notifyTools.addListener((data) => {
+    this.notifyListenerId = this.notifyTools.addListener((data) => {
       return notificationHandler(data);
     });
     window.QuickFolders_notifyToolsLoaded = true;
@@ -412,6 +691,9 @@ async function injectCurrentFolderBar(activatedWhileWindowOpen, isManual = false
 
 // eslint-disable-next-line no-unused-vars
 async function onLoad(activatedWhileWindowOpen) {
+  if (typeof window.hasDOMContentLoaded === "object") {
+    await window.hasDOMContentLoaded;
+  }  
   return injectCurrentFolderBar(activatedWhileWindowOpen);
 }
 
@@ -421,6 +703,13 @@ function onUnload(isAddOnShutown) {
   Services.prefs.removeObserver("mail.pane_config.dynamic", viewLayoutObserver);
 
   const threadPane = document3pane.querySelector("#threadPane");
+
+  // remove any stray #threadPane created by QFInjector CASE 2 (direct child of documentElement)
+  for (const stray of document3pane.querySelectorAll("#threadPane")) {
+    if (stray.parentElement === document3pane.documentElement) {
+      stray.remove();
+    }
+  }
 				
   function removeBtn(id) {
     let btn = document3pane.getElementById(id);
@@ -437,6 +726,7 @@ function onUnload(isAddOnShutown) {
   removeBtn('quickfilters-current-searchfilterbutton');
 
   window.removeEventListener("windowlwthemeupdate", globalThemehandler);  
+  this.notifyTools.removeListener(this.notifyListenerId);
   globalThemehandler = null;
 }
 // store a global reference for manual calling:

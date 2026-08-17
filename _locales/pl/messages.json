@@ -1618,6 +1618,14 @@
   "qf.youtube.tbdaily": {
     "message": "Odwiedź Thunderbird Daily – kanał YouTube, by zapoznać się z podpowiedziami i praktycznymi wskazówkami jak używać QuickFolders"
   },
+  "qfAdjustSeparator": {
+    "message": "Dostosuj szerokość separatora ($currentWidth$)",
+    "placeholders": {
+      "currentWidth": {
+        "content": "$1"
+      }
+    }
+  },
   "qfAlertCopyString": {
     "message": "Konfiguracja folderów została skopiowana do schowka!"
   },
@@ -2135,7 +2143,13 @@
   },
   "whats-new-list": {
     "description": "🇵🇱 change log",
-    "message": "{L}Dodano kompatybilność z Thunderbird 152.{/L}{L}Ustawiono minimalną obsługiwaną wersję Thunderbirda na 140, aby uniknąć problemów z przestarzałymi API.{/L}{L}Naprawiono: pole wyszukiwania quickJump mogło tracić fokus w macOS Tahoe 26.4 [issue 658].{/L}{L}Naprawiono: Drag & Drop w menu podfolderów w macOS Tahoe 26.4 [issue 659].{/L}{L}Naprawiono: okno ustawień mogło pozostawiać etykietę bieżącego folderu w stanie zablokowanym [issue 666].{/L}{L}Naprawiono: niesformatowane przyciski w oknie rejestracji v6.15 (Rozszerz / Odnów licencję) [issue 660].{/L}{L}Utworzono nową domyślną gałąź GitHub zgodną z ESR140.{/L}"
+    "message": "{L} {+extensionName} jest teraz kompatybilny z Thunderbird 154.{/L}{L} Przekonwertowano przechowywanie ze starych preferencji ({code}about:config{/code}) na lokalny interfejs API przechowywania [issue 677]. Chroni to przed przyszłym usunięciem dostępu do starych preferencji dla dodatków. {br}{emph}Uwaga:{/emph} ustawienia można teraz zresetować do wartości domyślnych, odinstalowując dodatek — najpierw utwórz kopię zapasową ustawień za pomocą {b}{+qf.storeConfig}{/b} w sekcji {italic}{+qf.backupAndRestore}{/italic} na stronie {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Szerokość separatorów kart jest teraz regulowana. [issue 686]{/L}{L} Ulepszona kompatibilność z przyszłymi wersjami Thunderbirda poprzez usunięcie bezpośredniego dostępu do obiektu dodatku quickFilters [issue 680].{/L}{L} Naprawiono: obszar zawartości okna wiadomości ucięty u góry [issue 673] — spowodowane, gdy quickFilters wstrzykuje swoje przyciski na bieżący pasek folderów. {emph}Wymaga quickFilters 6.13.1 lub nowszej.{/emph}{/L}{L} Naprawiono: skrót quickMove [=] do otwarcia menu ostatnich folderów [issue 687].{/L}"
+  },
+  "whats-new-maintenance": {
+    "message": "Aktualizacja konserwacyjna $ver$. Ta konkretna poprawka została dodana od poprzedniej wersji.",
+    "placeholders": {
+      "ver": { "content": "$1", "example": "6.12.3" }
+    }
   },
   "window-title": {
     "description": "page title. first placeholder will be replaced with Add-on name",

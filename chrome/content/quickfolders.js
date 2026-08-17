@@ -309,7 +309,7 @@ END LICENSE BLOCK */
     ## [issue 657] Thunderbird 149 - toggle navigation button remains green
     ## [issue 651] Fixed: Last removed custom folder icon reappears after relaunch (Tb 149)
 
-  6.16 QuickFolders Pro - WIP
+  6.16.1 QuickFolders Pro - 29/05/2026
     ## Made compatible with Thunderbird 152
     ## [issue 664] Set Minimum Version to Thunderbird 140 to avoid problems with deprecated APIs
     ## [issue 660] v6.15 Registration dialog: Unstyled buttons to Extend / Renew license
@@ -318,7 +318,23 @@ END LICENSE BLOCK */
     ## [issue 666] After opening QuickFolders Settings, current folder can get "stuck" 
     ## new Github Default branch ESR140, THunderbird 140 and later will be supported with new features going forward
   
-  
+  6.16.2 QuickFolders Pro - 10/06/2026
+    ## [issue 673] serious regression in v6.16.1 - messages window content area truncated at the top.
+    ##             this was caused by alternative xhtml injector
+
+  6.16.3 QuickFolders Pro - 18/06/2026
+    ## [issue 676] Thunderbird 152 - Go to next [unread] mail doesn't reset QuickFilters search
+
+  6.17 QuickFolders Pro - WIP
+    ## Compatibility with Thunderbird 154
+    ## [issue 677] Converted storage from legacy preferences (about:config) to local storage (API compatible)
+    ## [issue 686] Adjustable width of tab separators 
+    ## [issue 680] Removed legacy quickFilters integration via window.quickFilters side-effect
+    ## [issue 673] Fixed: serious regression in v6.16.1 - messages window content area truncated at the top.
+    ## Simplified WindowListener by removing pre 140 compatibility code
+    ## [issue 687] WIP: quickMove "=" shortcut to open recent folders menu no longer working
+
+
 	TO DO next
 	==========
     ## WIP: command handler for tbkeys-lite! see "shortcut" in qf-background.js
@@ -592,13 +608,12 @@ var QuickFolders = {
       }
 
       // [issue 397] Filter Assistant Auto-start not working with quickMove function
-      if (prefs.getFiltersBoolPref("autoStart", false) && typeof window.quickFilters == "object") {
-        // quickFilters started before QF and automatically started assistant mode
-        // but didn't toggle the QuickFolders assistant mode!
-        if (!QuickFolders.FilterWorker.FilterMode) {
-          if (window.quickFilters.Util.AssistantActive) {
-            await QuickFolders.FilterWorker.toggle_FilterMode(true);
-          }
+      // Keep this quickFilters-agnostic: preference is bridged via getFiltersBoolPref().
+      const autoStart = await prefs.getFiltersBoolPref("autoStart", false);
+      if (autoStart && !QuickFolders.FilterWorker.AssistantActive) {
+        const assistantActive = await QuickFolders.FilterWorker.isAssistantActive();
+        if (assistantActive) {
+          await QuickFolders.FilterWorker.toggle_FilterMode(true);
         }
       }
 
@@ -1346,7 +1361,7 @@ var QuickFolders = {
             isThread;
         util.logDebugOptional("dragToNew", step);
 
-        if (QFFW.FilterMode) {
+    		if (QFFW.AssistantActive) {
           sourceFolder = model.getMsgFolderFromUri(sourceURI, true);
           let virtual = util.isVirtual(sourceFolder);
           if (!sourceFolder || virtual) {
@@ -1359,7 +1374,7 @@ var QuickFolders = {
         let msgList = await util.moveMessages(newFolder, messageUriList, isCopy);
 
         // have the filter created with a delay so that filters can adapt to the new folder!!
-        if (QFFW.FilterMode && QFFW.FilterModeLegacy) {
+    		if (QFFW.AssistantActive) {
           // if user has quickFilters installed, use that instead!!
           await QFFW.createFilterAsync(sourceFolder, newFolder, msgList, isCopy, true);
         }
@@ -2132,18 +2147,13 @@ var QuickFolders = {
               messageUris,
               dragSession.dragAction === Ci.nsIDragService.DRAGDROP_ACTION_COPY,
             );
-            if (
-              QuickFolders.FilterWorker.FilterMode &&
-              QuickFolders.FilterWorker.FilterModeLegacy
-            ) {
+            if (QuickFolders.FilterWorker.AssistantActive) {
               lastAction =
-                "createFilterAsync(" +
-                (sourceFolder.prettyName || sourceFolder.localizedName) +
-                ", " +
-                (targetFolder.prettyName || targetFolder.localizedName) +
-                ", " +
-                (msgList ? msgList[0] : "no Messages returned!") +
-                ")";
+                `createFilterAsync(${
+                (sourceFolder.prettyName || sourceFolder.localizedName) }, ${
+                (targetFolder.prettyName || targetFolder.localizedName)}, ${
+                (msgList ? msgList[0] : "no Messages returned!")
+              })`;
               await QuickFolders.FilterWorker.createFilterAsync(
                 sourceFolder,
                 targetFolder,

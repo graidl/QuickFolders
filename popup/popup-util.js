@@ -1,21 +1,4 @@
 // eslint-disable-next-line no-unused-vars
-var sanitizeHTML = (htmlString) => {
-  const Cc = Components.classes;
-  const Ci = Components.interfaces;
-  if (!htmlString) {
-    return "";
-  }
-  const parserUtils = Cc["@mozilla.org/parserutils;1"].getService(Ci.nsIParserUtils);
-
-  const sanitizedHTML = parserUtils.sanitize(
-    htmlString,
-    parserUtils.SanitizerAllowStyle | parserUtils.SanitizerAllowImages
-  );
-
-  return sanitizedHTML;
-};
-
-// eslint-disable-next-line no-unused-vars
 var insertHtmlSafely = (container, html, clear = false) => {
   if (!container || !html) {
     return null;
@@ -144,6 +127,38 @@ function replaceNested(text) {
 }
 
 // eslint-disable-next-line no-unused-vars
+function specialAttributes(str, content) {
+  if (!str) {
+    return "";
+  }
+
+  let out = [];
+  let title;
+
+  for (const p of str.split(/\s+/)) {
+    const [k, v] = p.split("=");
+
+    if (!k || !v) {
+      continue;
+    }
+
+    if (k === "class" && v.includes("maintenance")) {
+      // for class=maintenance the tag contains the maintenance version number!
+      const tooltip = messenger.i18n.getMessage("whats-new-maintenance", [content]);
+      title = `title="${tooltip}"`;
+    }
+
+    out.push(`${k}="${v}"`);
+  }
+  if (title) {
+    out.push(title);
+  }
+
+  return out.join(" ");
+}
+
+
+// eslint-disable-next-line no-unused-vars
 function formatAll(txt) {
   if (!txt) {
     return "";
@@ -166,8 +181,10 @@ function formatAll(txt) {
     )
     .replace(/\{bold\}/g, "<b>")
     .replace(/\{\/bold\}/g, "</b>")
-    .replace(/\{b\}/g, "<b>")
-    .replace(/\{\/b\}/g, "</b>")
+    .replace(/\{b(?:\s+([^}]+))?\}(.*?)\{\/b\}/g, (_, attrs, content) => {
+      const attrStr = attrs ? specialAttributes(attrs, content) : "";
+      return attrStr ? `<b ${attrStr}>${content}</b>` : `<b>${content}</b>`;
+    })
     .replace(/\{italic\}/g, "<i>")
     .replace(/\{\/italic\}/g, "</i>")
     .replace(/\{emph\}/g, "<span class='important'>")
@@ -186,6 +203,7 @@ function formatAll(txt) {
     .replace(/\[issue (\d*)\]/g, "<a class=issue no=$1 href='#'>[issue $1]</a>")
     .replace(/\[(.)\]/g, "<code class='keystroke'>$1</code>")
     .replace(/\[(F\d*)\]/g, "<code class='keystroke'>$1</code>")
-    .replace(/\[(CTRL|ALT)\]/g, "<code class='keystroke'>$1</code>");
+    .replace(/\[(CTRL|ALT)\]/g, "<code class='keystroke'>$1</code>")
+    .replace(/\{code\}(.*?)\{\/code\}/g, "<code>$1</code>");
   return localizedMsg;
 }

@@ -25,7 +25,9 @@ var Register = {
           .replace(/\{link\}/g, "<a id='compLink' class='link'>")
           .replace(/\{\/link\}/g, "</a>") +
         "</label>";
-      let e = featureComparison.ownerGlobal.MozXULElement.parseXULToFragment(htmlFragment);
+      const global =
+        featureComparison?.documentGlobal || featureComparison?.ownerDocument?.defaultView;
+      let e = global.MozXULElement.parseXULToFragment(htmlFragment);
 
       featureComparison.parentElement.insertBefore(e, featureComparison);
       featureComparison.parentElement.removeChild(featureComparison);
@@ -387,23 +389,6 @@ var Register = {
         `&contact_email=${email}`;
     util.openLinkInBrowser(null, url);
     window.close();
-  },
-
-  /* obsolete form submission from code */
-  postForm: function postForm_obsolete() {
-    let url = "https://sites.fastspring.com/quickfolders/product/quickfolders?action=order",
-      oReq;
-
-    const XMLHttpRequest = Components.Constructor(
-      "@mozilla.org/xmlextras/xmlhttprequest;1",
-      "nsIXMLHttpRequest"
-    );
-    oReq = new XMLHttpRequest();
-    // oReq.onload = reqListener;
-    let formData = new FormData();
-    formData.append("submit", "purchase");
-    oReq.open("POST", url, true);
-    oReq.send(formData);
   },
 
   premiumInfo: function premiumInfo(event) {
