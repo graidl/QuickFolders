@@ -1,33 +1,45 @@
+Important for Release channel users (<b>154 and later</b>): With Thunderbird's new 2-week release cycle, there is an elevated risk of unexpected breakages like <a href="https://github.com/RealRaven2000/QuickFolders/issues/690">[issue 690]</a>. While I regularly test QuickFolders against daily builds, timely fixes depend on <b>early reporting</b> from Release users. Please follow the <a href='https://github.com/RealRaven2000/QuickFolders/issues'>issue tracker</a> and report any regressions promptly to help maintain compatibility.
 
-This release updates QuickFolders to reflect recent changes in Thunderbird’s add-on platform planning. A previously announced restriction affecting Experiment APIs on the Release channel has been postponed to a later ESR cycle (currently targeted for 2027).
+Additional regressions are expected within the Thunderbird release branch and will be addressed as they occur. Users who rely on advanced or experimental functionality may prefer the ESR channel for a more stable environment with fewer platform changes.
 
-No immediate action is required. QuickFolders continues to work on both Release and ESR versions of Thunderbird where supported.
+Read the full version <a href="https://github.com/RealRaven2000/QuickFolders/version.html#6.17.1">here</a>.
 
-Users who rely on advanced or experimental functionality may prefer the ESR channel for a more stable environment with fewer platform changes. The recommended migration point from Release to ESR is Thunderbird 153, expected in July 2026.
 
-<b>Improvements</b>
+<b>Maintenance Release 6.17.1</b>
+<ul>
+<li>Fixed: QuickFolders stuck 'initialising QuickFolders' on some systems in Tb 154. <a href="https://github.com/RealRaven2000/QuickFolders/issues/697">[issue 697]</a></li>
+<li>Fixed: Referrer is undefined when renewing license. <a href="https://github.com/RealRaven2000/QuickFolders/issues/699">[issue 699]</a>. This could lead to renewal dates not being calculated correctly if the current license hasn't expired yet.</li>
+<li>Fixed: quickMove shows stale folder name. <a href="https://github.com/RealRaven2000/QuickFolders/issues/696">[issue 696]</a></li>
+<li>Fixed: Tabs lose color after upgrade to v6.17. Now supports saving / restoring palette entry per status in config files. <a href="https://github.com/RealRaven2000/QuickFolders/issues/698"></a>[issue 698]</a></li> 
+</ul>
+
+
+<b>Improvements (6.17)</b>
 
 <ul>
-  <li>QuickFolders is now compatible with Thunderbird 154.</li>
-  <li>Made width of tab separators adjustable. <a href="https://github.com/RealRaven2000/QuickFolders/issues/686">[issue 686]</a></li>
-  <li>Improved compatibility with future Thunderbird versions by removing direct access to the QuickFolders add-on object. <a href="https://github.com/RealRaven2000/QuickFolders/issues/680">[issue 680]</a></li>
-  <li>Converted storage from legacy preferences (<tok>about:config</tok>) to local storage API. <a href="https://github.com/RealRaven2000/QuickFolders/issues/677">[issue 677]</a> 
+  <li> QuickFolders is now compatible with Thunderbird 155.</li>
+  <li> Width of individual tab separators is now adjustable - via QuickFolders commands submenu. <a href="https://github.com/RealRaven2000/QuickFolders/issues/686">[issue 686]</a></li>
+  <li> Modernized quickFilters integration to use background communications instead of direct code access side-effect. <a href="https://github.com/RealRaven2000/QuickFolders/issues/680">[issue 680]</a></li>
+  <li> Converted storage from legacy preferences (<tok>about:config</tok>) to local storage API. <a href="https://github.com/RealRaven2000/QuickFolders/issues/677">[issue 677]</a> 
     
   Settings can now be reset to defaults by uninstalling the add-on — back up your settings first using <b>Store Configuration</b> under <b>Backup and Restore</b>.</li>
 </ul>
 
-<b>Bug Fixes</b>
+<b>Bug Fixes (6.17)</b>
 
 <ul>
-  <li>Fixed: messages window content area truncated at the top. <a href="https://github.com/RealRaven2000/QuickFolders/issues/673">[issue 673]</a></li>
-  <li>Fixed: quickMove shortcut to open recent folders menu. <a href="https://github.com/RealRaven2000/QuickFolders/issues/687">[issue 687]</a></li>
+  <li> Fixed: messages window content area truncated at the top. <a href="https://github.com/RealRaven2000/QuickFolders/issues/673">[issue 673]</a></li>
+  <li> Fixed: Tab Category Selector not rendering. <a href="https://github.com/RealRaven2000/QuickFolders/issues/692">[issue 692]</a></li>
+  <li> Fixed: Find related mails doesn't stay in current folder when desired. <a href="https://github.com/RealRaven2000/QuickFolders/issues/694">[issue 694]</a></li>
+  <li> Fixed: Empty Junk and other context menu items stopped working in Thunderbird 153. <a href="https://github.com/RealRaven2000/QuickFolders/issues/695">[issue 695]</a></li>
+  <li> To ensure compatibility with Thunderbird 155, URL loading is now forced in unsafe mode.  According to <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1974213">Bug 1974213</a>, Subscripts cannot be loaded anymore with the simple scriptloader.loadSubScript method - making them fail in Thunderbird 155. <a href="https://github.com/RealRaven2000/QuickFolders/issues/690">[issue 690]</a></li>
 </ul>
 
-<b>Miscellaneous</b>
+<b>Miscellaneous (6.17)</b>
 
 <ul>
   <li> Simplified WindowListener by removing pre 140 compatibility code.</li>
-</ul>
+  <li> WIP: quickMove shortcut to open recent folders menu. <a href="https://github.com/RealRaven2000/QuickFolders/issues/687">[issue 687]</a></li></ul>
 
 
 To support QuickFolders, please <a href="http://sites.fastspring.com/quickfolders/product/quickfolders?referrer=atn-version-page">buy a QuickFolders Pro license</a> here.

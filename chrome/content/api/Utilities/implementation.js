@@ -305,9 +305,22 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
                     changedRecords.push(data.layout[i]);
                   }
                   isLayoutModified = true;
+                }
 
+                if (data.userStyle) {
                   for (let i = 0; i < data.userStyle.length; i++) {
-                    changedRecords.push(data.userStyle[i]);
+                    const eli = data.userStyle[i].elementInfo;
+                    if (!data.userStyle[i]?.val && 0!==(data.userStyle[i]?.val)) {
+                      continue;
+                    }
+                    const record = {
+                      key: `style.${eli}`,
+                      val: data.userStyle[i]?.val,
+                    };
+                    if (data.userStyle[i].elementInfo) {
+                      record.elementInfo = data.userStyle[i].elementInfo;
+                    }
+                    changedRecords.push(record);
                   }
                 }
 
@@ -466,10 +479,15 @@ var Utilities = class extends ExtensionCommon.ExtensionAPI {
         },
 
         updatePreferencesCache: (data) => {
-          const enumerator = Services.wm.getEnumerator("mail:3pane");
-          while (enumerator.hasMoreElements()) {
-            const win = enumerator.getNext();
-            win.QuickFolders.Preferences.cache.updateFromBackend(data);
+          const windowTypes = ["mail:3pane", "msgcompose", "mail:messageWindow"];
+          for (const type of windowTypes) {
+            const enumerator = Services.wm.getEnumerator(type);
+            while (enumerator.hasMoreElements()) {
+              const win = enumerator.getNext();
+              if (win.QuickFolders?.Preferences?.cache?.updateFromBackend) {
+                win.QuickFolders.Preferences.cache.updateFromBackend(data);
+              }
+            }
           }
           return true;
         },

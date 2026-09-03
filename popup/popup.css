@@ -1,10 +1,5 @@
 :root {
-  --color-emphasis: #9b0050;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-emphasis: #fadd05;
-  }
+  --color-emphasis: #ff69b4;
 }
 
 
@@ -198,6 +193,11 @@ a.issue {
 .importantInfo li b {
   color: yellow !important;
   background-color: transparent;
+}
+
+p.sectionhead {
+  font-weight: bold;
+  margin-block: 0.3em;
 }
 
 span.important {

@@ -325,14 +325,26 @@ END LICENSE BLOCK */
   6.16.3 QuickFolders Pro - 18/06/2026
     ## [issue 676] Thunderbird 152 - Go to next [unread] mail doesn't reset QuickFilters search
 
-  6.17 QuickFolders Pro - WIP
-    ## Compatibility with Thunderbird 154
+  6.17 QuickFolders Pro - 26/08/2026
+    ## Compatibility with Thunderbird 155
     ## [issue 677] Converted storage from legacy preferences (about:config) to local storage (API compatible)
-    ## [issue 686] Adjustable width of tab separators 
+    ## [issue 686] Adjustable, individual width of tab separators 
     ## [issue 680] Removed legacy quickFilters integration via window.quickFilters side-effect
     ## [issue 673] Fixed: serious regression in v6.16.1 - messages window content area truncated at the top.
     ## Simplified WindowListener by removing pre 140 compatibility code
     ## [issue 687] WIP: quickMove "=" shortcut to open recent folders menu no longer working
+    ## [issue 690] Force unsafe URL loading to enable TB155 compatibility (see Bug 1974213) - #386
+    ## [issue 692] Tab Category Selector is not rendering
+    ## [issue 694] Find related mails doesn't stay in current folder when desired
+    ## [issue 695] Tb 153: Empty Junk and other context menu items stopped working
+
+  6.17.1 QuickFolders Pro - WIP 
+    ## [issue 696] quickMove shows stale folder name
+    ## [issue 697] QuickFolders 6.17 - stuck "initialising QuickFolders" on some systems in Tb 154.
+    ## [issue 698] Tabs lose color after upgrade to v6.17. Now supports saving / restoring palette entry per status in config files.
+    ## [issue 699] Referrer is undefined when renewing license
+
+
 
 
 	TO DO next
@@ -609,13 +621,15 @@ var QuickFolders = {
 
       // [issue 397] Filter Assistant Auto-start not working with quickMove function
       // Keep this quickFilters-agnostic: preference is bridged via getFiltersBoolPref().
-      const autoStart = await prefs.getFiltersBoolPref("autoStart", false);
-      if (autoStart && !QuickFolders.FilterWorker.AssistantActive) {
-        const assistantActive = await QuickFolders.FilterWorker.isAssistantActive();
-        if (assistantActive) {
-          await QuickFolders.FilterWorker.toggle_FilterMode(true);
+      win.setTimeout(async () => {
+        const autoStart = await prefs.getFiltersBoolPref("autoStart", false);
+        if (autoStart && !QuickFolders.FilterWorker.AssistantActive) {
+          const assistantActive = await QuickFolders.FilterWorker.isAssistantActive();
+          if (assistantActive) {
+            await QuickFolders.FilterWorker.toggle_FilterMode(true);
+          }
         }
-      }
+      }, 10000);
 
       this.initDone = true;
     }
@@ -2277,25 +2291,6 @@ var QuickFolders = {
     },
   },
 
-  /*
-  addFolderPaneListener: function addFolderPaneListener() {
-    if (!this.folderPaneListen) {
-      let menu = document.getElementById('folderPaneContext');
-      if (menu) {
-        menu.addEventListener("popupshowing", QuickFolders.Interface.folderPanePopup, false);
-      }
-    }
-    this.folderPaneListen= true;
-  },
-  
-  removeFolderPaneListener: function() {
-    let menu = document.getElementById('folderPaneContext');
-    if (menu) {
-      menu.removeEventListener("popupshowing", QuickFolders.Interface.folderPanePopup);
-    }
-  },
-  */
-
   TabEventListeners: {},
 
   addTabEventListener: function () {
@@ -3086,4 +3081,3 @@ QuickFolders.CopyListener = {
 QuickFolders.LocalErrorLogger = function(msg) {
 	Services.console.logStringMessage("QuickFolders: " + msg);
 }
-
