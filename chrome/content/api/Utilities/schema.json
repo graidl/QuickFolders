@@ -3,6 +3,17 @@
     "namespace": "Utilities",
     "functions": [
       {
+        "name": "folderPaste",
+        "type": "function",
+        "async": true,
+        "description": "Bridge for Settings folder preview, normalization, rollback and toolbar refresh.",
+        "parameters": [
+          { "name": "action", "type": "string", "enum": ["begin", "preview", "cancel", "finish"] },
+          { "name": "windowId", "type": "integer" },
+          { "name": "entries", "type": "array", "optional": true, "items": { "type": "object", "additionalProperties": true } }
+        ]
+      },
+      {
         "name": "logDebug",
         "type": "function",
         "async": true,
@@ -11,6 +22,19 @@
             "name": "text",
             "type": "string",
             "description": "what text to log"
+          }
+        ]
+      },
+
+      {
+        "name": "setToolbarLabel",
+        "type": "function",
+        "description": "Updates the QuickFolders startup label in open main windows.",
+        "parameters": [
+          {
+            "name": "text",
+            "type": "string",
+            "description": "Text displayed in the center of the QuickFolders toolbar."
           }
         ]
       },

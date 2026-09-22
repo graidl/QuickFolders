@@ -31,8 +31,6 @@ var toggleIcon, removeIcon, addCurrentFolderToQF;
 
 // eslint-disable-next-line no-unused-vars
 async function onLoad(activatedWhileWindowOpen) {
-  await window.QuickFolders.Preferences.cache.awaitReady;
-
   const logDebug = window.QuickFolders.Util.logDebug.bind(window.QuickFolders.Util);
   logDebug(
     `============INJECT==========\nqf-messenger.js onLoad(${activatedWhileWindowOpen})`
@@ -288,6 +286,22 @@ async function onLoad(activatedWhileWindowOpen) {
   </toolbox>
   `);
 
+  // The static toolbar is safe to show while storage starts. Do not inject or
+  // initialize any functional UI until both preference caches are available.
+  const cacheResult = await window.QuickFolders.Preferences.cache.awaitReady;
+  const backgroundResult = await window.QuickFolders.Util.notifyTools.notifyBackground({
+    func: "getStorageStartupStatus",
+  });
+  if (!cacheResult?.ok || !backgroundResult?.ok) {
+    const startupLabel = document.querySelector("div.QuickFolders-Empty-Toolbar-Label");
+    if (startupLabel) {
+      startupLabel.textContent =
+        backgroundResult?.toolbarLabel ||
+        "QuickFolders storage failed to initialize. Check the Error Console (Ctrl+Shift+J).";
+    }
+    return;
+  }
+
   //-----------------------------
   // search panel & mini toolbar in QF toolbar
   logDebug("Adding QuickFolders Search Panel ...");
@@ -357,6 +371,23 @@ async function onLoad(activatedWhileWindowOpen) {
   </vbox>
 </div>
   `);
+
+  // The static toolbar remains available for startup diagnostics. Wait for
+  // completed license validation before attaching handlers or populating tabs.
+  try {
+    await window.QuickFolders.Util.init();
+  } catch (error) {
+    window.QuickFolders.Util.logException("Main window startup failed [Util.init()]", error);
+    const startupLabel = document.querySelector("div.QuickFolders-Empty-Toolbar-Label");
+    if (startupLabel) {
+      startupLabel.textContent =
+        "QuickFolders startup failed. Check the Error Console (Ctrl+Shift+J).";
+    }
+    return;
+  }
+  if (window.closed || WL.context.unloaded) {
+    return;
+  }
 
   // remove category to force selection when loading new version
   // [issue 279]
@@ -695,7 +726,6 @@ async function onLoad(activatedWhileWindowOpen) {
       QuickFolders.patchFolderTree(tabInfo);
     });
 
-  await window.QuickFolders.Util.init();
   if (window.QuickFolders.Util.versionGreaterOrEqual(window.QuickFolders.Util.Appversion, "102")) {
     WL.injectCSS("chrome://quickfolders/content/skin/qf-102.css");
   }

@@ -1430,7 +1430,7 @@
     "message": "Dit verwijdert alle QuickFolders-tabbladen en vervangt deze door de items op uw klembord.\n{0} items gevonden op klembord.\nWeet u het zeker?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Weergegeven tabbladen behouden?"
+    "message": "Weergegeven tabbladen behouden? Er zijn {0} tabbladen hersteld uit de gegevens op het klembord."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Dit bericht verwijderen?"
@@ -2149,10 +2149,10 @@
   },
   "whats-new-list": {
     "description": "🇳🇱 change log",
-    "message": "{L} {+extensionName} is nu compatibel met Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Opgelost: QuickFolders kon op sommige systemen met Thunderbird 154 blijven hangen bij “QuickFolders initialiseren…”. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Opgelost: De verlengingsverwijzer werd ingesteld op {code}undefined{/code}, wat kon leiden tot een onjuiste verlengingsdatum als de huidige licentie nog niet was verlopen. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Opgelost: quickMove toonde een verouderde mapnaam. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Opgelost: Tabbladkleuren konden verloren gaan na de upgrade naar versie 6.17. Configuratiebestanden slaan nu paletitems voor elke tabbladstatus op en herstellen deze. [issue 698]{/L}{hr}{P class=sectionhead}Geselecteerde hoogtepunten uit versie 6.17{/P}{L} Opslagruimte omgezet van verouderde voorkeuren ({code}about:config{/code}) naar lokale opslag API [issue 677]. Dit beschermt tegen toekomstige verwijdering van de verouderde voorkeurstoegang voor invoegingen. {br}{emph}Opmerking:{/emph} instellingen kunnen nu opnieuw worden ingesteld op standaard door de invoegtoepassing te verwijderen — maak eerst een back-up van uw instellingen met behulp van {b}{+qf.storeConfig}{/b} onder {italic}{+qf.backupAndRestore}{/italic} op de pagina {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Om compatibiliteit met Thunderbird 155 te garanderen, wordt het laden van URL's nu afgedwongen in onveilige modus. [issue 690] Volgens [Bugzilla 1974213] kunnen add-onscripts niet langer worden geladen met de eenvoudige methode {code}scriptloader.loadSubScript{/code}, waardoor ze niet werken in Thunderbird 155.{/L}{L} Voor tabbladscheidingstekens kan nu een aangepaste breedte worden ingesteld. [issue 686]{/L}" 
+    "message": "{L} {b class=maintenance}6.17.3{/b} Exporteren en importeren via het klembord gebruiken nu de native API. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Een timingprobleem bij het opstarten is opgelost waardoor gebruikers met een licentie zwarte, uitgeschakelde tabbladen konden krijgen. De voorbereiding van de opslag en de licentievalidatie zijn nu voltooid voordat de werkbalk wordt geïnitialiseerd. [issue 711]{/L}{hr}{h3} Vorige onderhoudsversie 6.17.2 (09-09-2026){/h3}{L} Fouten verholpen rond opslag, lokalisatie en lay-out. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Vorige onderhoudsversie 6.17.1 (01-09-2026){/h3}{L} Onjuiste licentieverlengingsdatums en het verlies van tabbladkleuren na een upgrade verholpen. [issue 699], [issue 698]{/L}{hr}{h3} Oorspronkelijke uitgave 6.17 (26/08/2026) {/h3}{L} Geconverteerde opslag van verouderde voorkeuren ({code}over:config{/code}) naar de lokale opslag-API. [issue 677] {br}{emph}Opmerking:{/emph} De instellingen kunnen nu worden teruggezet naar de standaardwaarden door de add-on te verwijderen. Maak eerst een back-up van uw instellingen met behulp van {b}{+qf.storeConfig}{/b} onder {italic}{+qf.backupAndRestore}{/italic} op de {italic}{+qf.tab.gopro}{/italic} pagina.{/L}{L} Er kan nu een aangepaste breedte worden geconfigureerd voor tabscheidingstekens. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Onderhoudsupdate $ver$. Deze specifieke fix is toegevoegd sinds de vorige release.",
+    "message": "Onderhoudsupdate $ver$. Deze versie verhelpt dringende regressies uit de vorige versie.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

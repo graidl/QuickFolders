@@ -1211,7 +1211,7 @@
     "message": "Điều này sẽ xóa tất cả các tab QuickFolders và thay thế chúng bằng các mục trong clipboard của bạn.\n{0} mục đã được tìm thấy trong clipboard.\nThay thế các tab?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Giữ các Tab hiện tại?"
+    "message": "Giữ các thẻ đang hiển thị? {0} thẻ đã được khôi phục từ dữ liệu trong bảng nhớ tạm."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Xóa mục này?"
@@ -1822,10 +1822,10 @@
   },
   "whats-new-list": {
     "description": "🇻🇳 change log",
-    "message": "{L} {+extensionName} hiện tương thích với Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Đã sửa: QuickFolders có thể bị kẹt ở “Đang khởi tạo QuickFolders…” trên một số hệ thống dùng Thunderbird 154. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Đã sửa: Nguồn giới thiệu gia hạn bị đặt thành {code}undefined{/code}, có thể dẫn đến ngày gia hạn không chính xác nếu giấy phép hiện tại chưa hết hạn. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Đã sửa: quickMove hiển thị tên thư mục đã cũ. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Đã sửa: Màu của tab có thể bị mất sau khi nâng cấp lên phiên bản 6.17. Các tệp cấu hình giờ đây lưu và khôi phục mục bảng màu cho từng trạng thái tab. [issue 698]{/L}{hr}{P class=sectionhead}Những điểm nổi bật được chọn từ phiên bản 6.17{/P}{L} Lưu trữ đã chuyển đổi từ tùy chọn cũ ({code}about:config{/code}) sang API lưu trữ cục bộ [issue 677]. Điều này bảo vệ chống lại việc loại bỏ quyền truy cập tùy chọn cũ cho các tiện ích bổ sung trong tương lai. {br}{emph}Lưu ý:{/emph} cài đặt hiện có thể được đặt lại về mặc định bằng cách gỡ cài đặt tiện ích bổ sung — trước tiên hãy sao lưu cài đặt của bạn bằng cách sử dụng {b}{+qf.storeConfig}{/b} dưới {italic}{+qf.backupAndRestore}{/italic} trên trang {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Để đảm bảo khả năng tương thích với Thunderbird 155, việc tải URL hiện được buộc thực hiện ở chế độ không an toàn. [issue 690] Theo [Bugzilla 1974213], các tập lệnh tiện ích bổ sung không thể được tải bằng phương thức đơn giản {code}scriptloader.loadSubScript{/code} nữa, khiến chúng không hoạt động trong Thunderbird 155.{/L}{L} Giờ đây có thể đặt chiều rộng tùy chỉnh cho dấu phân cách tab. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} Chức năng xuất và nhập qua bảng nhớ tạm hiện sử dụng API gốc. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Đã sửa lỗi thứ tự xử lý khi khởi động có thể khiến người dùng có giấy phép gặp các tab màu đen, không sử dụng được. Việc chuẩn bị bộ lưu trữ và xác thực giấy phép giờ hoàn tất trước khi thanh công cụ được khởi tạo. [issue 711]{/L}{hr}{h3} Bản phát hành bảo trì trước đó 6.17.2 (09/09/2026){/h3}{L} Sửa các lỗi liên quan đến lưu trữ, bản địa hóa và bố cục. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Bản phát hành bảo trì trước đó 6.17.1 (01/09/2026){/h3}{L} Đã sửa lỗi ngày gia hạn giấy phép và mất màu tab sau khi nâng cấp. [issue 699], [issue 698]{/L}{hr}{h3} Bản gốc 6.17 (26/08/2026) {/h3}{L} Bộ nhớ được chuyển đổi từ tùy chọn cũ ({code}về: cấu hình{/code}) vào API lưu trữ cục bộ. [issue 677] {br}{emph}Ghi chú:{/emph} Giờ đây, cài đặt có thể được đặt lại về mặc định bằng cách gỡ cài đặt tiện ích bổ sung - trước tiên hãy sao lưu cài đặt của bạn bằng cách sử dụng {b}{+qf.storeConfig}{/b} dưới {italic}{+qf.backupAndRestore}{/italic} trên {italic}{+qf.tab.gopro}{/italic} trang.{/L}{L} Giờ đây, chiều rộng tùy chỉnh có thể được định cấu hình cho dấu phân cách tab. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Cập nhật bảo trì $ver$. Bản sửa lỗi cụ thể này đã được thêm từ bản phát hành trước.",
+    "message": "Bản cập nhật bảo trì $ver$. Bản phát hành này khắc phục các lỗi hồi quy cần xử lý khẩn cấp từ phiên bản ngay trước đó.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

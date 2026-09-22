@@ -1378,7 +1378,7 @@
     "message": "すべての QuickFolders タブを削除し、クリップボード内のアイテムと置き換えます。\n{0} エントリがクリップボードに見つかりました。\n本当によろしいですか？"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "表示中のタブを維持しますか？"
+    "message": "表示中のタブを維持しますか？クリップボードのデータから {0} 個のタブが復元されました。"
   },
   "qf.prompt.readingList.removeItem": {
     "message": "このアイテムを削除しますか？"
@@ -2043,10 +2043,10 @@
   },
   "whats-new-list": {
     "description": "🇯🇵 change log",
-    "message": "{L} {+extensionName}はThunderbird 155と互換性があります。{/L}{L} {b class=maintenance}6.17.1{/b} 修正: Thunderbird 154を使用する一部のシステムで、QuickFoldersが「QuickFoldersを初期化しています…」のまま停止することがありました。[issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} 修正: 更新リファラーが{code}undefined{/code}に設定され、現在のライセンスがまだ期限切れでない場合に更新日が正しく計算されないことがありました。[issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} 修正: quickMoveに古いフォルダー名が表示されていました。[issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} 修正: 6.17へのアップグレード後にタブの色が失われることがありました。設定ファイルで、タブの状態ごとのパレット項目を保存および復元できるようになりました。[issue 698]{/L}{hr}{P class=sectionhead}バージョン6.17の主な変更点{/P}{L} ストレージをレガシー設定({code}about:config{/code})からローカルストレージAPIに変換[issue 677]。これにより、アドオンのレガシー設定へのアクセスが将来削除されることから保護されます。{br}{emph}注:{/emph} 設定はアドオンをアンインストールすることでデフォルトにリセットできるようになりました。最初に{b}{+qf.storeConfig}{/b}を使用して設定をバックアップしてください({italic}{+qf.backupAndRestore}{/italic}下の{italic}{+qf.tab.gopro}{/italic}ページ)。{/L}{L} Thunderbird 155との互換性を確保するため、URLの読み込みが安全でないモードで強制されるようになりました。[issue 690] [Bugzilla 1974213]によると、アドオンスクリプトは単純な{code}scriptloader.loadSubScript{/code}メソッドでは読み込めなくなり、Thunderbird 155で失敗します。{/L}{L} タブ区切りにカスタム幅を設定できるようになりました。[issue 686]{/L}" 
+    "message": "{L} {b class=maintenance}6.17.3{/b} クリップボード経由のエクスポートとインポートにネイティブ API を使用するようになりました。 [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} 起動時の処理順序の問題により、ライセンスをお持ちのユーザーのタブが黒く表示され、無効になる不具合を修正しました。ツールバーを初期化する前に、ストレージの準備とライセンスの検証が完了するようになりました。 [issue 711]{/L}{hr}{h3} 以前のメンテナンスリリース 6.17.2 (2026/09/09){/h3}{L} ストレージ、翻訳、レイアウトに関する不具合を修正しました。 [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} 以前のメンテナンスリリース 6.17.1 (2026/09/01){/h3}{L} ライセンスの更新日と、アップグレード後にタブの色が失われる不具合を修正しました。 [issue 699], [issue 698]{/L}{hr}{h3} オリジナルリリース 6.17 (2026/08/26) {/h3}{L} 従来の設定から変換されたストレージ ({code}概要:設定{/code}) をローカル ストレージ API に送信します。 [issue 677] {br}{emph}注記：{/emph} アドオンをアンインストールすることで設定をデフォルトにリセットできるようになりました。最初に次のコマンドを使用して設定をバックアップしてください。 {b}{+qf.storeConfig}{/b} 下 {italic}{+qf.backupAndRestore}{/italic} で {italic}{+qf.tab.gopro}{/italic} ページ。{/L}{L} タブ区切り文字にカスタム幅を設定できるようになりました。 [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "メンテナンス更新 $ver$。この特定の修正は前回のリリース以降に追加されました。",
+    "message": "メンテナンス更新 $ver$。直前のリリースで発生した、緊急対応が必要な不具合を修正するリリースです。",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

@@ -1302,7 +1302,7 @@
     "message": "Írja be az új gyermekmappa nevét a {0} mezőbe"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Megtartja a megjelenített füleket?"
+    "message": "Megtartja a megjelenített füleket? A vágólap adataiból {0} fül lett visszaállítva."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Eltávolítja ezt az elemet?"
@@ -1895,10 +1895,10 @@
   },
   "whats-new-list": {
     "description": "🇭🇺 change log",
-    "message": "{L} A {+extensionName} most már kompatibilis a Thunderbird 155-tel.{/L}{L} {b class=maintenance}6.17.1{/b} Javítva: A QuickFolders egyes Thunderbird 154 rendszereken a „QuickFolders inicializálása…” állapotban maradhatott. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Javítva: A megújítási hivatkozó értéke {code}undefined{/code} lett, ami helytelen megújítási dátumhoz vezethetett, ha az aktuális licenc még nem járt le. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Javítva: A quickMove elavult mappanevet jelenített meg. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Javítva: A lapok színei elveszhettek a 6.17-es verzióra frissítés után. A konfigurációs fájlok mostantól minden lapállapothoz mentik és visszaállítják a palettabejegyzéseket. [issue 698]{/L}{hr}{P class=sectionhead}Válogatott újdonságok a 6.17-es verzióból{/P}{L} Tárolás átalakítva az örökölt beállításokból ({code}about:config{/code}) helyi tárolási API-ra [issue 677]. Ez védelmet nyújt a kiegészítések örökölt beállítás-hozzáférésének jövőbeli eltávolítása ellen. {br}{emph}Megjegyzés:{/emph} a beállítások most visszaállíthatók az alapértelmezett értékekre a kiegészítő eltávolításával — először készítsen biztonsági másolatot a beállításairól a {b}{+qf.storeConfig}{/b} használatával a {italic}{+qf.backupAndRestore}{/italic} alatt a {italic}{+qf.tab.gopro}{/italic} oldalon.{/L}{L} A Thunderbird 155-tel való kompatibilitás biztosítása érdekében az URL-betöltés mostantól kényszerítetten, nem biztonságos módban történik. [issue 690] A [Bugzilla 1974213] szerint a kiegészítők parancsfájljai már nem tölthetők be az egyszerű {code}scriptloader.loadSubScript{/code} módszerrel, ezért nem működnek a Thunderbird 155-ben.{/L}{L} A lapelválasztókhoz mostantól egyéni szélesség állítható be. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} A vágólapon keresztüli exportálás és importálás mostantól a natív API-t használja. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Javítottuk az indításkori időzítési hibát, amely miatt a licenccel rendelkező felhasználók lapjai feketék és letiltottak maradhattak. A tárhely előkészítése és a licenc ellenőrzése mostantól az eszköztár inicializálása előtt befejeződik. [issue 711]{/L}{hr}{h3} Korábbi karbantartási kiadás 6.17.2 (2026. 09. 09.){/h3}{L} A tárolást, a honosítást és az elrendezést érintő hibajavítások. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Korábbi karbantartási kiadás 6.17.1 (2026. 09. 01.){/h3}{L} Javítottuk a licencmegújítási dátumokat és a lapszínek frissítés utáni elvesztését. [issue 699], [issue 698]{/L}{hr}{h3} Eredeti kiadás 6.17 (2026.08.26.) {/h3}{L} Átalakított tárhely a régi beállításokból ({code}about:config{/code}) a helyi tárolási API-hoz. [issue 677] {br}{emph}Jegyzet:{/emph} A beállítások most visszaállíthatók az alapértelmezett értékekre a kiegészítő eltávolításával – először készítsen biztonsági másolatot a beállításokról {b}{+qf.storeConfig}{/b} alatt {italic}{+qf.backupAndRestore}{/italic} a {italic}{+qf.tab.gopro}{/italic} oldalon.{/L}{L} Mostantól egyéni szélesség konfigurálható a tabulátor elválasztókhoz. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Karbantartási frissítés $ver$. Ez a konkrét javítás az előző kiadás óta került hozzáadásra.",
+    "message": "Karbantartási frissítés: $ver$. Ez a kiadás az előző verzió sürgős regressziós hibáit javítja.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

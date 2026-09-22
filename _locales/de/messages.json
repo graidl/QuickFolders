@@ -1439,7 +1439,7 @@
     "message": "Löscht alle QuickFolders Tabs und erzeugt neue aus der Zwischenablage.\nEs wurden {0} Einträge gefunden.\nSind Sie sicher?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Die angezeigten Tabs beibehalten?"
+    "message": "Die angezeigten Tabs beibehalten? {0} Tabs wurden aus den Daten der Zwischenablage wiederhergestellt."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Diesen Eintrag entfernen?"
@@ -2146,10 +2146,10 @@
   },
   "whats-new-list": {
     "description": "🇩🇪 change log",
-    "message": "{L} {+extensionName} ist jetzt kompatibel mit Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Behoben: QuickFolders blieb auf manchen Systemen mit Thunderbird 154 bei „QuickFolders wird initialisiert…“ hängen. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Behoben: Der Referrer für Verlängerungen wurde auf {code}undefined{/code} gesetzt, was zu einem falschen Verlängerungsdatum führen konnte, wenn die aktuelle Lizenz noch nicht abgelaufen war. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Behoben: quickMove zeigte einen veralteten Ordnernamen an. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Behoben: Tab-Farben konnten nach dem Upgrade auf 6.17 verloren gehen. Konfigurationsdateien speichern und laden jetzt Paletteneinträge für jeden Tab-Status. [issue 698]{/L}{hr}{P class=sectionhead}Ausgewählte Neuerungen in Version 6.17{/P}{L} Speicher von legacy Einstellungen ({code}about:config{/code}) auf lokale Speicher-API konvertiert [issue 677]. Dies schützt vor zukünftiger Entfernung des Legacy-Zugriffs auf Einstellungen für Add-ons. {br}{emph}Hinweis:{/emph} Einstellungen können ab jetzt durch Deinstallation des Add-ons auf Standards zurückgesetzt werden — sichern Sie Ihre Einstellungen zuerst mithilfe von {b}{+qf.storeConfig}{/b} unter {italic}{+qf.backupAndRestore}{/italic} auf der Seite {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Für die Kompatibilität mit Thunderbird 155 wurde das Laden von URLs im unsicheren Modus erzwungen [issue 690]. Laut [Bugzilla 1974213] können Add-on-Skripte nicht mehr mit der einfachen {code}scriptloader.loadSubScript{/code}-Methode geladen werden – dadurch funktionieren sie in Thunderbird 155 nicht mehr.{/L}{L} Für Tab-Separatoren kann jetzt eine individuelle Breite eingestellt werden. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} Export und Import über die Zwischenablage verwenden jetzt die native API. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Ein Timing-Problem beim Start wurde behoben, durch das lizenzierte Benutzer schwarze, deaktivierte Tabs erhalten konnten. Speicherinitialisierung und Lizenzprüfung werden jetzt vor der Initialisierung der Symbolleiste abgeschlossen. [issue 711]{/L}{hr}{h3} Vorheriges Wartungsupdate 6.17.2 (09.09.2026){/h3}{L} Fehlerbehebungen bei Speicherung, Lokalisierung und Layout. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Vorheriges Wartungsupdate 6.17.1 (01.09.2026){/h3}{L} Fehlerhafte Lizenzverlängerungsdaten und der Verlust von Tab-Farben nach einem Update wurden behoben. [issue 699], [issue 698]{/L}{hr}{h3} Originalversion 6.17 (26.08.2026){/h3}{L} Die Einstellungen wurden von Legacy-Einstellungen ({code}about:config{/code}) auf die lokale Speicher-API umgestellt. [issue 677] {br}{emph}Hinweis:{/emph} Durch die Deinstallation des Add-ons können die Einstellungen jetzt auf ihre Standardwerte zurückgesetzt werden. Sichern Sie Ihre Einstellungen deshalb zuerst mit {b}{+qf.storeConfig}{/b} unter {italic}{+qf.backupAndRestore}{/italic} auf der Seite {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Für Tab-Trennlinien kann jetzt eine individuelle Breite eingestellt werden. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Wartungsupdate $ver$. Dieser spezifische Fix wurde seit der vorherigen Version hinzugefügt.",
+    "message": "Wartungsupdate $ver$. Diese Version behebt dringende Regressionen der vorherigen Version.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

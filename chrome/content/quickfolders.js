@@ -338,13 +338,27 @@ END LICENSE BLOCK */
     ## [issue 694] Find related mails doesn't stay in current folder when desired
     ## [issue 695] Tb 153: Empty Junk and other context menu items stopped working
 
-  6.17.1 QuickFolders Pro - WIP 
+  6.17.1 QuickFolders Pro - 01/09/2026
     ## [issue 696] quickMove shows stale folder name
     ## [issue 697] QuickFolders 6.17 - stuck "initialising QuickFolders" on some systems in Tb 154.
     ## [issue 698] Tabs lose color after upgrade to v6.17. Now supports saving / restoring palette entry per status in config files.
     ## [issue 699] Referrer is undefined when renewing license
+ 
+  6.17.2 QuickFolders Pro - 09/09/2026 
+    ## Compatibility with Thunderbird 157
+    ## [issue 705] Advanced search settings dialog showed localization placeholders instead of translated text.
+    ## [issue 700] QuickFolders affects standard Quick filter toolbar background color for activated buttons. 
+    ## [issue 703] improve dragover state when dragging to subfolder menus
+    ## [issue 702] Fixed an undefined folder name in the move confirmation.
+    ## [issue 706] Fixed partial initialization when Thunderbird extension storage is unavailable, added clear diagnostics, corrected missing defaults during legacy preference migration, and stopped registering obsolete legacy defaults while retaining user-set values for migration.
 
-
+  6.17.3 QuickFolders Pro - WIP 
+    ## [issue 711] Fixed startup applying unpaid tab restrictions before license validation completed. Initialize storage, validate the license, then initialize the UI; refresh tabs after valid or expired license updates.
+    ## Fixed external messaging listeners claiming responses to unrecognized messages.
+    ## [issue 710] Convert to mx APIs and simplify copy tabs to / paste tabs from clipboard
+    ## Fixed: No live update of current folder bar elements from advanced settings tab
+    ## [issue 712] Current Folder bar missing on first tab intermittently after Thunderbird Start (WIP)
+ 
 
 
 	TO DO next
@@ -902,7 +916,7 @@ var QuickFolders = {
   },
 
   // all main window elements that change depending on license status (e.g. display "Expired" instead of QuickFolders label)
-  initLicensedUI: function initLicensedUI() {
+  initLicensedUI: function initLicensedUI(event) {
     let State = QuickFolders.Util.licenseInfo.status,
       hasLicense = QuickFolders.Util.hasValidLicense();
     QuickFolders.Util.logDebug(
@@ -940,6 +954,14 @@ var QuickFolders = {
       }
     }
     QuickFolders.Interface.updateQuickFoldersLabel.call(QuickFolders.Interface); // this is also called when udpating the main toolbar with QI.updateFolders()
+    if (
+      event?.type == "QuickFolders.BackgroundUpdate" &&
+      (hasLicense || State == "Expired")
+    ) {
+      // Rebuild buttons to clear restrictions left by an earlier license state.
+      // Each window handles its own license update; avoid another broadcast.
+      QuickFolders.Interface.updateFoldersUI();
+    }
   },
 
   sayHello: function sayHello() {

@@ -1439,7 +1439,7 @@
     "message": "Spowoduje to usunięcie wszystkich zakładek QuickFolders i podmieni je z tymi zawartymi w schowku.\nZnaleziono w schowku {0} wpisów.\nCzy na pewno?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Zachować wyświetlone zakładki?"
+    "message": "Zachować wyświetlone zakładki? Liczba zakładek przywróconych z danych ze schowka: {0}."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Usunąć tę pozycję?"
@@ -2143,10 +2143,10 @@
   },
   "whats-new-list": {
     "description": "🇵🇱 change log",
-    "message": "{L} {+extensionName} jest teraz kompatybilny z Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Naprawiono: Na niektórych systemach z Thunderbirdem 154 QuickFolders mógł zatrzymać się na komunikacie „Inicjowanie QuickFolders…”. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Naprawiono: Odsyłacz odnowienia był ustawiany na {code}undefined{/code}, co mogło powodować nieprawidłową datę odnowienia, jeśli bieżąca licencja jeszcze nie wygasła. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Naprawiono: quickMove wyświetlał nieaktualną nazwę folderu. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Naprawiono: Kolory kart mogły zostać utracone po aktualizacji do wersji 6.17. Pliki konfiguracji zapisują teraz i przywracają wpisy palety dla każdego stanu karty. [issue 698]{/L}{hr}{P class=sectionhead}Wybrane nowości w wersji 6.17{/P}{L} Przechowywanie przekonwertowane ze starszych preferencji ({code}about:config{/code}) do API lokalnego przechowywania [issue 677]. To chroni przed przyszłym usunięciem dostępu do starszych preferencji dla dodatków. {br}{emph}Uwaga:{/emph} ustawienia mogą być teraz przywracane do wartości domyślnych poprzez odinstalowanie dodatku — najpierw utwórz kopię zapasową swoich ustawień używając {b}{+qf.storeConfig}{/b} w {italic}{+qf.backupAndRestore}{/italic} na stronie {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Aby zapewnić zgodność z Thunderbirdem 155, ładowanie adresów URL jest teraz wymuszane w trybie niezabezpieczonym. [issue 690] Według [Bugzilla 1974213] skryptów dodatków nie można już ładować za pomocą prostej metody {code}scriptloader.loadSubScript{/code}, przez co nie działają one w Thunderbirdzie 155.{/L}{L} Dla separatorów kart można teraz ustawić niestandardową szerokość. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} Eksport i import przez schowek korzystają teraz z natywnego API. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Naprawiono błąd kolejności operacji podczas uruchamiania, przez który użytkownicy z licencją mogli widzieć czarne, nieaktywne karty. Przygotowanie magazynu danych i weryfikacja licencji kończą się teraz przed inicjalizacją paska narzędzi. [issue 711]{/L}{hr}{h3} Poprzednie wydanie konserwacyjne 6.17.2 (09.09.2026){/h3}{L} Poprawki błędów związanych z przechowywaniem danych, lokalizacją i układem. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Poprzednie wydanie konserwacyjne 6.17.1 (01.09.2026){/h3}{L} Naprawiono daty odnowienia licencji oraz utratę kolorów kart po aktualizacji. [issue 699], [issue 698]{/L}{hr}{h3} Oryginalna wersja 6.17 (26.08.2026) {/h3}{L} Przekonwertowano pamięć ze starszych preferencji ({code}o: konfiguracja{/code}) do interfejsu API magazynu lokalnego. [issue 677] {br}{emph}Notatka:{/emph} Ustawienia można teraz przywrócić do wartości domyślnych, odinstalowując dodatek — najpierw wykonaj kopię zapasową ustawień {b}{+qf.storeConfig}{/b} pod  {italic}{+qf.backupAndRestore}{/italic} na {italic}{+qf.tab.gopro}{/italic} strona.{/L}{L} Można teraz skonfigurować niestandardową szerokość separatorów tabulatorów. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Aktualizacja konserwacyjna $ver$. Ta konkretna poprawka została dodana od poprzedniej wersji.",
+    "message": "Aktualizacja konserwacyjna $ver$. To wydanie zawiera pilne poprawki regresji wprowadzonych w poprzedniej wersji.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

@@ -1467,7 +1467,7 @@
     "message": "This will delete all QuickFolders tabs and replace with the items in your clipboard.\n{0} entries were found in clipboard.\nReplace tabs?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Keep the displayed Tabs?"
+    "message": "Keep the displayed tabs? {0} tabs were restored from the clipboard data."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Remove this item?"
@@ -2197,10 +2197,10 @@
   },
   "whats-new-list": {
     "description": "🇬🇧 change log",
-    "message": "{L} {+extensionName} is now compatible with Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Fixed: QuickFolders could become stuck at 'initialising QuickFolders' in the toolbar on some systems with Thunderbird 154. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Fixed: The renewal referrer was set to {code}undefined{/code}, which could result in an incorrect renewal date when the current license had not yet expired. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Fixed: quickMove showed a stale folder name. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Fixed: Tab colors could be lost after upgrading to 6.17. Configuration files now save and restore palette entries for each tab status. [issue 698]{/L}{hr}{P class=sectionhead}Selected Highlights from 6.17{/P}{L} Converted storage from legacy preferences ({code}about:config{/code}) to the local storage API. [issue 677] This guards against future removal of legacy preference access for add-ons. {br}{emph}Note:{/emph} Settings can now be reset to defaults by uninstalling the add-on — back up your settings first using {b}{+qf.storeConfig}{/b} under {italic}{+qf.backupAndRestore}{/italic} on the {italic}{+qf.tab.gopro}{/italic} page.{/L}{L} To ensure compatibility with Thunderbird 155, URL loading is now forced in unsafe mode. [issue 690] According to [Bugzilla 1974213], add-on scripts can no longer be loaded using the simple {code}scriptloader.loadSubScript{/code} method, causing them to fail in Thunderbird 155.{/L}{L} A custom width can now be configured for tab separators. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} Clipboard export and import now use the native API. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Fixed a startup race that could leave licensed users with black, disabled tabs. Storage and license validation now complete before the toolbar initializes. [issue 711]{/L}{hr}{h3} Previous Maintenance Release 6.17.2 (09/09/2026){/h3}{L} Bug fixes around storage, localisation and layout. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Previous Maintenance Release 6.17.1 (01/09/2026){/h3}{L} Fixed license renewal dates and tab colors lost after upgrading. [issue 699], [issue 698]{/L}{hr}{h3} Original Release 6.17 (26/08/2026) {/h3}{L} Converted storage from legacy preferences ({code}about:config{/code}) to the local storage API. [issue 677] {br}{emph}Note:{/emph} Settings can now be reset to defaults by uninstalling the add-on — back up your settings first using {b}{+qf.storeConfig}{/b} under {italic}{+qf.backupAndRestore}{/italic} on the {italic}{+qf.tab.gopro}{/italic} page.{/L}{L} A custom width can now be configured for tab separators. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Maintenance Update $ver$. This particular fix was added since the previous release.",
+    "message": "Maintenance Update $ver$. This release addresses urgent regressions following the previous release.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

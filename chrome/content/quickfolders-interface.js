@@ -811,6 +811,13 @@ QuickFolders.Interface = {
         }
       }
 
+      // An empty migrated custom label can otherwise leave a visible but blank
+      // toolbar button. The showQuickfoldersLabel preference still controls
+      // whether the button itself is displayed.
+      if (!displayedLabelText?.trim()) {
+        displayedLabelText = "QuickFolders";
+      }
+
       quickFoldersLabel.label = displayedLabelText;
       // force Renew QuickFolders to be visible!
       QuickFolders.Interface.showElement(quickFoldersLabel, showLabelBox);
@@ -1253,34 +1260,42 @@ QuickFolders.Interface = {
       doc3pane
     );
     try {
-      // hide current folder bar if no folder => search results!
-      let win = doc3pane?.defaultView;
-      let folder = win?.tabOrWindow?.folder;
-      if (!folder) {
-        // hide current folder bar if no folder => search results!
-        return false;
+      if (!doc3pane || doc3pane.target) {
+        // Background updates arrive as events in the outer window. Update
+        // every existing toolbar, including tabs behind the settings tab.
+        const tabmail = document.getElementById("tabmail");
+        const targets = tabmail
+          ? tabmail.tabInfo.map((info) => ({ doc: info.chromeBrowser?.contentDocument, info }))
+          : [...document.querySelectorAll("browser")].map((browser) => ({
+              doc: browser.contentDocument,
+              info: null,
+            }));
+        let updated = false;
+        for (const target of targets) {
+          if (!target.doc?.getElementById("QuickFolders-CurrentFolderTools")) {
+            continue;
+          }
+          updated = this.updateNavigationBar(target.doc, target.info) || updated;
+        }
+        return updated;
       }
 
-      let tabMode = tabInfo
-        ? QuickFolders.Util.getTabMode(tabInfo)
-        : QuickFolders.Interface.CurrentTabMode;
-      if (!doc3pane || doc3pane.target) {
-        // if called from background, this will be an event
-        if (!["mail:3pane", "mail3PaneTab", "mailMessageTab"].includes(tabMode)) {
-          // no curent folder tab here!
-          util.logDebugOptional(
-            "interface.currentFolderBar",
-            `Early Exit: no current folder bar in tab mode ${tabMode} !`
-          );
-          return false;
-        }
-        doc3pane = QuickFolders.Util.document3pane; // wrong, but hack for now to use 1st folder tab
-        util.logDebugOptional(
-          "interface.currentFolderBar",
-          "Fallback to global document3pane!",
-          doc3pane
-        );
+      // Only inspect folder state after resolving an actual toolbar document.
+      let win = doc3pane.defaultView;
+      let folder = win?.tabOrWindow?.folder;
+
+      util.logDebugOptional("interface.currentFolderBar", `3pane type = ${doc3pane?.type}` +
+        `, URL= ${doc3pane?.URL}, win = ${win}` +
+        `, tabOrWindow= ${doc3pane?.defaultView?.tabOrWindow}` +
+        `, folder name= ${folder?.localizedName}`
+      );
+
+      if (!folder) {
+        return false;
       }
+      let tabMode = tabInfo
+        ? util.getTabMode(tabInfo)
+        : QuickFolders.Interface.CurrentTabMode;
 
       collapseConfigItem("QuickFolders-Close", "currentFolderBar.showClose");
       collapseConfigItem(
@@ -10491,7 +10506,7 @@ QuickFolders.Interface = {
           entries = [];
         }
         util.getMail3PaneWindow().QuickFolders.initTabsFromEntries(entries);
-        question = util.getBundleString("qf.prompt.pasteFolders.confirm");
+        question = util.getBundleString("qf.prompt.pasteFolders.confirm").replace("{0}", entries.length);
         if (Services.prompt.confirm(window, "QuickFolders", question)) {
           // store
           prefs.storeFolderEntries(entries);
@@ -10512,49 +10527,24 @@ QuickFolders.Interface = {
     }
   },
 
-  copyFolderEntriesToClipboard: function () {
-    // originally this was located in QF.options.copyFolderEntries
-    // debug function for checking users folder string (about:config has trouble with editing JSON strings)
-    const Cc = Components.classes,
-      Ci = Components.interfaces,
-      util = QuickFolders.Util;
-
+  copyFolderEntriesToClipboard: async function () {
     try {
-      let clipboardhelper = Cc["@mozilla.org/widget/clipboardhelper;1"].getService(
-          Ci.nsIClipboardHelper
-        ),
-        sFolderString = Services.prefs.getStringPref("QuickFolders.folders");
-
-      util.logToConsole("Folder String: " & sFolderString);
-      try {
-        // format the json
-        let prettyFolders = JSON.stringify(JSON.parse(sFolderString), null, "  ");
-        clipboardhelper.copyString(prettyFolders);
-      } catch (e) {
-        util.logException("Error prettifying folder string:\n", e);
-        clipboardhelper.copyString(sFolderString);
+      const folders = QuickFolders.Preferences.cache.loadModel();
+      if (!Array.isArray(folders)) {
+        throw new Error("Folder configuration is unavailable.");
       }
-      let out = util.getBundleString("qfAlertCopyString"),
-        mail3PaneWindow = util.getMail3PaneWindow();
-
-      if (mail3PaneWindow && mail3PaneWindow.QuickFolders) {
-        out += ` [${mail3PaneWindow.QuickFolders.Model.selectedFolders.length} tabs]`;
+      if (await QuickFolders.Util.writeClipboardText(JSON.stringify(folders, null, "  "))) {
+        Services.prompt.alert(null, "QuickFolders",
+          QuickFolders.Util.getBundleString("qfAlertCopyString") + " [" + folders.length + " tabs]");
       }
-      //alert(out);
-      Services.prompt.alert(null, "QuickFolders", out);
-    } catch (e) {
-      //alert(e);
-      Services.prompt.alert(null, "QuickFolders", e);
+    } catch (error) {
+      Services.prompt.alert(null, "QuickFolders", error.message || String(error));
     }
   },
 
-  copyCurrentFolderInfo: function () {
-    const Ci = Components.interfaces;
+  copyCurrentFolderInfo: async function () {
     try {
       let folder = QuickFolders.Util.CurrentFolder;
-      let clipboardhelper = Components.classes["@mozilla.org/widget/clipboardhelper;1"].getService(
-        Ci.nsIClipboardHelper
-      );
       let account = (
         MailServices.accounts.FindAccountForServer || MailServices.accounts.findAccountForServer
       )(folder.server).key;
@@ -10562,7 +10552,7 @@ QuickFolders.Interface = {
         `Folder ${folder.prettyName || folder.localizedName}\n` +
         `On ${account}\n` +
         `URI: ${folder.URI}`;
-      clipboardhelper.copyString(txt);
+      if (!(await QuickFolders.Util.writeClipboardText(txt))) {return;}
       let msg = `Folder information for ${folder.prettyName || folder.localizedName} was copied to clipboard!`;
       console.log(msg + "\n" + txt);
       Services.prompt.alert(null, "QuickFolders", msg);

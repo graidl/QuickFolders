@@ -66,7 +66,13 @@ QuickFolders.Util = {
 
   // Utils is used to keep contact with the background and will request the current state of
   // some values during init and will update them if the background does a broadcast.
-  async init() {
+  init() {
+    // Parent and child documents share this Util instance. Initialize once so
+    // every consumer waits for the same license data and notification listener.
+    return this._initPromise || (this._initPromise = this._init());
+  },
+
+  async _init() {
     const onBackgroundUpdates = (data) => {
       if (data.licenseInfo) {
         QuickFolders.Util.licenseInfo = data.licenseInfo;
@@ -108,6 +114,9 @@ QuickFolders.Util = {
     QuickFolders.Util.licenseInfo = await QuickFolders.Util.notifyTools.notifyBackground({
       func: "getLicenseInfo",
     });
+    if (!QuickFolders.Util.licenseInfo || QuickFolders.Util.licenseInfo.isValidated === false) {
+      throw new Error("QuickFolders license information is unavailable because startup failed.");
+    }
     QuickFolders.Util.platformInfo = await QuickFolders.Util.notifyTools.notifyBackground({
       func: "getPlatformInfo",
     });
@@ -1950,7 +1959,24 @@ allowUndo = true)`,
     }, 150);
   },
 
-  alertButtonNoFolder: function (button) {
+  writeClipboardText: async function (text) {
+    try {
+      const result = await QuickFolders.Util.notifyTools.notifyBackground({
+        func: "writeClipboardText",
+        text,
+      });
+      if (!result?.ok) {
+        throw new Error(result?.error || "Clipboard write failed.");
+      }
+      return true;
+    } catch (error) {
+      QuickFolders.Util.logException("Could not copy text to clipboard", error);
+      Services.prompt.alert(null, "QuickFolders", error.message || String(error));
+      return false;
+    }
+  },
+
+  alertButtonNoFolder: async function (button) {
     let detail = "";
     if (button) {
       let el = QuickFolders.Model.selectedFolders.find(
@@ -1958,12 +1984,10 @@ allowUndo = true)`,
       );
       if (el) {
         detail = `QuickFolders Tab: [${el.name}]\n` + `account: ${el.account}\n` + `URI: ${el.uri}`;
-        let clipboardhelper = Components.classes[
-          "@mozilla.org/widget/clipboardhelper;1"
-        ].getService(Components.interfaces.nsIClipboardHelper);
-        clipboardhelper.copyString("Invalid Tab:\n" + detail);
-        detail +=
-          "\nDebug information was copied to clipboard. If you have many invalid tabs, this information will be helpful to support.";
+        if (await QuickFolders.Util.writeClipboardText("Invalid Tab:\n" + detail)) {
+          detail +=
+            "\nDebug information was copied to clipboard. If you have many invalid tabs, this information will be helpful to support.";
+        }
       } else {
         detail = "button.folderURI = " + button.getAttribute("folderURI");
       }

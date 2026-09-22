@@ -1404,7 +1404,7 @@
     "message": "Això suprimirà totes les pestanyes QuickFolders i les substituirà amb els elements del porta-retalls.\nS'han trobat {0} entrades al porta-retalls.\nVoleu substituir les pestanyes?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Mantenir les pestanyes que es mostren?"
+    "message": "Voleu mantenir les pestanyes que es mostren? S’han restaurat {0} pestanyes a partir de les dades del porta-retalls."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Esborrar aquest objecte?"
@@ -2078,10 +2078,10 @@
   },
   "whats-new-list": {
     "description": "🇨🇦 change log",
-    "message": "{L} {+extensionName} ara és compatible amb Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Corregit: QuickFolders podia quedar bloquejat a 'S'està inicialitzant QuickFolders...' en alguns sistemes amb Thunderbird 154. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Corregit: El referent de renovació s'establia en {code}undefined{/code}, cosa que podia provocar una data de renovació incorrecta si la llicència actual encara no havia caducat. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Corregit: quickMove mostrava un nom de carpeta obsolet. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Corregit: Els colors de les pestanyes es podien perdre després d'actualitzar a la versió 6.17. Els fitxers de configuració ara desen i restauren les entrades de paleta per a cada estat de pestanya. [issue 698]{/L}{hr}{P class=sectionhead}Novetats seleccionades de la versió 6.17{/P}{L} Convertit emmagatzematge de preferències heretades ({code}about:config{/code}) a API d'emmagatzematge local [issue 677]. Això protegeix contra la futura eliminació de l'accés a preferències heretades per a complements. {br}{emph}Nota:{/emph} els paràmetres ara es poden restablir als valors per defecte desinstal·lant el complement — feu una còpia de seguretat dels vostres paràmetres primer usant {b}{+qf.storeConfig}{/b} sota {italic}{+qf.backupAndRestore}{/italic} a la pàgina {italic}{+qf.tab.gopro}{/italic}.{/L}{L} Per garantir la compatibilitat amb Thunderbird 155, ara es força la càrrega d'URL en mode no segur. [issue 690] Segons [Bugzilla 1974213], els scripts dels complements ja no es poden carregar mitjançant el mètode senzill {code}scriptloader.loadSubScript{/code}, cosa que fa que fallin al Thunderbird 155.{/L}{L} Ara es pot configurar una amplada personalitzada per als separadors de pestanyes. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} L'exportació i la importació del porta-retalls ara utilitzen l'API nativa. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} S'ha corregit un problema de sincronització a l'inici que podia deixar els usuaris amb llicència amb pestanyes negres i desactivades. Ara l'emmagatzematge està preparat i la validació de la llicència es completa abans d'inicialitzar la barra d'eines. [issue 711]{/L}{hr}{h3} Versió de manteniment anterior 6.17.2 (09/09/2026){/h3}{L} Correccions d'errors d'emmagatzematge, localització i disseny. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Versió de manteniment anterior 6.17.1 (01/09/2026){/h3}{L} S'han corregit les dates de renovació de llicències i la pèrdua de colors de les pestanyes després d'actualitzar. [issue 699], [issue 698]{/L}{hr}{h3} Versió original 6.17 (26/08/2026) {/h3}{L} Emmagatzematge convertit a partir de preferències heretades ({code}about:config{/code}) a l'API d'emmagatzematge local. [issue 677] {br}{emph}Nota:{/emph} La configuració ara es pot restablir als valors predeterminats desinstal·lant el complement; primer feu una còpia de seguretat de la configuració {b}{+qf.storeConfig}{/b} sota {italic}{+qf.backupAndRestore}{/italic} a la {italic}{+qf.tab.gopro}{/italic} pàgina.{/L}{L} Ara es pot configurar una amplada personalitzada per als separadors de pestanyes. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Actualització de manteniment $ver$. Aquesta correcció concreta s'ha afegit des de la versió anterior.",
+    "message": "Actualització de manteniment $ver$. Aquesta versió corregeix regressions urgents de la versió anterior.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

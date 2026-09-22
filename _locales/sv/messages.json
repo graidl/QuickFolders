@@ -1449,7 +1449,7 @@
     "message": "Detta kommer att radera alla QuickFolders-flikar och ersättas med objekten i ditt urklipp.\n{0} element hittades i urklipp.\nÄr du säker?"
   },
   "qf.prompt.pasteFolders.confirm": {
-    "message": "Behålla de synliga flikarna?"
+    "message": "Behålla de synliga flikarna? {0} flikar återställdes från data i urklipp."
   },
   "qf.prompt.readingList.removeItem": {
     "message": "Ta bort detta objekt?"
@@ -2165,10 +2165,10 @@
   },
   "whats-new-list": {
     "description": "🇸🇪 change log",
-    "message": "{L} {+extensionName} är nu kompatibelt med Thunderbird 155.{/L}{L} {b class=maintenance}6.17.1{/b} Åtgärdat: QuickFolders kunde fastna på ”QuickFolders initieras…” på vissa system med Thunderbird 154. [issue 697]{/L}{L} {b class=maintenance}6.17.1{/b} Åtgärdat: Förnyelsens hänvisare sattes till {code}undefined{/code}, vilket kunde leda till ett felaktigt förnyelsedatum om den aktuella licensen ännu inte hade löpt ut. [issue 699]{/L}{L} {b class=maintenance}6.17.1{/b} Åtgärdat: quickMove visade ett inaktuellt mappnamn. [issue 696]{/L}{L} {b class=maintenance}6.17.1{/b} Åtgärdat: Flikfärger kunde gå förlorade efter uppgradering till version 6.17. Konfigurationsfiler sparar och återställer nu palettposter för varje flikstatus. [issue 698]{/L}{hr}{P class=sectionhead}Utvalda höjdpunkter från version 6.17{/P}{L} Lagring konverterad från äldre inställningar ({code}about:config{/code}) till lokalt lagrings-API [issue 677]. Detta skyddar mot framtida borttagning av äldre inställningsåtkomst för tillägg. {br}{emph}Obs:{/emph} inställningar kan nu återställas till standardvärden genom att avinstallera tillägget — säkerhetskopiera dina inställningar först med {b}{+qf.storeConfig}{/b} under {italic}{+qf.backupAndRestore}{/italic} på sidan {italic}{+qf.tab.gopro}{/italic}.{/L}{L} För att säkerställa kompatibilitet med Thunderbird 155 tvingas URL-inläsning nu i osäkert läge. [issue 690] Enligt [Bugzilla 1974213] kan tilläggsskript inte längre läsas in med den enkla metoden {code}scriptloader.loadSubScript{/code}, vilket gör att de misslyckas i Thunderbird 155.{/L}{L} En anpassad bredd kan nu ställas in för flikavgränsare. [issue 686]{/L}"
+    "message": "{L} {b class=maintenance}6.17.3{/b} Export och import via urklipp använder nu det inbyggda API:et. [issue 710]{/L}{L} {b class=maintenance}6.17.3{/b} Ett tidsberoende fel vid uppstart har rättats som kunde ge licensierade användare svarta, inaktiverade flikar. Förberedelsen av lagringen och licensvalideringen slutförs nu innan verktygsfältet initieras. [issue 711]{/L}{hr}{h3} Tidigare underhållsversion 6.17.2 (2026-09-09){/h3}{L} Felrättningar för lagring, lokalisering och layout. [issue 706], [issue 705], [issue 700], [issue 702]{/L}{hr}{h3} Tidigare underhållsversion 6.17.1 (2026-09-01){/h3}{L} Rättat datum för licensförnyelse och förlust av flikfärger efter uppgradering. [issue 699], [issue 698]{/L}{hr}{h3} Originalversion 6.17 (2026-08-26) {/h3}{L} Konverterad lagring från äldre inställningar ({code}about:config{/code}) till det lokala lagrings-API:et. [issue 677] {br}{emph}Notera:{/emph} Inställningarna kan nu återställas till standardvärdena genom att avinstallera tillägget - säkerhetskopiera dina inställningar först med {b}{+qf.storeConfig}{/b} under {italic}{+qf.backupAndRestore}{/italic} på {italic}{+qf.tab.gopro}{/italic} sida.{/L}{L} En anpassad bredd kan nu konfigureras för flikavgränsare. [issue 686]{/L}"
   },
   "whats-new-maintenance": {
-    "message": "Underhållsuppdatering $ver$. Denna specifika fix har lagts till sedan föregående version.",
+    "message": "Underhållsuppdatering $ver$. Den här versionen åtgärdar brådskande regressioner från den föregående versionen.",
     "placeholders": {
       "ver": { "content": "$1", "example": "6.12.3" }
     }

@@ -30,8 +30,11 @@ const QUICKFOLDERS_EXTERNAL_COMMANDS = [
 ];
 
 var currentLicense;
-var startupFinished = false;
-var callbacks = [];
+// Shared result for consumers that must wait for storage and license validation.
+var completeStartup;
+var startupReady = new Promise((resolve) => {
+  completeStartup = resolve;
+});
 
 // top-level global flag
 let _isDebug = false;
@@ -297,11 +300,11 @@ const ExternalMessageApi = {
   },
 };
 
-/* startupFinished: There is a general race condition between onInstall and our main() startup:
+/* There is a general race condition between onInstall and our main() startup:
  * - onInstall needs to be registered upfront (otherwise we might miss it)
  * - but onInstall needs to wait with its execution until our main function has
  *   finished the init routine
- * -> emit a custom event once we are done and let onInstall await that
+ * -> await the shared startup result; stop if storage or license validation fails
  */
 
 messenger.WindowListener.registerDefaultPrefs("chrome/content/scripts/quickfoldersDefaults.js");
@@ -358,7 +361,10 @@ let listenersReadyPromise = new Promise((resolve) => {
 });
 
 messenger.runtime.onInstalled.addListener(async (data) => {
-  await prefsReady;
+  const startupResult = await startupReady;
+  if (!startupResult.ok) {
+    return;
+  }
   let { reason, previousVersion, temporary } = data;
   const isDebug = await isDebugOn();
   const manifest = await messenger.runtime.getManifest();
@@ -372,17 +378,6 @@ messenger.runtime.onInstalled.addListener(async (data) => {
     });
   }
 
-  // Wait until the main startup routine has finished!
-  await new Promise((resolve) => {
-    if (startupFinished) {
-      if (isDebug) {
-        console.log("QuickFolders - startup code finished.");
-      }
-      // Looks like we missed the one send by main()
-      resolve();
-    }
-    callbacks.push(resolve);
-  });
   if (isDebug) {
     console.log("Startup has finished");
     console.log("QuickFolders - currentLicense", currentLicense);
@@ -418,6 +413,7 @@ messenger.runtime.onInstalled.addListener(async (data) => {
           ["6.10.1", ["6.10.2", "6.10.3", "6.10.4"]],
           ["6.13", ["6.13.1"]],
           ["6.14.1", ["6.13.2"]],
+          ["6.17.2", ["6.17.3"]], // Silent emergency startup fix for [issue 711]
         ]);
 
         // Helper function to check if a version matches a pattern
@@ -856,28 +852,64 @@ async function waitForMailTabsReady(timeoutMs = 5000) {
   }
 }
 
+function startWindowInjection() {
+  // will be deprecated, Tb will use moz-src:/// which is relative to core
+  messenger.WindowListener.registerChromeUrl([
+    ["content", "quickfolders", "chrome/content/"],
+    ["content", "quickfolders-skins", "chrome/content/skin/tb91/"],
+  ]);
+
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messenger.xhtml",
+    "chrome/content/scripts/qf-messenger.js"
+  );
+  messenger.WindowListener.registerWindow("about:3pane", "chrome/content/scripts/qf-3pane.js");
+  messenger.WindowListener.registerWindow("about:message", "chrome/content/scripts/qf-3pane.js");
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messengercompose/messengercompose.xhtml",
+    "chrome/content/scripts/qf-composer.js"
+  );
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/SearchDialog.xhtml",
+    "chrome/content/scripts/qf-searchDialog.js"
+  );
+  messenger.WindowListener.registerWindow(
+    "chrome://messenger/content/messageWindow.xhtml",
+    "chrome/content/scripts/qf-messageWindow.js"
+  );
+  messenger.WindowListener.startListening();
+}
+
 async function main() {
-  await prefsReady;
+  // 1. Storage must be ready before reading the license key and preferences.
+  const prefsResult = await prefsReady;
+  if (!prefsResult.ok) {
+    completeStartup(prefsResult);
+    return;
+  }
   const key = Preferences.get("LicenseKey") || "",
     forceSecondaryIdentity = Preferences.get("licenser.forceSecondaryIdentity") || false,
     isDebug = await isDebugOn(),
     isDebugLicenser = Preferences.get("debug.premium.licenser") || false;
 
+  // 2. Finish license validation before any window UI can request its status.
+  // Empty, invalid and expired licenses are completed results, not startup errors.
   currentLicense = new Licenser(key, { forceSecondaryIdentity, debug: isDebugLicenser });
   await currentLicense.validate();
 
-  // All important stuff has been done.
-  // resolve all promises on the stack
   if (isDebug) {
     console.log("Finished setting up license startup code");
   }
-  callbacks.forEach((callback) => callback());
-  startupFinished = true;
+  completeStartup({ ok: true });
+
+  // Window consumers waiting in Util.init() can now initialize functional UI.
 
   let msg_commands = [
     "currentDeckUpdate",
     "getLicenseInfo",
     "copyFolderEntries",
+    "writeClipboardText",
+    "storeFolderEntries",
     "pasteFolderEntries",
     "legacyAdvancedSearch", // new global one!
     "showAboutConfig", // new global one!
@@ -917,37 +949,15 @@ async function main() {
     }
   });
 
-  messenger.runtime.onMessageExternal.addListener(async (message, _sender) => {
+  messenger.runtime.onMessageExternal.addListener((message, _sender) => {
+    const command = ExternalMessageApi.normalizeCommand(message?.command);
+    // Only claim responses for supported commands, including the legacy license query.
+    if (!ExternalMessageApi.hasCommand(command) && command !== "queryQuickFoldersLicense") {
+      return false;
+    }
+    // returns a Promise
     return ExternalMessageApi.dispatch(message, _sender);
   });
-
-  // will be deprecated, Tb will use moz-src:/// which is relative to core
-  messenger.WindowListener.registerChromeUrl([
-    ["content", "quickfolders", "chrome/content/"],
-    ["content", "quickfolders-skins", "chrome/content/skin/tb91/"],
-  ]);
-
-  messenger.WindowListener.registerWindow(
-    "chrome://messenger/content/messenger.xhtml",
-    "chrome/content/scripts/qf-messenger.js"
-  );
-  // inject a separate script for current folder toolbar!
-  messenger.WindowListener.registerWindow("about:3pane", "chrome/content/scripts/qf-3pane.js");
-
-  messenger.WindowListener.registerWindow("about:message", "chrome/content/scripts/qf-3pane.js");
-
-  messenger.WindowListener.registerWindow(
-    "chrome://messenger/content/messengercompose/messengercompose.xhtml",
-    "chrome/content/scripts/qf-composer.js"
-  );
-  messenger.WindowListener.registerWindow(
-    "chrome://messenger/content/SearchDialog.xhtml",
-    "chrome/content/scripts/qf-searchDialog.js"
-  );
-  messenger.WindowListener.registerWindow(
-    "chrome://messenger/content/messageWindow.xhtml",
-    "chrome/content/scripts/qf-messageWindow.js"
-  );
 
   // make sure session has loaded all tabs.
   // [issue 598] 5000ms default
@@ -979,8 +989,6 @@ async function main() {
    * an object inside the global window. The name of that object can be specified via
    * the parameter of startListening(). This object also contains an extension member.
    */
-  messenger.WindowListener.startListening();
-
   // [issue 296] Exchange account validation (supported since TB98)
   messenger.accounts.onCreated.addListener(async (id, account) => {
     if (currentLicense.info.status == "MailNotConfigured") {
@@ -1146,7 +1154,29 @@ async function main() {
 
 
 async function notificationHandler(data) {
-  await prefsReady;
+  const prefsResult = await prefsReady;
+  if ((data.func || data.command) === "getStorageStartupStatus") {
+    return prefsResult;
+  }
+  if (!prefsResult.ok) {
+    // Window scripts can start independently of background preference startup.
+    // Return harmless license data instead of triggering secondary exceptions.
+    if ((data.func || data.command) === "getLicenseInfo") {
+      return {
+        status: "NotValidated",
+        keyType: 0,
+        isValid: false,
+        isExpired: false,
+        isValidated: false,
+        isLicenseViewed: false,
+      };
+    }
+    return {
+      ok: false,
+      storageUnavailable: true,
+      error: prefsResult.errorMessage,
+    };
+  }
   if (Preferences.isDebug("notifications")) {
     console.log(
       `%cNotification handler of ${browser.runtime.getURL("")}`,
@@ -1171,8 +1201,19 @@ async function notificationHandler(data) {
       showInstalled();
       break;
 
-    case "getLicenseInfo":
+    case "getLicenseInfo": {
+      // Also protect callers outside the normal window initialization sequence.
+      const startupResult = await startupReady;
+      if (!startupResult.ok) {
+        // NotifyTools resolves replies; do not strand callers with a rejected listener.
+        return {
+          status: "NotValidated",
+          isValidated: false,
+          error: startupResult.errorMessage || "QuickFolders startup failed",
+        };
+      }
       return currentLicense.info;
+    }
 
     case "getFindRelatedList": {
       let relatedArr = await getFindRelatedStruct();
@@ -1444,6 +1485,29 @@ async function notificationHandler(data) {
 
       return browser.folders.create(data.parentPath, data.folderName || "test1"); // like await but returns
 
+    case "writeClipboardText":
+      try {
+        if (typeof data.text !== "string") {
+          throw new TypeError("Clipboard text must be a string.");
+        }
+        await navigator.clipboard.writeText(data.text);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, error: error.message || String(error) };
+      }
+
+    case "storeFolderEntries": {
+      if (!Array.isArray(data.entries)) {
+        return { ok: false, error: "Invalid folder configuration." };
+      }
+      const original = Preferences._model.folders;
+      if (!(await Preferences.setModelFolders(data.entries))) {
+        Preferences._model.folders = original;
+        return { ok: false, error: "Could not save folder configuration." };
+      }
+      return { ok: true };
+    }
+
     case "copyFolderEntries":
       messenger.NotifyTools.notifyExperiment({ event: "copyFolderEntriesToClipboard" });
       break;
@@ -1612,8 +1676,11 @@ async function notificationHandler(data) {
 
 // background listener
 function registerNotifyListener() {
-  messenger.NotifyTools.onNotifyBackground.addListener((data) => {
-    const isLog = Preferences.get("debug.notifications") || false;
+  messenger.NotifyTools.onNotifyBackground.addListener(async (data) => {
+    const prefsResult = await prefsReady;
+    const isLog = prefsResult.ok
+      ? Preferences.get("debug.notifications") || false
+      : false;
     if (isLog && data.func) {
       console.log(
         "=========================\n" +
@@ -1775,8 +1842,14 @@ async function displayUpdateMessage() {
   }
 }
 
-registerNotifyListener();
 const prefsReady = Preferences.init(); // pending
-main();
-
-
+registerNotifyListener();
+// Only qf-messenger's static toolbar may appear before readiness. Its functional
+// initialization and qf-3pane's toolbar injection wait for the license result.
+startWindowInjection();
+main().catch((error) => {
+  // Release startup consumers on exceptions as well as successful validation.
+  // Resolving again after startup succeeded has no effect on the shared Promise.
+  completeStartup({ ok: false, errorMessage: error?.message || String(error) });
+  console.error("QuickFolders background initialization failed:", error);
+});
