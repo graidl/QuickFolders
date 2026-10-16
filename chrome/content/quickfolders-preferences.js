@@ -171,7 +171,7 @@ QuickFolders.Preferences = {
   },
 
   get QuickJumpShortcutKey() {
-    return this.getStringPref("quickJump.Hotkey");
+    return this.getStringPref("quickJump.Hotkey") || "";
   },
 
   get isQuickJumpShift() {
@@ -183,7 +183,7 @@ QuickFolders.Preferences = {
   },
 
   get QuickMoveShortcutKey() {
-    return this.getStringPref("quickMove.Hotkey");
+    return this.getStringPref("quickMove.Hotkey") || "";
   },
 
   get isQuickMoveShift() {
@@ -195,7 +195,7 @@ QuickFolders.Preferences = {
   },
 
   get QuickCopyShortcutKey() {
-    return this.getStringPref("quickCopy.Hotkey");
+    return this.getStringPref("quickCopy.Hotkey") || "";
   },
 
   get isQuickCopyShift() {
@@ -207,7 +207,7 @@ QuickFolders.Preferences = {
   },
 
   get SkipFolderShortcutKey() {
-    return this.getStringPref("skipFolder.Hotkey");
+    return this.getStringPref("skipFolder.Hotkey") || "";
   },
 
   get isUseKeyboardShortcutsCTRL() {
@@ -537,8 +537,13 @@ QuickFolders.Preferences.cache = (() => {
         const storageKey = isDebug ? "debug" : "settings";
         const dataKey = k === "debug" ? "debugActive" : k;
         const current = await QuickFolders.Storage.get({ [storageKey]: {} });
+        // map the storage key to a synchronous cache
+        // cache._current[storageKey][dataKey] = v;
+
         current[storageKey][dataKey] = v;
         await QuickFolders.Storage.set(current);
+        // directly write to Storage...  
+        // QuickFolders.Storage.set( { [storageKey]: current[storageKey] } );
         logDebug(`setValue("${k}") completed`);
       } catch (ex) {
         console.error(`[#697] Pref sync failed for "${k}":`, ex);
