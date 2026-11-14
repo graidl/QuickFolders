@@ -540,7 +540,7 @@
     "message": "Gumb Zapri"
   },
   "qf.checkbox.currentFolder.show": {
-    "message": "Prikaži orodno vrstico"
+    "message": "Prikaži ob zagonu"
   },
   "qf.checkbox.debug": {
     "message": "Razhroščevalni način"
@@ -1152,6 +1152,9 @@
   },
   "qf.menuitem.quickfolders.displayPreviewToolbar": {
     "message": "Prikaži orodja trenutne mape"
+  },
+  "qf.menuitem.quickfolders.hidePreviewToolbar": {
+    "message": "Skrij orodja trenutne mape"
   },
   "qf.menuitem.quickfolders.displayPreviewToolbarAccessKey": {
     "message": "r"
@@ -2095,7 +2098,7 @@
   },
   "whats-new-list": {
     "description": "🇸🇮 change log",
-    "message": "{L} {b}{+extensionName}{/b} je zdaj združljiv s Thunderbirdom 159.{/L}{L} {b class=maintenance}6.18.1{/b} Odpravljena je težava z manjkajočo orodno vrstico trenutne mape po počasnem zagonu Thunderbirda s podaljšanjem čakanja na dokončanje nalaganja pogleda mape. [issue 712]{/L}{L} Popravljeno shranjevanje varnostnih kopij konfiguracije in izboljšana obnovitev nastavitev v vseh odprtih oknih. [issue 717]{/L}{L} Izboljšana zanesljivost zagona in dodano beleženje korakov zagona v orodni vrstici QuickFolders. [issue 716]{/L}{L} Popravljeni združljivost s temami in postavitev v oknu z nastavitvami.{/L}{L} Popravljena prosojna ozadja gumbov ob prehodu kazalca v Thunderbirdu 156. [issue 718]{/L}{L} Če se povezava ne odpre v brskalniku, je zdaj mogoče ročno kopirati njen URL. [issue 713]{/L}{L} Odstranjena globalno registrirana slogovna predloga. [issue 715]{/L}"
+    "message": "{L} {b class=maintenance}6.18.2{/b} {b}{+extensionName}{/b} je zdaj združljiv s Thunderbirdom 160.{/L}{L} {b class=maintenance}6.18.2{/b} Popravljena združljivost vlečenja in spuščanja sporočil s Thunderbirdom 159. [issue 720]{/L}{hr}{L} {b}Nedavne spremembe: 6.18.1{/b}{/L}{L} Odpravljena je težava z manjkajočo orodno vrstico trenutne mape po počasnem zagonu Thunderbirda s podaljšanjem čakanja na dokončanje nalaganja pogleda mape. [issue 712]{/L}{L} Popravljeno shranjevanje varnostnih kopij konfiguracije in izboljšana obnovitev nastavitev v vseh odprtih oknih. [issue 717]{/L}{L} Izboljšana zanesljivost zagona in dodano beleženje korakov zagona v orodni vrstici QuickFolders. [issue 716]{/L}{L} Popravljeni združljivost s temami in postavitev v oknu z nastavitvami.{/L}{L} Popravljena prosojna ozadja gumbov ob prehodu kazalca v Thunderbirdu 156. [issue 718]{/L}{L} Če se povezava ne odpre v brskalniku, je zdaj mogoče ročno kopirati njen URL. [issue 713]{/L}{L} Odstranjena globalno registrirana slogovna predloga. [issue 715]{/L}"
   },
   "whats-new-maintenance": {
     "message": "Vzdrževalna posodobitev $ver$. Ta izdaja odpravlja nujne regresijske napake iz prejšnje izdaje.",
