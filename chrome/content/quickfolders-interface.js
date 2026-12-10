@@ -4670,8 +4670,11 @@ QuickFolders.Interface = {
     // cmdController?.doCommand("cmd_searchMessages", folder); // why is folder parameter not transmitted??
     // QuickFolders.Util.logTb115("onSearchMessages()");
 
+    const dialogURL = QuickFolders.Util.versionGreaterOrEqual("160.0")
+      ? "chrome://messenger/content/searchDialog.xhtml"
+      : "chrome://messenger/content/SearchDialog.xhtml";
     top.openDialog(
-      "chrome://messenger/content/SearchDialog.xhtml",
+      dialogURL,
       "_blank",
       "chrome,resizable,status,centerscreen,dialog=no",
       { folder }
@@ -10261,7 +10264,10 @@ QuickFolders.Interface = {
         QuickFolders.Util.licenseInfo.isLicenseViewed = true; // session variable to mark license stuff as "seen".
         QuickFolders.Util.notifyTools.notifyBackground({ func: "updateQuickFoldersLabel" });
       }
-      QuickFolders.Interface.showLicenseDialog("mainLabelRenewal");
+      QuickFolders.Util.notifyTools.notifyBackground({
+        func: "openRegistrationTab",
+        feature: "mainLabelRenewal",
+      });
       return;
     }
     // get context Menu as normal
@@ -10290,30 +10296,6 @@ QuickFolders.Interface = {
     if (QuickFolders_globalHidePopupId === p) {
       QuickFolders_globalHidePopupId = "";
     }
-  },
-
-  showLicenseDialog: function showLicenseDialog(featureName) {
-    let params = {
-      inn: {
-        referrer: featureName,
-        instance: QuickFolders, // Why? should this be the main interface? make obsolete!
-      },
-      out: null,
-    };
-    let win = window;
-    if (win.closed) {
-      // notifications caused by a close parent window will fail!
-      win = QuickFolders.Util.getMail3PaneWindow();
-    }
-    win
-      .openDialog(
-        "chrome://quickfolders/content/register.xhtml",
-        "quickfolders-register",
-        "chrome,titlebar,centerscreen,resizable,alwaysRaised,instantApply",
-        QuickFolders,
-        params
-      )
-      .focus();
   },
 
   // build a help panel for the quickMove panel

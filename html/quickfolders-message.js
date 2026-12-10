@@ -156,9 +156,8 @@ window.addEventListener("load", async () => {
     const features = params.get("addonfeatures");
 
     await browser.runtime.sendMessage({
-      command: "showLicenseDialog",
-      referrer: "quickfolders-message",
-      addonfeatures: features || "", // future use
+      command: "openRegistrationTab",
+      feature: features || "quickfolders-message",
     });
   });
 

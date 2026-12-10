@@ -36,12 +36,10 @@ addEventListener("click", async (event) => {
     case "bargainIcon":
       // to get the bargain, go straight to offer!
       messenger.windows.openDefaultBrowser("https://sites.fastspring.com/quickfolders/product/quickfolders?referrer=splashScreen-bargainIcon");
-      // messenger.Utilities.showLicenseDialog("splashScreen-bargainIcon");
       break;
     case "bargainRenewIcon":
     case "bargainUpgradeIcon":
-      messenger.Utilities.showXhtmlPage("chrome://quickfolders/content/register.xhtml");
-      window.close(); // not allowed by content script!
+      await openSplashRegistration();
       break;
     case "stdLink":
       messenger.windows.openDefaultBrowser("https://sites.fastspring.com/quickfolders/product/quickfoldersstandard?referrer=splashScreen-standard");
